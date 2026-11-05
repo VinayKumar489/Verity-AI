@@ -1,0 +1,232 @@
+"""
+verity/llm/gemini_client.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Thin wrapper around the Google Gen AI Python SDK (google-genai).
+
+Features
+--------
+- Temperature=0 by default (deterministic, reproducible outputs).
+- Automatic retry with exponential back-off on transient API errors.
+- JSON-mode output via response_mime_type='application/json'.
+- On-disk prompt cache: responses are stored as JSON files keyed by
+  SHA-256(prompt + model + serialised params).  Repeated calls with
+  identical inputs return cached results without touching the API.
+- API key read from GEMINI_API_KEY env var (via .env); never hardcoded.
+
+Usage
+-----
+    from verity.llm.gemini_client import GeminiClient
+
+    client = GeminiClient()
+    result = client.generate(prompt="List the eligibility criteria for PM-KISAN.")
+    # result is a plain Python dict (JSON parsed) or a str if no schema given.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import time
+from pathlib import Path
+from typing import Any
+
+from google import genai
+from google.genai import types as genai_types
+
+from verity.config import get_settings
+
+logger = logging.getLogger(__name__)
+
+# ── Retry configuration ───────────────────────────────────────────────────────
+_RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+_DEFAULT_MAX_RETRIES = 4
+_DEFAULT_BACKOFF_BASE = 2.0  # seconds; delay = base ** attempt
+
+
+class GeminiClient:
+    """
+    Thread-safe Gemini API wrapper with caching and retry logic.
+
+    Parameters
+    ----------
+    cache_dir     : Directory for on-disk prompt cache.  Defaults to
+                    ``settings.llm.cache_dir`` resolved from project root.
+    max_retries   : Maximum retry attempts on transient errors.
+    backoff_base  : Base for exponential back-off (seconds).
+    """
+
+    def __init__(
+        self,
+        cache_dir: str | Path | None = None,
+        max_retries: int = _DEFAULT_MAX_RETRIES,
+        backoff_base: float = _DEFAULT_BACKOFF_BASE,
+    ) -> None:
+        settings = get_settings()
+
+        api_key = settings.gemini_api_key
+        if not api_key:
+            raise EnvironmentError(
+                "GEMINI_API_KEY is not set.  "
+                "Add it to your .env file (see .env.example)."
+            )
+
+        self._client = genai.Client(api_key=api_key)
+        self._model: str = settings.llm.model
+        self._temperature: float = settings.llm.temperature
+        self._max_output_tokens: int = settings.llm.max_output_tokens
+        self._max_retries = max_retries
+        self._backoff_base = backoff_base
+
+        # Resolve cache directory relative to project root
+        _root = Path(__file__).resolve().parent.parent.parent
+        self._cache_dir = Path(cache_dir) if cache_dir else _root / settings.llm.cache_dir
+        self._cache_dir.mkdir(parents=True, exist_ok=True)
+
+    # ── Public API ────────────────────────────────────────────────────────────
+
+    def generate(
+        self,
+        prompt: str,
+        *,
+        json_mode: bool = True,
+        response_schema: dict | None = None,
+        system_instruction: str | None = None,
+        extra_params: dict[str, Any] | None = None,
+    ) -> dict | str:
+        """
+        Send a prompt to Gemini and return the parsed response.
+
+        Parameters
+        ----------
+        prompt             : User-turn text.
+        json_mode          : If True, request JSON output (application/json).
+        response_schema    : Optional JSON Schema dict to constrain the response.
+        system_instruction : Optional system prompt prepended to the conversation.
+        extra_params       : Additional kwargs forwarded to GenerateContentConfig.
+
+        Returns
+        -------
+        Parsed JSON (dict) when json_mode=True, otherwise the raw text string.
+        """
+        extra_params = extra_params or {}
+        cache_key = self._make_cache_key(
+            prompt=prompt,
+            json_mode=json_mode,
+            response_schema=response_schema,
+            system_instruction=system_instruction,
+            extra_params=extra_params,
+        )
+        cached = self._read_cache(cache_key)
+        if cached is not None:
+            logger.debug("Cache hit for key=%s", cache_key[:12])
+            return cached
+
+        response_text = self._call_with_retry(
+            prompt=prompt,
+            json_mode=json_mode,
+            response_schema=response_schema,
+            system_instruction=system_instruction,
+            extra_params=extra_params,
+        )
+
+        result: dict | str
+        if json_mode:
+            try:
+                result = json.loads(response_text)
+            except json.JSONDecodeError:
+                logger.warning("Model returned non-JSON despite json_mode=True; returning raw text.")
+                result = response_text
+        else:
+            result = response_text
+
+        self._write_cache(cache_key, result)
+        return result
+
+    # ── Internal helpers ──────────────────────────────────────────────────────
+
+    def _call_with_retry(
+        self,
+        prompt: str,
+        json_mode: bool,
+        response_schema: dict | None,
+        system_instruction: str | None,
+        extra_params: dict[str, Any],
+    ) -> str:
+        config_kwargs: dict[str, Any] = {
+            "temperature": self._temperature,
+            "max_output_tokens": self._max_output_tokens,
+            **extra_params,
+        }
+        if json_mode:
+            config_kwargs["response_mime_type"] = "application/json"
+        if response_schema:
+            config_kwargs["response_json_schema"] = response_schema
+        if system_instruction:
+            config_kwargs["system_instruction"] = system_instruction
+
+        config = genai_types.GenerateContentConfig(**config_kwargs)
+
+        last_exc: Exception | None = None
+        for attempt in range(self._max_retries + 1):
+            try:
+                response = self._client.models.generate_content(
+                    model=self._model,
+                    contents=prompt,
+                    config=config,
+                )
+                return response.text or ""
+            except Exception as exc:  # noqa: BLE001
+                status_code = getattr(exc, "status_code", None) or getattr(
+                    getattr(exc, "response", None), "status_code", None
+                )
+                is_retryable = status_code in _RETRYABLE_STATUS_CODES if status_code else True
+                last_exc = exc
+                if attempt < self._max_retries and is_retryable:
+                    delay = self._backoff_base ** attempt
+                    logger.warning(
+                        "Gemini API error (attempt %d/%d, status=%s): %s — retrying in %.1fs",
+                        attempt + 1,
+                        self._max_retries,
+                        status_code,
+                        exc,
+                        delay,
+                    )
+                    time.sleep(delay)
+                else:
+                    break
+
+        raise RuntimeError(
+            f"Gemini API call failed after {self._max_retries} retries."
+        ) from last_exc
+
+    # ── Cache helpers ─────────────────────────────────────────────────────────
+
+    def _make_cache_key(self, **kwargs: Any) -> str:
+        """Return a hex SHA-256 string keying this exact call."""
+        payload = json.dumps(
+            {"model": self._model, **kwargs},
+            sort_keys=True,
+            default=str,
+        )
+        return hashlib.sha256(payload.encode()).hexdigest()
+
+    def _cache_path(self, key: str) -> Path:
+        return self._cache_dir / f"{key}.json"
+
+    def _read_cache(self, key: str) -> dict | str | None:
+        p = self._cache_path(key)
+        if p.exists():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                return None
+        return None
+
+    def _write_cache(self, key: str, value: dict | str) -> None:
+        try:
+            self._cache_path(key).write_text(
+                json.dumps(value, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        except OSError as exc:
+            logger.warning("Could not write cache entry %s: %s", key[:12], exc)

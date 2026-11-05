@@ -1,0 +1,56 @@
+# ── Verity AI · Default Configuration ────────────────────────────────────────
+# All runtime knobs live here. Loaded by verity/config.py at startup.
+
+# ── LLM ──────────────────────────────────────────────────────────────────────
+llm:
+  model: "gemini-2.0-flash"       # Never hardcoded in source; always read from here
+  temperature: 0.0
+  max_output_tokens: 8192
+  # On-disk cache directory (relative to project root)
+  cache_dir: "cache/gemini"
+
+# ── Ingestion / Chunking ──────────────────────────────────────────────────────
+ingestion:
+  chunk_size: 512          # tokens per passage chunk
+  chunk_overlap: 64        # token overlap between adjacent chunks
+
+# ── Retrieval ─────────────────────────────────────────────────────────────────
+retrieval:
+  top_k: 20                # candidates fetched before reranking
+  bm25_weight: 0.4         # weight for BM25 score in hybrid retrieval
+  dense_weight: 0.6        # weight for dense embedding score
+
+# ── Ranking weights (must sum to 1.0) ────────────────────────────────────────
+ranking:
+  relevance: 0.5           # semantic / BM25 relevance signal
+  authority: 0.3           # domain authority score
+  recency: 0.2             # based on published_date / effective_date
+
+# ── Evidence selection ────────────────────────────────────────────────────────
+evidence:
+  top_n_after_rerank: 5    # passages passed to NLI per claim
+
+# ── Allowed government domains (allowlist for Source Validation) ──────────────
+allowed_gov_domains:
+  - "gov.in"
+  - "nic.in"
+
+# ── Chroma vector store ───────────────────────────────────────────────────────
+chroma:
+  persist_directory: "chroma_db"
+  collection_name: "verity_docs"
+
+# ── Embedding model (CPU-only) ────────────────────────────────────────────────
+embedding:
+  model_name: "all-MiniLM-L6-v2"   # sentence-transformers; small & fast on CPU
+
+# ── API server ────────────────────────────────────────────────────────────────
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+
+# ── Temporal validation ───────────────────────────────────────────────────────
+temporal:
+  # Number of days beyond which an evidence document is considered stale
+  staleness_threshold_days: 365
