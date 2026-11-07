@@ -30,6 +30,7 @@ from verity.evaluation.benchmark_validator import (
 )
 from verity.evaluation.eval_runner import EvaluationRunner
 from verity.evaluation.eval_runner_schema import (
+    ClaimMappingResult,
     ClaimMappingStatus,
     EvaluationResultRecord,
     EvaluationRunConfig,
@@ -51,6 +52,7 @@ __all__ = [
     "BenchmarkValidationIssue",
     "BenchmarkValidationReport",
     "BenchmarkValidator",
+    "ClaimMappingResult",
     "ClaimMappingStatus",
     "DifficultyLevel",
     "EvaluationResultRecord",

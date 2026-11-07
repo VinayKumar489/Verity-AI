@@ -588,3 +588,323 @@ def test_cli_test_guard_returns_error_exit_code(monkeypatch: pytest.MonkeyPatch)
 
     exit_code = cli_mod.main()
     assert exit_code == 1
+
+
+# ── Step 9.2.1 Audit & Reliability Tests ──────────────────────────────────────
+
+def test_embedding_model_compatibility_and_safeguard(tmp_path: Path) -> None:
+    """Verify that VectorStore and EvidenceRetriever reject incompatible embedding models."""
+    from verity.retrieval.retriever import EvidenceRetriever
+    from verity.retrieval.vector_store import (
+        METADATA_FILENAME,
+        VectorStore,
+        VectorStoreError,
+        VectorStoreLoadError,
+    )
+
+    # 1. Create a dummy persisted store with build_manifest.json
+    store_dir = tmp_path / "mock_store"
+    store_dir.mkdir()
+    index_store = VectorStore(dimension=384)
+    # Save minimal store
+    index_store.save(store_dir)
+    # Add manifest
+    manifest = {
+        "embedding_model": "intfloat/multilingual-e5-small",
+        "embedding_dimension": 384,
+    }
+    (store_dir / "build_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    # Load with expected model matching -> succeeds
+    loaded = VectorStore.from_persisted(store_dir, dimension=384, expected_model="intfloat/multilingual-e5-small")
+    assert loaded.manifest_embedding_model == "intfloat/multilingual-e5-small"
+
+    # Load with mismatched model -> raises VectorStoreLoadError
+    with pytest.raises(VectorStoreLoadError, match="Embedding model mismatch"):
+        VectorStore.from_persisted(store_dir, dimension=384, expected_model="sentence-transformers/all-MiniLM-L6-v2")
+
+    # 2. Test EvidenceRetriever incompatible model check
+    mock_embedder = MagicMock()
+    mock_embedder.model_name = "sentence-transformers/all-MiniLM-L6-v2"  # Incompatible!
+    retriever = EvidenceRetriever(vector_store=loaded, embedder=mock_embedder)
+
+    with pytest.raises(VectorStoreError, match="Embedding model mismatch"):
+        retriever.retrieve_evidence("Test claim for eligibility.")
+
+
+def test_e5_query_prefix_and_normalization() -> None:
+    """Verify that EmbeddingModel enforces E5 query: and passage: prefixes and L2 normalization."""
+    import numpy as np
+    from verity.ingestion.chunker import Chunk
+    from verity.ingestion.embedder import EmbeddingModel
+
+    model = EmbeddingModel(
+        model_name="intfloat/multilingual-e5-small",
+        embedding_dim=384,
+        normalize_embeddings=True,
+    )
+    mock_st = MagicMock()
+    # Return 384-d unit vectors
+    raw_vec = np.ones((1, 384), dtype=np.float32)
+    raw_vec = raw_vec / np.linalg.norm(raw_vec)
+    mock_st.encode.return_value = raw_vec
+    mock_st.get_sentence_embedding_dimension.return_value = 384
+    model._model = mock_st
+
+    # Query embedding: must apply "query: " prefix
+    q_vec = model.embed_query("Who is eligible for PM-KISAN?")
+    mock_st.encode.assert_called_with(
+        ["query: Who is eligible for PM-KISAN?"],
+        normalize_embeddings=True,
+        convert_to_numpy=True,
+        show_progress_bar=False,
+    )
+    assert q_vec.shape == (384,)
+    assert np.isclose(np.linalg.norm(q_vec), 1.0, atol=1e-4)
+
+    # Chunk embedding: must apply "passage: " prefix
+    chunk = Chunk(
+        chunk_id="chk1",
+        text="Farmers with up to 2 hectares are eligible.",
+        source_file="doc.pdf",
+        file_type="pdf",
+        start_page=1,
+        end_page=1,
+        chunk_index=0,
+    )
+    results = model.embed_chunks([chunk])
+    mock_st.encode.assert_called_with(
+        ["passage: Farmers with up to 2 hectares are eligible."],
+        normalize_embeddings=True,
+        convert_to_numpy=True,
+        show_progress_bar=False,
+    )
+    assert len(results) == 1
+    assert results[0].chunk.chunk_id == "chk1"
+
+
+def test_gemini_daily_quota_exhaustion_halts_immediately_without_retry(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Verify that Gemini daily quota exhaustion aborts retries and raises GeminiQuotaExhaustedError."""
+    from verity.llm.gemini_client import (
+        GeminiClient,
+        GeminiQuotaExhaustedError,
+    )
+
+    monkeypatch.setenv("GEMINI_API_KEY", "mock-key")
+    client = GeminiClient(cache_dir=tmp_path / "cache")
+
+    mock_genai_client = MagicMock()
+    quota_error = Exception(
+        "429 RESOURCE_EXHAUSTED: Quota exceeded for quota metric 'GenerateContent requests per day' and limit 'GenerateContent requests per day per model'"
+    )
+    setattr(quota_error, "status_code", 429)
+    mock_genai_client.models.generate_content.side_effect = quota_error
+    client._client = mock_genai_client
+
+    call_count = 0
+    def counting_generate(*args: Any, **kwargs: Any) -> Any:
+        nonlocal call_count
+        call_count += 1
+        raise quota_error
+
+    mock_genai_client.models.generate_content.side_effect = counting_generate
+
+    with pytest.raises(GeminiQuotaExhaustedError, match="daily quota exhausted"):
+        client.generate("Test prompt")
+
+    # Critical: Must NOT retry 5 times for daily quota! Exactly 1 call.
+    assert call_count == 1
+
+
+def test_gemini_transient_rate_limit_retries_and_raises_rate_limit_error(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Verify that transient 429 rate limit retries with backoff and raises GeminiRateLimitError when exhausted."""
+    from verity.llm.gemini_client import (
+        GeminiClient,
+        GeminiRateLimitError,
+    )
+
+    monkeypatch.setenv("GEMINI_API_KEY", "mock-key")
+    client = GeminiClient(cache_dir=tmp_path / "cache", max_retries=2, backoff_base=0.01)
+
+    mock_genai_client = MagicMock()
+    rate_error = Exception("429 Too Many Requests: Rate limit exceeded for requests per minute.")
+    setattr(rate_error, "status_code", 429)
+
+    call_count = 0
+    def counting_generate(*args: Any, **kwargs: Any) -> Any:
+        nonlocal call_count
+        call_count += 1
+        raise rate_error
+
+    mock_genai_client.models.generate_content.side_effect = counting_generate
+    client._client = mock_genai_client
+
+    with pytest.raises(GeminiRateLimitError, match="rate limit exceeded"):
+        client.generate("Test prompt")
+
+    # Retried max_retries (2 retries = 3 total calls)
+    assert call_count == 3
+
+
+def test_evaluation_runner_halts_cleanly_on_daily_quota_exhaustion(
+    sample_records: list[BenchmarkRecord],
+    tmp_path: Path,
+) -> None:
+    """Verify that the evaluation runner halts immediately when daily quota is exhausted and preserves progress."""
+    from verity.llm.gemini_client import GeminiQuotaExhaustedError
+    from verity.services.verification_service import ClaimExtractionFailureError
+
+    out_file = tmp_path / "quota_halt.jsonl"
+    config = EvaluationRunConfig(output_path=out_file, split=SplitType.DEV, limit=5)
+
+    mock_service = MagicMock(spec=VerificationService)
+    # Case 0 succeeds, Case 1 fails with quota exhaustion
+    mock_service.verify_answer.side_effect = [
+        make_mock_verify_response(),
+        ClaimExtractionFailureError("Gemini daily quota exhausted: 429 RESOURCE_EXHAUSTED per day"),
+    ]
+
+    runner = EvaluationRunner(service=mock_service, config=config)
+    manifest = runner.run_evaluation(records=sample_records)
+
+    assert manifest.quota_exhausted is True
+    # Evaluated 2 cases (1 success, 1 quota halt); remaining cases were NOT called
+    assert manifest.total_cases_executed == 2
+    assert manifest.successful_cases == 1
+    assert manifest.failed_cases == 1
+    assert mock_service.verify_answer.call_count == 2
+
+    # Check written file contents
+    records = EvaluationRunner.load_results(out_file)
+    assert len(records) == 2
+    assert records[0].execution_status == ExecutionStatus.SUCCESS
+    assert records[1].execution_status == ExecutionStatus.QUOTA_EXHAUSTED
+    assert records[1].error_type == "GeminiQuotaExhaustedError"
+    # Never fabricate a prediction on quota exhaustion
+    assert records[1].predicted_category is None
+
+
+def test_resume_after_quota_exhaustion_retries_halted_case(
+    sample_records: list[BenchmarkRecord],
+    tmp_path: Path,
+) -> None:
+    """Verify that resuming a run whose last case halted on QUOTA_EXHAUSTED re-attempts that case."""
+    out_file = tmp_path / "resume_quota.jsonl"
+
+    # Write initial run: Case 0 = SUCCESS, Case 1 = QUOTA_EXHAUSTED
+    rec0 = EvaluationResultRecord(
+        case_id=sample_records[0].case_id,
+        split=sample_records[0].split,
+        scheme=sample_records[0].scheme,
+        input_claim=sample_records[0].claim_text,
+        predicted_category=DecisionCategory.SUPPORTED,
+        claim_mapping_status=ClaimMappingStatus.EXACT_SINGLE_CLAIM,
+        execution_status=ExecutionStatus.SUCCESS,
+    )
+    rec1_failed = EvaluationResultRecord(
+        case_id=sample_records[1].case_id,
+        split=sample_records[1].split,
+        scheme=sample_records[1].scheme,
+        input_claim=sample_records[1].claim_text,
+        predicted_category=None,
+        claim_mapping_status=ClaimMappingStatus.NO_MAPPING,
+        execution_status=ExecutionStatus.QUOTA_EXHAUSTED,
+        error_type="GeminiQuotaExhaustedError",
+    )
+    out_file.write_text(rec0.model_dump_json() + "\n" + rec1_failed.model_dump_json() + "\n", encoding="utf-8")
+
+    # Run with resume: Case 0 should be skipped, Case 1 should be retried and succeed!
+    config = EvaluationRunConfig(output_path=out_file, split=SplitType.DEV, limit=2, resume=True)
+    mock_service = MagicMock(spec=VerificationService)
+    mock_service.verify_answer.return_value = make_mock_verify_response()
+
+    runner = EvaluationRunner(service=mock_service, config=config)
+    manifest = runner.run_evaluation(records=sample_records[:2])
+
+    assert manifest.skipped_cases == 1  # Case 0 skipped
+    assert manifest.total_cases_executed == 1  # Case 1 re-evaluated
+    assert manifest.successful_cases == 1
+
+    # Load deduplicated results
+    results = EvaluationRunner.load_results(out_file)
+    assert len(results) == 2
+    case1_res = next(r for r in results if r.case_id == sample_records[1].case_id)
+    assert case1_res.execution_status == ExecutionStatus.SUCCESS
+    assert case1_res.predicted_category == DecisionCategory.SUPPORTED
+
+
+def test_css001_dominant_proposition_mapping() -> None:
+    """Verify that token overlap identifies the primary proposition in CSS-001 clause swap."""
+    from verity.services.schemas import ClaimDecisionSummary, ClaimVerificationResult
+
+    runner = EvaluationRunner()
+    input_claim = "Under the Central Sector Scheme of Scholarship for College and University Students (CSSS), a total of 82,000 fresh scholarships are awarded per annum."
+
+    # Sub-claim 0: scheme name definition
+    c0 = ClaimVerificationResult(
+        claim_id="css-c0",
+        claim_text="The scheme is named Central Sector Scheme of Scholarship for College and University Students (CSSS).",
+        claim_index=0,
+        status="VERIFIED",
+        final_decision=ClaimDecisionSummary(category="SUPPORTED", decision_strength=0.93, reasons=["Entailed."]),
+    )
+    # Sub-claim 1: the 82,000 quota proposition
+    c1 = ClaimVerificationResult(
+        claim_id="css-c1",
+        claim_text="A total of 82,000 fresh scholarships are awarded per annum under the Central Sector Scheme of Scholarship for College and University Students (CSSS).",
+        claim_index=1,
+        status="VERIFIED",
+        final_decision=ClaimDecisionSummary(category="INSUFFICIENT_EVIDENCE", decision_strength=0.30, reasons=["Neutral."]),
+    )
+
+    pred, status, details, mapping_res = runner._map_claims_to_prediction(
+        input_claim=input_claim,
+        claims=[c0, c1],
+        overall_decision_category=DecisionCategory.PARTIALLY_SUPPORTED,
+    )
+
+    # Must map to the dominant factual proposition (c1), NOT scheme name (c0) and NOT synthesized
+    assert status == ClaimMappingStatus.BEST_TEXT_MATCH
+    assert pred == DecisionCategory.INSUFFICIENT_EVIDENCE
+    assert mapping_res.primary_claim_id == "css-c1"
+    assert mapping_res.is_ambiguous is False
+    assert len(details) == 2
+    # Individual decisions are preserved
+    assert details[0].predicted_category == DecisionCategory.SUPPORTED
+    assert details[1].predicted_category == DecisionCategory.INSUFFICIENT_EVIDENCE
+
+
+def test_multiple_extracted_claims_differing_decisions_flagged_ambiguous() -> None:
+    """Verify that multiple extracted claims with mixed decisions and no dominant match are explicitly flagged ambiguous."""
+    from verity.services.schemas import ClaimDecisionSummary, ClaimVerificationResult
+
+    runner = EvaluationRunner()
+    input_claim = "Under the scheme, beneficiaries receive financial assistance and free fertilizer bags."
+
+    c0 = ClaimVerificationResult(
+        claim_id="sc-c0",
+        claim_text="Beneficiaries receive financial assistance under the scheme.",
+        claim_index=0,
+        status="VERIFIED",
+        final_decision=ClaimDecisionSummary(category="SUPPORTED", decision_strength=0.9),
+    )
+    c1 = ClaimVerificationResult(
+        claim_id="sc-c1",
+        claim_text="Beneficiaries receive free fertilizer bags under the scheme.",
+        claim_index=1,
+        status="VERIFIED",
+        final_decision=ClaimDecisionSummary(category="CONTRADICTED", decision_strength=0.85),
+    )
+
+    pred, status, details, mapping_res = runner._map_claims_to_prediction(
+        input_claim=input_claim,
+        claims=[c0, c1],
+        overall_decision_category=DecisionCategory.PARTIALLY_SUPPORTED,
+    )
+
+    assert status == ClaimMappingStatus.MULTI_CLAIM_SYNTHESIZED
+    assert pred == DecisionCategory.PARTIALLY_SUPPORTED
+    # Must flag ambiguity!
+    assert mapping_res.is_ambiguous is True
+    assert "diverging" in (mapping_res.mapping_notes or "").lower()
+

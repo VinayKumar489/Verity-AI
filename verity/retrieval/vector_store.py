@@ -139,6 +139,7 @@ class VectorStore:
         self.index: faiss.IndexFlatIP = faiss.IndexFlatIP(dimension)
         self._chunks: list[Chunk] = []
         self._chunk_ids: set[str] = set()
+        self.manifest_embedding_model: str | None = None
 
     @property
     def dimension(self) -> int:
@@ -414,13 +415,34 @@ class VectorStore:
         self.index = loaded_index
         self._chunks = loaded_chunks
         self._chunk_ids = loaded_ids
-        logger.info("Successfully loaded VectorStore (%d chunks) from '%s'.", self.size, dir_path)
+
+        # 5. Read build manifest if present
+        manifest_file = dir_path / "build_manifest.json"
+        if manifest_file.exists():
+            try:
+                with open(manifest_file, "r", encoding="utf-8") as fh:
+                    manifest_data = json.load(fh)
+                self.manifest_embedding_model = manifest_data.get("embedding_model")
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Could not parse build_manifest.json at '%s': %s", manifest_file, exc)
+
+        logger.info("Successfully loaded VectorStore (%d chunks, model=%s) from '%s'.", self.size, self.manifest_embedding_model, dir_path)
 
     @classmethod
-    def from_persisted(cls, directory: str | Path, dimension: int = 384) -> "VectorStore":
+    def from_persisted(
+        cls,
+        directory: str | Path,
+        dimension: int = 384,
+        expected_model: str | None = None,
+    ) -> "VectorStore":
         """Factory method to instantiate and load a VectorStore from a persisted directory."""
         store = cls(dimension=dimension)
         store.load(directory)
+        if expected_model and store.manifest_embedding_model and store.manifest_embedding_model != expected_model:
+            raise VectorStoreLoadError(
+                f"Embedding model mismatch: FAISS index at '{directory}' was built with "
+                f"'{store.manifest_embedding_model}', but requested '{expected_model}'."
+            )
         return store
 
 

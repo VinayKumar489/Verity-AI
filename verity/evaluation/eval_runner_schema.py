@@ -33,6 +33,8 @@ class ExecutionStatus(str, Enum):
     EXTRACTION_FAILED = "EXTRACTION_FAILED"  # C1 claim extractor failed or extracted 0 claims
     RETRIEVAL_FAILED = "RETRIEVAL_FAILED"    # C3 evidence retrieval crashed
     API_FAILURE = "API_FAILURE"              # External LLM / network communication error
+    QUOTA_EXHAUSTED = "QUOTA_EXHAUSTED"      # Daily LLM provider quota exhausted (pause batch)
+    RATE_LIMITED = "RATE_LIMITED"            # Transient per-minute rate limit encountered
     CLAIM_MAPPING_FAILED = "CLAIM_MAPPING_FAILED"  # Unable to map extracted claims to benchmark
     SKIPPED = "SKIPPED"                      # Skipped due to resume or filter criteria
 
@@ -60,6 +62,20 @@ class ExtractedClaimDetail(BaseModel):
     predicted_category: Optional[DecisionCategory] = None
     decision_strength: Optional[float] = None
     evidence_count: int = 0
+    decision_reasons: list[str] = Field(default_factory=list)
+
+
+class ClaimMappingResult(BaseModel):
+    """Typed alignment result between benchmark input claim and pipeline output(s)."""
+
+    mapped_category: Optional[DecisionCategory] = None
+    mapping_status: ClaimMappingStatus
+    mapping_confidence: float = 1.0
+    extracted_claims: list[ExtractedClaimDetail] = Field(default_factory=list)
+    primary_claim_id: Optional[str] = None
+    primary_claim_text: Optional[str] = None
+    is_ambiguous: bool = False
+    mapping_notes: Optional[str] = None
 
 
 class ModuleSignalsSummary(BaseModel):
@@ -114,6 +130,14 @@ class EvaluationResultRecord(BaseModel):
     claim_mapping_status: ClaimMappingStatus = Field(
         ...,
         description="Strategy used to align extracted claims to the benchmark prediction.",
+    )
+    claim_mapping: Optional[ClaimMappingResult] = Field(
+        default=None,
+        description="Structured claim mapping alignment result between input and extracted claims.",
+    )
+    is_ambiguous_mapping: bool = Field(
+        default=False,
+        description="Flag indicating if multiple extracted claims had conflicting decisions without a dominant match.",
     )
     retrieved_evidence_ids: list[str] = Field(
         default_factory=list,
@@ -252,4 +276,5 @@ class EvaluationRunManifest(BaseModel):
     skipped_cases: int
     output_file: str
     configuration: dict[str, Any]
+    quota_exhausted: bool = False
 

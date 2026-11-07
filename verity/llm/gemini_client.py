@@ -37,6 +37,19 @@ from verity.config import get_settings
 
 logger = logging.getLogger(__name__)
 
+# ── Exceptions ────────────────────────────────────────────────────────────────
+class GeminiClientError(Exception):
+    """Base exception for Gemini client failures."""
+
+
+class GeminiQuotaExhaustedError(GeminiClientError):
+    """Raised when daily or absolute API quota is exhausted (non-retryable)."""
+
+
+class GeminiRateLimitError(GeminiClientError):
+    """Raised when transient per-minute rate limit is encountered."""
+
+
 # ── Retry configuration ───────────────────────────────────────────────────────
 _RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 _DEFAULT_MAX_RETRIES = 5
@@ -179,12 +192,49 @@ class GeminiClient:
                 status_code = getattr(exc, "status_code", None) or getattr(
                     getattr(exc, "response", None), "status_code", None
                 )
+                err_msg = str(exc).lower()
+
+                # Distinguish daily quota exhaustion from temporary rate limits
+                is_daily_quota = (
+                    status_code == 429
+                    and any(
+                        kw in err_msg
+                        for kw in (
+                            "quota exceeded for quota metric",
+                            "requests per day",
+                            "per day",
+                            "daily",
+                            "free tier",
+                            "freetier",
+                        )
+                    )
+                ) or ("resource_exhausted" in err_msg and ("per day" in err_msg or "daily" in err_msg or "day" in err_msg))
+
+                if is_daily_quota:
+                    logger.error("Gemini daily quota exhausted: %s. Halting retries immediately.", exc)
+                    raise GeminiQuotaExhaustedError(f"Gemini daily quota exhausted: {exc}") from exc
+
                 is_retryable = status_code in _RETRYABLE_STATUS_CODES if status_code else True
                 last_exc = exc
                 if attempt < self._max_retries and is_retryable:
-                    delay = self._backoff_base ** attempt
+                    # Respect Retry-After if provided
+                    retry_after: float | None = None
+                    resp_obj = getattr(exc, "response", None)
+                    if resp_obj and hasattr(resp_obj, "headers"):
+                        raw_ra = resp_obj.headers.get("retry-after")
+                        if raw_ra:
+                            try:
+                                retry_after = float(raw_ra)
+                            except (ValueError, TypeError):
+                                pass
+
+                    if retry_after is not None and retry_after > 0:
+                        delay = min(retry_after, 60.0)
+                    else:
+                        delay = min(self._backoff_base ** attempt, 30.0)
+
                     logger.warning(
-                        "Gemini API error (attempt %d/%d, status=%s): %s — retrying in %.1fs",
+                        "Gemini API transient error (attempt %d/%d, status=%s): %s — retrying in %.1fs",
                         attempt + 1,
                         self._max_retries,
                         status_code,
@@ -195,7 +245,12 @@ class GeminiClient:
                 else:
                     break
 
-        raise RuntimeError(
+        if status_code == 429:
+            raise GeminiRateLimitError(
+                f"Gemini rate limit exceeded after {self._max_retries} retries."
+            ) from last_exc
+
+        raise GeminiClientError(
             f"Gemini API call failed after {self._max_retries} retries."
         ) from last_exc
 

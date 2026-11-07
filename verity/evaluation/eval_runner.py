@@ -19,6 +19,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -30,6 +31,7 @@ from verity.config import get_settings
 from verity.evaluation.benchmark_loader import filter_records, load_benchmark_jsonl
 from verity.evaluation.benchmark_schema import BenchmarkRecord, SplitType
 from verity.evaluation.eval_runner_schema import (
+    ClaimMappingResult,
     ClaimMappingStatus,
     EvaluationResultRecord,
     EvaluationRunConfig,
@@ -37,6 +39,11 @@ from verity.evaluation.eval_runner_schema import (
     ExecutionStatus,
     ExtractedClaimDetail,
     ModuleSignalsSummary,
+)
+from verity.llm.gemini_client import (
+    GeminiClientError,
+    GeminiQuotaExhaustedError,
+    GeminiRateLimitError,
 )
 from verity.services.schemas import ClaimVerificationResult, VerifyResponse
 from verity.services.verification_service import (
@@ -126,23 +133,48 @@ class EvaluationRunner:
 
     # ── Claim-to-Prediction Mapping ───────────────────────────────────────────
 
+    @staticmethod
+    def _compute_token_overlap(str1: str, str2: str) -> tuple[float, float]:
+        """
+        Compute token Jaccard similarity and token F1 overlap between two strings.
+        Returns (jaccard, f1).
+        """
+        tokens1 = set(re.findall(r"\w+", str1.lower()))
+        tokens2 = set(re.findall(r"\w+", str2.lower()))
+        if not tokens1 or not tokens2:
+            return 0.0, 0.0
+        intersection = tokens1 & tokens2
+        union = tokens1 | tokens2
+        jaccard = len(intersection) / len(union)
+        f1 = 2 * len(intersection) / (len(tokens1) + len(tokens2))
+        return jaccard, f1
+
     def _map_claims_to_prediction(
         self,
         input_claim: str,
         claims: list[ClaimVerificationResult],
         overall_decision_category: Optional[DecisionCategory],
-    ) -> tuple[Optional[DecisionCategory], ClaimMappingStatus, list[ExtractedClaimDetail]]:
+    ) -> tuple[Optional[DecisionCategory], ClaimMappingStatus, list[ExtractedClaimDetail], ClaimMappingResult]:
         """
         Align the input benchmark claim with extracted pipeline claims and assign
-        the predicted D8 category with an explicit mapping status.
+        the predicted D8 category with an explicit mapping status and typed ClaimMappingResult.
         """
         if not claims:
-            return None, ClaimMappingStatus.EXTRACTION_FAILURE, []
+            mapping_res = ClaimMappingResult(
+                mapped_category=None,
+                mapping_status=ClaimMappingStatus.EXTRACTION_FAILURE,
+                mapping_confidence=0.0,
+                extracted_claims=[],
+                is_ambiguous=False,
+                mapping_notes="Zero claims extracted from input.",
+            )
+            return None, ClaimMappingStatus.EXTRACTION_FAILURE, [], mapping_res
 
         extracted_details: list[ExtractedClaimDetail] = []
         for c in claims:
             cat = None
             strength = None
+            reasons: list[str] = []
             if c.final_decision and c.final_decision.category:
                 cat = (
                     c.final_decision.category
@@ -150,6 +182,8 @@ class EvaluationRunner:
                     else DecisionCategory(c.final_decision.category)
                 )
                 strength = c.final_decision.decision_strength
+                if c.final_decision.reasons:
+                    reasons = list(c.final_decision.reasons)
 
             extracted_details.append(
                 ExtractedClaimDetail(
@@ -159,53 +193,115 @@ class EvaluationRunner:
                     predicted_category=cat,
                     decision_strength=strength,
                     evidence_count=c.evidence_count,
+                    decision_reasons=reasons,
                 )
             )
 
         # Case 1: Exactly 1 claim extracted (1:1 direct mapping)
         if len(claims) == 1:
             predicted = extracted_details[0].predicted_category or overall_decision_category
-            return predicted, ClaimMappingStatus.EXACT_SINGLE_CLAIM, extracted_details
+            mapping_res = ClaimMappingResult(
+                mapped_category=predicted,
+                mapping_status=ClaimMappingStatus.EXACT_SINGLE_CLAIM,
+                mapping_confidence=1.0,
+                extracted_claims=extracted_details,
+                primary_claim_id=claims[0].claim_id,
+                primary_claim_text=claims[0].claim_text,
+                is_ambiguous=False,
+                mapping_notes="Direct 1:1 single claim mapping.",
+            )
+            return predicted, ClaimMappingStatus.EXACT_SINGLE_CLAIM, extracted_details, mapping_res
 
-        # Case 2: Multiple claims extracted - evaluate text similarity
+        # Case 2: Multiple claims extracted - evaluate token overlap + SequenceMatcher
         norm_input = input_claim.strip().lower()
-        similarities = [
-            difflib.SequenceMatcher(None, norm_input, c.claim_text.strip().lower()).ratio()
-            for c in claims
-        ]
+        similarities: list[float] = []
+        for c in claims:
+            jaccard, f1 = self._compute_token_overlap(norm_input, c.claim_text.strip().lower())
+            seq_ratio = difflib.SequenceMatcher(None, norm_input, c.claim_text.strip().lower()).ratio()
+            # Combined score prioritizing token overlap over surface word ordering
+            combined_score = (0.5 * jaccard) + (0.3 * f1) + (0.2 * seq_ratio)
+            similarities.append(combined_score)
+
         best_idx = int(max(range(len(similarities)), key=lambda i: similarities[i]))
         best_sim = similarities[best_idx]
-
-        # Check if one claim is clearly dominant by similarity
         other_sims = [s for i, s in enumerate(similarities) if i != best_idx]
-        is_distinct_best = not other_sims or (best_sim >= 0.85 and (best_sim - max(other_sims)) > 0.15)
+        is_distinct_best = not other_sims or (best_sim >= 0.65 and (best_sim - max(other_sims)) > 0.15)
 
         if is_distinct_best and extracted_details[best_idx].predicted_category:
+            mapping_res = ClaimMappingResult(
+                mapped_category=extracted_details[best_idx].predicted_category,
+                mapping_status=ClaimMappingStatus.BEST_TEXT_MATCH,
+                mapping_confidence=round(best_sim, 4),
+                extracted_claims=extracted_details,
+                primary_claim_id=claims[best_idx].claim_id,
+                primary_claim_text=claims[best_idx].claim_text,
+                is_ambiguous=False,
+                mapping_notes=f"Mapped to dominant proposition '{claims[best_idx].claim_id}' (similarity={best_sim:.3f}).",
+            )
             return (
                 extracted_details[best_idx].predicted_category,
                 ClaimMappingStatus.BEST_TEXT_MATCH,
                 extracted_details,
+                mapping_res,
             )
 
-        # Check if all sub-claims have unanimous decision
+        # Case 3: Check if all sub-claims have unanimous decision
         non_null_cats = {d.predicted_category for d in extracted_details if d.predicted_category}
         if len(non_null_cats) == 1:
+            unanimous_cat = list(non_null_cats)[0]
+            mapping_res = ClaimMappingResult(
+                mapped_category=unanimous_cat,
+                mapping_status=ClaimMappingStatus.MULTI_CLAIM_UNANIMOUS,
+                mapping_confidence=0.9,
+                extracted_claims=extracted_details,
+                primary_claim_id=None,
+                primary_claim_text=None,
+                is_ambiguous=False,
+                mapping_notes="All extracted sub-claims unanimous.",
+            )
             return (
-                list(non_null_cats)[0],
+                unanimous_cat,
                 ClaimMappingStatus.MULTI_CLAIM_UNANIMOUS,
                 extracted_details,
+                mapping_res,
             )
 
-        # Fallback to D8 overall synthesis if available
+        # Case 4: Multiple claims with diverging decisions - synthesized fallback with explicit ambiguity flag
         if overall_decision_category is not None:
+            notes = (
+                f"Extracted {len(claims)} sub-claims with diverging decisions "
+                f"({', '.join(str(d.predicted_category) for d in extracted_details)}). "
+                f"Mapped to synthesized overall verdict with ambiguity flag set."
+            )
+            mapping_res = ClaimMappingResult(
+                mapped_category=overall_decision_category,
+                mapping_status=ClaimMappingStatus.MULTI_CLAIM_SYNTHESIZED,
+                mapping_confidence=0.5,
+                extracted_claims=extracted_details,
+                primary_claim_id=None,
+                primary_claim_text=None,
+                is_ambiguous=True,
+                mapping_notes=notes,
+            )
             return (
                 overall_decision_category,
                 ClaimMappingStatus.MULTI_CLAIM_SYNTHESIZED,
                 extracted_details,
+                mapping_res,
             )
 
-        # Ambiguous multi-claim outcome
-        return None, ClaimMappingStatus.AMBIGUOUS_MULTI_CLAIM, extracted_details
+        # Case 5: Ambiguous multi-claim outcome
+        mapping_res = ClaimMappingResult(
+            mapped_category=None,
+            mapping_status=ClaimMappingStatus.AMBIGUOUS_MULTI_CLAIM,
+            mapping_confidence=0.0,
+            extracted_claims=extracted_details,
+            primary_claim_id=None,
+            primary_claim_text=None,
+            is_ambiguous=True,
+            mapping_notes="Ambiguous multi-claim outcome without overall verdict.",
+        )
+        return None, ClaimMappingStatus.AMBIGUOUS_MULTI_CLAIM, extracted_details, mapping_res
 
     # ── Signal Extraction Helpers ─────────────────────────────────────────────
 
@@ -307,7 +403,7 @@ class EvaluationRunner:
                 )
 
             # Map extracted claims to benchmark prediction
-            predicted_cat, mapping_status, extracted_claims = self._map_claims_to_prediction(
+            predicted_cat, mapping_status, extracted_claims, mapping_res = self._map_claims_to_prediction(
                 input_claim=claim_text,
                 claims=response.claims,
                 overall_decision_category=overall_cat,
@@ -366,6 +462,8 @@ class EvaluationRunner:
                 expected_category=record.expected_category,  # Ground truth attached only after prediction capture
                 extracted_claims=extracted_claims,
                 claim_mapping_status=mapping_status,
+                claim_mapping=mapping_res,
+                is_ambiguous_mapping=mapping_res.is_ambiguous,
                 retrieved_evidence_ids=retrieved_ev_ids,
                 retrieved_source_ids=retrieved_src_ids,
                 retrieved_page_numbers=retrieved_pages,
@@ -389,8 +487,38 @@ class EvaluationRunner:
             error_msg = str(exc)
             logger.error("Error evaluating case %s: [%s] %s", record.case_id, error_type, error_msg)
 
-            # Differentiate error type for execution status
-            if isinstance(exc, ClaimExtractionFailureError):
+            # Inspect exception cause chain for quota exhaustion or rate limits
+            curr: BaseException | None = exc
+            is_quota = False
+            is_rate = False
+            while curr is not None:
+                if isinstance(curr, GeminiQuotaExhaustedError):
+                    is_quota = True
+                    error_type = "GeminiQuotaExhaustedError"
+                    break
+                if isinstance(curr, GeminiRateLimitError):
+                    is_rate = True
+                    error_type = "GeminiRateLimitError"
+                    break
+                msg = str(curr).lower()
+                if (
+                    ("quota exceeded" in msg or "resource_exhausted" in msg)
+                    and ("per day" in msg or "daily" in msg or "day" in msg)
+                ):
+                    is_quota = True
+                    error_type = "GeminiQuotaExhaustedError"
+                    break
+                if "rate limit" in msg or "per minute" in msg:
+                    is_rate = True
+                    error_type = "GeminiRateLimitError"
+                    break
+                curr = getattr(curr, "__cause__", None) or getattr(curr, "__context__", None)
+
+            if is_quota:
+                exec_status = ExecutionStatus.QUOTA_EXHAUSTED
+            elif is_rate:
+                exec_status = ExecutionStatus.RATE_LIMITED
+            elif isinstance(exc, ClaimExtractionFailureError):
                 exec_status = ExecutionStatus.EXTRACTION_FAILED
             elif isinstance(exc, EvidenceRetrievalFailureError):
                 exec_status = ExecutionStatus.RETRIEVAL_FAILED
@@ -408,6 +536,8 @@ class EvaluationRunner:
                 expected_category=record.expected_category,
                 extracted_claims=[],
                 claim_mapping_status=ClaimMappingStatus.NO_MAPPING,
+                claim_mapping=None,
+                is_ambiguous_mapping=False,
                 execution_status=exec_status,
                 error_type=error_type,
                 error_message=error_msg,
@@ -481,7 +611,8 @@ class EvaluationRunner:
                     if line_str:
                         try:
                             item = json.loads(line_str)
-                            if "case_id" in item:
+                            # Exclude quota-exhausted records from completed cases so they can be resumed
+                            if "case_id" in item and item.get("execution_status") != ExecutionStatus.QUOTA_EXHAUSTED.value:
                                 completed_case_ids.add(item["case_id"])
                         except Exception:
                             continue
@@ -493,6 +624,7 @@ class EvaluationRunner:
         success_count = 0
         failed_count = 0
         skipped_count = 0
+        quota_exhausted = False
 
         logger.info(
             "Starting evaluation run %s: total_selected=%d, split=%s, scheme=%s, output=%s",
@@ -533,6 +665,19 @@ class EvaluationRunner:
                 out_fp.write(result_record.model_dump_json() + "\n")
                 out_fp.flush()
 
+                # Clean halt on daily quota exhaustion
+                if result_record.execution_status == ExecutionStatus.QUOTA_EXHAUSTED:
+                    quota_exhausted = True
+                    logger.warning(
+                        "Gemini daily quota exhausted at case %s. Cleanly pausing evaluation batch. "
+                        "%d case(s) evaluated and preserved in %s. "
+                        "Re-run with --resume once quota resets.",
+                        rec.case_id,
+                        executed_count,
+                        out_file,
+                    )
+                    break
+
                 # Optional rate-limiting delay between cases
                 if self.config.rate_limit_delay_seconds > 0.0:
                     time.sleep(self.config.rate_limit_delay_seconds)
@@ -553,6 +698,7 @@ class EvaluationRunner:
             skipped_cases=skipped_count,
             output_file=str(out_file),
             configuration=self.get_configuration_fingerprint(),
+            quota_exhausted=quota_exhausted,
         )
 
         logger.info(
@@ -564,5 +710,30 @@ class EvaluationRunner:
             skipped_count,
             out_file,
         )
+
+        return manifest
+
+    @classmethod
+    def load_results(cls, output_file: Path | str) -> list[EvaluationResultRecord]:
+        """
+        Load evaluation results from output JSONL file, deduplicating and keeping
+        the latest evaluation record for each case_id.
+        """
+        p = Path(output_file)
+        if not p.is_file():
+            return []
+
+        records_by_id: dict[str, EvaluationResultRecord] = {}
+        with open(p, "r", encoding="utf-8") as f:
+            for line in f:
+                line_str = line.strip()
+                if not line_str:
+                    continue
+                try:
+                    record = EvaluationResultRecord.model_validate_json(line_str)
+                    records_by_id[record.case_id] = record
+                except Exception:
+                    continue
+        return list(records_by_id.values())
 
         return manifest

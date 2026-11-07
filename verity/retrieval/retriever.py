@@ -302,15 +302,26 @@ class EvidenceRetriever:
         # 1. Build query string
         query = self.query_builder.build(claim, scheme=scheme)
 
-        # 2. Embed query
+        # 2. Validate embedding model compatibility with FAISS index
+        manifest_model = getattr(self.vector_store, "manifest_embedding_model", None)
+        embedder_model = getattr(self.embedder, "model_name", None)
+        if manifest_model and embedder_model and manifest_model != embedder_model:
+            from verity.retrieval.vector_store import VectorStoreError
+            raise VectorStoreError(
+                f"Embedding model mismatch: FAISS index was built with '{manifest_model}', "
+                f"but EvidenceRetriever embedder is '{embedder_model}'. "
+                f"Incompatible embedding models cannot be queried against this index."
+            )
+
+        # 3. Embed query
         query_vec = self.embedder.embed_query(query)
 
-        # 3. Handle empty store
+        # 4. Handle empty store
         if self.vector_store.size == 0:
             logger.debug("VectorStore is empty; returning 0 evidence results.")
             return []
 
-        # 4. Search FAISS index
+        # 5. Search FAISS index
         active_filter: EvidenceFilter | None = None
         if isinstance(filters, EvidenceFilter):
             active_filter = filters
