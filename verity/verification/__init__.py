@@ -4,6 +4,7 @@ verity.verification
 Verification modules for Verity AI:
 - D1: Natural Language Inference (NLI) Verification.
 - D2: Numerical and Rule-Based Consistency Verification.
+- D3: Temporal and Policy-Version Validation.
 """
 # ── D1 NLI Verification ───────────────────────────────────────────────────────
 from verity.verification.nli import (
@@ -50,6 +51,24 @@ from verity.verification.consistency import (
     get_consistency_checker,
 )
 
+# ── D3 Temporal and Policy-Version Validation ─────────────────────────────────
+from verity.verification.temporal import (
+    CircularSupersessionError,
+    InvalidTemporalInputError,
+    PolicyVersionGraph,
+    SourceVersionInfo,
+    TemporalDateError,
+    TemporalError,
+    TemporalStatus,
+    TemporalValidationResult,
+    TemporalValidator,
+    get_temporal_validator,
+    parse_date_safe,
+    resolve_source_version,
+    validate_temporal,
+    validate_temporal_batch,
+)
+
 __all__ = [
     # D1
     "NLILabel",
@@ -88,4 +107,19 @@ __all__ = [
     "check_consistency_batch",
     "get_consistency_checker",
     "FactComparisonError",
+    # D3 Temporal Validation
+    "TemporalStatus",
+    "TemporalValidationResult",
+    "SourceVersionInfo",
+    "PolicyVersionGraph",
+    "TemporalValidator",
+    "validate_temporal",
+    "validate_temporal_batch",
+    "resolve_source_version",
+    "get_temporal_validator",
+    "parse_date_safe",
+    "TemporalError",
+    "TemporalDateError",
+    "CircularSupersessionError",
+    "InvalidTemporalInputError",
 ]
