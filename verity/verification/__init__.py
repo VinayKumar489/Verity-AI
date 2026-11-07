@@ -5,6 +5,7 @@ Verification modules for Verity AI:
 - D1: Natural Language Inference (NLI) Verification.
 - D2: Numerical and Rule-Based Consistency Verification.
 - D3: Temporal and Policy-Version Validation.
+- D4: Cross-Evidence Contradiction Analysis.
 """
 # ── D1 NLI Verification ───────────────────────────────────────────────────────
 from verity.verification.nli import (
@@ -69,6 +70,21 @@ from verity.verification.temporal import (
     validate_temporal_batch,
 )
 
+# ── D4 Cross-Evidence Contradiction Analysis ──────────────────────────────────
+from verity.verification.contradiction import (
+    ConflictSeverity,
+    ConflictType,
+    ContradictionAnalysisResult,
+    ContradictionAnalyzer,
+    ContradictionError,
+    EvidenceConflict,
+    InvalidContradictionInputError,
+    MismatchedClaimError,
+    analyze_contradictions,
+    analyze_contradictions_batch,
+    get_contradiction_analyzer,
+)
+
 __all__ = [
     # D1
     "NLILabel",
@@ -122,4 +138,16 @@ __all__ = [
     "TemporalDateError",
     "CircularSupersessionError",
     "InvalidTemporalInputError",
+    # D4 Contradiction Analysis
+    "ConflictType",
+    "ConflictSeverity",
+    "EvidenceConflict",
+    "ContradictionAnalysisResult",
+    "ContradictionAnalyzer",
+    "analyze_contradictions",
+    "analyze_contradictions_batch",
+    "get_contradiction_analyzer",
+    "ContradictionError",
+    "InvalidContradictionInputError",
+    "MismatchedClaimError",
 ]
