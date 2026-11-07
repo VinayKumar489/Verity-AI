@@ -85,6 +85,23 @@ from verity.verification.contradiction import (
     get_contradiction_analyzer,
 )
 
+# ── D5 Source Reliability and Authority Assessment ───────────────────────────
+from verity.verification.source_reliability import (
+    AuthorityTier,
+    DocumentType,
+    InvalidReliabilityConfigError,
+    InvalidSourceInputError,
+    MetadataIntegrityStatus,
+    ReliabilityLabel,
+    SourceReliabilityAssessor,
+    SourceReliabilityConfig,
+    SourceReliabilityError,
+    SourceReliabilityResult,
+    assess_source_reliability,
+    assess_source_reliability_batch,
+    get_source_reliability_assessor,
+)
+
 __all__ = [
     # D1
     "NLILabel",
@@ -150,4 +167,18 @@ __all__ = [
     "ContradictionError",
     "InvalidContradictionInputError",
     "MismatchedClaimError",
+    # D5 Source Reliability
+    "AuthorityTier",
+    "DocumentType",
+    "MetadataIntegrityStatus",
+    "ReliabilityLabel",
+    "SourceReliabilityConfig",
+    "SourceReliabilityResult",
+    "SourceReliabilityAssessor",
+    "assess_source_reliability",
+    "assess_source_reliability_batch",
+    "get_source_reliability_assessor",
+    "SourceReliabilityError",
+    "InvalidSourceInputError",
+    "InvalidReliabilityConfigError",
 ]
