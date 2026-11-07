@@ -1,28 +1,57 @@
 """
 verity.verification
 ~~~~~~~~~~~~~~~~~~~
-D1 – Natural Language Inference (NLI) Verification Module.
-
-Provides independent logical inference between factual claims and official
-government document evidence using pretrained sequence classification models.
+Verification modules for Verity AI:
+- D1: Natural Language Inference (NLI) Verification.
+- D2: Numerical and Rule-Based Consistency Verification.
 """
+# ── D1 NLI Verification ───────────────────────────────────────────────────────
 from verity.verification.nli import (
-    NLILabel,
-    NLIResult,
-    NLIVerifier,
+    NLIConfigError,
     NLIError,
-    NLIModelError,
     NLIInferenceError,
     NLIInputError,
-    NLIConfigError,
+    NLILabel,
+    NLIModelError,
+    NLIResult,
+    NLIVerifier,
+    get_nli_verifier,
     resolve_label_indices,
+    verify_evidence,
     verify_nli,
     verify_nli_batch,
-    verify_evidence,
-    get_nli_verifier,
+)
+
+# ── D2 Numerical and Rule-Based Consistency Verification ──────────────────────
+from verity.verification.fact_extractor import (
+    ConsistencyError,
+    Fact,
+    FactExtractionError,
+    FactExtractor,
+    FactType,
+    InvalidFactInputError,
+    extract_facts,
+)
+from verity.verification.fact_normalizer import (
+    FactNormalizationError,
+    FactNormalizer,
+    normalize_fact,
+    normalize_facts,
+    parse_indian_number,
+)
+from verity.verification.consistency import (
+    ComparisonStatus,
+    ConsistencyChecker,
+    ConsistencyResult,
+    FactComparison,
+    FactComparisonError,
+    check_consistency,
+    check_consistency_batch,
+    get_consistency_checker,
 )
 
 __all__ = [
+    # D1
     "NLILabel",
     "NLIResult",
     "NLIVerifier",
@@ -36,4 +65,27 @@ __all__ = [
     "verify_nli_batch",
     "verify_evidence",
     "get_nli_verifier",
+    # D2 Extraction
+    "FactType",
+    "Fact",
+    "FactExtractor",
+    "extract_facts",
+    "ConsistencyError",
+    "FactExtractionError",
+    "InvalidFactInputError",
+    # D2 Normalization
+    "FactNormalizer",
+    "normalize_fact",
+    "normalize_facts",
+    "parse_indian_number",
+    "FactNormalizationError",
+    # D2 Comparison
+    "ComparisonStatus",
+    "FactComparison",
+    "ConsistencyResult",
+    "ConsistencyChecker",
+    "check_consistency",
+    "check_consistency_batch",
+    "get_consistency_checker",
+    "FactComparisonError",
 ]
