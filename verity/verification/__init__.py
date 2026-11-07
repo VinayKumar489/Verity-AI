@@ -102,6 +102,25 @@ from verity.verification.source_reliability import (
     get_source_reliability_assessor,
 )
 
+# ── D6 Source Freshness and Provenance Validation ─────────────────────────────
+from verity.verification.provenance import (
+    DocumentFingerprintRegistry,
+    DocumentIntegrityStatus,
+    FreshnessStatus,
+    InvalidProvenanceConfigError,
+    InvalidProvenanceInputError,
+    ProvenanceError,
+    ProvenanceValidationConfig,
+    ProvenanceValidationResult,
+    ProvenanceValidator,
+    SourceIdentityStatus,
+    TraceabilityStatus,
+    compute_file_sha256,
+    get_provenance_validator,
+    validate_provenance,
+    validate_provenance_batch,
+)
+
 __all__ = [
     # D1
     "NLILabel",
@@ -181,4 +200,20 @@ __all__ = [
     "SourceReliabilityError",
     "InvalidSourceInputError",
     "InvalidReliabilityConfigError",
+    # D6 Provenance and Freshness
+    "SourceIdentityStatus",
+    "TraceabilityStatus",
+    "DocumentIntegrityStatus",
+    "FreshnessStatus",
+    "DocumentFingerprintRegistry",
+    "ProvenanceValidationConfig",
+    "ProvenanceValidationResult",
+    "ProvenanceValidator",
+    "compute_file_sha256",
+    "validate_provenance",
+    "validate_provenance_batch",
+    "get_provenance_validator",
+    "ProvenanceError",
+    "InvalidProvenanceInputError",
+    "InvalidProvenanceConfigError",
 ]
