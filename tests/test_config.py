@@ -70,6 +70,10 @@ class TestGetSettingsDefaults:
         assert s.api.host == "0.0.0.0"
         assert s.api.port == 8000
         assert s.api.reload is False
+        assert s.api.title == "Verity AI API"
+        assert s.api.version == "0.1.0"
+        assert "http://localhost:3000" in s.api.cors_origins
+        assert "http://localhost:5173" in s.api.cors_origins
 
     def test_temporal_config_defaults(self):
         get_settings.cache_clear()

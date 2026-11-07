@@ -95,6 +95,17 @@ class APIConfig(BaseModel):
     host: str = "0.0.0.0"
     port: int = 8000
     reload: bool = False
+    title: str = "Verity AI API"
+    version: str = "0.1.0"
+    description: str = "Evidence-Aware Verification and Provenance Analysis System for LLM-Generated Answers"
+    cors_origins: list[str] = Field(
+        default_factory=lambda: [
+            "http://localhost:3000",
+            "http://localhost:5173",
+            "http://127.0.0.1:3000",
+            "http://127.0.0.1:5173",
+        ]
+    )
 
 
 class TemporalConfig(BaseModel):

@@ -1,0 +1,15 @@
+"""
+verity/api/routes/__init__.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+API route aggregation for Verity AI.
+Mounts versioned routers under /api/v1.
+"""
+from __future__ import annotations
+
+from fastapi import APIRouter
+from verity.api.routes.health import router as health_router
+
+api_v1_router = APIRouter(prefix="/api/v1")
+api_v1_router.include_router(health_router)
+
+__all__ = ["api_v1_router"]

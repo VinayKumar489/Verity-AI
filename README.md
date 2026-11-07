@@ -28,9 +28,46 @@ cp .env.example .env
 # 5. Run tests
 pytest
 
-# 6. Start API (once implemented)
-uvicorn verity.api.app:app --reload
+# 6. Start API backend
+uvicorn verity.api.main:app --host 0.0.0.0 --port 8000 --reload
 ```
+
+---
+
+## FastAPI Backend
+
+Verity AI includes a lightweight, modular FastAPI backend foundation configured for asynchronous operation.
+
+### Running the Backend
+
+From the project root:
+
+```bash
+# Using uvicorn directly
+uvicorn verity.api.main:app --host 0.0.0.0 --port 8000 --reload
+
+# Or via Python module execution
+python -m verity.api.main
+```
+
+### Endpoints and Documentation
+
+| Endpoint | Method | Description | URL |
+|---|---|---|---|
+| **Root Info** | `GET` | Service metadata & status | [http://localhost:8000/](http://localhost:8000/) |
+| **Liveness Check** | `GET` | Process health check | [http://localhost:8000/health](http://localhost:8000/health) |
+| **Versioned Health** | `GET` | API v1 structured health | [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health) |
+| **Interactive Docs** | `GET` | Swagger UI documentation | [http://localhost:8000/docs](http://localhost:8000/docs) |
+| **Alternative Docs** | `GET` | ReDoc API documentation | [http://localhost:8000/redoc](http://localhost:8000/redoc) |
+| **OpenAPI Schema** | `GET` | JSON OpenAPI specification | [http://localhost:8000/openapi.json](http://localhost:8000/openapi.json) |
+
+### CORS Configuration
+
+CORS origins are managed through `configs/default.yaml` under `api.cors_origins` and can be overridden via environment variables for staging and production:
+
+- **Default Allowed Origins**: `http://localhost:3000`, `http://localhost:5173`, `http://127.0.0.1:3000`, `http://127.0.0.1:5173`
+- **Environment Variable Override**: Set `API__CORS_ORIGINS='["https://app.verityai.gov.in"]'` in your production deployment or `.env`.
+- **Security Rule**: Unrestricted wildcard (`*`) origins with `allow_credentials=True` are explicitly prevented. Credentials are automatically disabled if wildcard origins are configured.
 
 ---
 
