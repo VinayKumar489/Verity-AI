@@ -712,11 +712,12 @@ class VerificationService:
         contradiction_result = None
         try:
             contradiction_result = self.contradiction_analyzer.analyze(
+                claim=claim_obj,
                 evidence_items=ranked_evidence_list,
-                claim_id=cid,
                 nli_results=nli_results or [],
                 consistency_results=consistency_results,
                 temporal_results=temporal_results,
+                reference_date=reference_date,
             )
         except Exception as exc:
             logger.warning("D4 Contradiction analysis failed for claim '%s': %s", cid, exc)
@@ -730,7 +731,9 @@ class VerificationService:
                 continue
             seen_sources.add(src_key)
             try:
-                res = self.source_reliability_assessor.assess_source(ev)
+                assessor = self.source_reliability_assessor
+                assess_fn = getattr(assessor, "assess_source", getattr(assessor, "assess", None))
+                res = assess_fn(ev)
                 source_reliability_results.append(res)
             except Exception as exc:
                 logger.warning("D5 Source reliability assessment failed for '%s': %s", src_key, exc)
@@ -862,8 +865,16 @@ class VerificationService:
                 conflicts=[
                     ConflictItemSummary(
                         conflict_id=cf.conflict_id,
-                        evidence_id_a=cf.evidence_id_a,
-                        evidence_id_b=cf.evidence_id_b,
+                        evidence_id_a=(
+                            cf.evidence_ids[0]
+                            if getattr(cf, "evidence_ids", None) and len(cf.evidence_ids) > 0
+                            else getattr(cf, "evidence_id_a", "ev-a")
+                        ),
+                        evidence_id_b=(
+                            cf.evidence_ids[1]
+                            if getattr(cf, "evidence_ids", None) and len(cf.evidence_ids) > 1
+                            else getattr(cf, "evidence_id_b", "ev-b")
+                        ),
                         conflict_type=cf.conflict_type.value if hasattr(cf.conflict_type, "value") else str(cf.conflict_type),
                         severity=cf.severity.value if hasattr(cf.severity, "value") else str(cf.severity),
                         explanation=cf.explanation,

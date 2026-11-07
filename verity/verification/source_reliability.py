@@ -389,6 +389,9 @@ class SourceReliabilityAssessor:
             integrity_score=integrity_score,
         )
 
+    # Alias for compatibility with verification service
+    assess_source = assess
+
     def assess_batch(
         self,
         sources: Sequence[Union[SourceMetadata, RankedEvidence, ClaimEvidenceMatch, EvidencePassage, Mapping[str, Any], str]],

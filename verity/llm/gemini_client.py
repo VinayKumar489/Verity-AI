@@ -39,7 +39,7 @@ logger = logging.getLogger(__name__)
 
 # ── Retry configuration ───────────────────────────────────────────────────────
 _RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
-_DEFAULT_MAX_RETRIES = 4
+_DEFAULT_MAX_RETRIES = 5
 _DEFAULT_BACKOFF_BASE = 2.0  # seconds; delay = base ** attempt
 
 

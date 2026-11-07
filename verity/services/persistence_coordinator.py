@@ -150,12 +150,12 @@ class VerificationPersistenceCoordinator:
 
         claim_rec = c_repo.create(
             verification_id=run_id,
-            claim_identifier=claim_res.claim_id,
+            claim_identifier=claim_res.claim_id[:64] if len(claim_res.claim_id) > 64 else claim_res.claim_id,
             claim_text=claim_res.claim_text,
             claim_index=claim_res.claim_index,
             claim_type="factual",
-            status=claim_res.status,
-            classification_category=category,
+            status=claim_res.status[:32] if len(claim_res.status) > 32 else claim_res.status,
+            classification_category=category[:64] if category and len(category) > 64 else category,
             classification_confidence=confidence,
             classification_rationale=rationale,
         )
@@ -163,23 +163,30 @@ class VerificationPersistenceCoordinator:
         # ── Evidence Records ──────────────────────────────────────────────────
         ev_id_to_record_id: dict[str, uuid.UUID] = {}
         for ev in claim_res.ranked_evidence:
-            source_id = ev.doc_title or ev.evidence_id
+            raw_source = ev.doc_title or ev.evidence_id
+            source_id = raw_source[:128] if len(raw_source) > 128 else raw_source
+            ev_ident = ev.evidence_id[:64] if ev.evidence_id and len(ev.evidence_id) > 64 else ev.evidence_id
+            source_title = ev.doc_title[:255] if ev.doc_title and len(ev.doc_title) > 255 else ev.doc_title
+            chunk_id = ev.chunk_id[:128] if ev.chunk_id and len(ev.chunk_id) > 128 else ev.chunk_id
+            scheme_name = query_scheme[:128] if query_scheme and len(query_scheme) > 128 else query_scheme
+            rel_type = ev.relationship[:32] if ev.relationship and len(ev.relationship) > 32 else ev.relationship
+
             ev_rec = e_repo.create(
                 claim_id=claim_rec.id,
                 source_id=source_id,
                 passage_quote=ev.evidence_text,
-                evidence_identifier=ev.evidence_id,
-                chunk_id=ev.chunk_id,
-                source_title=ev.doc_title,
+                evidence_identifier=ev_ident,
+                chunk_id=chunk_id,
+                source_title=source_title,
                 source_url=ev.source_url,
-                scheme_name=query_scheme,
+                scheme_name=scheme_name,
                 rank=ev.rank,
                 page_number=ev.start_page,
                 end_page=ev.end_page,
                 similarity_score=ev.similarity_score,
                 composite_score=ev.ranking_score,
                 confidence=ev.confidence,
-                relationship_type=ev.relationship,
+                relationship_type=rel_type,
                 is_external=ev.is_external,
             )
             ev_id_to_record_id[ev.evidence_id] = ev_rec.id
@@ -199,16 +206,19 @@ class VerificationPersistenceCoordinator:
                     auth_tier = matching_ev.authority_tier if matching_ev else None
                     orig_url = matching_ev.source_url if matching_ev else None
 
+                    raw_prov_source = pv.source_id or (matching_ev.doc_title if matching_ev else "unknown")
+                    prov_source_id = raw_prov_source[:128] if len(raw_prov_source) > 128 else raw_prov_source
+
                     p_repo.create(
                         evidence_record_id=ev_rec_id,
-                        source_id=pv.source_id or (matching_ev.doc_title if matching_ev else "unknown"),
+                        source_id=prov_source_id,
                         original_url=orig_url,
                         published_at=pub_dt,
                         effective_at=eff_dt,
                         authority_tier=auth_tier,
-                        integrity_status=pv.document_integrity_status,
-                        provenance_status=pv.source_identity_status,
-                        freshness_status=pv.freshness_status,
+                        integrity_status=pv.document_integrity_status[:32] if pv.document_integrity_status else None,
+                        provenance_status=pv.source_identity_status[:32] if pv.source_identity_status else None,
+                        freshness_status=pv.freshness_status[:32] if pv.freshness_status else None,
                     )
 
         # ── Verification Signals (D1–D7) ──────────────────────────────────────
