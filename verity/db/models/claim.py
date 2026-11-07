@@ -119,3 +119,4 @@ class ClaimRecord(Base):
             f"<ClaimRecord(id={self.id}, identifier={self.claim_identifier!r}, "
             f"category={self.classification_category!r}, text={snippet!r})>"
         )
+

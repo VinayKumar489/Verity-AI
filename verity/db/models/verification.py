@@ -104,6 +104,7 @@ class VerificationRun(Base):
         DateTime(timezone=True),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
+        index=True,
         doc="Timestamp when this database record was created.",
     )
 
@@ -129,3 +130,4 @@ class VerificationRun(Base):
             f"<VerificationRun(id={self.id}, request_id={self.request_id!r}, "
             f"status={self.status!r}, claims={self.claims_count})>"
         )
+
