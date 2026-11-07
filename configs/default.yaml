@@ -112,3 +112,14 @@ database:
   max_overflow: 10
   pool_timeout: 10.0
   pool_recycle: 1800
+
+# ── Decision engine (D8) ──────────────────────────────────────────────────────
+decision:
+  min_similarity_threshold: 0.40
+  min_entailment_threshold: 0.50
+  min_contradiction_threshold: 0.50
+  min_reliability_score: 0.30
+  allow_future_evidence: false
+  allow_superseded_evidence: false
+  high_severity_conflict_blocks_support: true
+

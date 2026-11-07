@@ -14,6 +14,7 @@ from typing import Any, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 from verity.services.schemas import (
+    ClaimDecisionSummary,
     ClaimVerificationResult,
     ClassificationSummary,
     ConflictItemSummary,
@@ -23,6 +24,7 @@ from verity.services.schemas import (
     ExternalSearchSummaryModel,
     FactComparisonSummary,
     NLISummary,
+    OverallDecisionSummary,
     ProvenanceRecordSummary,
     ProvenanceSummary,
     RankedEvidenceSummary,

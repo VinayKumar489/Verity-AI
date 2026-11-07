@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, Any, Sequence
 from uuid import uuid4
 
 from verity.services.schemas import (
+    ClaimDecisionSummary,
     ClaimVerificationResult,
     ClassificationSummary,
     ConflictItemSummary,
@@ -25,6 +26,7 @@ from verity.services.schemas import (
     ExternalSearchSummaryModel,
     FactComparisonSummary,
     NLISummary,
+    OverallDecisionSummary,
     ProvenanceRecordSummary,
     ProvenanceSummary,
     RankedEvidenceSummary,
@@ -105,6 +107,7 @@ class VerificationService:
         external_retriever: ExternalEvidenceRetriever | None = None,
         enable_external_search: bool | None = None,
         persistence_coordinator: Any | None = None,
+        decision_engine: Any | None = None,
     ) -> None:
         self._gemini_client = gemini_client
         self._embedder = embedder
@@ -125,6 +128,7 @@ class VerificationService:
         self._external_retriever = external_retriever
         self._enable_external_search = enable_external_search
         self._persistence_coordinator = persistence_coordinator
+        self._decision_engine = decision_engine
 
     # ── Lazy Component Accessors ──────────────────────────────────────────────
 
@@ -280,6 +284,13 @@ class VerificationService:
             self._persistence_coordinator = VerificationPersistenceCoordinator()
         return self._persistence_coordinator
 
+    @property
+    def decision_engine(self) -> Any:
+        if self._decision_engine is None:
+            from verity.verification.final_decision import get_decision_engine
+            self._decision_engine = get_decision_engine()
+        return self._decision_engine
+
     def _is_local_evidence_adequate(self, local_evidence: list[EvidenceResult]) -> bool:
         """Check if local vector store evidence meets minimum relevance threshold."""
         if not local_evidence:
@@ -398,6 +409,49 @@ class VerificationService:
             f"Evaluated against local official document corpus with multi-stage verification."
         )
 
+        # ── Overall D8 Decision Aggregation across Claims ─────────────────────
+        overall_decision_model = None
+        claim_decisions = []
+        for cr in claim_results:
+            if cr.final_decision is not None:
+                from verity.verification.final_decision import ClaimDecision, DecisionCategory, DecisionReason
+                try:
+                    claim_decisions.append(
+                        ClaimDecision(
+                            claim_id=cr.claim_id,
+                            claim_text=cr.claim_text,
+                            category=DecisionCategory(cr.final_decision.category),
+                            decision_strength=cr.final_decision.decision_strength,
+                            reasons=tuple(DecisionReason(r) for r in cr.final_decision.reasons),
+                            supporting_evidence_ids=tuple(cr.final_decision.supporting_evidence_ids),
+                            contradicting_evidence_ids=tuple(cr.final_decision.contradicting_evidence_ids),
+                            key_quotes=tuple(cr.final_decision.key_quotes),
+                            temporal_considerations=tuple(cr.final_decision.temporal_considerations),
+                            source_reliability_notes=tuple(cr.final_decision.source_reliability_notes),
+                            unresolved_conflicts=tuple(cr.final_decision.unresolved_conflicts),
+                            limitations=tuple(cr.final_decision.limitations),
+                            explanation=cr.final_decision.explanation,
+                        )
+                    )
+                except Exception as build_exc:
+                    logger.debug("Could not map claim decision for overall aggregation: %s", build_exc)
+
+        if claim_decisions:
+            try:
+                overall_res = self.decision_engine.decide_overall(claim_decisions)
+                overall_decision_model = OverallDecisionSummary(
+                    category=overall_res.category.value,
+                    decision_strength=overall_res.decision_strength,
+                    claims_breakdown=overall_res.claims_breakdown,
+                    total_claims=overall_res.total_claims,
+                    summary=overall_res.summary,
+                    unresolved_conflicts_count=overall_res.unresolved_conflicts_count,
+                    limitations=list(overall_res.limitations),
+                )
+                summary_text = f"{overall_res.summary} {summary_text}"
+            except Exception as overall_exc:
+                logger.warning("Overall decision aggregation failed: %s", overall_exc)
+
         external_attempted = any(
             getattr(c, "external_search", None) is not None and c.external_search.attempted
             for c in claim_results
@@ -416,6 +470,7 @@ class VerificationService:
             external_search_attempted=external_attempted,
             limitations=limitations,
             created_at=datetime.now(timezone.utc).isoformat(),
+            overall_decision=overall_decision_model,
         )
         return self._handle_persistence(
             response=completed_resp,
@@ -658,6 +713,29 @@ class VerificationService:
             synthesis = self.signal_aggregator.aggregate(bundle)
             synthesis_summary = self._build_synthesis_summary(synthesis)
 
+            # ── D8 Evidence-Aware Final Decision Engine (Empty Evidence) ──────
+            final_decision_model = None
+            try:
+                claim_decision = self.decision_engine.evaluate_bundle(
+                    bundle=bundle,
+                    reference_date=reference_date,
+                )
+                final_decision_model = ClaimDecisionSummary(
+                    category=claim_decision.category.value,
+                    decision_strength=claim_decision.decision_strength,
+                    reasons=[r.value for r in claim_decision.reasons],
+                    supporting_evidence_ids=list(claim_decision.supporting_evidence_ids),
+                    contradicting_evidence_ids=list(claim_decision.contradicting_evidence_ids),
+                    key_quotes=list(claim_decision.key_quotes),
+                    temporal_considerations=list(claim_decision.temporal_considerations),
+                    source_reliability_notes=list(claim_decision.source_reliability_notes),
+                    unresolved_conflicts=list(claim_decision.unresolved_conflicts),
+                    limitations=list(claim_decision.limitations),
+                    explanation=claim_decision.explanation,
+                )
+            except Exception as d8_exc:
+                logger.warning("D8 Final decision engine failed for empty claim '%s': %s", cid, d8_exc)
+
             return ClaimVerificationResult(
                 claim_id=cid,
                 claim_text=ctext,
@@ -666,6 +744,7 @@ class VerificationService:
                 classification=classification_summary,
                 evidence_count=0,
                 synthesis=synthesis_summary,
+                final_decision=final_decision_model,
                 external_search=external_summary_model,
             )
 
@@ -929,6 +1008,29 @@ class VerificationService:
 
         synthesis_summary = self._build_synthesis_summary(synthesis)
 
+        # ── D8 Evidence-Aware Final Decision Engine ───────────────────────────
+        final_decision_model = None
+        try:
+            claim_decision = self.decision_engine.evaluate_bundle(
+                bundle=bundle,
+                reference_date=reference_date,
+            )
+            final_decision_model = ClaimDecisionSummary(
+                category=claim_decision.category.value,
+                decision_strength=claim_decision.decision_strength,
+                reasons=[r.value for r in claim_decision.reasons],
+                supporting_evidence_ids=list(claim_decision.supporting_evidence_ids),
+                contradicting_evidence_ids=list(claim_decision.contradicting_evidence_ids),
+                key_quotes=list(claim_decision.key_quotes),
+                temporal_considerations=list(claim_decision.temporal_considerations),
+                source_reliability_notes=list(claim_decision.source_reliability_notes),
+                unresolved_conflicts=list(claim_decision.unresolved_conflicts),
+                limitations=list(claim_decision.limitations),
+                explanation=claim_decision.explanation,
+            )
+        except Exception as d8_exc:
+            logger.warning("D8 Final decision engine failed for claim '%s': %s", cid, d8_exc)
+
         return ClaimVerificationResult(
             claim_id=cid,
             claim_text=ctext,
@@ -944,6 +1046,7 @@ class VerificationService:
             source_reliability=source_reliability_summaries,
             provenance_validation=provenance_summaries,
             synthesis=synthesis_summary,
+            final_decision=final_decision_model,
             provenance_trail=provenance_trail,
             external_search=external_summary_model,
         )

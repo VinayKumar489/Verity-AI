@@ -140,6 +140,22 @@ from verity.verification.signal_aggregator import (
     get_signal_aggregator,
 )
 
+# ── D8 Evidence-Aware Final Decision Engine ───────────────────────────────────
+from verity.verification.final_decision import (
+    ClaimDecision,
+    DecisionCategory,
+    DecisionConfig,
+    DecisionEngineError,
+    DecisionReason,
+    EligibleEvidence,
+    EvidenceAwareDecisionEngine,
+    FinalDecisionResult,
+    InvalidDecisionInputError,
+    OverallAnswerDecision,
+    get_decision_engine,
+    make_final_decision,
+)
+
 __all__ = [
     # D1
     "NLILabel",
@@ -251,4 +267,17 @@ __all__ = [
     "AggregatorError",
     "InvalidBundleInputError",
     "SignalAssociationError",
+    # D8 Evidence-Aware Final Decision Engine
+    "DecisionCategory",
+    "DecisionReason",
+    "EligibleEvidence",
+    "ClaimDecision",
+    "OverallAnswerDecision",
+    "FinalDecisionResult",
+    "DecisionConfig",
+    "EvidenceAwareDecisionEngine",
+    "get_decision_engine",
+    "make_final_decision",
+    "DecisionEngineError",
+    "InvalidDecisionInputError",
 ]

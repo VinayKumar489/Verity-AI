@@ -382,3 +382,15 @@ class VerificationPersistenceCoordinator:
                 ),
             )
 
+        # D8: Final Decision
+        if claim_res.final_decision is not None:
+            fd = claim_res.final_decision
+            s_repo.create(
+                claim_id=claim_id,
+                signal_name="FINAL_DECISION",
+                signal_status=fd.category[:32] if len(fd.category) > 32 else fd.category,
+                confidence=fd.decision_strength,
+                details=fd.model_dump(),
+                explanation=fd.explanation[:1000] if len(fd.explanation) > 1000 else fd.explanation,
+            )
+

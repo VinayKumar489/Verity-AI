@@ -216,6 +216,30 @@ class ExternalSearchSummaryModel(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
 
+class ClaimDecisionSummary(BaseModel):
+    category: str
+    decision_strength: float
+    reasons: list[str] = Field(default_factory=list)
+    supporting_evidence_ids: list[str] = Field(default_factory=list)
+    contradicting_evidence_ids: list[str] = Field(default_factory=list)
+    key_quotes: list[str] = Field(default_factory=list)
+    temporal_considerations: list[str] = Field(default_factory=list)
+    source_reliability_notes: list[str] = Field(default_factory=list)
+    unresolved_conflicts: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+    explanation: str = ""
+
+
+class OverallDecisionSummary(BaseModel):
+    category: str
+    decision_strength: float
+    claims_breakdown: dict[str, int] = Field(default_factory=dict)
+    total_claims: int = 0
+    summary: str = ""
+    unresolved_conflicts_count: int = 0
+    limitations: list[str] = Field(default_factory=list)
+
+
 class ClaimVerificationResult(BaseModel):
     claim_id: str
     claim_text: str
@@ -231,6 +255,7 @@ class ClaimVerificationResult(BaseModel):
     source_reliability: list[SourceReliabilitySummary] = Field(default_factory=list)
     provenance_validation: list[ProvenanceSummary] = Field(default_factory=list)
     synthesis: Optional[SynthesisSummary] = None
+    final_decision: Optional[ClaimDecisionSummary] = None
     provenance_trail: list[ProvenanceRecordSummary] = Field(default_factory=list)
     external_search: Optional[ExternalSearchSummaryModel] = None
     error_message: Optional[str] = None
@@ -253,6 +278,7 @@ class VerifyResponse(BaseModel):
     external_search_attempted: bool = False
     limitations: list[str] = Field(default_factory=list)
     created_at: str
+    overall_decision: Optional[OverallDecisionSummary] = None
     verification_id: Optional[str] = Field(
         default=None,
         description="Primary key UUID string of the persisted VerificationRun record, if saved.",

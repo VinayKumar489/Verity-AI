@@ -131,6 +131,16 @@ class DatabaseConfig(BaseModel):
     pool_recycle: int = 1800
 
 
+class DecisionSettingsConfig(BaseModel):
+    min_similarity_threshold: float = 0.40
+    min_entailment_threshold: float = 0.50
+    min_contradiction_threshold: float = 0.50
+    min_reliability_score: float = 0.30
+    allow_future_evidence: bool = False
+    allow_superseded_evidence: bool = False
+    high_severity_conflict_blocks_support: bool = True
+
+
 # ── Top-level settings (env vars take priority over YAML) ─────────────────────
 
 class Settings(BaseSettings):
@@ -173,6 +183,7 @@ class Settings(BaseSettings):
     temporal: TemporalConfig = Field(default_factory=TemporalConfig)
     search: SearchConfig = Field(default_factory=SearchConfig)
     database: DatabaseConfig = Field(default_factory=DatabaseConfig)
+    decision: DecisionSettingsConfig = Field(default_factory=DecisionSettingsConfig)
 
     @classmethod
     def settings_customise_sources(
