@@ -33,3 +33,4 @@ async def get_v1_health() -> dict[str, Any]:
         "version": settings.api.version,
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
+

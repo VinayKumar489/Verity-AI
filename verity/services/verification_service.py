@@ -1,0 +1,738 @@
+"""
+verity/services/verification_service.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Verification Service Layer for Verity AI.
+Orchestrates claim extraction (C1), classification (C2), evidence retrieval (C3),
+matching (C4), ranking (C5), and verification modules (D1–D7) without producing
+unwarranted factual decisions.
+"""
+from __future__ import annotations
+
+import logging
+import time
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, Sequence
+from uuid import uuid4
+
+from verity.services.schemas import (
+    ClaimVerificationResult,
+    ClassificationSummary,
+    ConflictItemSummary,
+    ConsistencySummary,
+    ContradictionSummary,
+    FactComparisonSummary,
+    NLISummary,
+    ProvenanceRecordSummary,
+    ProvenanceSummary,
+    RankedEvidenceSummary,
+    SourceReliabilitySummary,
+    SynthesisSummary,
+    TemporalSummary,
+    VerifyResponse,
+)
+
+if TYPE_CHECKING:
+    from verity.claims.classifier import ClaimClassification, ClaimClassifier
+    from verity.claims.extractor import ClaimExtractor, ExtractedClaim
+    from verity.claims.matcher import ClaimEvidenceMatcher
+    from verity.ingestion.embedder import EmbeddingModel
+    from verity.llm.gemini_client import GeminiClient
+    from verity.retrieval.ranker import EvidenceRanker, RankedEvidenceSet
+    from verity.retrieval.retriever import EvidenceResult, EvidenceRetriever
+    from verity.retrieval.vector_store import VectorStore
+    from verity.verification.consistency import ConsistencyChecker
+    from verity.verification.contradiction import ContradictionAnalyzer
+    from verity.verification.nli import NLIVerifier
+    from verity.verification.provenance import ProvenanceValidator
+    from verity.verification.signal_aggregator import SignalAggregator
+    from verity.verification.source_reliability import SourceReliabilityAssessor
+    from verity.verification.temporal import TemporalValidator
+
+logger = logging.getLogger(__name__)
+
+
+# ── Service Exceptions ────────────────────────────────────────────────────────
+
+class VerificationServiceError(Exception):
+    """Base exception for all verification service failures."""
+
+
+class InvalidVerificationRequestError(VerificationServiceError):
+    """Raised when request payload or parameters are invalid."""
+
+
+class ClaimExtractionFailureError(VerificationServiceError):
+    """Raised when atomic claim extraction fails critically."""
+
+
+class EvidenceRetrievalFailureError(VerificationServiceError):
+    """Raised when evidence retrieval encounters an unrecoverable failure."""
+
+
+# ── Verification Service Implementation ───────────────────────────────────────
+
+class VerificationService:
+    """
+    Coordinates C1–C5 and D1–D7 modules to fact-check LLM answers claim by claim.
+
+    All sub-components support constructor dependency injection.
+    When omitted, components are lazily instantiated using runtime configuration.
+    """
+
+    def __init__(
+        self,
+        gemini_client: GeminiClient | None = None,
+        embedder: EmbeddingModel | None = None,
+        vector_store: VectorStore | None = None,
+        claim_extractor: ClaimExtractor | None = None,
+        claim_classifier: ClaimClassifier | None = None,
+        evidence_retriever: EvidenceRetriever | None = None,
+        claim_matcher: ClaimEvidenceMatcher | None = None,
+        evidence_ranker: EvidenceRanker | None = None,
+        nli_verifier: NLIVerifier | None = None,
+        consistency_checker: ConsistencyChecker | None = None,
+        temporal_validator: TemporalValidator | None = None,
+        contradiction_analyzer: ContradictionAnalyzer | None = None,
+        source_reliability_assessor: SourceReliabilityAssessor | None = None,
+        provenance_validator: ProvenanceValidator | None = None,
+        signal_aggregator: SignalAggregator | None = None,
+    ) -> None:
+        self._gemini_client = gemini_client
+        self._embedder = embedder
+        self._vector_store = vector_store
+        self._claim_extractor = claim_extractor
+        self._claim_classifier = claim_classifier
+        self._evidence_retriever = evidence_retriever
+        self._claim_matcher = claim_matcher
+        self._evidence_ranker = evidence_ranker
+        self._nli_verifier = nli_verifier
+        self._consistency_checker = consistency_checker
+        self._temporal_validator = temporal_validator
+        self._contradiction_analyzer = contradiction_analyzer
+        self._source_reliability_assessor = source_reliability_assessor
+        self._provenance_validator = provenance_validator
+        self._signal_aggregator = signal_aggregator
+
+    # ── Lazy Component Accessors ──────────────────────────────────────────────
+
+    @property
+    def gemini_client(self) -> Any:
+        if self._gemini_client is None:
+            from verity.llm.gemini_client import GeminiClient
+            self._gemini_client = GeminiClient()
+        return self._gemini_client
+
+    @property
+    def claim_extractor(self) -> ClaimExtractor:
+        if self._claim_extractor is None:
+            from verity.claims.extractor import ClaimExtractor
+            self._claim_extractor = ClaimExtractor(llm_client=self._gemini_client)
+        return self._claim_extractor
+
+    @property
+    def claim_classifier(self) -> ClaimClassifier:
+        if self._claim_classifier is None:
+            from verity.claims.classifier import ClaimClassifier
+            self._claim_classifier = ClaimClassifier(llm_client=self._gemini_client)
+        return self._claim_classifier
+
+    @property
+    def vector_store(self) -> VectorStore:
+        if self._vector_store is None:
+            from verity.config import get_settings
+            from verity.retrieval.vector_store import VectorStore, get_vector_store
+
+            cfg = get_settings().vector_store
+            persisted_dir = Path(cfg.storage_path)
+            index_path = persisted_dir / "faiss.index"
+            meta_path = persisted_dir / "chunks.json"
+
+            if index_path.exists() and meta_path.exists():
+                try:
+                    self._vector_store = VectorStore.from_persisted(
+                        persisted_dir, dimension=cfg.embedding_dimension
+                    )
+                except Exception as exc:
+                    logger.warning("Could not load persisted FAISS vector store at %s: %s", persisted_dir, exc)
+                    self._vector_store = get_vector_store()
+            else:
+                self._vector_store = get_vector_store()
+        return self._vector_store
+
+    @property
+    def embedder(self) -> Any:
+        if self._embedder is None:
+            from verity.ingestion.embedder import get_embedding_model
+            self._embedder = get_embedding_model()
+        return self._embedder
+
+    @property
+    def evidence_retriever(self) -> EvidenceRetriever:
+        if self._evidence_retriever is None:
+            from verity.config import get_settings
+            from verity.retrieval.retriever import EvidenceRetriever
+
+            cfg = get_settings().vector_store
+            self._evidence_retriever = EvidenceRetriever(
+                vector_store=self.vector_store,
+                embedder=self._embedder,
+                default_top_k=cfg.default_top_k,
+            )
+        return self._evidence_retriever
+
+    @property
+    def claim_matcher(self) -> ClaimEvidenceMatcher:
+        if self._claim_matcher is None:
+            from verity.claims.matcher import ClaimEvidenceMatcher
+            self._claim_matcher = ClaimEvidenceMatcher(llm_client=self._gemini_client)
+        return self._claim_matcher
+
+    @property
+    def evidence_ranker(self) -> EvidenceRanker:
+        if self._evidence_ranker is None:
+            from verity.retrieval.ranker import get_evidence_ranker
+            self._evidence_ranker = get_evidence_ranker()
+        return self._evidence_ranker
+
+    @property
+    def nli_verifier(self) -> NLIVerifier:
+        if self._nli_verifier is None:
+            from verity.verification.nli import get_nli_verifier
+            self._nli_verifier = get_nli_verifier()
+        return self._nli_verifier
+
+    @property
+    def consistency_checker(self) -> ConsistencyChecker:
+        if self._consistency_checker is None:
+            from verity.verification.consistency import get_consistency_checker
+            self._consistency_checker = get_consistency_checker()
+        return self._consistency_checker
+
+    @property
+    def temporal_validator(self) -> TemporalValidator:
+        if self._temporal_validator is None:
+            from verity.verification.temporal import get_temporal_validator
+            self._temporal_validator = get_temporal_validator()
+        return self._temporal_validator
+
+    @property
+    def contradiction_analyzer(self) -> ContradictionAnalyzer:
+        if self._contradiction_analyzer is None:
+            from verity.verification.contradiction import get_contradiction_analyzer
+            self._contradiction_analyzer = get_contradiction_analyzer()
+        return self._contradiction_analyzer
+
+    @property
+    def source_reliability_assessor(self) -> SourceReliabilityAssessor:
+        if self._source_reliability_assessor is None:
+            from verity.verification.source_reliability import get_source_reliability_assessor
+            self._source_reliability_assessor = get_source_reliability_assessor()
+        return self._source_reliability_assessor
+
+    @property
+    def provenance_validator(self) -> ProvenanceValidator:
+        if self._provenance_validator is None:
+            from verity.verification.provenance import get_provenance_validator
+            self._provenance_validator = get_provenance_validator()
+        return self._provenance_validator
+
+    @property
+    def signal_aggregator(self) -> SignalAggregator:
+        if self._signal_aggregator is None:
+            from verity.verification.signal_aggregator import get_signal_aggregator
+            self._signal_aggregator = get_signal_aggregator()
+        return self._signal_aggregator
+
+    # ── Main Orchestration Workflow ───────────────────────────────────────────
+
+    def verify_answer(
+        self,
+        answer: str,
+        scheme: str | None = None,
+        reference_date: str | None = None,
+        source_answer_id: str | None = None,
+    ) -> VerifyResponse:
+        """
+        Execute end-to-end verification pipeline over an LLM answer.
+        """
+        start_time = time.perf_counter()
+
+        if not isinstance(answer, str) or len(answer.strip()) < 5:
+            raise InvalidVerificationRequestError(
+                "Answer text must be a valid non-empty string with at least 5 characters."
+            )
+
+        clean_answer = answer.strip()
+        ans_id = source_answer_id or self.claim_extractor.compute_answer_id(clean_answer)
+        request_id = f"req-{uuid4().hex[:12]}"
+        limitations: list[str] = []
+
+        # Check local vector store availability
+        vstore = self.vector_store
+        if vstore.size == 0:
+            limitations.append(
+                "Local vector store contains 0 indexed chunks; no local document passages could be retrieved."
+            )
+
+        # ── Step 1: C1 Claim Extraction ─────────────────────────────────────────
+        try:
+            extracted_claims = self.claim_extractor.extract(
+                answer=clean_answer,
+                source_answer_id=ans_id,
+            )
+        except Exception as exc:
+            logger.error("Claim extraction failed for answer %s: %s", ans_id, exc)
+            raise ClaimExtractionFailureError(f"Claim extraction stage failed: {exc}") from exc
+
+        if not extracted_claims:
+            elapsed_ms = (time.perf_counter() - start_time) * 1000.0
+            return VerifyResponse(
+                request_id=request_id,
+                answer_id=ans_id,
+                query_scheme=scheme,
+                reference_date=reference_date,
+                claim_count=0,
+                claims=[],
+                summary="No verifiable atomic factual claims were identified in the answer.",
+                status="NO_CLAIMS_EXTRACTED",
+                processing_time_ms=round(elapsed_ms, 2),
+                limitations=limitations,
+                created_at=datetime.now(timezone.utc).isoformat(),
+            )
+
+        # ── Step 2: C2 Claim Classification ─────────────────────────────────────
+        classifications_by_id: dict[str, ClaimClassification] = {}
+        try:
+            classified_list = self.claim_classifier.classify_claims(extracted_claims)
+            for cl in classified_list:
+                classifications_by_id[cl.claim_id] = cl
+        except Exception as exc:
+            logger.warning("Claim classification stage encountered an issue: %s", exc)
+            limitations.append("Claim classification was partially or fully unavailable.")
+
+        # ── Steps 3–12: Per-Claim Verification Loop (Isolated) ─────────────────
+        claim_results: list[ClaimVerificationResult] = []
+
+        for c_idx, claim_obj in enumerate(extracted_claims):
+            try:
+                res = self._process_single_claim(
+                    claim_obj=claim_obj,
+                    scheme=scheme,
+                    reference_date=reference_date,
+                    classification=classifications_by_id.get(claim_obj.claim_id),
+                )
+                claim_results.append(res)
+            except Exception as exc:
+                logger.exception("Verification failed for claim '%s': %s", claim_obj.claim_id, exc)
+                # Claim isolation: error in one claim does not corrupt others
+                claim_results.append(
+                    ClaimVerificationResult(
+                        claim_id=claim_obj.claim_id,
+                        claim_text=claim_obj.claim_text,
+                        claim_index=c_idx,
+                        status="STAGE_FAILED",
+                        error_message=f"Processing failed for this claim: {exc}",
+                    )
+                )
+
+        elapsed_ms = (time.perf_counter() - start_time) * 1000.0
+        summary_text = (
+            f"Extracted {len(extracted_claims)} factual claims. "
+            f"Evaluated against local official document corpus with multi-stage verification."
+        )
+
+        return VerifyResponse(
+            request_id=request_id,
+            answer_id=ans_id,
+            query_scheme=scheme,
+            reference_date=reference_date,
+            claim_count=len(extracted_claims),
+            claims=claim_results,
+            summary=summary_text,
+            status="COMPLETED",
+            processing_time_ms=round(elapsed_ms, 2),
+            limitations=limitations,
+            created_at=datetime.now(timezone.utc).isoformat(),
+        )
+
+    # ── Single Claim Processing (C3–D7) ───────────────────────────────────────
+
+    def _process_single_claim(
+        self,
+        claim_obj: ExtractedClaim,
+        scheme: str | None,
+        reference_date: str | None,
+        classification: ClaimClassification | None,
+    ) -> ClaimVerificationResult:
+        from verity.retrieval.ranker import RankedEvidenceSet
+        from verity.verification.signal_aggregator import VerificationSignalBundle
+
+        cid = claim_obj.claim_id
+        ctext = claim_obj.claim_text
+
+        # Classification summary model
+        classification_summary = None
+        if classification:
+            classification_summary = ClassificationSummary(
+                primary_category=classification.primary_category.value,
+                secondary_categories=[c.value for c in classification.secondary_categories],
+                confidence=float(classification.confidence),
+                rationale=classification.rationale,
+            )
+
+        # ── C3 Evidence Retrieval ───────────────────────────────────────────────
+        try:
+            evidence_results: list[EvidenceResult] = self.evidence_retriever.retrieve_evidence(
+                claim=claim_obj,
+                scheme=scheme,
+            )
+        except Exception as exc:
+            logger.error("Evidence retrieval failed for claim '%s': %s", cid, exc)
+            raise EvidenceRetrievalFailureError(f"C3 Evidence retrieval failed: {exc}") from exc
+
+        if not evidence_results:
+            # Vector store had 0 results or is unpopulated
+            empty_ranked_set = RankedEvidenceSet(claim_id=cid)
+            bundle = VerificationSignalBundle(
+                claim=claim_obj,
+                claim_id=cid,
+                claim_text=ctext,
+                matches=[],
+                ranked_evidence=empty_ranked_set,
+            )
+            synthesis = self.signal_aggregator.aggregate(bundle)
+            synthesis_summary = self._build_synthesis_summary(synthesis)
+
+            return ClaimVerificationResult(
+                claim_id=cid,
+                claim_text=ctext,
+                claim_index=claim_obj.claim_index,
+                status="NO_EVIDENCE_FOUND",
+                classification=classification_summary,
+                evidence_count=0,
+                synthesis=synthesis_summary,
+            )
+
+        # ── C4 Claim-Evidence Matching ──────────────────────────────────────────
+        matches = self.claim_matcher.match(claim=claim_obj, evidence=evidence_results)
+
+        # ── C5 Evidence Ranking ─────────────────────────────────────────────────
+        ranked_set: RankedEvidenceSet = self.evidence_ranker.rank_evidence(matches)
+        ranked_evidence_list = list(ranked_set.ranked_evidence)
+
+        # ── D1 Natural Language Inference ───────────────────────────────────────
+        nli_results = None
+        try:
+            nli_results = self.nli_verifier.verify_evidence(
+                claim=claim_obj,
+                evidence=ranked_set,
+            )
+        except Exception as exc:
+            logger.warning("D1 NLI failed for claim '%s': %s", cid, exc)
+
+        # ── D2 Numerical Consistency ────────────────────────────────────────────
+        consistency_results = []
+        for ev in ranked_evidence_list:
+            try:
+                res = self.consistency_checker.check(claim=claim_obj, evidence=ev)
+                consistency_results.append(res)
+            except Exception as exc:
+                logger.warning("D2 Consistency check failed for evidence '%s': %s", ev.evidence_id, exc)
+
+        # ── D3 Temporal Validation ──────────────────────────────────────────────
+        temporal_results = []
+        for ev in ranked_evidence_list:
+            try:
+                res = self.temporal_validator.validate(
+                    evidence=ev,
+                    reference_date=reference_date,
+                    claim=claim_obj,
+                )
+                temporal_results.append(res)
+            except Exception as exc:
+                logger.warning("D3 Temporal validation failed for evidence '%s': %s", ev.evidence_id, exc)
+
+        # ── D4 Cross-Evidence Contradiction Analysis ───────────────────────────
+        contradiction_result = None
+        try:
+            contradiction_result = self.contradiction_analyzer.analyze(
+                evidence_items=ranked_evidence_list,
+                claim_id=cid,
+                nli_results=nli_results or [],
+                consistency_results=consistency_results,
+                temporal_results=temporal_results,
+            )
+        except Exception as exc:
+            logger.warning("D4 Contradiction analysis failed for claim '%s': %s", cid, exc)
+
+        # ── D5 Source Reliability Assessment ───────────────────────────────────
+        source_reliability_results = []
+        seen_sources: set[str] = set()
+        for ev in ranked_evidence_list:
+            src_key = ev.source_id or ev.chunk_id
+            if src_key in seen_sources:
+                continue
+            seen_sources.add(src_key)
+            try:
+                res = self.source_reliability_assessor.assess_source(ev)
+                source_reliability_results.append(res)
+            except Exception as exc:
+                logger.warning("D5 Source reliability assessment failed for '%s': %s", src_key, exc)
+
+        # ── D6 Source Freshness & Provenance Validation ─────────────────────────
+        provenance_results = []
+        for ev in ranked_evidence_list:
+            try:
+                res = self.provenance_validator.validate(ev)
+                provenance_results.append(res)
+            except Exception as exc:
+                logger.warning("D6 Provenance validation failed for '%s': %s", ev.evidence_id, exc)
+
+        # ── D7 Signal Aggregation & Synthesis ───────────────────────────────────
+        bundle = VerificationSignalBundle(
+            claim=claim_obj,
+            claim_id=cid,
+            claim_text=ctext,
+            matches=matches,
+            ranked_evidence=ranked_set,
+            nli_results=nli_results,
+            consistency_results=consistency_results,
+            temporal_results=temporal_results,
+            contradiction_result=contradiction_result,
+            source_reliability_results=source_reliability_results,
+            provenance_results=provenance_results,
+        )
+        synthesis = self.signal_aggregator.aggregate(bundle)
+
+        # ── Build Provenance Trail ──────────────────────────────────────────────
+        provenance_trail: list[ProvenanceRecordSummary] = []
+        for ev in ranked_evidence_list:
+            provenance_trail.append(
+                ProvenanceRecordSummary(
+                    claim_id=cid,
+                    evidence_id=ev.evidence_id,
+                    source=ev.source_id or ev.scheme or "official_corpus",
+                    document=ev.doc_title or ev.source_file or "official_document",
+                    passage_id=ev.chunk_id,
+                    page=ev.start_page,
+                    exact_quote=ev.evidence_text[:300] if len(ev.evidence_text) > 300 else ev.evidence_text,
+                )
+            )
+
+        # ── Build Summaries ─────────────────────────────────────────────────────
+        ranked_evidence_summaries = [
+            RankedEvidenceSummary(
+                evidence_id=ev.evidence_id,
+                chunk_id=ev.chunk_id,
+                rank=ev.rank,
+                ranking_score=round(ev.ranking_score, 4),
+                relationship=ev.relationship.value,
+                similarity_score=round(ev.similarity_score, 4),
+                confidence=round(ev.confidence, 4),
+                doc_title=ev.doc_title,
+                source_url=ev.source_url,
+                published_date=ev.published_date,
+                effective_date=ev.effective_date,
+                version_label=ev.version_label,
+                authority_tier=ev.authority_tier,
+                start_page=ev.start_page,
+                end_page=ev.end_page,
+                evidence_text=ev.evidence_text,
+                ranking_reasons=ev.ranking_reasons,
+            )
+            for ev in ranked_evidence_list
+        ]
+
+        nli_summaries = []
+        if nli_results:
+            nli_summaries = [
+                NLISummary(
+                    evidence_id=n.evidence_id,
+                    predicted_label=n.predicted_label.value,
+                    entailment_score=round(n.entailment_score, 4),
+                    contradiction_score=round(n.contradiction_score, 4),
+                    neutral_score=round(n.neutral_score, 4),
+                    model_name=n.model_name,
+                )
+                for n in nli_results
+            ]
+
+        consistency_summaries = []
+        for c in consistency_results:
+            eid_val = getattr(c, "evidence_id", "") or "ev-unspecified"
+            st_val = getattr(c, "overall_status", "UNKNOWN")
+            m_cnt = getattr(c, "matched_count", 0)
+            mis_cnt = getattr(c, "mismatched_count", 0)
+            comps = []
+            for fc in getattr(c, "comparisons", []):
+                comps.append(
+                    FactComparisonSummary(
+                        comparison_id=str(getattr(fc, "comparison_id", "")),
+                        comparison_type=str(getattr(fc, "comparison_type", "")),
+                        status=fc.status.value if hasattr(getattr(fc, "status", None), "value") else str(getattr(fc, "status", "UNKNOWN")),
+                        explanation=str(getattr(fc, "explanation", "")),
+                    )
+                )
+            consistency_summaries.append(
+                ConsistencySummary(
+                    evidence_id=str(eid_val),
+                    overall_status=str(st_val),
+                    matched_count=int(m_cnt),
+                    mismatched_count=int(mis_cnt),
+                    comparisons=comps,
+                )
+            )
+
+        temporal_summaries = [
+            TemporalSummary(
+                evidence_id=t.evidence_id,
+                temporal_status=t.temporal_status.value if hasattr(t.temporal_status, "value") else str(t.temporal_status),
+                explanation=t.explanation,
+                reference_date=t.reference_date,
+                effective_date=t.effective_date,
+                published_date=t.published_date,
+                version_label=t.version_label,
+            )
+            for t in temporal_results
+        ]
+
+        contradiction_summary = None
+        if contradiction_result:
+            contradiction_summary = ContradictionSummary(
+                analysis_status=contradiction_result.analysis_status,
+                conflict_count=contradiction_result.conflict_count,
+                unresolved_count=contradiction_result.unresolved_count,
+                conflicts=[
+                    ConflictItemSummary(
+                        conflict_id=cf.conflict_id,
+                        evidence_id_a=cf.evidence_id_a,
+                        evidence_id_b=cf.evidence_id_b,
+                        conflict_type=cf.conflict_type.value if hasattr(cf.conflict_type, "value") else str(cf.conflict_type),
+                        severity=cf.severity.value if hasattr(cf.severity, "value") else str(cf.severity),
+                        explanation=cf.explanation,
+                    )
+                    for cf in contradiction_result.conflicts
+                ],
+            )
+
+        source_reliability_summaries = []
+        for sr in source_reliability_results:
+            tier_val = getattr(sr, "authority_tier", 0)
+            if hasattr(tier_val, "value"):
+                tier_val = tier_val.value
+            rel_label = getattr(sr, "reliability_label", "MODERATE")
+            if hasattr(rel_label, "value"):
+                rel_label = rel_label.value
+            score_val = getattr(sr, "overall_reliability_score", None)
+            if score_val is None:
+                score_val = getattr(sr, "composite_score", 0.0)
+            doc_type_val = getattr(sr, "source_type", None) or getattr(sr, "document_type", "unknown")
+            if hasattr(doc_type_val, "value"):
+                doc_type_val = doc_type_val.value
+            meta_dict = getattr(sr, "metadata", {}) or {}
+            dom_val = meta_dict.get("domain") or getattr(sr, "domain", None)
+            source_reliability_summaries.append(
+                SourceReliabilitySummary(
+                    source_id=sr.source_id,
+                    authority_tier=int(tier_val) if tier_val is not None else 0,
+                    reliability_label=str(rel_label),
+                    composite_score=round(float(score_val), 4),
+                    document_type=str(doc_type_val),
+                    domain=dom_val,
+                )
+            )
+
+        provenance_summaries = []
+        for p in provenance_results:
+            id_st = p.source_identity_status.value if hasattr(p.source_identity_status, "value") else str(p.source_identity_status)
+            tr_st = p.traceability_status.value if hasattr(p.traceability_status, "value") else str(p.traceability_status)
+            doc_st = p.document_integrity_status.value if hasattr(p.document_integrity_status, "value") else str(p.document_integrity_status)
+            fr_st = p.freshness_status.value if hasattr(p.freshness_status, "value") else str(p.freshness_status)
+            provenance_summaries.append(
+                ProvenanceSummary(
+                    evidence_id=p.evidence_id,
+                    source_id=p.source_id,
+                    source_identity_status=id_st,
+                    traceability_status=tr_st,
+                    document_integrity_status=doc_st,
+                    freshness_status=fr_st,
+                )
+            )
+
+        synthesis_summary = self._build_synthesis_summary(synthesis)
+
+        return ClaimVerificationResult(
+            claim_id=cid,
+            claim_text=ctext,
+            claim_index=claim_obj.claim_index,
+            status="COMPLETED",
+            classification=classification_summary,
+            evidence_count=len(ranked_evidence_list),
+            ranked_evidence=ranked_evidence_summaries,
+            nli_results=nli_summaries,
+            consistency_results=consistency_summaries,
+            temporal_results=temporal_summaries,
+            contradiction_analysis=contradiction_summary,
+            source_reliability=source_reliability_summaries,
+            provenance_validation=provenance_summaries,
+            synthesis=synthesis_summary,
+            provenance_trail=provenance_trail,
+        )
+
+    @staticmethod
+    def _build_synthesis_summary(synthesis: Any) -> SynthesisSummary:
+        from verity.verification.signal_aggregator import ClaimEvidenceSynthesis
+
+        if not isinstance(synthesis, ClaimEvidenceSynthesis):
+            return SynthesisSummary(
+                total_evidence_count=0,
+                supporting_count=0,
+                contradicting_count=0,
+                other_count=0,
+                disagreements_count=0,
+            )
+
+        supporting_cnt = len(synthesis.supporting_evidence)
+        contradicting_cnt = len(synthesis.contradicting_evidence)
+        other_cnt = (
+            len(synthesis.partially_supporting_evidence)
+            + len(synthesis.not_relevant_evidence)
+            + len(synthesis.insufficient_evidence)
+        )
+        total_cnt = supporting_cnt + contradicting_cnt + other_cnt
+
+        disagreements_data = [
+            {
+                "disagreement_type": d.disagreement_type.value if hasattr(d.disagreement_type, "value") else str(d.disagreement_type),
+                "severity": d.severity.value if hasattr(d.severity, "value") else str(d.severity),
+                "involved_modules": d.involved_modules,
+                "evidence_id": d.evidence_id,
+                "explanation": d.explanation,
+            }
+            for d in synthesis.disagreements
+        ]
+
+        return SynthesisSummary(
+            total_evidence_count=total_cnt,
+            supporting_count=supporting_cnt,
+            contradicting_count=contradicting_cnt,
+            other_count=other_cnt,
+            disagreements_count=len(synthesis.disagreements),
+            disagreements=disagreements_data,
+            missing_signals=dict(synthesis.missing_signals),
+            warnings=list(synthesis.warnings),
+        )
+
+
+# ── Process Singleton / Factory ───────────────────────────────────────────────
+
+_verification_service: VerificationService | None = None
+
+
+def get_verification_service() -> VerificationService:
+    """Return process-level singleton instance of VerificationService."""
+    global _verification_service
+    if _verification_service is None:
+        _verification_service = VerificationService()
+    return _verification_service

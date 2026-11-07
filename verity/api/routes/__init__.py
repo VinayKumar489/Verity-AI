@@ -8,8 +8,11 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 from verity.api.routes.health import router as health_router
+from verity.api.routes.verification import router as verification_router
 
 api_v1_router = APIRouter(prefix="/api/v1")
 api_v1_router.include_router(health_router)
+api_v1_router.include_router(verification_router)
 
 __all__ = ["api_v1_router"]
+
