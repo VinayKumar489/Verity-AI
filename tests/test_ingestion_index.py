@@ -314,3 +314,4 @@ def test_cli_main_validate_only(tmp_path: Path) -> None:
     _write_csv(sources_csv, [])
     exit_code = main(["--sources", str(sources_csv), "--validate-only"])
     assert exit_code == 0
+

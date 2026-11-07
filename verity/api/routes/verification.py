@@ -47,13 +47,16 @@ async def verify_answer_endpoint(
     to ensure the asynchronous event loop is never blocked by CPU/IO stages.
     """
     try:
-        response = await asyncio.to_thread(
-            service.verify_answer,
-            answer=request.answer,
-            scheme=request.scheme,
-            reference_date=request.reference_date,
-            source_answer_id=request.source_answer_id,
-        )
+        kwargs: dict[str, Any] = {
+            "answer": request.answer,
+            "scheme": request.scheme,
+            "reference_date": request.reference_date,
+            "source_answer_id": request.source_answer_id,
+        }
+        if request.enable_external_search is not None:
+            kwargs["enable_external_search"] = request.enable_external_search
+
+        response = await asyncio.to_thread(service.verify_answer, **kwargs)
         return response
 
     except InvalidVerificationRequestError as exc:

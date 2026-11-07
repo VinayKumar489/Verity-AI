@@ -12,6 +12,8 @@ from verity.services.schemas import (
     ConflictItemSummary,
     ConsistencySummary,
     ContradictionSummary,
+    DiscoveredCandidateSummary,
+    ExternalSearchSummaryModel,
     FactComparisonSummary,
     NLISummary,
     ProvenanceRecordSummary,
@@ -40,4 +42,6 @@ __all__ = [
     "ProvenanceSummary",
     "SynthesisSummary",
     "ProvenanceRecordSummary",
+    "DiscoveredCandidateSummary",
+    "ExternalSearchSummaryModel",
 ]

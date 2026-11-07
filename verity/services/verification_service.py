@@ -21,6 +21,8 @@ from verity.services.schemas import (
     ConflictItemSummary,
     ConsistencySummary,
     ContradictionSummary,
+    DiscoveredCandidateSummary,
+    ExternalSearchSummaryModel,
     FactComparisonSummary,
     NLISummary,
     ProvenanceRecordSummary,
@@ -41,6 +43,8 @@ if TYPE_CHECKING:
     from verity.retrieval.ranker import EvidenceRanker, RankedEvidenceSet
     from verity.retrieval.retriever import EvidenceResult, EvidenceRetriever
     from verity.retrieval.vector_store import VectorStore
+    from verity.search.external_retriever import ExternalEvidenceRetriever
+    from verity.search.tavily_client import TavilyClient
     from verity.verification.consistency import ConsistencyChecker
     from verity.verification.contradiction import ContradictionAnalyzer
     from verity.verification.nli import NLIVerifier
@@ -97,6 +101,9 @@ class VerificationService:
         source_reliability_assessor: SourceReliabilityAssessor | None = None,
         provenance_validator: ProvenanceValidator | None = None,
         signal_aggregator: SignalAggregator | None = None,
+        tavily_client: TavilyClient | None = None,
+        external_retriever: ExternalEvidenceRetriever | None = None,
+        enable_external_search: bool | None = None,
     ) -> None:
         self._gemini_client = gemini_client
         self._embedder = embedder
@@ -113,6 +120,9 @@ class VerificationService:
         self._source_reliability_assessor = source_reliability_assessor
         self._provenance_validator = provenance_validator
         self._signal_aggregator = signal_aggregator
+        self._tavily_client = tavily_client
+        self._external_retriever = external_retriever
+        self._enable_external_search = enable_external_search
 
     # ── Lazy Component Accessors ──────────────────────────────────────────────
 
@@ -244,6 +254,32 @@ class VerificationService:
             self._signal_aggregator = get_signal_aggregator()
         return self._signal_aggregator
 
+    @property
+    def tavily_client(self) -> Any:
+        if self._tavily_client is None:
+            from verity.search.tavily_client import TavilyClient
+            self._tavily_client = TavilyClient()
+        return self._tavily_client
+
+    @property
+    def external_retriever(self) -> Any:
+        if self._external_retriever is None:
+            from verity.search.external_retriever import ExternalEvidenceRetriever
+            self._external_retriever = ExternalEvidenceRetriever(
+                tavily_client=self.tavily_client,
+                embedder=self.embedder,
+            )
+        return self._external_retriever
+
+    def _is_local_evidence_adequate(self, local_evidence: list[EvidenceResult]) -> bool:
+        """Check if local vector store evidence meets minimum relevance threshold."""
+        if not local_evidence:
+            return False
+        from verity.config import get_settings
+        cfg = get_settings().search
+        min_thresh = getattr(cfg, "min_local_similarity_threshold", 0.65)
+        return any(ev.similarity_score >= min_thresh for ev in local_evidence)
+
     # ── Main Orchestration Workflow ───────────────────────────────────────────
 
     def verify_answer(
@@ -252,6 +288,7 @@ class VerificationService:
         scheme: str | None = None,
         reference_date: str | None = None,
         source_answer_id: str | None = None,
+        enable_external_search: bool | None = None,
     ) -> VerifyResponse:
         """
         Execute end-to-end verification pipeline over an LLM answer.
@@ -321,6 +358,7 @@ class VerificationService:
                     scheme=scheme,
                     reference_date=reference_date,
                     classification=classifications_by_id.get(claim_obj.claim_id),
+                    enable_external_search=enable_external_search,
                 )
                 claim_results.append(res)
             except Exception as exc:
@@ -342,6 +380,11 @@ class VerificationService:
             f"Evaluated against local official document corpus with multi-stage verification."
         )
 
+        external_attempted = any(
+            getattr(c, "external_search", None) is not None and c.external_search.attempted
+            for c in claim_results
+        )
+
         return VerifyResponse(
             request_id=request_id,
             answer_id=ans_id,
@@ -352,6 +395,7 @@ class VerificationService:
             summary=summary_text,
             status="COMPLETED",
             processing_time_ms=round(elapsed_ms, 2),
+            external_search_attempted=external_attempted,
             limitations=limitations,
             created_at=datetime.now(timezone.utc).isoformat(),
         )
@@ -364,6 +408,7 @@ class VerificationService:
         scheme: str | None,
         reference_date: str | None,
         classification: ClaimClassification | None,
+        enable_external_search: bool | None = None,
     ) -> ClaimVerificationResult:
         from verity.retrieval.ranker import RankedEvidenceSet
         from verity.verification.signal_aggregator import VerificationSignalBundle
@@ -381,7 +426,7 @@ class VerificationService:
                 rationale=classification.rationale,
             )
 
-        # ── C3 Evidence Retrieval ───────────────────────────────────────────────
+        # ── C3 Evidence Retrieval (Local Vector Store) ──────────────────────────
         try:
             evidence_results: list[EvidenceResult] = self.evidence_retriever.retrieve_evidence(
                 claim=claim_obj,
@@ -391,8 +436,81 @@ class VerificationService:
             logger.error("Evidence retrieval failed for claim '%s': %s", cid, exc)
             raise EvidenceRetrievalFailureError(f"C3 Evidence retrieval failed: {exc}") from exc
 
+        # ── Optional Tavily Search Fallback ─────────────────────────────────────
+        from verity.config import get_settings
+        search_cfg = get_settings().search
+        global_search_enabled = getattr(search_cfg, "enabled", True)
+
+        search_permitted = (
+            enable_external_search
+            if enable_external_search is not None
+            else (self._enable_external_search if self._enable_external_search is not None else global_search_enabled)
+        )
+
+        external_summary_model: Optional[ExternalSearchSummaryModel] = None
+
+        if not self._is_local_evidence_adequate(evidence_results) and search_permitted and self.tavily_client.is_available:
+            logger.info("Local evidence for claim '%s' is insufficient/absent; attempting Tavily external discovery.", cid)
+            try:
+                primary_cat = classification.primary_category.value if classification else None
+                ext_evidence, ext_summary = self.external_retriever.discover_and_retrieve(
+                    claim=claim_obj,
+                    scheme=scheme,
+                    category=primary_cat,
+                    reference_date=reference_date,
+                )
+                evidence_results = list(evidence_results) + list(ext_evidence)
+
+                candidate_models = [
+                    DiscoveredCandidateSummary(
+                        url=c.url,
+                        domain=c.domain,
+                        title=c.title,
+                        status=c.status.value if hasattr(c.status, "value") else str(c.status),
+                        authority_tier=c.authority_tier,
+                        rejection_reason=c.rejection_reason,
+                        is_valid=c.is_valid,
+                    )
+                    for c in ext_summary.candidates
+                ]
+                external_summary_model = ExternalSearchSummaryModel(
+                    attempted=True,
+                    status=ext_summary.status,
+                    query_used=ext_summary.query_used,
+                    candidate_count=ext_summary.candidate_count,
+                    validated_count=ext_summary.validated_count,
+                    acquired_count=ext_summary.acquired_count,
+                    rejected_count=ext_summary.rejected_count,
+                    candidates=candidate_models,
+                    warnings=ext_summary.warnings,
+                )
+            except Exception as ext_exc:
+                logger.warning("External evidence discovery encountered an error for claim '%s': %s", cid, ext_exc)
+                external_summary_model = ExternalSearchSummaryModel(
+                    attempted=True,
+                    status="FAILED",
+                    warnings=[f"External retrieval failed: {ext_exc}"],
+                )
+        elif not self._is_local_evidence_adequate(evidence_results) and not self.tavily_client.is_available:
+            external_summary_model = ExternalSearchSummaryModel(
+                attempted=False,
+                status="NOT_CONFIGURED",
+                warnings=["Local evidence was insufficient, but TAVILY_API_KEY is not configured."],
+            )
+        elif not self._is_local_evidence_adequate(evidence_results) and not search_permitted:
+            external_summary_model = ExternalSearchSummaryModel(
+                attempted=False,
+                status="DISABLED",
+                warnings=["Local evidence was insufficient, but external search was disabled."],
+            )
+        else:
+            external_summary_model = ExternalSearchSummaryModel(
+                attempted=False,
+                status="SKIPPED_LOCAL_SUFFICIENT",
+            )
+
         if not evidence_results:
-            # Vector store had 0 results or is unpopulated
+            # Vector store had 0 results and no external evidence acquired
             empty_ranked_set = RankedEvidenceSet(claim_id=cid)
             bundle = VerificationSignalBundle(
                 claim=claim_obj,
@@ -412,6 +530,7 @@ class VerificationService:
                 classification=classification_summary,
                 evidence_count=0,
                 synthesis=synthesis_summary,
+                external_search=external_summary_model,
             )
 
         # ── C4 Claim-Evidence Matching ──────────────────────────────────────────
@@ -539,6 +658,7 @@ class VerificationService:
                 start_page=ev.start_page,
                 end_page=ev.end_page,
                 evidence_text=ev.evidence_text,
+                is_external=bool(ev.metadata.get("is_external", False)),
                 ranking_reasons=ev.ranking_reasons,
             )
             for ev in ranked_evidence_list
@@ -678,6 +798,7 @@ class VerificationService:
             provenance_validation=provenance_summaries,
             synthesis=synthesis_summary,
             provenance_trail=provenance_trail,
+            external_search=external_summary_model,
         )
 
     @staticmethod

@@ -113,8 +113,12 @@ class TemporalConfig(BaseModel):
 
 
 class SearchConfig(BaseModel):
+    enabled: bool = False
     max_results: int = 5
     search_depth: str = "advanced"
+    timeout: float = 10.0
+    max_retries: int = 2
+    min_local_similarity_threshold: float = 0.65
 
 
 class DatabaseConfig(BaseModel):

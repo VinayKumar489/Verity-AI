@@ -43,6 +43,10 @@ class VerifyRequest(BaseModel):
         description="Optional caller-provided unique identifier for the answer.",
         examples=["ans-pmk-sample-01"],
     )
+    enable_external_search: Optional[bool] = Field(
+        default=None,
+        description="Whether to permit external Tavily search discovery if local evidence is insufficient or absent.",
+    )
 
     @field_validator("answer")
     @classmethod
@@ -93,6 +97,7 @@ class RankedEvidenceSummary(BaseModel):
     start_page: Optional[int] = None
     end_page: Optional[int] = None
     evidence_text: str = ""
+    is_external: bool = False
     ranking_reasons: list[str] = Field(default_factory=list)
 
 
@@ -185,6 +190,28 @@ class ProvenanceRecordSummary(BaseModel):
     exact_quote: str
 
 
+class DiscoveredCandidateSummary(BaseModel):
+    url: str
+    domain: str
+    title: str
+    status: str
+    authority_tier: Optional[int] = None
+    rejection_reason: Optional[str] = None
+    is_valid: bool = False
+
+
+class ExternalSearchSummaryModel(BaseModel):
+    attempted: bool = False
+    status: str = "SKIPPED_LOCAL_SUFFICIENT"
+    query_used: Optional[str] = None
+    candidate_count: int = 0
+    validated_count: int = 0
+    acquired_count: int = 0
+    rejected_count: int = 0
+    candidates: list[DiscoveredCandidateSummary] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+
 class ClaimVerificationResult(BaseModel):
     claim_id: str
     claim_text: str
@@ -201,6 +228,7 @@ class ClaimVerificationResult(BaseModel):
     provenance_validation: list[ProvenanceSummary] = Field(default_factory=list)
     synthesis: Optional[SynthesisSummary] = None
     provenance_trail: list[ProvenanceRecordSummary] = Field(default_factory=list)
+    external_search: Optional[ExternalSearchSummaryModel] = None
     error_message: Optional[str] = None
 
 
@@ -218,6 +246,7 @@ class VerifyResponse(BaseModel):
     summary: str
     status: str
     processing_time_ms: float
+    external_search_attempted: bool = False
     limitations: list[str] = Field(default_factory=list)
     created_at: str
 
