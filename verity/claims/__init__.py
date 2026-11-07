@@ -1,5 +1,5 @@
 """
-verity.claims – claim extraction and classification from LLM answers.
+verity.claims – claim extraction, classification, and claim-evidence matching.
 
 Currently implemented
 ---------------------
@@ -9,6 +9,11 @@ Currently implemented
                   classify_claim, classify_claims
   Exceptions    : ClassificationError, ClassificationAPIError, ClassificationParsingError,
                   InvalidCategoryError, InvalidConfidenceError
+  C4 matcher    : MatchRelationship, ClaimEvidenceMatch, ClaimEvidenceMatcher,
+                  match_claim_evidence, match_claims_with_evidence_batch,
+                  get_claim_evidence_matcher
+  Exceptions    : MatcherError, MatcherAPIError, MatcherParsingError,
+                  InvalidRelationshipError, InvalidConfidenceError
 """
 from verity.claims.extractor import (
     ClaimExtractor,
@@ -30,16 +35,29 @@ from verity.claims.classifier import (
     InvalidCategoryError,
     InvalidConfidenceError,
 )
+from verity.claims.matcher import (
+    MatchRelationship,
+    ClaimEvidenceMatch,
+    ClaimEvidenceMatcher,
+    match_claim_evidence,
+    match_claims_with_evidence_batch,
+    get_claim_evidence_matcher,
+    MatcherError,
+    MatcherAPIError,
+    MatcherParsingError,
+    InvalidRelationshipError,
+    InvalidConfidenceError as MatcherConfidenceError,
+)
 
 __all__ = [
-    # C1
+    # C1 – Claim Extraction
     "ClaimExtractor",
     "ExtractedClaim",
     "extract_claims",
     "ClaimExtractionError",
     "ExtractionAPIError",
     "ExtractionParsingError",
-    # C2
+    # C2 – Claim Classification
     "ClaimCategory",
     "ClaimClassification",
     "ClaimClassifier",
@@ -50,4 +68,16 @@ __all__ = [
     "ClassificationParsingError",
     "InvalidCategoryError",
     "InvalidConfidenceError",
+    # C4 – Claim-Evidence Matching
+    "MatchRelationship",
+    "ClaimEvidenceMatch",
+    "ClaimEvidenceMatcher",
+    "match_claim_evidence",
+    "match_claims_with_evidence_batch",
+    "get_claim_evidence_matcher",
+    "MatcherError",
+    "MatcherAPIError",
+    "MatcherParsingError",
+    "InvalidRelationshipError",
+    "MatcherConfidenceError",
 ]
