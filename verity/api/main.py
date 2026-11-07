@@ -21,6 +21,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from verity.api.routes import api_v1_router
 from verity.config import Settings, get_settings
+from verity.db.session import DatabaseError
 
 logger = logging.getLogger(__name__)
 
@@ -100,6 +101,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             content={
                 "detail": exc.detail,
                 "error": exc.detail if isinstance(exc.detail, str) else "HTTP Error",
+            },
+        )
+
+    @app.exception_handler(DatabaseError)
+    async def database_error_handler(
+        request: Request, exc: DatabaseError
+    ) -> JSONResponse:
+        logger.error(
+            "Database error at %s %s: %s",
+            request.method,
+            request.url.path,
+            exc,
+        )
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "detail": "Database service is unavailable",
+                "error": "Service Unavailable",
             },
         )
 

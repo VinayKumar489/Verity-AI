@@ -371,3 +371,4 @@ class VerificationPersistenceCoordinator:
                     f"{synth.disagreements_count} disagreements"
                 ),
             )
+
