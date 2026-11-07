@@ -1,0 +1,430 @@
+{
+  "timestamp": "2026-11-07T15:50:00.830071+00:00",
+  "preflight": {
+    "database_configured": true,
+    "gemini_configured": true,
+    "tavily_configured": true,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_dim": 384,
+    "database_connected": true
+  },
+  "health_checks": {
+    "health_database": {
+      "database": "connected",
+      "status": "healthy"
+    }
+  },
+  "verification_pipeline": {
+    "status_code": 200,
+    "duration_sec": 46.824227,
+    "request_id": "req-011a50320b02",
+    "verification_id": "2a69df96-3b27-47aa-b7b2-bfde2d05e9c5",
+    "persistence_status": "PERSISTED",
+    "status": "COMPLETED",
+    "claim_count": 2,
+    "summary": "Extracted 2 factual claims. Evaluated against local official document corpus with multi-stage verification.",
+    "processing_time_ms": 22671.91,
+    "external_search": null
+  },
+  "database_persistence": {
+    "verification_run": {
+      "id": "2a69df96-3b27-47aa-b7b2-bfde2d05e9c5",
+      "request_id": "req-011a50320b02",
+      "status": "COMPLETED",
+      "claims_count": 2,
+      "query_scheme": "PM-KISAN",
+      "processing_time_ms": 22671.91
+    },
+    "claims": [
+      {
+        "id": "a63c984b-2143-4b2b-a2a8-0f54e728c9c3",
+        "claim_identifier": "ans-pmk-e2e-159ff8bc-c0-4878b3f88aa0",
+        "claim_index": 0,
+        "claim_text": "Under the PM-KISAN scheme, eligible farmer families receive financial assistance of \u20b96,000 per year.",
+        "status": "COMPLETED",
+        "category": "FINANCIAL",
+        "confidence": 0.98,
+        "evidence_count": 5,
+        "signal_count": 24,
+        "signal_names": [
+          "NLI",
+          "NLI",
+          "NLI",
+          "NLI",
+          "NLI",
+          "CONSISTENCY",
+          "CONSISTENCY",
+          "CONSISTENCY",
+          "CONSISTENCY",
+          "CONSISTENCY",
+          "TEMPORAL",
+          "TEMPORAL",
+          "TEMPORAL",
+          "TEMPORAL",
+          "TEMPORAL",
+          "CONTRADICTION",
+          "SOURCE_RELIABILITY",
+          "SOURCE_RELIABILITY",
+          "PROVENANCE",
+          "PROVENANCE",
+          "PROVENANCE",
+          "PROVENANCE",
+          "PROVENANCE",
+          "SYNTHESIS"
+        ]
+      },
+      {
+        "id": "c8aa09fa-6c80-4213-94ee-d8454667d5cf",
+        "claim_identifier": "ans-pmk-e2e-159ff8bc-c1-4fd95a796b6a",
+        "claim_index": 1,
+        "claim_text": "The financial assistance is provided in three equal installments of \u20b92,000 each.",
+        "status": "COMPLETED",
+        "category": "FINANCIAL",
+        "confidence": 0.97,
+        "evidence_count": 5,
+        "signal_count": 24,
+        "signal_names": [
+          "NLI",
+          "NLI",
+          "NLI",
+          "NLI",
+          "NLI",
+          "CONSISTENCY",
+          "CONSISTENCY",
+          "CONSISTENCY",
+          "CONSISTENCY",
+          "CONSISTENCY",
+          "TEMPORAL",
+          "TEMPORAL",
+          "TEMPORAL",
+          "TEMPORAL",
+          "TEMPORAL",
+          "CONTRADICTION",
+          "SOURCE_RELIABILITY",
+          "SOURCE_RELIABILITY",
+          "PROVENANCE",
+          "PROVENANCE",
+          "PROVENANCE",
+          "PROVENANCE",
+          "PROVENANCE",
+          "SYNTHESIS"
+        ]
+      }
+    ],
+    "total_counts": {
+      "verification_runs": 1,
+      "claims": 2,
+      "evidence_records": 10,
+      "verification_signals": 48,
+      "provenance_records": 10,
+      "external_search_logs": 0
+    }
+  },
+  "history_api": {
+    "get_verifications": {
+      "status_code": 200,
+      "total": 3,
+      "found_run": true
+    },
+    "get_verification_detail": {
+      "status_code": 200,
+      "id": "2a69df96-3b27-47aa-b7b2-bfde2d05e9c5",
+      "status": "COMPLETED",
+      "claims_count": 2
+    },
+    "get_run_claims": {
+      "status_code": 200,
+      "count": 2,
+      "claims": [
+        {
+          "id": "a63c984b-2143-4b2b-a2a8-0f54e728c9c3",
+          "index": 0,
+          "ident": "ans-pmk-e2e-159ff8bc-c0-4878b3f88aa0"
+        },
+        {
+          "id": "c8aa09fa-6c80-4213-94ee-d8454667d5cf",
+          "index": 1,
+          "ident": "ans-pmk-e2e-159ff8bc-c1-4fd95a796b6a"
+        }
+      ]
+    },
+    "claims_detail": [
+      {
+        "claim_id": "a63c984b-2143-4b2b-a2a8-0f54e728c9c3",
+        "evidence_count": 5,
+        "evidence_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "signal_count": 24,
+        "signals": [
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "CONSISTENT",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "PARTIALLY_CONSISTENT",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "PARTIALLY_CONSISTENT",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "INCONSISTENT",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "AMBIGUOUS",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "NOT_YET_EFFECTIVE",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "VALID_AT_REFERENCE_DATE",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "VALID_AT_REFERENCE_DATE",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "VALID_AT_REFERENCE_DATE",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "NOT_YET_EFFECTIVE",
+            "has_details": true
+          },
+          {
+            "name": "CONTRADICTION",
+            "status": "CONFLICTS_DETECTED",
+            "has_details": true
+          },
+          {
+            "name": "SOURCE_RELIABILITY",
+            "status": "HIGH",
+            "has_details": true
+          },
+          {
+            "name": "SOURCE_RELIABILITY",
+            "status": "HIGH",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "SYNTHESIS",
+            "status": "SUCCESS",
+            "has_details": true
+          }
+        ]
+      },
+      {
+        "claim_id": "c8aa09fa-6c80-4213-94ee-d8454667d5cf",
+        "evidence_count": 5,
+        "evidence_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "signal_count": 24,
+        "signals": [
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "NLI",
+            "status": "SUCCESS",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "CONSISTENT",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "CONSISTENT",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "CONSISTENT",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "INCONSISTENT",
+            "has_details": true
+          },
+          {
+            "name": "CONSISTENCY",
+            "status": "INCOMPLETE",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "VALID_AT_REFERENCE_DATE",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "VALID_AT_REFERENCE_DATE",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "VALID_AT_REFERENCE_DATE",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "NOT_YET_EFFECTIVE",
+            "has_details": true
+          },
+          {
+            "name": "TEMPORAL",
+            "status": "NOT_YET_EFFECTIVE",
+            "has_details": true
+          },
+          {
+            "name": "CONTRADICTION",
+            "status": "CONFLICTS_DETECTED",
+            "has_details": true
+          },
+          {
+            "name": "SOURCE_RELIABILITY",
+            "status": "HIGH",
+            "has_details": true
+          },
+          {
+            "name": "SOURCE_RELIABILITY",
+            "status": "HIGH",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "PROVENANCE",
+            "status": "verified",
+            "has_details": true
+          },
+          {
+            "name": "SYNTHESIS",
+            "status": "SUCCESS",
+            "has_details": true
+          }
+        ]
+      }
+    ]
+  },
+  "edge_case_checks": {
+    "missing_run_404": true,
+    "missing_claims_404": true,
+    "missing_evidence_404": true,
+    "missing_signals_404": true,
+    "malformed_uuid_422": true
+  },
+  "errors": []
+}
