@@ -6,6 +6,14 @@ Database connectivity and SQLAlchemy 2.x persistence layer for Verity AI.
 from __future__ import annotations
 
 from verity.db.base import Base
+from verity.db.models import (
+    ClaimRecord,
+    EvidenceRecord,
+    ExternalSearchLog,
+    ProvenanceRecord,
+    VerificationRun,
+    VerificationSignal,
+)
 from verity.db.session import (
     DatabaseConnectionError,
     DatabaseError,
@@ -23,6 +31,12 @@ from verity.db.session import (
 
 __all__ = [
     "Base",
+    "VerificationRun",
+    "ClaimRecord",
+    "EvidenceRecord",
+    "VerificationSignal",
+    "ExternalSearchLog",
+    "ProvenanceRecord",
     "create_db_engine",
     "get_engine",
     "get_session_factory",
