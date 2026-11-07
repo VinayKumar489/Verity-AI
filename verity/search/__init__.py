@@ -25,6 +25,7 @@ from verity.search.tavily_client import (
     TavilyNotConfiguredError,
     TavilyRateLimitError,
     TavilyResponseError,
+    mask_api_key,
 )
 
 __all__ = [

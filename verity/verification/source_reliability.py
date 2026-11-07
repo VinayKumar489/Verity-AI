@@ -284,6 +284,22 @@ class SourceReliabilityAssessor:
                 self._sources_catalog = {}
         return self._sources_catalog
 
+    def register_source(self, source: SourceMetadata) -> None:
+        """
+        Register a source record in the assessor's catalog.
+        Safeguard: Refuses to overwrite pre-existing local corpus sources.
+        """
+        if not source or not getattr(source, "source_id", None):
+            raise ValueError("source must be a SourceMetadata with non-empty source_id.")
+
+        catalog = dict(self.sources_catalog)
+        sid = source.source_id
+        if sid in catalog and not getattr(catalog[sid], "is_external", False):
+            raise ValueError(f"Cannot overwrite pre-existing official corpus source record: {sid}")
+
+        catalog[sid] = source
+        self._sources_catalog = catalog
+
     def assess(
         self,
         source: Union[SourceMetadata, RankedEvidence, ClaimEvidenceMatch, EvidencePassage, Mapping[str, Any], str],

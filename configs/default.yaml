@@ -89,6 +89,20 @@ search:
   timeout: 10.0
   max_retries: 2
   min_local_similarity_threshold: 0.65
+  tier_1_domains:
+    - "pmkisan.gov.in"
+    - "pmjay.gov.in"
+    - "pmay-urban.gov.in"
+    - "pmuy.gov.in"
+    - "scholarships.gov.in"
+    - "pib.gov.in"
+    - "egazette.gov.in"
+    - "india.gov.in"
+    - "nha.gov.in"
+    - "education.gov.in"
+    - "agricoop.nic.in"
+    - "mohua.gov.in"
+    - "mopng.gov.in"
 
 # ── Database (Neon PostgreSQL) ───────────────────────────────────────────────
 database:

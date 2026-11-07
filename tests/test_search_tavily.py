@@ -28,12 +28,19 @@ Covers:
 from __future__ import annotations
 
 import json
+import os
 from unittest.mock import MagicMock, patch
 
 import httpx
+import numpy as np
 import pytest
 
 from verity.claims.extractor import ExtractedClaim
+from verity.config import get_settings
+from verity.ingestion.chunker import Chunk
+from verity.ingestion.embedder import EmbeddingModel, get_embedding_model
+from verity.ingestion.loader import PageContent
+from verity.ingestion.metadata import SourceMetadata
 from verity.retrieval.retriever import EvidenceResult
 from verity.search.document_acquirer import DocumentAcquirer
 from verity.search.external_retriever import ExternalEvidenceRetriever
@@ -47,6 +54,7 @@ from verity.search.schemas import (
     TavilySearchResult,
 )
 from verity.search.source_validator import ExternalSourceValidator
+from verity.verification.provenance import ProvenanceValidator
 from verity.search.tavily_client import (
     TavilyAuthError,
     TavilyClient,
@@ -522,3 +530,346 @@ def test_api_schema_serialization() -> None:
     assert dumped["status"] == "SUCCESS"
     assert len(dumped["candidates"]) == 1
     assert dumped["candidates"][0]["domain"] == "pmkisan.gov.in"
+
+
+# ── 7. Step 5.1 Hardened Security & Consistency Tests ─────────────────────────
+
+class TestEmbeddingModelConsistency:
+    """Verifies that external retrieval strictly enforces embedding model consistency with local FAISS."""
+
+    def test_external_retriever_uses_configured_model(self) -> None:
+        retriever = ExternalEvidenceRetriever()
+        settings = get_settings()
+        assert retriever.embedder.model_name == settings.embedding.model_name
+        assert retriever.embedder.normalize_embeddings is True
+
+    def test_incompatible_embedding_model_raises(self) -> None:
+        from verity.search.external_retriever import IncompatibleEmbeddingModelError
+        incompatible_embedder = EmbeddingModel(
+            model_name="sentence-transformers/all-MiniLM-L6-v2",
+            embedding_dim=384,
+            normalize_embeddings=True,
+        )
+        with pytest.raises(IncompatibleEmbeddingModelError, match="differs from local corpus model"):
+            ExternalEvidenceRetriever(embedder=incompatible_embedder)
+
+    def test_unnormalized_embedder_raises(self) -> None:
+        from verity.search.external_retriever import IncompatibleEmbeddingModelError
+        settings = get_settings()
+        unnormalized_embedder = EmbeddingModel(
+            model_name=settings.embedding.model_name,
+            normalize_embeddings=False,
+        )
+        with pytest.raises(IncompatibleEmbeddingModelError, match="normalize_embeddings=True"):
+            ExternalEvidenceRetriever(embedder=unnormalized_embedder)
+
+    def test_passage_and_query_prefixes_enforced(self) -> None:
+        embedder = get_embedding_model()
+        chunk = Chunk(
+            chunk_id="chk-1",
+            text="PM-KISAN operational guidelines text",
+            source_file="guidelines.pdf",
+            file_type="pdf",
+            start_page=1,
+            end_page=1,
+            chunk_index=0,
+        )
+        # Mock embed_texts to inspect prefix application
+        embedder.embed_texts = MagicMock(return_value=np.zeros((1, 384), dtype=np.float32))
+
+        embedder.embed_chunks([chunk])
+        assert embedder.embed_texts.call_count == 1
+        call_args = embedder.embed_texts.call_args[0][0]
+        assert call_args[0].startswith("passage: ")
+        assert "PM-KISAN operational guidelines text" in call_args[0]
+
+        embedder.embed_query("PM-KISAN eligibility criteria")
+        assert embedder.embed_texts.call_count == 2
+        query_call_args = embedder.embed_texts.call_args[0][0]
+        assert query_call_args[0].startswith("query: ")
+        assert "PM-KISAN eligibility criteria" in query_call_args[0]
+
+
+class TestSourceValidationHardening:
+    """Verifies strict boundary matching, tier separation, and deceptive URL rejections."""
+
+    def test_boundary_matching_rejects_deceptive_subdomains(self) -> None:
+        validator = ExternalSourceValidator(allowed_domains=["gov.in", "nic.in"])
+        # Should be rejected
+        assert validator.is_allowed_domain("example.gov.in.attacker.com") is False
+        assert validator.is_allowed_domain("gov.in.fraudster.org") is False
+        assert validator.is_allowed_domain("fake-gov.in") is False
+        assert validator.is_allowed_domain("evilnic.in") is False
+
+        # Should be accepted
+        assert validator.is_allowed_domain("pmkisan.gov.in") is True
+        assert validator.is_allowed_domain("subdomain.dept.gov.in") is True
+        assert validator.is_allowed_domain("nic.in") is True
+        assert validator.is_allowed_domain("portal.nic.in") is True
+
+    def test_deceptive_userinfo_url_rejected(self) -> None:
+        validator = ExternalSourceValidator(allowed_domains=["gov.in"])
+        res = validator.validate_candidate(
+            TavilySearchResult(
+                title="Deceptive Userinfo",
+                url="http://admin:secret@pmkisan.gov.in/doc.pdf",
+                content="malicious",
+                score=0.9,
+            )
+        )
+        assert res.is_valid is False
+        assert res.status == SourceValidationStatus.INVALID_URL
+        assert "userinfo" in (res.rejection_reason or "").lower()
+
+    def test_tier_1_vs_tier_2_distinction(self) -> None:
+        validator = ExternalSourceValidator(
+            allowed_domains=["gov.in", "nic.in"],
+            tier_1_domains=["pmkisan.gov.in", "pmjay.gov.in"],
+        )
+        # Scheme-specific portal -> Tier 1
+        assert validator.determine_authority_tier("pmkisan.gov.in") == 1
+        assert validator.determine_authority_tier("sub.pmjay.gov.in") == 1
+
+        # General gov portal -> Tier 2 (NOT Tier 1)
+        assert validator.determine_authority_tier("wb.gov.in") == 2
+        assert validator.determine_authority_tier("transport.nic.in") == 2
+
+        # Non-gov -> Tier 3
+        assert validator.determine_authority_tier("commercialnews.com") == 3
+
+    def test_tier_3_non_gov_rejected_from_acquisition(self) -> None:
+        validator = ExternalSourceValidator(allowed_domains=["gov.in"])
+        res = validator.validate_candidate(
+            TavilySearchResult(
+                title="News Blog",
+                url="https://commercialblog.com/pmkisan-update",
+                content="farmers receive money",
+                score=0.85,
+            )
+        )
+        assert res.is_valid is False
+        assert res.status == SourceValidationStatus.UNTRUSTED_DOMAIN
+        assert res.authority_tier == 3
+
+
+class TestSSRFAndRedirectSecurity:
+    """Verifies IPv4/IPv6 private ranges, loopback, cloud metadata, and redirect security."""
+
+    def test_ipv6_loopback_and_link_local_rejected(self) -> None:
+        validator = ExternalSourceValidator()
+        # IPv6 loopback
+        res_v6_loop = validator.validate_candidate(
+            TavilySearchResult(title="IPv6 Loopback", url="http://[::1]/secret", content="private", score=1.0)
+        )
+        assert res_v6_loop.is_valid is False
+        assert res_v6_loop.status == SourceValidationStatus.INVALID_URL
+
+        # IPv6 link-local
+        res_v6_link = validator.validate_candidate(
+            TavilySearchResult(title="IPv6 Link Local", url="http://[fe80::1]/metadata", content="private", score=1.0)
+        )
+        assert res_v6_link.is_valid is False
+        assert res_v6_link.status == SourceValidationStatus.INVALID_URL
+
+        # IPv6 unique local
+        res_v6_ula = validator.validate_candidate(
+            TavilySearchResult(title="IPv6 Unique Local", url="http://[fc00::1]/admin", content="private", score=1.0)
+        )
+        assert res_v6_ula.is_valid is False
+        assert res_v6_ula.status == SourceValidationStatus.INVALID_URL
+
+    def test_ipv4_private_and_reserved_ranges_rejected(self) -> None:
+        validator = ExternalSourceValidator()
+        for ip in ("10.0.0.1", "172.16.0.1", "192.168.1.1", "169.254.169.254", "0.0.0.0"):
+            res = validator.validate_candidate(
+                TavilySearchResult(title="Private IP", url=f"http://{ip}/config", content="test", score=1.0)
+            )
+            assert res.is_valid is False
+            assert res.status == SourceValidationStatus.INVALID_URL
+
+    def test_redirect_to_private_ip_rejected_before_connection(self) -> None:
+        # Mock client returning 302 redirect pointing to internal private IP
+        mock_http = MagicMock(spec=httpx.Client)
+        mock_resp_redirect = httpx.Response(
+            302,
+            headers={"Location": "http://192.168.1.100/admin.pdf"},
+            request=httpx.Request("GET", "https://pmkisan.gov.in/doc.pdf"),
+        )
+        mock_http.stream.return_value.__enter__.return_value = mock_resp_redirect
+
+        acquirer = DocumentAcquirer(http_client=mock_http)
+        candidate = SourceCandidate(
+            url="https://pmkisan.gov.in/doc.pdf",
+            domain="pmkisan.gov.in",
+            title="Doc",
+            snippet="sample",
+            score=0.9,
+            status=SourceValidationStatus.VALID,
+            authority_tier=1,
+            is_valid=True,
+        )
+        result = acquirer.acquire_document(candidate, scheme="PM-KISAN")
+        assert result.status == AcquisitionStatus.DOWNLOAD_FAILED
+        assert "private" in (result.error_message or "").lower() or "rejected" in (result.error_message or "").lower()
+
+    def test_redirect_to_unapproved_domain_rejected(self) -> None:
+        mock_http = MagicMock(spec=httpx.Client)
+        mock_resp_redirect = httpx.Response(
+            302,
+            headers={"Location": "https://malicious-external-site.com/doc.pdf"},
+            request=httpx.Request("GET", "https://pmkisan.gov.in/doc.pdf"),
+        )
+        mock_http.stream.return_value.__enter__.return_value = mock_resp_redirect
+
+        acquirer = DocumentAcquirer(http_client=mock_http)
+        candidate = SourceCandidate(
+            url="https://pmkisan.gov.in/doc.pdf",
+            domain="pmkisan.gov.in",
+            title="Doc",
+            snippet="sample",
+            score=0.9,
+            status=SourceValidationStatus.VALID,
+            authority_tier=1,
+            is_valid=True,
+        )
+        result = acquirer.acquire_document(candidate, scheme="PM-KISAN")
+        assert result.status == AcquisitionStatus.DOWNLOAD_FAILED
+        assert "unapproved" in (result.error_message or "").lower() or "not in allowed" in (result.error_message or "").lower()
+
+    def test_non_http_https_scheme_rejected(self) -> None:
+        acquirer = DocumentAcquirer()
+        candidate = SourceCandidate(
+            url="ftp://pmkisan.gov.in/doc.pdf",
+            domain="pmkisan.gov.in",
+            title="Doc",
+            snippet="sample",
+            score=0.9,
+            status=SourceValidationStatus.VALID,
+            authority_tier=1,
+            is_valid=True,
+        )
+        result = acquirer.acquire_document(candidate, scheme="PM-KISAN")
+        assert result.status == AcquisitionStatus.DOWNLOAD_FAILED
+        assert "scheme" in (result.error_message or "").lower()
+
+
+class TestExternalProvenanceAudit:
+    """Verifies that external documents preserve all provenance attributes without fabricating dates or overwriting corpus."""
+
+    def test_external_provenance_never_fabricates_publication_date(self) -> None:
+        # Candidate with no published_date
+        mock_candidate = SourceCandidate(
+            url="https://pmkisan.gov.in/doc.pdf",
+            domain="pmkisan.gov.in",
+            title="Operational Guidelines",
+            snippet="guidelines",
+            score=0.95,
+            published_date=None,  # Not established
+            status=SourceValidationStatus.VALID,
+            authority_tier=1,
+            is_valid=True,
+        )
+
+        mock_tavily = MagicMock(spec=TavilyClient)
+        mock_tavily.is_available = True
+        mock_tavily.search.return_value = [
+            TavilySearchResult("Doc", "https://pmkisan.gov.in/doc.pdf", "text", 0.95, published_date=None)
+        ]
+
+        mock_validator = MagicMock(spec=ExternalSourceValidator)
+        mock_validator.validate_batch.return_value = [mock_candidate]
+        mock_validator.determine_authority_tier.return_value = 1
+
+        mock_acquirer = MagicMock(spec=DocumentAcquirer)
+        mock_acquirer.acquire_document.return_value = AcquiredDocument(
+            url="https://pmkisan.gov.in/doc.pdf",
+            source_id="EXT_pmkisan_gov_in_1234",
+            scheme="PM-KISAN",
+            title="Operational Guidelines",
+            domain="pmkisan.gov.in",
+            file_type="pdf",
+            status=AcquisitionStatus.ACQUIRED,
+            content_sha256="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            page_count=1,
+            pages=[PageContent(page_number=1, text="PM-KISAN guideline content here")],
+            retrieved_at="2026-11-07T12:00:00Z",
+        )
+
+        retriever = ExternalEvidenceRetriever(
+            tavily_client=mock_tavily,
+            source_validator=mock_validator,
+            document_acquirer=mock_acquirer,
+        )
+        ev_results, summary = retriever.discover_and_retrieve("PM-KISAN guideline claim", scheme="PM-KISAN")
+
+        assert len(ev_results) > 0
+        ev = ev_results[0]
+        # Must NOT infer publication date from retrieval date!
+        assert ev.published_date is None
+        assert ev.metadata.get("published_date") is None
+        assert ev.metadata.get("is_external") is True
+        assert ev.metadata.get("content_sha256") == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+    def test_register_external_source_in_provenance_validator(self) -> None:
+        validator = ProvenanceValidator()
+        meta = SourceMetadata(
+            source_id="EXT_test_source_001",
+            scheme="PM-KISAN",
+            title="External Test Guidelines",
+            url="https://pmkisan.gov.in/test.pdf",
+            domain="pmkisan.gov.in",
+            doc_type="pdf",
+            published_date=None,
+            effective_date=None,
+            version_label="External",
+            supersedes_source_id=None,
+            downloaded_date=None,
+            file_path="https://pmkisan.gov.in/test.pdf",
+            authority_tier=1,
+            notes=None,
+        )
+        object.__setattr__(meta, "is_external", True)
+
+        expected_hash = "a" * 64
+        validator.register_source(meta, expected_sha256=expected_hash)
+
+        assert "EXT_test_source_001" in validator.sources_catalog
+        assert validator.fingerprint_registry.get("EXT_test_source_001") == expected_hash
+
+    def test_cannot_overwrite_preexisting_local_corpus_source(self) -> None:
+        validator = ProvenanceValidator()
+        # PMK_2020_GUIDELINES is in local corpus
+        hijack_meta = SourceMetadata(
+            source_id="PMK_2020_GUIDELINES",
+            scheme="PM-KISAN",
+            title="Hijacked Guidelines",
+            url="https://attacker.com/evil.pdf",
+            domain="attacker.com",
+            doc_type="pdf",
+            published_date=None,
+            effective_date=None,
+            version_label="External",
+            supersedes_source_id=None,
+            downloaded_date=None,
+            file_path="https://attacker.com/evil.pdf",
+            authority_tier=3,
+            notes=None,
+        )
+        with pytest.raises(ValueError, match="Cannot overwrite pre-existing official corpus"):
+            validator.register_source(hijack_meta)
+
+
+@pytest.mark.skipif(
+    not os.environ.get("VERITY_RUN_LIVE_TESTS"),
+    reason="Live Tavily network tests are opt-in and disabled by default.",
+)
+def test_live_tavily_search_smoke() -> None:
+    """Opt-in live smoke test verifying real Tavily API integration."""
+    settings = get_settings()
+    key = getattr(settings, "tavily_api_key", "")
+    assert key, "TAVILY_API_KEY must be configured for live test."
+    client = TavilyClient(api_key=key)
+    res = client.search("PM-KISAN operational guidelines site:gov.in", max_results=2)
+    assert len(res) > 0
+    assert any("gov.in" in r.url for r in res)
+

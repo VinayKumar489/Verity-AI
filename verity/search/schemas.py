@@ -109,5 +109,6 @@ class ExternalSearchSummary:
     acquired_count: int = 0
     rejected_count: int = 0
     candidates: list[SourceCandidate] = field(default_factory=list)
+    acquired_documents: list[AcquiredDocument] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 

@@ -50,6 +50,17 @@ class TavilyResponseError(TavilyError):
     """Raised when Tavily returns an unexpected HTTP error or malformed payload."""
 
 
+# ── Helpers ───────────────────────────────────────────────────────────────────
+
+def mask_api_key(api_key: str) -> str:
+    """Mask an API key for safe logging (e.g. 'tvly-***' or '***')."""
+    if not api_key:
+        return "[NOT_SET]"
+    if len(api_key) <= 8:
+        return "***"
+    return f"{api_key[:5]}...{api_key[-3:]}"
+
+
 # ── Tavily Client Implementation ──────────────────────────────────────────────
 
 class TavilyClient:

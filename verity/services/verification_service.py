@@ -461,6 +461,44 @@ class VerificationService:
                 )
                 evidence_results = list(evidence_results) + list(ext_evidence)
 
+                # Register acquired external sources and fingerprints with D5 & D6
+                from verity.ingestion.metadata import SourceMetadata, _parse_date
+                for adoc in getattr(ext_summary, "acquired_documents", []):
+                    try:
+                        cand = next((c for c in ext_summary.candidates if c.url == adoc.url), None)
+                        pub_date = None
+                        if cand and cand.published_date:
+                            pub_date = _parse_date(cand.published_date[:10], "published_date", adoc.source_id)
+                        dl_date = (
+                            _parse_date(adoc.retrieved_at[:10], "downloaded_date", adoc.source_id)
+                            if adoc.retrieved_at else None
+                        )
+                        tier = getattr(cand, "authority_tier", 2) or 2
+                        ext_src_meta = SourceMetadata(
+                            source_id=adoc.source_id,
+                            scheme=adoc.scheme,
+                            title=adoc.title,
+                            url=adoc.url,
+                            domain=adoc.domain,
+                            doc_type=adoc.file_type,
+                            published_date=pub_date,
+                            effective_date=None,
+                            version_label="External Discovered Document",
+                            supersedes_source_id=None,
+                            downloaded_date=dl_date,
+                            file_path=adoc.url,
+                            authority_tier=tier,
+                            notes=f"Externally acquired via Tavily Search on {adoc.retrieved_at}",
+                        )
+                        object.__setattr__(ext_src_meta, "is_external", True) if hasattr(ext_src_meta, "__dataclass_fields__") and getattr(ext_src_meta, "__dataclass_params__", None) and ext_src_meta.__dataclass_params__.frozen else setattr(ext_src_meta, "is_external", True)
+
+                        if hasattr(self.provenance_validator, "register_source"):
+                            self.provenance_validator.register_source(ext_src_meta, expected_sha256=adoc.content_sha256)
+                        if hasattr(self.source_reliability_assessor, "register_source"):
+                            self.source_reliability_assessor.register_source(ext_src_meta)
+                    except Exception as reg_exc:
+                        logger.debug("Could not register external source %s in validator: %s", adoc.source_id, reg_exc)
+
                 candidate_models = [
                     DiscoveredCandidateSummary(
                         url=c.url,

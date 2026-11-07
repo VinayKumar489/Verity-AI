@@ -119,6 +119,7 @@ class SearchConfig(BaseModel):
     timeout: float = 10.0
     max_retries: int = 2
     min_local_similarity_threshold: float = 0.65
+    tier_1_domains: list[str] = Field(default_factory=list)
 
 
 class DatabaseConfig(BaseModel):

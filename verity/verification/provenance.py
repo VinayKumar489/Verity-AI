@@ -331,6 +331,32 @@ class ProvenanceValidator:
                 self._sources_catalog = {}
         return self._sources_catalog
 
+    def register_source(
+        self,
+        source: SourceMetadata,
+        expected_sha256: Optional[str] = None,
+    ) -> None:
+        """
+        Register a source record in the validator's catalog and expected fingerprint registry.
+        Safeguard: Refuses to overwrite pre-existing local corpus sources.
+        """
+        if not source or not getattr(source, "source_id", None):
+            raise ValueError("source must be a SourceMetadata with non-empty source_id.")
+
+        catalog = dict(self.sources_catalog)
+        sid = source.source_id
+        if sid in catalog and not getattr(catalog[sid], "is_external", False):
+            raise ValueError(f"Cannot overwrite pre-existing official corpus source record: {sid}")
+
+        catalog[sid] = source
+        self._sources_catalog = catalog
+
+        if expected_sha256:
+            existing_fp = self.fingerprint_registry.get(sid)
+            if existing_fp and existing_fp != expected_sha256.lower() and not sid.startswith("EXT_"):
+                raise ValueError(f"Cannot overwrite pre-existing fingerprint for: {sid}")
+            self.fingerprint_registry.register(sid, expected_sha256)
+
     def validate(self, evidence: Any) -> ProvenanceValidationResult:
         """
         Validate source identity, traceability, integrity, and freshness of an evidence item.
