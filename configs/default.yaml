@@ -3,11 +3,18 @@
 
 # ── LLM ──────────────────────────────────────────────────────────────────────
 llm:
-  model: "gemini-2.0-flash"       # Never hardcoded in source; always read from here
+  provider: "groq"                # "groq" or "gemini"
+  model: "gemini-2.0-flash"       # Model used when provider is gemini
   temperature: 0.0
   max_output_tokens: 8192
-  # On-disk cache directory (relative to project root)
   cache_dir: "cache/gemini"
+  groq:
+    model: "openai/gpt-oss-20b"
+    base_url: "https://api.groq.com/openai/v1"
+    temperature: 0.0
+    max_output_tokens: 8192
+    timeout: 30.0
+    cache_dir: "cache/groq"
 
 # ── Ingestion / Chunking ──────────────────────────────────────────────────────
 ingestion:

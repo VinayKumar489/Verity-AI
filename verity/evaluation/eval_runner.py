@@ -40,10 +40,16 @@ from verity.evaluation.eval_runner_schema import (
     ExtractedClaimDetail,
     ModuleSignalsSummary,
 )
-from verity.llm.gemini_client import (
+from verity.llm import (
     GeminiClientError,
     GeminiQuotaExhaustedError,
     GeminiRateLimitError,
+    LLMAuthenticationError,
+    LLMError,
+    LLMInvalidModelError,
+    LLMQuotaExhaustedError,
+    LLMRateLimitError,
+    LLMTimeoutError,
 )
 from verity.services.schemas import ClaimVerificationResult, VerifyResponse
 from verity.services.verification_service import (
@@ -112,8 +118,15 @@ class EvaluationRunner:
 
         settings = get_settings()
 
+        provider = getattr(settings.llm, "provider", "gemini")
+        if provider == "groq":
+            active_model = getattr(getattr(settings.llm, "groq", None), "model", "openai/gpt-oss-20b")
+        else:
+            active_model = settings.llm.model
+
         fp = {
-            "llm_model": settings.llm.model,
+            "llm_provider": provider,
+            "llm_model": active_model,
             "llm_temperature": settings.llm.temperature,
             "embedding_model": settings.embedding.model_name,
             "embedding_dimension": getattr(settings.embedding, "embedding_dim", getattr(settings.vector_store, "embedding_dimension", 384)),
@@ -492,25 +505,25 @@ class EvaluationRunner:
             is_quota = False
             is_rate = False
             while curr is not None:
-                if isinstance(curr, GeminiQuotaExhaustedError):
+                if isinstance(curr, (GeminiQuotaExhaustedError, LLMQuotaExhaustedError)):
                     is_quota = True
-                    error_type = "GeminiQuotaExhaustedError"
+                    error_type = type(curr).__name__
                     break
-                if isinstance(curr, GeminiRateLimitError):
+                if isinstance(curr, (GeminiRateLimitError, LLMRateLimitError)):
                     is_rate = True
-                    error_type = "GeminiRateLimitError"
+                    error_type = type(curr).__name__
                     break
                 msg = str(curr).lower()
                 if (
-                    ("quota exceeded" in msg or "resource_exhausted" in msg)
-                    and ("per day" in msg or "daily" in msg or "day" in msg)
+                    ("quota exceeded" in msg or "resource_exhausted" in msg or "insufficient_quota" in msg)
+                    and ("per day" in msg or "daily" in msg or "day" in msg or "tpd" in msg or "rpd" in msg)
                 ):
                     is_quota = True
-                    error_type = "GeminiQuotaExhaustedError"
+                    error_type = "LLMQuotaExhaustedError"
                     break
                 if "rate limit" in msg or "per minute" in msg:
                     is_rate = True
-                    error_type = "GeminiRateLimitError"
+                    error_type = "LLMRateLimitError"
                     break
                 curr = getattr(curr, "__cause__", None) or getattr(curr, "__context__", None)
 

@@ -31,11 +31,22 @@ _DEFAULT_ENV = _ROOT / ".env"
 
 # ── Sub-models (mirror the YAML structure exactly) ────────────────────────────
 
+class GroqLLMConfig(BaseModel):
+    model: str = "openai/gpt-oss-20b"
+    base_url: str = "https://api.groq.com/openai/v1"
+    temperature: float = 0.0
+    max_output_tokens: int = 8192
+    timeout: float = 30.0
+    cache_dir: str = "cache/groq"
+
+
 class LLMConfig(BaseModel):
+    provider: str = "groq"
     model: str = "gemini-2.0-flash"
     temperature: float = 0.0
     max_output_tokens: int = 8192
     cache_dir: str = "cache/gemini"
+    groq: GroqLLMConfig = Field(default_factory=GroqLLMConfig)
 
 
 class IngestionConfig(BaseModel):
@@ -165,6 +176,7 @@ class Settings(BaseSettings):
 
     # Sensitive credentials – loaded from env / .env only, never stored in YAML
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
+    groq_api_key: str = Field(default="", alias="GROQ_API_KEY")
     tavily_api_key: str = Field(default="", alias="TAVILY_API_KEY")
     database_url: str = Field(default="", alias="DATABASE_URL")
 

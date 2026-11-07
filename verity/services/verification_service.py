@@ -88,7 +88,8 @@ class VerificationService:
 
     def __init__(
         self,
-        gemini_client: GeminiClient | None = None,
+        gemini_client: Any | None = None,
+        llm_client: Any | None = None,
         embedder: EmbeddingModel | None = None,
         vector_store: VectorStore | None = None,
         claim_extractor: ClaimExtractor | None = None,
@@ -110,6 +111,7 @@ class VerificationService:
         decision_engine: Any | None = None,
     ) -> None:
         self._gemini_client = gemini_client
+        self._llm_client = llm_client
         self._embedder = embedder
         self._vector_store = vector_store
         self._claim_extractor = claim_extractor
@@ -133,24 +135,32 @@ class VerificationService:
     # ── Lazy Component Accessors ──────────────────────────────────────────────
 
     @property
+    def llm_client(self) -> Any:
+        if self._llm_client is None:
+            if self._gemini_client is not None:
+                self._llm_client = self._gemini_client
+            else:
+                from verity.llm.factory import get_llm_client
+                self._llm_client = get_llm_client()
+        return self._llm_client
+
+    @property
     def gemini_client(self) -> Any:
-        if self._gemini_client is None:
-            from verity.llm.gemini_client import GeminiClient
-            self._gemini_client = GeminiClient()
-        return self._gemini_client
+        # Backward-compatible property alias
+        return self.llm_client
 
     @property
     def claim_extractor(self) -> ClaimExtractor:
         if self._claim_extractor is None:
             from verity.claims.extractor import ClaimExtractor
-            self._claim_extractor = ClaimExtractor(llm_client=self._gemini_client)
+            self._claim_extractor = ClaimExtractor(llm_client=self.llm_client)
         return self._claim_extractor
 
     @property
     def claim_classifier(self) -> ClaimClassifier:
         if self._claim_classifier is None:
             from verity.claims.classifier import ClaimClassifier
-            self._claim_classifier = ClaimClassifier(llm_client=self._gemini_client)
+            self._claim_classifier = ClaimClassifier(llm_client=self.llm_client)
         return self._claim_classifier
 
     @property
@@ -201,7 +211,7 @@ class VerificationService:
     def claim_matcher(self) -> ClaimEvidenceMatcher:
         if self._claim_matcher is None:
             from verity.claims.matcher import ClaimEvidenceMatcher
-            self._claim_matcher = ClaimEvidenceMatcher(llm_client=self._gemini_client)
+            self._claim_matcher = ClaimEvidenceMatcher(llm_client=self.llm_client)
         return self._claim_matcher
 
     @property

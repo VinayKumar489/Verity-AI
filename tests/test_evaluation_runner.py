@@ -779,7 +779,7 @@ def test_evaluation_runner_halts_cleanly_on_daily_quota_exhaustion(
     assert len(records) == 2
     assert records[0].execution_status == ExecutionStatus.SUCCESS
     assert records[1].execution_status == ExecutionStatus.QUOTA_EXHAUSTED
-    assert records[1].error_type == "GeminiQuotaExhaustedError"
+    assert records[1].error_type in ("GeminiQuotaExhaustedError", "LLMQuotaExhaustedError")
     # Never fabricate a prediction on quota exhaustion
     assert records[1].predicted_category is None
 

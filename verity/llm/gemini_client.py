@@ -34,19 +34,29 @@ from google import genai
 from google.genai import types as genai_types
 
 from verity.config import get_settings
+from verity.llm.base import (
+    BaseLLMClient,
+    LLMAuthenticationError,
+    LLMError,
+    LLMInvalidModelError,
+    LLMQuotaExhaustedError,
+    LLMRateLimitError,
+    LLMResponseParsingError,
+    LLMTimeoutError,
+)
 
 logger = logging.getLogger(__name__)
 
 # ── Exceptions ────────────────────────────────────────────────────────────────
-class GeminiClientError(Exception):
+class GeminiClientError(LLMError):
     """Base exception for Gemini client failures."""
 
 
-class GeminiQuotaExhaustedError(GeminiClientError):
+class GeminiQuotaExhaustedError(GeminiClientError, LLMQuotaExhaustedError):
     """Raised when daily or absolute API quota is exhausted (non-retryable)."""
 
 
-class GeminiRateLimitError(GeminiClientError):
+class GeminiRateLimitError(GeminiClientError, LLMRateLimitError):
     """Raised when transient per-minute rate limit is encountered."""
 
 
@@ -56,7 +66,7 @@ _DEFAULT_MAX_RETRIES = 5
 _DEFAULT_BACKOFF_BASE = 2.0  # seconds; delay = base ** attempt
 
 
-class GeminiClient:
+class GeminiClient(BaseLLMClient):
     """
     Thread-safe Gemini API wrapper with caching and retry logic.
 
@@ -94,6 +104,16 @@ class GeminiClient:
         _root = Path(__file__).resolve().parent.parent.parent
         self._cache_dir = Path(cache_dir) if cache_dir else _root / settings.llm.cache_dir
         self._cache_dir.mkdir(parents=True, exist_ok=True)
+
+    @property
+    def provider(self) -> str:
+        """Provider name."""
+        return "gemini"
+
+    @property
+    def model_name(self) -> str:
+        """Active model identifier."""
+        return self._model
 
     # ── Public API ────────────────────────────────────────────────────────────
 

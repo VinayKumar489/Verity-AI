@@ -282,8 +282,8 @@ class ClaimEvidenceMatcher:
 
     def _get_client(self) -> Any:
         if self._client is None:
-            from verity.llm.gemini_client import GeminiClient
-            self._client = GeminiClient()
+            from verity.llm.factory import get_llm_client
+            self._client = get_llm_client()
         return self._client
 
     @staticmethod
