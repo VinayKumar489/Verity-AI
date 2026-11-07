@@ -104,6 +104,7 @@ class VerificationService:
         tavily_client: TavilyClient | None = None,
         external_retriever: ExternalEvidenceRetriever | None = None,
         enable_external_search: bool | None = None,
+        persistence_coordinator: Any | None = None,
     ) -> None:
         self._gemini_client = gemini_client
         self._embedder = embedder
@@ -123,6 +124,7 @@ class VerificationService:
         self._tavily_client = tavily_client
         self._external_retriever = external_retriever
         self._enable_external_search = enable_external_search
+        self._persistence_coordinator = persistence_coordinator
 
     # ── Lazy Component Accessors ──────────────────────────────────────────────
 
@@ -271,6 +273,13 @@ class VerificationService:
             )
         return self._external_retriever
 
+    @property
+    def persistence_coordinator(self) -> Any:
+        if self._persistence_coordinator is None:
+            from verity.services.persistence_coordinator import VerificationPersistenceCoordinator
+            self._persistence_coordinator = VerificationPersistenceCoordinator()
+        return self._persistence_coordinator
+
     def _is_local_evidence_adequate(self, local_evidence: list[EvidenceResult]) -> bool:
         """Check if local vector store evidence meets minimum relevance threshold."""
         if not local_evidence:
@@ -289,6 +298,8 @@ class VerificationService:
         reference_date: str | None = None,
         source_answer_id: str | None = None,
         enable_external_search: bool | None = None,
+        persist: bool | None = None,
+        db_session: Any | None = None,
     ) -> VerifyResponse:
         """
         Execute end-to-end verification pipeline over an LLM answer.
@@ -324,7 +335,7 @@ class VerificationService:
 
         if not extracted_claims:
             elapsed_ms = (time.perf_counter() - start_time) * 1000.0
-            return VerifyResponse(
+            resp = VerifyResponse(
                 request_id=request_id,
                 answer_id=ans_id,
                 query_scheme=scheme,
@@ -336,6 +347,13 @@ class VerificationService:
                 processing_time_ms=round(elapsed_ms, 2),
                 limitations=limitations,
                 created_at=datetime.now(timezone.utc).isoformat(),
+            )
+            return self._handle_persistence(
+                response=resp,
+                clean_answer=clean_answer,
+                scheme=scheme,
+                persist=persist,
+                db_session=db_session,
             )
 
         # ── Step 2: C2 Claim Classification ─────────────────────────────────────
@@ -385,7 +403,7 @@ class VerificationService:
             for c in claim_results
         )
 
-        return VerifyResponse(
+        completed_resp = VerifyResponse(
             request_id=request_id,
             answer_id=ans_id,
             query_scheme=scheme,
@@ -399,6 +417,86 @@ class VerificationService:
             limitations=limitations,
             created_at=datetime.now(timezone.utc).isoformat(),
         )
+        return self._handle_persistence(
+            response=completed_resp,
+            clean_answer=clean_answer,
+            scheme=scheme,
+            persist=persist,
+            db_session=db_session,
+        )
+
+    def _handle_persistence(
+        self,
+        response: VerifyResponse,
+        clean_answer: str,
+        scheme: str | None,
+        persist: bool | None,
+        db_session: Any | None,
+    ) -> VerifyResponse:
+        """
+        Manage transaction lifecycle and database persistence for a completed VerifyResponse.
+
+        Executes only if persistence is requested or configured.
+        Catches and records database errors without disrupting the factual verification outcome.
+        """
+        from verity.config import get_settings
+
+        # Resolve whether to persist
+        should_persist = persist if persist is not None else get_settings().database.persist_runs
+
+        if not should_persist:
+            response.persistence_status = "NOT_REQUESTED"
+            return response
+
+        # Path A: Session injected from caller / test
+        if db_session is not None:
+            try:
+                v_id = self.persistence_coordinator.persist_verification_run(
+                    session=db_session,
+                    response=response,
+                    clean_answer=clean_answer,
+                    query_scheme=scheme,
+                )
+                db_session.commit()
+                response.verification_id = str(v_id)
+                response.persistence_status = "PERSISTED"
+            except Exception as exc:
+                db_session.rollback()
+                logger.error("Database persistence failed with injected session: %s", exc)
+                response.persistence_status = "FAILED"
+                response.persistence_error = f"Database persistence failure: {exc}"
+            return response
+
+        # Path B: Obtain a session from application session factory
+        try:
+            from verity.db.session import get_session_factory
+            session_factory = get_session_factory()
+            session = session_factory()
+        except Exception as exc:
+            logger.warning("Database persistence requested but session factory is unavailable: %s", exc)
+            response.persistence_status = "FAILED"
+            response.persistence_error = f"Database unconfigured or connection unavailable: {exc}"
+            return response
+
+        try:
+            v_id = self.persistence_coordinator.persist_verification_run(
+                session=session,
+                response=response,
+                clean_answer=clean_answer,
+                query_scheme=scheme,
+            )
+            session.commit()
+            response.verification_id = str(v_id)
+            response.persistence_status = "PERSISTED"
+        except Exception as exc:
+            session.rollback()
+            logger.error("Database transaction failed during verification persistence: %s", exc)
+            response.persistence_status = "FAILED"
+            response.persistence_error = f"Database persistence failure: {exc}"
+        finally:
+            session.close()
+
+        return response
 
     # ── Single Claim Processing (C3–D7) ───────────────────────────────────────
 

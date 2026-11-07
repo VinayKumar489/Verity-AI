@@ -47,6 +47,10 @@ class VerifyRequest(BaseModel):
         default=None,
         description="Whether to permit external Tavily search discovery if local evidence is insufficient or absent.",
     )
+    persist: Optional[bool] = Field(
+        default=None,
+        description="Whether to persist the verification run and associated records in the PostgreSQL database.",
+    )
 
     @field_validator("answer")
     @classmethod
@@ -249,4 +253,16 @@ class VerifyResponse(BaseModel):
     external_search_attempted: bool = False
     limitations: list[str] = Field(default_factory=list)
     created_at: str
+    verification_id: Optional[str] = Field(
+        default=None,
+        description="Primary key UUID string of the persisted VerificationRun record, if saved.",
+    )
+    persistence_status: str = Field(
+        default="NOT_REQUESTED",
+        description="Persistence status indicator ('NOT_REQUESTED', 'PERSISTED', 'FAILED', 'DISABLED').",
+    )
+    persistence_error: Optional[str] = Field(
+        default=None,
+        description="Sanitized diagnostic error message if database persistence failed.",
+    )
 

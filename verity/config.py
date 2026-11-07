@@ -123,6 +123,7 @@ class SearchConfig(BaseModel):
 
 
 class DatabaseConfig(BaseModel):
+    persist_runs: bool = False
     echo: bool = False
     pool_size: int = 5
     max_overflow: int = 10

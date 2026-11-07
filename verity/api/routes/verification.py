@@ -55,6 +55,8 @@ async def verify_answer_endpoint(
         }
         if request.enable_external_search is not None:
             kwargs["enable_external_search"] = request.enable_external_search
+        if request.persist is not None:
+            kwargs["persist"] = request.persist
 
         response = await asyncio.to_thread(service.verify_answer, **kwargs)
         return response
