@@ -40,6 +40,13 @@ chroma:
   persist_directory: "chroma_db"
   collection_name: "verity_docs"
 
+# ── FAISS Vector store ────────────────────────────────────────────────────────
+vector_store:
+  embedding_dimension: 384
+  index_type: "flat_ip"
+  storage_path: "data/vector_store"
+  default_top_k: 5
+
 # ── Embedding model (CPU-only) ────────────────────────────────────────────────
 embedding:
   model_name: "intfloat/multilingual-e5-small"   # sentence-transformers; 384-d multilingual E5

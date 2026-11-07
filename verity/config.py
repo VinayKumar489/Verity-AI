@@ -59,6 +59,13 @@ class ChromaConfig(BaseModel):
     collection_name: str = "verity_docs"
 
 
+class VectorStoreConfig(BaseModel):
+    embedding_dimension: int = 384
+    index_type: str = "flat_ip"
+    storage_path: str = "data/vector_store"
+    default_top_k: int = 5
+
+
 class EmbeddingConfig(BaseModel):
     model_name: str = "intfloat/multilingual-e5-small"
     batch_size: int = 32
@@ -106,6 +113,7 @@ class Settings(BaseSettings):
     evidence: EvidenceConfig = Field(default_factory=EvidenceConfig)
     allowed_gov_domains: list[str] = Field(default_factory=lambda: ["gov.in", "nic.in"])
     chroma: ChromaConfig = Field(default_factory=ChromaConfig)
+    vector_store: VectorStoreConfig = Field(default_factory=VectorStoreConfig)
     embedding: EmbeddingConfig = Field(default_factory=EmbeddingConfig)
     api: APIConfig = Field(default_factory=APIConfig)
     temporal: TemporalConfig = Field(default_factory=TemporalConfig)

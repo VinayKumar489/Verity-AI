@@ -31,6 +31,8 @@ htmlcov/
 
 # ── Data (raw docs are large; keep processed & eval in git if small) ──────────
 data/raw/
+data/vector_store/
+*.index
 
 # ── LLM response cache (on-disk, keyed by prompt hash) ───────────────────────
 cache/
@@ -48,3 +50,4 @@ Thumbs.db
 
 # ── Notebooks (scratch) ───────────────────────────────────────────────────────
 *.ipynb_checkpoints/
+
