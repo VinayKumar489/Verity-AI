@@ -43,3 +43,12 @@ class TestGetSettings:
         get_settings.cache_clear()
         s = get_settings()
         assert s.retrieval.top_k > 0
+
+    def test_nli_config(self):
+        get_settings.cache_clear()
+        s = get_settings()
+        assert s.nli.model_name == "cross-encoder/nli-deberta-v3-small"
+        assert s.nli.device == "cpu"
+        assert s.nli.batch_size == 16
+        assert s.nli.max_length == 512
+

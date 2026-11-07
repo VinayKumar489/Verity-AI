@@ -55,6 +55,13 @@ embedding:
   device: "cpu"
   embedding_dim: 384
 
+# ── Natural Language Inference (CPU-only) ────────────────────────────────────
+nli:
+  model_name: "cross-encoder/nli-deberta-v3-small"
+  batch_size: 16
+  max_length: 512
+  device: "cpu"
+
 # ── API server ────────────────────────────────────────────────────────────────
 api:
   host: "0.0.0.0"

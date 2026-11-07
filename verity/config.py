@@ -74,6 +74,13 @@ class EmbeddingConfig(BaseModel):
     embedding_dim: int = 384
 
 
+class NLIConfig(BaseModel):
+    model_name: str = "cross-encoder/nli-deberta-v3-small"
+    batch_size: int = 16
+    max_length: int = 512
+    device: str = "cpu"
+
+
 class APIConfig(BaseModel):
     host: str = "0.0.0.0"
     port: int = 8000
@@ -115,6 +122,7 @@ class Settings(BaseSettings):
     chroma: ChromaConfig = Field(default_factory=ChromaConfig)
     vector_store: VectorStoreConfig = Field(default_factory=VectorStoreConfig)
     embedding: EmbeddingConfig = Field(default_factory=EmbeddingConfig)
+    nli: NLIConfig = Field(default_factory=NLIConfig)
     api: APIConfig = Field(default_factory=APIConfig)
     temporal: TemporalConfig = Field(default_factory=TemporalConfig)
 
