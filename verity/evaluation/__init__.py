@@ -1,7 +1,8 @@
 """
 verity/evaluation
 ~~~~~~~~~~~~~~~~~
-Gold standard benchmark dataset schemas, loaders, and validation framework.
+Gold standard benchmark dataset schemas, loaders, validation framework,
+and automated evaluation runner.
 """
 
 from verity.evaluation.benchmark_loader import (
@@ -27,6 +28,16 @@ from verity.evaluation.benchmark_validator import (
     BenchmarkValidationReport,
     BenchmarkValidator,
 )
+from verity.evaluation.eval_runner import EvaluationRunner
+from verity.evaluation.eval_runner_schema import (
+    ClaimMappingStatus,
+    EvaluationResultRecord,
+    EvaluationRunConfig,
+    EvaluationRunManifest,
+    ExecutionStatus,
+    ExtractedClaimDetail,
+    ModuleSignalsSummary,
+)
 
 # Convenience aliases
 ValidationIssue = BenchmarkValidationIssue
@@ -40,9 +51,17 @@ __all__ = [
     "BenchmarkValidationIssue",
     "BenchmarkValidationReport",
     "BenchmarkValidator",
+    "ClaimMappingStatus",
     "DifficultyLevel",
+    "EvaluationResultRecord",
+    "EvaluationRunConfig",
+    "EvaluationRunManifest",
+    "EvaluationRunner",
     "EvidenceRelationship",
+    "ExecutionStatus",
+    "ExtractedClaimDetail",
     "GoldEvidencePassage",
+    "ModuleSignalsSummary",
     "SplitType",
     "ValidationIssue",
     "ValidationReport",

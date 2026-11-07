@@ -1,0 +1,255 @@
+"""
+verity/evaluation/eval_runner_schema.py
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Typed Pydantic v2 schemas for the Verity AI Automated Evaluation Runner.
+
+Enforces:
+- Structured capture of verification pipeline predictions against benchmark cases.
+- Ground-truth isolation contracts.
+- Granular execution status tracking (differentiating execution errors from insufficient evidence).
+- Provenance, retrieval scores, and diagnostic module signals.
+- Configurable evaluation run manifests with Git commit and configuration fingerprints.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from enum import Enum
+from pathlib import Path
+from typing import Any, Optional
+
+from pydantic import BaseModel, Field
+
+from verity.evaluation.benchmark_schema import SplitType
+from verity.verification.final_decision import DecisionCategory
+
+
+# ── Execution & Mapping Status Enumerations ───────────────────────────────────
+
+class ExecutionStatus(str, Enum):
+    """Execution status of an individual benchmark evaluation case."""
+
+    SUCCESS = "SUCCESS"                      # Completed successfully through D8
+    PIPELINE_ERROR = "PIPELINE_ERROR"        # Unhandled pipeline exception
+    EXTRACTION_FAILED = "EXTRACTION_FAILED"  # C1 claim extractor failed or extracted 0 claims
+    RETRIEVAL_FAILED = "RETRIEVAL_FAILED"    # C3 evidence retrieval crashed
+    API_FAILURE = "API_FAILURE"              # External LLM / network communication error
+    CLAIM_MAPPING_FAILED = "CLAIM_MAPPING_FAILED"  # Unable to map extracted claims to benchmark
+    SKIPPED = "SKIPPED"                      # Skipped due to resume or filter criteria
+
+
+class ClaimMappingStatus(str, Enum):
+    """Strategy used to map extracted claims back to the input benchmark claim."""
+
+    EXACT_SINGLE_CLAIM = "EXACT_SINGLE_CLAIM"          # Exactly 1 claim extracted; 1:1 direct mapping
+    BEST_TEXT_MATCH = "BEST_TEXT_MATCH"                # Multiple claims extracted; mapped to closest by string similarity
+    MULTI_CLAIM_UNANIMOUS = "MULTI_CLAIM_UNANIMOUS"    # Multiple claims extracted; all shared identical D8 decision
+    MULTI_CLAIM_SYNTHESIZED = "MULTI_CLAIM_SYNTHESIZED"# Multiple claims extracted; resolved using overall D8 synthesis
+    AMBIGUOUS_MULTI_CLAIM = "AMBIGUOUS_MULTI_CLAIM"    # Multiple claims with conflicting decisions and no dominant match
+    EXTRACTION_FAILURE = "EXTRACTION_FAILURE"          # Zero claims extracted from input
+    NO_MAPPING = "NO_MAPPING"                          # Claim was skipped or pipeline errored before extraction
+
+
+# ── Detailed Signal & Extracted Claim Models ──────────────────────────────────
+
+class ExtractedClaimDetail(BaseModel):
+    """Summary of an individual claim extracted by C1 during verification."""
+
+    claim_id: str
+    claim_text: str
+    claim_index: int
+    predicted_category: Optional[DecisionCategory] = None
+    decision_strength: Optional[float] = None
+    evidence_count: int = 0
+
+
+class ModuleSignalsSummary(BaseModel):
+    """Diagnostic signal summary captured across verification modules D1–D7."""
+
+    nli_verdicts: list[str] = Field(default_factory=list)
+    consistency_verdicts: list[str] = Field(default_factory=list)
+    temporal_verdict: Optional[str] = None
+    contradiction_detected: bool = False
+    source_reliability_average: Optional[float] = None
+    provenance_valid: bool = True
+    synthesis_supporting_count: int = 0
+    synthesis_contradicting_count: int = 0
+    synthesis_disagreements_count: int = 0
+
+
+# ── Evaluation Result Record ──────────────────────────────────────────────────
+
+class EvaluationResultRecord(BaseModel):
+    """
+    Structured outcome of running a single benchmark case through the verification pipeline.
+    """
+
+    case_id: str = Field(
+        ...,
+        description="Unique benchmark case identifier (e.g. 'BENCH-PMK-001').",
+    )
+    split: SplitType = Field(
+        ...,
+        description="Evaluation partition of the benchmark case (DEV or TEST).",
+    )
+    scheme: str = Field(
+        ...,
+        description="Canonical government scheme under evaluation.",
+    )
+    input_claim: str = Field(
+        ...,
+        description="The atomic claim text submitted to the verification pipeline.",
+    )
+    predicted_category: Optional[DecisionCategory] = Field(
+        default=None,
+        description="Predicted D8 final decision category produced by the pipeline.",
+    )
+    expected_category: Optional[DecisionCategory] = Field(
+        default=None,
+        description="Ground-truth expected category (attached after prediction capture).",
+    )
+    extracted_claims: list[ExtractedClaimDetail] = Field(
+        default_factory=list,
+        description="All atomic claims extracted by C1 from the input claim text.",
+    )
+    claim_mapping_status: ClaimMappingStatus = Field(
+        ...,
+        description="Strategy used to align extracted claims to the benchmark prediction.",
+    )
+    retrieved_evidence_ids: list[str] = Field(
+        default_factory=list,
+        description="Chunk/evidence identifiers retrieved for this claim.",
+    )
+    retrieved_source_ids: list[str] = Field(
+        default_factory=list,
+        description="Source document IDs referenced by retrieved evidence.",
+    )
+    retrieved_page_numbers: list[int] = Field(
+        default_factory=list,
+        description="Page numbers of retrieved evidence passages.",
+    )
+    retrieval_scores: list[float] = Field(
+        default_factory=list,
+        description="Ranking scores of retrieved evidence passages.",
+    )
+    module_signals: Optional[ModuleSignalsSummary] = Field(
+        default=None,
+        description="Intermediate diagnostic signals generated by D1–D7.",
+    )
+    execution_status: ExecutionStatus = Field(
+        ...,
+        description="Operational execution status of this evaluation case.",
+    )
+    error_type: Optional[str] = Field(
+        default=None,
+        description="Exception class name if an error occurred during execution.",
+    )
+    error_message: Optional[str] = Field(
+        default=None,
+        description="Detailed error message if execution failed.",
+    )
+    processing_time_ms: float = Field(
+        default=0.0,
+        ge=0.0,
+        description="Total pipeline execution duration in milliseconds.",
+    )
+    evaluation_timestamp: str = Field(
+        default_factory=lambda: datetime.now(timezone.utc).isoformat(),
+        description="ISO timestamp when this case was evaluated.",
+    )
+    git_commit: str = Field(
+        default="unknown",
+        description="Git commit hash of the codebase at run time.",
+    )
+    configuration_fingerprint: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Sanitized non-sensitive configuration parameters active during run.",
+    )
+    overall_decision_category: Optional[DecisionCategory] = Field(
+        default=None,
+        description="Answer-level overall D8 decision category synthesized across all claims.",
+    )
+    decision_strength: Optional[float] = Field(
+        default=None,
+        description="D8 confidence / decision strength score (0.0 to 1.0).",
+    )
+    decision_reasons: list[str] = Field(
+        default_factory=list,
+        description="D8 evidence-backed reasoning rationales.",
+    )
+
+
+# ── Run Configuration & Manifest Models ───────────────────────────────────────
+
+class EvaluationRunConfig(BaseModel):
+    """
+    Configuration parameters governing an automated evaluation run.
+    """
+
+    dataset_path: Path = Field(
+        default=Path("data/evaluation/benchmark_dataset.jsonl"),
+        description="Path to canonical benchmark JSONL dataset.",
+    )
+    output_path: Optional[Path] = Field(
+        default=None,
+        description="Path to write evaluation results JSONL. Auto-generated if omitted.",
+    )
+    split: Optional[SplitType] = Field(
+        default=SplitType.DEV,
+        description="Partition to evaluate (DEV or TEST). Defaults safely to DEV.",
+    )
+    scheme: Optional[str] = Field(
+        default=None,
+        description="Optional filter for a specific canonical scheme (e.g. 'PM-KISAN').",
+    )
+    limit: Optional[int] = Field(
+        default=5,
+        ge=1,
+        description="Maximum number of cases to evaluate. Defaults to 5 for safe sampling.",
+    )
+    batch_size: int = Field(
+        default=5,
+        ge=1,
+        description="Number of cases per batch processing interval.",
+    )
+    resume: bool = Field(
+        default=False,
+        description="Skip previously completed case IDs present in output file.",
+    )
+    allow_test: bool = Field(
+        default=False,
+        description="Explicit confirmation required to execute the held-out TEST partition.",
+    )
+    enable_external_search: bool = Field(
+        default=False,
+        description="Whether to permit live external web retrieval (Tavily) during verification.",
+    )
+    rate_limit_delay_seconds: float = Field(
+        default=0.0,
+        ge=0.0,
+        description="Optional delay in seconds between case evaluations to prevent API throttling.",
+    )
+    persist: bool = Field(
+        default=False,
+        description="Whether to persist verification records to PostgreSQL (strictly False for evaluation).",
+    )
+
+
+class EvaluationRunManifest(BaseModel):
+    """
+    High-level metadata summary produced at the conclusion of an evaluation run.
+    """
+
+    run_id: str
+    start_time: str
+    end_time: str
+    git_commit: str
+    split: Optional[str] = None
+    scheme_filter: Optional[str] = None
+    total_cases_selected: int
+    total_cases_executed: int
+    successful_cases: int
+    failed_cases: int
+    skipped_cases: int
+    output_file: str
+    configuration: dict[str, Any]
+
