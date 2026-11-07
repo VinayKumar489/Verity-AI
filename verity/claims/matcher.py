@@ -41,11 +41,11 @@ from verity.claims.classifier import (
     InvalidConfidenceError as BaseConfidenceError,
 )
 from verity.claims.extractor import ExtractedClaim
-from verity.retrieval.retriever import EvidenceResult
 from verity.schemas import Claim
 
 if TYPE_CHECKING:
     from verity.llm.gemini_client import GeminiClient
+    from verity.retrieval.retriever import EvidenceResult
 
 logger = logging.getLogger(__name__)
 
@@ -147,6 +147,7 @@ class ClaimEvidenceMatch:
     start_page: int | None = None
     end_page: int | None = None
     source_file: str | None = None
+    similarity_score: float = 0.0
     metadata: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
@@ -193,6 +194,7 @@ class ClaimEvidenceMatch:
             start_page=evidence.start_page,
             end_page=evidence.end_page,
             source_file=evidence.source_file,
+            similarity_score=evidence.similarity_score,
             metadata=merged_meta,
         )
 
@@ -325,6 +327,8 @@ class ClaimEvidenceMatcher:
         claim_id, claim_text = self._extract_claim_info(claim)
         if not claim_text.strip():
             raise ValueError("Claim text cannot be empty or whitespace-only.")
+
+        from verity.retrieval.retriever import EvidenceResult
 
         evidence_list: list[EvidenceResult] = (
             [evidence] if isinstance(evidence, EvidenceResult) else list(evidence)

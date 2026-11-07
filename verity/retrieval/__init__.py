@@ -1,5 +1,5 @@
 """
-verity.retrieval – vector store and evidence retrieval.
+verity.retrieval – vector store, evidence retrieval, and evidence ranking.
 
 Currently implemented
 ---------------------
@@ -9,6 +9,11 @@ Currently implemented
   C3 retriever        : EvidenceResult, EvidenceFilter, RetrievalQueryBuilder,
                         EvidenceRetriever, retrieve_evidence, retrieve_evidence_batch,
                         get_evidence_retriever
+  C5 ranker           : RankedEvidence, RankedEvidenceSet, EvidenceRankerConfig,
+                        EvidenceRanker, rank_evidence, rank_evidence_batch,
+                        get_evidence_ranker
+  Exceptions          : RankerError, MismatchedClaimError, DuplicateEvidenceError,
+                        InvalidRankingScoreError, InvalidRankerConfigError
 """
 from verity.retrieval.vector_store import (
     VectorStore,
@@ -29,6 +34,20 @@ from verity.retrieval.retriever import (
     retrieve_evidence_batch,
     get_evidence_retriever,
 )
+from verity.retrieval.ranker import (
+    RankedEvidence,
+    RankedEvidenceSet,
+    EvidenceRankerConfig,
+    EvidenceRanker,
+    rank_evidence,
+    rank_evidence_batch,
+    get_evidence_ranker,
+    RankerError,
+    MismatchedClaimError,
+    DuplicateEvidenceError,
+    InvalidRankingScoreError,
+    InvalidRankerConfigError,
+)
 
 __all__ = [
     # B6 – Vector Store
@@ -48,4 +67,17 @@ __all__ = [
     "retrieve_evidence",
     "retrieve_evidence_batch",
     "get_evidence_retriever",
+    # C5 – Evidence Ranker
+    "RankedEvidence",
+    "RankedEvidenceSet",
+    "EvidenceRankerConfig",
+    "EvidenceRanker",
+    "rank_evidence",
+    "rank_evidence_batch",
+    "get_evidence_ranker",
+    "RankerError",
+    "MismatchedClaimError",
+    "DuplicateEvidenceError",
+    "InvalidRankingScoreError",
+    "InvalidRankerConfigError",
 ]
