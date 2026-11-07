@@ -126,6 +126,8 @@ class DatabaseConfig(BaseModel):
     echo: bool = False
     pool_size: int = 5
     max_overflow: int = 10
+    pool_timeout: float = 10.0
+    pool_recycle: int = 1800
 
 
 # ── Top-level settings (env vars take priority over YAML) ─────────────────────

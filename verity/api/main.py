@@ -30,10 +30,16 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """
     Application lifespan manager.
     Keeps startup lightweight without importing or initializing heavy ML models or databases.
+    Disposes of database connection pool cleanly on shutdown.
     """
     logger.info("Starting Verity AI API (version=%s)", app.version)
     yield
     logger.info("Shutting down Verity AI API")
+    try:
+        from verity.db.session import dispose_engine
+        dispose_engine()
+    except Exception as exc:
+        logger.warning("Error disposing database engine during shutdown: %s", exc)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
