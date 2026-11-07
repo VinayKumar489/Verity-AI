@@ -83,3 +83,4 @@ async def verify_answer_endpoint(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="An unexpected internal error occurred during verification processing.",
         ) from exc
+

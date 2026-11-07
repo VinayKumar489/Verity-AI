@@ -148,9 +148,10 @@ def load_pdf(file_path: str | Path) -> LoadedDocument:
     except Exception as exc:
         raise RuntimeError(f"PyMuPDF could not open '{path.name}': {exc}") from exc
 
+    total_pages = doc.page_count
     pages: list[PageContent] = []
     with doc:
-        for idx in range(doc.page_count):
+        for idx in range(total_pages):
             page = doc.load_page(idx)
             raw_text = page.get_text()
             text = _normalise_whitespace(raw_text)
@@ -163,7 +164,7 @@ def load_pdf(file_path: str | Path) -> LoadedDocument:
         "PDF '%s': %d non-empty page(s) extracted out of %d total.",
         path.name,
         len(pages),
-        doc.page_count if not doc.is_closed else "?",
+        total_pages,
     )
 
     return LoadedDocument(file_path=path, file_type="pdf", pages=pages)

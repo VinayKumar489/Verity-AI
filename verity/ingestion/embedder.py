@@ -45,7 +45,9 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -56,6 +58,8 @@ if TYPE_CHECKING:  # pragma: no cover
     from sentence_transformers import SentenceTransformer
 
 logger = logging.getLogger(__name__)
+
+_PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent.parent
 
 # ── E5 input prefixes ─────────────────────────────────────────────────────────
 _PASSAGE_PREFIX: str = "passage: "
@@ -125,6 +129,8 @@ class EmbeddingModel:
     def _get_model(self) -> "SentenceTransformer":
         """Load the SentenceTransformer model on first access (lazy load)."""
         if self._model is None:
+            if "HF_HOME" not in os.environ:
+                os.environ["HF_HOME"] = str(_PROJECT_ROOT / "cache" / "huggingface")
             from sentence_transformers import SentenceTransformer  # local import – heavy
             logger.info("Loading embedding model '%s' on device '%s'.", self.model_name, self.device)
             self._model = SentenceTransformer(self.model_name, device=self.device)

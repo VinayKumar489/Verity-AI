@@ -236,3 +236,4 @@ class TestAPIIntegrationAndDocumentation:
         assert "post" in paths["/api/v1/verify"]
         post_spec = paths["/api/v1/verify"]["post"]
         assert "Verification" in post_spec.get("tags", [])
+
