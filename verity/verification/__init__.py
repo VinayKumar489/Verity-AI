@@ -121,6 +121,25 @@ from verity.verification.provenance import (
     validate_provenance_batch,
 )
 
+# ── D7 Verification Signal Aggregation and Evidence Synthesis ─────────────────
+from verity.verification.signal_aggregator import (
+    AggregatorError,
+    ClaimEvidenceSynthesis,
+    DisagreementSeverity,
+    DisagreementType,
+    InvalidBundleInputError,
+    MissingSignalReason,
+    SignalAggregator,
+    SignalAggregatorConfig,
+    SignalAssociation,
+    SignalAssociationError,
+    SignalDisagreement,
+    VerificationSignalBundle,
+    aggregate_claim_signals,
+    aggregate_claim_signals_batch,
+    get_signal_aggregator,
+)
+
 __all__ = [
     # D1
     "NLILabel",
@@ -216,4 +235,20 @@ __all__ = [
     "ProvenanceError",
     "InvalidProvenanceInputError",
     "InvalidProvenanceConfigError",
+    # D7 Signal Aggregation and Evidence Synthesis
+    "DisagreementType",
+    "DisagreementSeverity",
+    "MissingSignalReason",
+    "SignalAssociation",
+    "SignalDisagreement",
+    "VerificationSignalBundle",
+    "ClaimEvidenceSynthesis",
+    "SignalAggregatorConfig",
+    "SignalAggregator",
+    "aggregate_claim_signals",
+    "aggregate_claim_signals_batch",
+    "get_signal_aggregator",
+    "AggregatorError",
+    "InvalidBundleInputError",
+    "SignalAssociationError",
 ]
