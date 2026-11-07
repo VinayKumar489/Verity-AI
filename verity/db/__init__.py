@@ -14,6 +14,15 @@ from verity.db.models import (
     VerificationRun,
     VerificationSignal,
 )
+from verity.db.repositories import (
+    BaseRepository,
+    ClaimRepository,
+    EvidenceRepository,
+    ExternalSearchRepository,
+    ProvenanceRepository,
+    VerificationRepository,
+    VerificationSignalRepository,
+)
 from verity.db.session import (
     DatabaseConnectionError,
     DatabaseError,
@@ -31,12 +40,22 @@ from verity.db.session import (
 
 __all__ = [
     "Base",
+    # Models
     "VerificationRun",
     "ClaimRecord",
     "EvidenceRecord",
     "VerificationSignal",
     "ExternalSearchLog",
     "ProvenanceRecord",
+    # Repositories
+    "BaseRepository",
+    "VerificationRepository",
+    "ClaimRepository",
+    "EvidenceRepository",
+    "VerificationSignalRepository",
+    "ExternalSearchRepository",
+    "ProvenanceRepository",
+    # Connection / Session
     "create_db_engine",
     "get_engine",
     "get_session_factory",
