@@ -60,7 +60,11 @@ class ChromaConfig(BaseModel):
 
 
 class EmbeddingConfig(BaseModel):
-    model_name: str = "all-MiniLM-L6-v2"
+    model_name: str = "intfloat/multilingual-e5-small"
+    batch_size: int = 32
+    normalize_embeddings: bool = True
+    device: str = "cpu"
+    embedding_dim: int = 384
 
 
 class APIConfig(BaseModel):

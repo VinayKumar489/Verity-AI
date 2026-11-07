@@ -13,6 +13,8 @@ Currently implemented
   Structures  : SourceMetadata
   Exceptions  : MetadataError, MetadataLoadError, DuplicateSourceIdError,
                 UnmatchedDocumentError, AmbiguousMatchError
+  B5 embedder : embed_chunks, embed_query, embed_texts, get_embedding_model
+  Structures  : EmbeddingResult, EmbeddingModel
 """
 from verity.ingestion.loader import (
     LoadedDocument,
@@ -46,6 +48,14 @@ from verity.ingestion.metadata import (
     find_source,
     enrich_chunks,
 )
+from verity.ingestion.embedder import (
+    EmbeddingResult,
+    EmbeddingModel,
+    embed_chunks,
+    embed_query,
+    embed_texts,
+    get_embedding_model,
+)
 
 __all__ = [
     # B1 – loader
@@ -76,5 +86,12 @@ __all__ = [
     "load_sources_csv",
     "find_source",
     "enrich_chunks",
+    # B5 – embedder
+    "EmbeddingResult",
+    "EmbeddingModel",
+    "embed_chunks",
+    "embed_query",
+    "embed_texts",
+    "get_embedding_model",
 ]
 

@@ -42,7 +42,11 @@ chroma:
 
 # ── Embedding model (CPU-only) ────────────────────────────────────────────────
 embedding:
-  model_name: "all-MiniLM-L6-v2"   # sentence-transformers; small & fast on CPU
+  model_name: "intfloat/multilingual-e5-small"   # sentence-transformers; 384-d multilingual E5
+  batch_size: 32
+  normalize_embeddings: true
+  device: "cpu"
+  embedding_dim: 384
 
 # ── API server ────────────────────────────────────────────────────────────────
 api:
@@ -54,3 +58,4 @@ api:
 temporal:
   # Number of days beyond which an evidence document is considered stale
   staleness_threshold_days: 365
+
