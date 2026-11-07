@@ -2,21 +2,31 @@
 verity/config.py
 ~~~~~~~~~~~~~~~~
 Loads configs/default.yaml and exposes a typed, singleton Settings object.
-Env vars override YAML values using pydantic-settings field aliases.
+Priority hierarchy:
+  1. Environment variables (e.g. GEMINI_API_KEY, TAVILY_API_KEY, DATABASE_URL,
+     or nested overrides like RETRIEVAL__TOP_K, API__PORT)
+  2. .env file located at the project root
+  3. configs/default.yaml (or a custom YAML path)
+  4. Field defaults in Python classes
 """
 from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated
 
 import yaml
 from pydantic import BaseModel, Field
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import (
+    BaseSettings,
+    PydanticBaseSettingsSource,
+    SettingsConfigDict,
+    YamlConfigSettingsSource,
+)
 
 # ── Project root (the directory that contains this file's parent package) ─────
 _ROOT = Path(__file__).resolve().parent.parent
 _DEFAULT_YAML = _ROOT / "configs" / "default.yaml"
+_DEFAULT_ENV = _ROOT / ".env"
 
 
 # ── Sub-models (mirror the YAML structure exactly) ────────────────────────────
@@ -91,28 +101,45 @@ class TemporalConfig(BaseModel):
     staleness_threshold_days: int = 365
 
 
+class SearchConfig(BaseModel):
+    max_results: int = 5
+    search_depth: str = "advanced"
+
+
+class DatabaseConfig(BaseModel):
+    echo: bool = False
+    pool_size: int = 5
+    max_overflow: int = 10
+
+
 # ── Top-level settings (env vars take priority over YAML) ─────────────────────
 
 class Settings(BaseSettings):
     """
     Runtime configuration for Verity AI.
 
-    Priority (highest → lowest):
-      1. Environment variables  (e.g. GEMINI_API_KEY)
-      2. configs/default.yaml
-      3. Field defaults
+    Priority (highest -> lowest):
+      1. Explicit keyword arguments on initialization
+      2. Environment variables (e.g. GEMINI_API_KEY, DATABASE_URL)
+      3. .env file in the project root
+      4. configs/default.yaml
+      5. Field defaults in Python classes
     """
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=_DEFAULT_ENV,
         env_file_encoding="utf-8",
+        env_nested_delimiter="__",
         extra="ignore",
+        populate_by_name=True,
     )
 
-    # Sensitive – from .env only, never from YAML
+    # Sensitive credentials – loaded from env / .env only, never stored in YAML
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
+    tavily_api_key: str = Field(default="", alias="TAVILY_API_KEY")
+    database_url: str = Field(default="", alias="DATABASE_URL")
 
-    # Structural config – populated from YAML in get_settings()
+    # Structural config – populated from YAML / defaults / env
     llm: LLMConfig = Field(default_factory=LLMConfig)
     ingestion: IngestionConfig = Field(default_factory=IngestionConfig)
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
@@ -125,9 +152,31 @@ class Settings(BaseSettings):
     nli: NLIConfig = Field(default_factory=NLIConfig)
     api: APIConfig = Field(default_factory=APIConfig)
     temporal: TemporalConfig = Field(default_factory=TemporalConfig)
+    search: SearchConfig = Field(default_factory=SearchConfig)
+    database: DatabaseConfig = Field(default_factory=DatabaseConfig)
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[PydanticBaseSettingsSource, ...]:
+        yaml_file = init_settings.init_kwargs.pop("_yaml_file", None)
+        if yaml_file is None:
+            yaml_file = _DEFAULT_YAML
+        return (
+            init_settings,
+            env_settings,
+            dotenv_settings,
+            YamlConfigSettingsSource(settings_cls, yaml_file=yaml_file),
+        )
 
 
 def _load_yaml(path: Path = _DEFAULT_YAML) -> dict:
+    """Helper to load a raw dictionary from a YAML file."""
     if not path.exists():
         return {}
     with path.open("r", encoding="utf-8") as fh:
@@ -136,6 +185,6 @@ def _load_yaml(path: Path = _DEFAULT_YAML) -> dict:
 
 @lru_cache(maxsize=1)
 def get_settings(yaml_path: str | None = None) -> Settings:
-    """Return the singleton Settings, merging YAML values then env-vars."""
-    raw = _load_yaml(Path(yaml_path) if yaml_path else _DEFAULT_YAML)
-    return Settings.model_validate(raw)
+    """Return the singleton Settings, merging env-vars, .env, YAML values, and defaults."""
+    target_yaml = Path(yaml_path) if yaml_path else _DEFAULT_YAML
+    return Settings(_yaml_file=target_yaml)

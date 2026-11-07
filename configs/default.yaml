@@ -73,3 +73,13 @@ temporal:
   # Number of days beyond which an evidence document is considered stale
   staleness_threshold_days: 365
 
+# ── Web search (Tavily API) ───────────────────────────────────────────────────
+search:
+  max_results: 5
+  search_depth: "advanced"
+
+# ── Database (Neon PostgreSQL) ───────────────────────────────────────────────
+database:
+  echo: false
+  pool_size: 5
+  max_overflow: 10
