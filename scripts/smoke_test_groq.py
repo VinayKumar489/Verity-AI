@@ -46,8 +46,7 @@ def main() -> int:
         print("       Please configure GROQ_API_KEY to run live Groq validation.")
         return 1
 
-    masked_key = f"{api_key[:6]}...{api_key[-4:]}" if len(api_key) > 10 else "***"
-    print(f"[OK] GROQ_API_KEY detected: {masked_key} (length={len(api_key)})")
+    print("[OK] GROQ_API_KEY detected (configured)")
 
     # 2. Client Initialization
     active_model = settings.llm.groq.model
@@ -140,3 +139,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

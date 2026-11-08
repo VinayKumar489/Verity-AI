@@ -108,6 +108,7 @@ class GroqClient(BaseLLMClient):
         self._timeout = timeout if timeout is not None else getattr(settings.llm.groq, "timeout", 30.0)
         self._max_retries = max_retries
         self._backoff_base = backoff_base
+        self._last_usage: dict[str, Any] = {}
 
         # Resolve cache directory relative to project root
         _root = Path(__file__).resolve().parent.parent.parent
@@ -123,10 +124,14 @@ class GroqClient(BaseLLMClient):
     def model_name(self) -> str:
         return self._model
 
+    @property
+    def last_usage(self) -> dict[str, Any]:
+        """Return token usage statistics reported by the last Groq API response."""
+        return self._last_usage
+
     def __repr__(self) -> str:
         # Credential redaction in string representations
-        masked_key = f"{self._api_key[:6]}...{self._api_key[-4:]}" if len(self._api_key) > 10 else "***"
-        return f"GroqClient(model='{self._model}', base_url='{self._base_url}', api_key='{masked_key}')"
+        return f"GroqClient(model='{self._model}', base_url='{self._base_url}', api_key='[REDACTED]')"
 
     # ── Public API ────────────────────────────────────────────────────────────
 
@@ -240,6 +245,7 @@ class GroqClient(BaseLLMClient):
                         choices = data.get("choices", [])
                         if not choices:
                             raise LLMResponseParsingError("Groq response contained empty choices array.")
+                        self._last_usage = data.get("usage", {})
                         return choices[0].get("message", {}).get("content", "")
 
                     # Error handling based on status code and message
@@ -358,7 +364,7 @@ class GroqClient(BaseLLMClient):
     def _make_cache_key(self, **kwargs: Any) -> str:
         """Return a hex SHA-256 string keying this exact call."""
         payload = json.dumps(
-            {"model": self._model, **kwargs},
+            {"provider": self.provider, "model": self._model, **kwargs},
             sort_keys=True,
             default=str,
         )

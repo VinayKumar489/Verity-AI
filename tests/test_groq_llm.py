@@ -83,12 +83,14 @@ def test_groq_client_missing_api_key_raises_env_error(monkeypatch: pytest.Monkey
 
 
 def test_credential_redaction_in_repr(tmp_path: Path) -> None:
-    """Verify raw API key is never exposed in GroqClient __repr__."""
+    """Verify raw API key and fragments are never exposed in GroqClient __repr__."""
     secret_key = "gsk_SUPER_SECRET_KEY_1234567890"
     client = GroqClient(api_key=secret_key, cache_dir=tmp_path / "cache")
     repr_str = repr(client)
     assert secret_key not in repr_str
-    assert "gsk_SU...7890" in repr_str or "***" in repr_str
+    assert "[REDACTED]" in repr_str
+    assert "gsk_" not in repr_str
+    assert "1234567890" not in repr_str
 
 
 # ── Schema Transformation Tests ───────────────────────────────────────────────

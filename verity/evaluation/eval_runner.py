@@ -682,7 +682,7 @@ class EvaluationRunner:
                 if result_record.execution_status == ExecutionStatus.QUOTA_EXHAUSTED:
                     quota_exhausted = True
                     logger.warning(
-                        "Gemini daily quota exhausted at case %s. Cleanly pausing evaluation batch. "
+                        "LLM daily quota exhausted at case %s. Cleanly pausing evaluation batch. "
                         "%d case(s) evaluated and preserved in %s. "
                         "Re-run with --resume once quota resets.",
                         rec.case_id,

@@ -81,3 +81,4 @@ class BaseLLMClient(ABC):
         -------
         Parsed JSON (dict) when json_mode=True, otherwise raw text string.
         """
+

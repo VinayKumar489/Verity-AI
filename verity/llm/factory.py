@@ -64,3 +64,4 @@ def get_llm_client(
         _DEFAULT_CLIENT = client
 
     return client
+
