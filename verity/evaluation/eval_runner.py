@@ -464,7 +464,17 @@ class EvaluationRunner:
             elif predicted_cat is not None:
                 exec_status = ExecutionStatus.SUCCESS
             else:
-                # Inspect claim results for specific stage errors
+                # Inspect claim results for specific stage errors or embedded quota/rate errors
+                quota_err = any(
+                    any(phrase in (getattr(c, "error_message", "") or "").lower()
+                        for phrase in ("quota exhausted", "quota exceeded", "tokens per day", "tpd", "resource_exhausted"))
+                    for c in response.claims
+                )
+                rate_err = any(
+                    any(phrase in (getattr(c, "error_message", "") or "").lower()
+                        for phrase in ("rate limit", "per minute", "rpm", "tpm"))
+                    for c in response.claims
+                )
                 matcher_incomplete = any(
                     getattr(c, "status", "") == "MATCHER_INCOMPLETE"
                     or "MatcherIncompleteError" in (getattr(c, "error_message", "") or "")
@@ -484,7 +494,11 @@ class EvaluationRunner:
                     for c in response.claims
                 )
 
-                if matcher_incomplete:
+                if quota_err:
+                    exec_status = ExecutionStatus.QUOTA_EXHAUSTED
+                elif rate_err:
+                    exec_status = ExecutionStatus.RATE_LIMITED
+                elif matcher_incomplete:
                     exec_status = ExecutionStatus.MATCHER_INCOMPLETE
                 elif matcher_failed:
                     exec_status = ExecutionStatus.MATCHER_FAILED
@@ -546,13 +560,17 @@ class EvaluationRunner:
                     break
                 msg = str(curr).lower()
                 if (
-                    ("quota exceeded" in msg or "resource_exhausted" in msg or "insufficient_quota" in msg)
-                    and ("per day" in msg or "daily" in msg or "day" in msg or "tpd" in msg or "rpd" in msg)
+                    "tokens per day" in msg
+                    or "tpd" in msg
+                    or (
+                        ("quota exceeded" in msg or "quota exhausted" in msg or "resource_exhausted" in msg or "insufficient_quota" in msg)
+                        and ("per day" in msg or "daily" in msg or "day" in msg or "rpd" in msg)
+                    )
                 ):
                     is_quota = True
                     error_type = "LLMQuotaExhaustedError"
                     break
-                if "rate limit" in msg or "per minute" in msg:
+                if "rate limit" in msg or "per minute" in msg or "rpm" in msg:
                     is_rate = True
                     error_type = "LLMRateLimitError"
                     break
@@ -667,6 +685,7 @@ class EvaluationRunner:
 
         # 4. Check for completed cases if resume is active
         completed_case_ids: set[str] = set()
+        successful_records_json: list[str] = []
         if self.config.resume and out_file.is_file():
             with open(out_file, "r", encoding="utf-8") as f:
                 for line in f:
@@ -674,12 +693,19 @@ class EvaluationRunner:
                     if line_str:
                         try:
                             item = json.loads(line_str)
-                            # Exclude quota-exhausted records from completed cases so they can be resumed
-                            if "case_id" in item and item.get("execution_status") != ExecutionStatus.QUOTA_EXHAUSTED.value:
-                                completed_case_ids.add(item["case_id"])
+                            # Only truly successful evaluations are considered completed
+                            if "case_id" in item and item.get("execution_status") == ExecutionStatus.SUCCESS.value:
+                                cid = item["case_id"]
+                                if cid not in completed_case_ids:
+                                    completed_case_ids.add(cid)
+                                    successful_records_json.append(line_str)
                         except Exception:
                             continue
-            logger.info("Resume active: identified %d previously evaluated cases in %s", len(completed_case_ids), out_file)
+            logger.info("Resume active: identified %d successfully completed cases in %s", len(completed_case_ids), out_file)
+            # Rewrite out_file with only deduplicated successful records to avoid stale failure duplicates
+            with open(out_file, "w", encoding="utf-8") as f:
+                for s_line in successful_records_json:
+                    f.write(s_line + "\n")
 
         # 5. Incremental Execution
         total_selected = len(target_records)

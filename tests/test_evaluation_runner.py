@@ -908,3 +908,99 @@ def test_multiple_extracted_claims_differing_decisions_flagged_ambiguous() -> No
     assert mapping_res.is_ambiguous is True
     assert "diverging" in (mapping_res.mapping_notes or "").lower()
 
+
+def test_resume_retries_rate_limited_and_matcher_failed_records(
+    sample_records: list[BenchmarkRecord],
+    tmp_path: Path,
+) -> None:
+    """Verify that resuming a run with RATE_LIMITED or MATCHER_FAILED cases retries them."""
+    out_file = tmp_path / "resume_mixed.jsonl"
+
+    # Write initial run: Case 0 = SUCCESS, Case 1 = RATE_LIMITED, Case 2 = MATCHER_FAILED
+    rec0 = EvaluationResultRecord(
+        case_id=sample_records[0].case_id,
+        split=sample_records[0].split,
+        scheme=sample_records[0].scheme,
+        input_claim=sample_records[0].claim_text,
+        predicted_category=DecisionCategory.SUPPORTED,
+        claim_mapping_status=ClaimMappingStatus.EXACT_SINGLE_CLAIM,
+        execution_status=ExecutionStatus.SUCCESS,
+    )
+    rec1_rate = EvaluationResultRecord(
+        case_id=sample_records[1].case_id,
+        split=sample_records[1].split,
+        scheme=sample_records[1].scheme,
+        input_claim=sample_records[1].claim_text,
+        predicted_category=None,
+        claim_mapping_status=ClaimMappingStatus.NO_MAPPING,
+        execution_status=ExecutionStatus.RATE_LIMITED,
+        error_type="LLMRateLimitError",
+    )
+    rec2_match = EvaluationResultRecord(
+        case_id=sample_records[2].case_id,
+        split=sample_records[2].split,
+        scheme=sample_records[2].scheme,
+        input_claim=sample_records[2].claim_text,
+        predicted_category=None,
+        claim_mapping_status=ClaimMappingStatus.NO_MAPPING,
+        execution_status=ExecutionStatus.MATCHER_FAILED,
+        error_type="MatcherAPIError",
+    )
+    out_file.write_text(
+        rec0.model_dump_json() + "\n" + rec1_rate.model_dump_json() + "\n" + rec2_match.model_dump_json() + "\n",
+        encoding="utf-8",
+    )
+
+    # Resume: Case 0 should be skipped; Case 1 and Case 2 should be retried and succeed
+    config = EvaluationRunConfig(output_path=out_file, split=SplitType.DEV, limit=3, resume=True)
+    mock_service = MagicMock(spec=VerificationService)
+    mock_service.verify_answer.return_value = make_mock_verify_response()
+
+    runner = EvaluationRunner(service=mock_service, config=config)
+    manifest = runner.run_evaluation(records=sample_records[:3])
+
+    assert manifest.skipped_cases == 1  # Case 0 skipped
+    assert manifest.total_cases_executed == 2  # Cases 1 & 2 re-evaluated
+    assert manifest.successful_cases == 2
+
+    # Load results: ensure all 3 are now SUCCESS without duplicate lines
+    results = EvaluationRunner.load_results(out_file)
+    assert len(results) == 3
+    assert all(r.execution_status == ExecutionStatus.SUCCESS for r in results)
+
+
+def test_embedded_quota_exhaustion_in_claim_status_sets_quota_exhausted(
+    sample_records: list[BenchmarkRecord],
+    tmp_path: Path,
+) -> None:
+    """Verify that quota exhaustion embedded in a claim's error message sets QUOTA_EXHAUSTED."""
+    from verity.services.schemas import ClaimVerificationResult, VerifyResponse
+
+    out_file = tmp_path / "embedded_quota.jsonl"
+    config = EvaluationRunConfig(output_path=out_file, split=SplitType.DEV, limit=2)
+    mock_service = MagicMock(spec=VerificationService)
+
+    # Mock response with claim error containing 'tokens per day (TPD)'
+    claim_with_quota_err = ClaimVerificationResult(
+        claim_id="c-quota-err",
+        claim_text="Sample text",
+        claim_index=0,
+        status="MATCHER_FAILED",
+        error_message="Claim-evidence matching API call failed: Groq quota exhausted: Rate limit reached for model openai/gpt-oss-20b on tokens per day (TPD): Limit 200000, Used 198270",
+    )
+    mock_resp = make_mock_verify_response()
+    # Replace claims and status to simulate embedded quota error
+    object.__setattr__(mock_resp, "claims", [claim_with_quota_err])
+    object.__setattr__(mock_resp, "status", "STAGE_FAILED")
+    object.__setattr__(mock_resp, "overall_decision", None)
+    mock_service.verify_answer.return_value = mock_resp
+
+    runner = EvaluationRunner(service=mock_service, config=config)
+    manifest = runner.run_evaluation(records=sample_records[:2])
+
+    assert manifest.quota_exhausted is True
+    assert manifest.total_cases_executed == 1  # Clean halt after first case
+    results = EvaluationRunner.load_results(out_file)
+    assert len(results) == 1
+    assert results[0].execution_status == ExecutionStatus.QUOTA_EXHAUSTED
+
