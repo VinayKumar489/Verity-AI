@@ -1,0 +1,400 @@
+{
+  "benchmark_run_id": "eval-b9a25482c85a",
+  "timestamp": "2026-11-08T14:11:25+00:00",
+  "git_commit": "9e02ed023502ac9723aa291d114b03ea144ef1c7",
+  "llm_provider": "groq",
+  "llm_model": "openai/gpt-oss-20b",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_dimension": 384,
+  "vector_store_size": 1114,
+  "split": "DEV",
+  "total_selected": 100,
+  "total_executed": 100,
+  "successful_completions": 29,
+  "failed_cases": 71,
+  "execution_completion_rate": 0.29,
+  "prediction_coverage": 0.29,
+  "quota_exhaustion_event": {
+    "occurred": true,
+    "provider": "Groq",
+    "tier": "on_demand free tier",
+    "limit_type": "Tokens Per Day (TPD)",
+    "limit_value": 200000,
+    "used_tokens_at_exhaustion": 198270,
+    "first_affected_case": "BENCH-JAY-007 (Case 27)",
+    "total_quota_aborted_cases": 71
+  },
+  "performance": {
+    "all_cases": {
+      "count": 100,
+      "mean_ms": 11093.0,
+      "median_ms": 349.9,
+      "p90_ms": 49197.8,
+      "p95_ms": 58361.1,
+      "min_ms": 165.1,
+      "max_ms": 97854.9
+    },
+    "completed_cases": {
+      "count": 29,
+      "mean_ms": 36673.4,
+      "median_ms": 41097.3,
+      "p90_ms": 60568.6,
+      "p95_ms": 70477.7,
+      "min_ms": 1728.1,
+      "max_ms": 97854.9
+    }
+  },
+  "classification_metrics_completed": {
+    "total_evaluated": 29,
+    "correct_predictions": 13,
+    "accuracy": 0.4483,
+    "balanced_accuracy": 0.4985,
+    "macro_precision": 0.3518,
+    "macro_recall": 0.3323,
+    "macro_f1": 0.2819,
+    "weighted_precision": 0.8659,
+    "weighted_recall": 0.4483,
+    "weighted_f1": 0.5378,
+    "selective_prediction_coverage": 0.5862,
+    "selective_prediction_accuracy": 0.7059,
+    "decisive_accuracy": 0.7059,
+    "abstention_count": 3,
+    "abstention_rate": 0.1034
+  },
+  "scheme_breakdown": {
+    "Ayushman Bharat PM-JAY": {
+      "total": 20,
+      "completed": 6,
+      "coverage": 0.3,
+      "accuracy": 0.3333,
+      "macro_f1": 0.15,
+      "gold_distribution": {
+        "SUPPORTED": 10,
+        "CONTRADICTED": 7,
+        "PARTIALLY_SUPPORTED": 1,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "predicted_distribution": {
+        "PARTIALLY_SUPPORTED": 1,
+        "CONTRADICTED": 2,
+        "CONFLICTING_EVIDENCE": 2,
+        "SUPPORTED": 1
+      },
+      "sample_size_warning": null
+    },
+    "National Scholarship Portal - CSSS": {
+      "total": 20,
+      "completed": 20,
+      "coverage": 1.0,
+      "accuracy": 0.5,
+      "macro_f1": 0.2936,
+      "gold_distribution": {
+        "SUPPORTED": 10,
+        "CONTRADICTED": 8,
+        "PARTIALLY_SUPPORTED": 1,
+        "INSUFFICIENT_EVIDENCE": 1
+      },
+      "predicted_distribution": {
+        "SUPPORTED": 3,
+        "CONTRADICTED": 7,
+        "CONFLICTING_EVIDENCE": 6,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "PARTIALLY_SUPPORTED": 1
+      },
+      "sample_size_warning": null
+    },
+    "PM Awas Yojana Urban": {
+      "total": 20,
+      "completed": 1,
+      "coverage": 0.05,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "gold_distribution": {
+        "SUPPORTED": 12,
+        "CONTRADICTED": 5,
+        "PARTIALLY_SUPPORTED": 1,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "predicted_distribution": {
+        "PARTIALLY_SUPPORTED": 1
+      },
+      "sample_size_warning": null
+    },
+    "PM Ujjwala Yojana": {
+      "total": 20,
+      "completed": 1,
+      "coverage": 0.05,
+      "accuracy": 1.0,
+      "macro_f1": 0.1667,
+      "gold_distribution": {
+        "SUPPORTED": 12,
+        "CONTRADICTED": 5,
+        "PARTIALLY_SUPPORTED": 1,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "predicted_distribution": {
+        "SUPPORTED": 1
+      },
+      "sample_size_warning": null
+    },
+    "PM-KISAN": {
+      "total": 20,
+      "completed": 1,
+      "coverage": 0.05,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "gold_distribution": {
+        "SUPPORTED": 10,
+        "CONTRADICTED": 6,
+        "PARTIALLY_SUPPORTED": 2,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "predicted_distribution": {
+        "CONFLICTING_EVIDENCE": 1
+      },
+      "sample_size_warning": null
+    }
+  },
+  "disagreements": [
+    {
+      "case_id": "BENCH-CSS-007",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "Under CSSS, eligible applicants must be pursuing regular full-time degree courses in recognized colleges or universities.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "CONTRADICTED",
+      "decision_strength": 0.83,
+      "extracted_claims_count": 2,
+      "mapping_status": "MULTI_CLAIM_UNANIMOUS",
+      "root_cause_type": "NLI / Matcher Polarity Inversion",
+      "root_cause_detail": "NLI or matcher interpreted conditional clause or restriction as contradictory rather than qualifying.",
+      "reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-008",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "Students pursuing correspondence courses or distance-education degrees are eligible for the CSSS scholarship.",
+      "gold_category": "CONTRADICTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "decision_strength": 0.775,
+      "extracted_claims_count": 2,
+      "mapping_status": "MULTI_CLAIM_UNANIMOUS",
+      "root_cause_type": "Evidence Matching & Multi-Clause Synthesis",
+      "root_cause_detail": "Corpus guidelines and FAQs contain nuanced eligibility clauses (e.g. state quota vs gross total, polytechnic vs degree) that create partial evidentiary conflict in D4.",
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 2 conflicting, 0 temporally undetermined. Average decision strength: 0.78. Identified 2 unresolved evidence conflict(s)."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-009",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "CSSS scholarship slots are allocated among State Education Boards based on the population of the state in the age group of 18-25 years.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "decision_strength": 0.84,
+      "extracted_claims_count": 2,
+      "mapping_status": "BEST_TEXT_MATCH",
+      "root_cause_type": "Evidence Matching & Multi-Clause Synthesis",
+      "root_cause_detail": "Corpus guidelines and FAQs contain nuanced eligibility clauses (e.g. state quota vs gross total, polytechnic vs degree) that create partial evidentiary conflict in D4.",
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.84. Identified 1 unresolved evidence conflict(s)."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-010",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "Within each State Education Board, the CSSS scholarship quota is distributed between Science, Commerce, and Humanities streams in the ratio of 3:2:1.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "INSUFFICIENT_EVIDENCE",
+      "decision_strength": 0.3,
+      "extracted_claims_count": 1,
+      "mapping_status": "EXACT_SINGLE_CLAIM",
+      "root_cause_type": "Retrieval Scope / Epistemic Abstention",
+      "root_cause_detail": "Local corpus did not contain authoritative passage directly verifying the specialized clause; D8 conservative abstention.",
+      "reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-012",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "CSSS applications and renewals are processed online through the National Scholarship Portal (NSP).",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "PARTIALLY_SUPPORTED",
+      "decision_strength": 0.54,
+      "extracted_claims_count": 2,
+      "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+      "root_cause_type": "Multi-Claim Partial Alignment",
+      "root_cause_detail": "Atomic decomposition produced both supported and unsupported sub-claims.",
+      "reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.54."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-014",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "CSSS awards 82,000 fresh scholarships annually, and provides free commercial pilot flight training in the United States.",
+      "gold_category": "PARTIALLY_SUPPORTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "decision_strength": 0.75,
+      "extracted_claims_count": 2,
+      "mapping_status": "MULTI_CLAIM_UNANIMOUS",
+      "root_cause_type": "Evidence Matching & Multi-Clause Synthesis",
+      "root_cause_detail": "Corpus guidelines and FAQs contain nuanced eligibility clauses (e.g. state quota vs gross total, polytechnic vs degree) that create partial evidentiary conflict in D4.",
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-015",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "CSSS is administered by the Department of Higher Education under the Ministry of Education.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "decision_strength": 0.75,
+      "extracted_claims_count": 1,
+      "mapping_status": "EXACT_SINGLE_CLAIM",
+      "root_cause_type": "Evidence Matching & Multi-Clause Synthesis",
+      "root_cause_detail": "Corpus guidelines and FAQs contain nuanced eligibility clauses (e.g. state quota vs gross total, polytechnic vs degree) that create partial evidentiary conflict in D4.",
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-017",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "Under CSSS, students must have an active bank account linked with Aadhaar to receive scholarship disbursement via DBT mode.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "INSUFFICIENT_EVIDENCE",
+      "decision_strength": 0.3,
+      "extracted_claims_count": 2,
+      "mapping_status": "BEST_TEXT_MATCH",
+      "root_cause_type": "Retrieval Scope / Epistemic Abstention",
+      "root_cause_detail": "Local corpus did not contain authoritative passage directly verifying the specialized clause; D8 conservative abstention.",
+      "reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-019",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "Under CSSS, diploma students who completed a 3-year polytechnic course without Class XII are eligible for fresh scholarship entry.",
+      "gold_category": "CONTRADICTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "decision_strength": 0.75,
+      "extracted_claims_count": 1,
+      "mapping_status": "EXACT_SINGLE_CLAIM",
+      "root_cause_type": "Evidence Matching & Multi-Clause Synthesis",
+      "root_cause_detail": "Corpus guidelines and FAQs contain nuanced eligibility clauses (e.g. state quota vs gross total, polytechnic vs degree) that create partial evidentiary conflict in D4.",
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-020",
+      "scheme": "National Scholarship Portal - CSSS",
+      "input_claim": "Under CSSS, reservations for SC, ST, OBC, and PwD categories are applicable as per Central Government reservation norms.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "decision_strength": 0.76,
+      "extracted_claims_count": 4,
+      "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+      "root_cause_type": "Evidence Matching & Multi-Clause Synthesis",
+      "root_cause_detail": "Corpus guidelines and FAQs contain nuanced eligibility clauses (e.g. state quota vs gross total, polytechnic vs degree) that create partial evidentiary conflict in D4.",
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 3 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 2 conflicting, 0 temporally undetermined. Average decision strength: 0.76. Identified 2 unresolved evidence conflict(s)."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-001",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "input_claim": "The Union Cabinet approved health coverage under Ayushman Bharat PM-JAY to all senior citizens aged 70 years and above irrespective of their income.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "PARTIALLY_SUPPORTED",
+      "decision_strength": 0.77,
+      "extracted_claims_count": 3,
+      "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+      "root_cause_type": "Multi-Claim Decomposition & Criteria Conflict",
+      "root_cause_detail": "Approval and age criteria verified; income-independence clause deemed partially supported against deprivation baseline.",
+      "reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 3 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.77. Identified 1 unresolved evidence conflict(s)."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-003",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "input_claim": "Senior citizens aged 70 and above whose families are already covered under AB PM-JAY receive an additional top-up cover of up to Rs. 5 lakh per year for themselves.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "decision_strength": 0.7767,
+      "extracted_claims_count": 3,
+      "mapping_status": "BEST_TEXT_MATCH",
+      "root_cause_type": "Policy Expansion vs Baseline Manual Discrepancy",
+      "root_cause_detail": "September 2024 Cabinet expansion (70+ top-up cover) conflicts with older 2022 Operations Manual general family coverage rules.",
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 3 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 2 conflicting, 0 temporally undetermined. Average decision strength: 0.78. Identified 2 unresolved evidence conflict(s)."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-004",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "input_claim": "Senior citizens aged 70 and above must share their Rs. 5 lakh additional top-up cover with all family members under 70 years of age.",
+      "gold_category": "CONTRADICTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "decision_strength": 0.79,
+      "extracted_claims_count": 2,
+      "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+      "root_cause_type": "Policy Expansion vs Baseline Manual Discrepancy",
+      "root_cause_detail": "September 2024 Cabinet expansion (70+ top-up cover) conflicts with older 2022 Operations Manual general family coverage rules.",
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.79. Identified 1 unresolved evidence conflict(s)."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-006",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "input_claim": "Senior citizens aged 70 and above belonging to families not previously covered under AB PM-JAY receive health cover up to Rs. 5 lakh per year on a family basis.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "CONTRADICTED",
+      "decision_strength": 0.8133,
+      "extracted_claims_count": 3,
+      "mapping_status": "BEST_TEXT_MATCH",
+      "root_cause_type": "NLI / Matcher Polarity Inversion",
+      "root_cause_detail": "NLI or matcher interpreted conditional clause or restriction as contradictory rather than qualifying.",
+      "reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 3 atomic factual claim(s). Breakdown: 1 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-001",
+      "scheme": "PM Awas Yojana Urban",
+      "input_claim": "The Housing for All (Urban) Mission under PMAY-U consists of four distinct verticals: In-situ Slum Redevelopment, Credit Linked Subsidy Scheme, Affordable Housing in Partnership, and Beneficiary-led individual house construction or enhancement.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "PARTIALLY_SUPPORTED",
+      "decision_strength": 0.748,
+      "extracted_claims_count": 5,
+      "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+      "root_cause_type": "Multi-Claim Partial Alignment",
+      "root_cause_detail": "Atomic decomposition produced both supported and unsupported sub-claims.",
+      "reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 5 atomic factual claim(s). Breakdown: 3 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 2 temporally undetermined. Average decision strength: 0.75."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-001",
+      "scheme": "PM-KISAN",
+      "input_claim": "Under PM-KISAN, eligible landholder farmer families receive a financial benefit of Rs. 6,000 per year payable in three equal installments of Rs. 2,000 every four months.",
+      "gold_category": "SUPPORTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "decision_strength": 0.6525,
+      "extracted_claims_count": 4,
+      "mapping_status": "BEST_TEXT_MATCH",
+      "root_cause_type": "Temporal Applicability & Policy Evolution",
+      "root_cause_detail": "Unresolved policy conflict between 2019 SMF 2-ha ceiling guidelines and May 2019 Cabinet note expanding eligibility to all landholders.",
+      "reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 4 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.65. Identified 1 unresolved evidence conflict(s)."
+      ]
+    }
+  ]
+}
