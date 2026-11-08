@@ -31,6 +31,10 @@ class LLMTimeoutError(LLMError):
     """Raised when an LLM provider request times out."""
 
 
+class LLMConnectionError(LLMError):
+    """Raised when communication with the LLM server fails due to network/daemon connection error."""
+
+
 class LLMInvalidModelError(LLMError):
     """Raised when the specified model identifier is invalid or unavailable."""
 

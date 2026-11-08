@@ -40,6 +40,15 @@ class GroqLLMConfig(BaseModel):
     cache_dir: str = "cache/groq"
 
 
+class OllamaLLMConfig(BaseModel):
+    model: str = "qwen3:4b-instruct-2507-q4_K_M"
+    base_url: str = "http://localhost:11434"
+    temperature: float = 0.0
+    max_output_tokens: int = 4096
+    timeout: float = 60.0
+    cache_dir: str = "cache/ollama"
+
+
 class LLMConfig(BaseModel):
     provider: str = "groq"
     model: str = "gemini-2.0-flash"
@@ -47,6 +56,7 @@ class LLMConfig(BaseModel):
     max_output_tokens: int = 8192
     cache_dir: str = "cache/gemini"
     groq: GroqLLMConfig = Field(default_factory=GroqLLMConfig)
+    ollama: OllamaLLMConfig = Field(default_factory=OllamaLLMConfig)
 
 
 class IngestionConfig(BaseModel):
@@ -181,6 +191,10 @@ class Settings(BaseSettings):
     database_url: str = Field(default="", alias="DATABASE_URL")
 
     # Structural config – populated from YAML / defaults / env
+    llm_provider: str | None = Field(default=None, alias="LLM_PROVIDER")
+    ollama_base_url: str | None = Field(default=None, alias="OLLAMA_BASE_URL")
+    ollama_model: str | None = Field(default=None, alias="OLLAMA_MODEL")
+
     llm: LLMConfig = Field(default_factory=LLMConfig)
     ingestion: IngestionConfig = Field(default_factory=IngestionConfig)
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
@@ -196,6 +210,14 @@ class Settings(BaseSettings):
     search: SearchConfig = Field(default_factory=SearchConfig)
     database: DatabaseConfig = Field(default_factory=DatabaseConfig)
     decision: DecisionSettingsConfig = Field(default_factory=DecisionSettingsConfig)
+
+    def model_post_init(self, __context: object) -> None:
+        if self.llm_provider:
+            self.llm.provider = self.llm_provider
+        if self.ollama_base_url:
+            self.llm.ollama.base_url = self.ollama_base_url
+        if self.ollama_model:
+            self.llm.ollama.model = self.ollama_model
 
     @classmethod
     def settings_customise_sources(

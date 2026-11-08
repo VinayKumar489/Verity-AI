@@ -3,7 +3,7 @@
 
 # ── LLM ──────────────────────────────────────────────────────────────────────
 llm:
-  provider: "groq"                # "groq" or "gemini"
+  provider: "groq"                # "groq", "gemini", or "ollama"
   model: "gemini-2.0-flash"       # Model used when provider is gemini
   temperature: 0.0
   max_output_tokens: 8192
@@ -15,6 +15,13 @@ llm:
     max_output_tokens: 8192
     timeout: 30.0
     cache_dir: "cache/groq"
+  ollama:
+    model: "qwen3:4b-instruct-2507-q4_K_M"
+    base_url: "http://localhost:11434"
+    temperature: 0.0
+    max_output_tokens: 4096
+    timeout: 60.0
+    cache_dir: "cache/ollama"
 
 # ── Ingestion / Chunking ──────────────────────────────────────────────────────
 ingestion:

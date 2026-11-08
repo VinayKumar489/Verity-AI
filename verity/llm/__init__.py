@@ -6,6 +6,7 @@ LLM provider clients, factory, and unified error hierarchy.
 from verity.llm.base import (
     BaseLLMClient,
     LLMAuthenticationError,
+    LLMConnectionError,
     LLMError,
     LLMInvalidModelError,
     LLMQuotaExhaustedError,
@@ -24,6 +25,7 @@ from verity.llm.groq_client import (
     GroqClient,
     to_strict_json_schema,
 )
+from verity.llm.ollama_client import OllamaClient
 
 __all__ = [
     "BaseLLMClient",
@@ -33,12 +35,14 @@ __all__ = [
     "GeminiRateLimitError",
     "GroqClient",
     "LLMAuthenticationError",
+    "LLMConnectionError",
     "LLMError",
     "LLMInvalidModelError",
     "LLMQuotaExhaustedError",
     "LLMRateLimitError",
     "LLMResponseParsingError",
     "LLMTimeoutError",
+    "OllamaClient",
     "get_llm_client",
     "to_strict_json_schema",
 ]

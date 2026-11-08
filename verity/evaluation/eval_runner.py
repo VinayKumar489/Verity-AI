@@ -121,6 +121,8 @@ class EvaluationRunner:
         provider = getattr(settings.llm, "provider", "gemini")
         if provider == "groq":
             active_model = getattr(getattr(settings.llm, "groq", None), "model", "openai/gpt-oss-20b")
+        elif provider == "ollama":
+            active_model = getattr(getattr(settings.llm, "ollama", None), "model", "qwen3:4b-instruct-2507-q4_K_M")
         else:
             active_model = settings.llm.model
 
