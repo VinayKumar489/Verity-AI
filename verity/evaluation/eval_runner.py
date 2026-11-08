@@ -464,7 +464,38 @@ class EvaluationRunner:
             elif predicted_cat is not None:
                 exec_status = ExecutionStatus.SUCCESS
             else:
-                exec_status = ExecutionStatus.CLAIM_MAPPING_FAILED
+                # Inspect claim results for specific stage errors
+                matcher_incomplete = any(
+                    getattr(c, "status", "") == "MATCHER_INCOMPLETE"
+                    or "MatcherIncompleteError" in (getattr(c, "error_message", "") or "")
+                    for c in response.claims
+                )
+                matcher_failed = any(
+                    getattr(c, "status", "") in ("MATCHER_FAILED", "MATCHER_ERROR")
+                    or "Matcher" in (getattr(c, "error_message", "") or "")
+                    for c in response.claims
+                )
+                classification_failed = any(
+                    "classification" in (getattr(c, "error_message", "") or "").lower()
+                    for c in response.claims
+                )
+                retrieval_failed = any(
+                    "retrieval" in (getattr(c, "error_message", "") or "").lower()
+                    for c in response.claims
+                )
+
+                if matcher_incomplete:
+                    exec_status = ExecutionStatus.MATCHER_INCOMPLETE
+                elif matcher_failed:
+                    exec_status = ExecutionStatus.MATCHER_FAILED
+                elif classification_failed:
+                    exec_status = ExecutionStatus.CLASSIFICATION_FAILED
+                elif retrieval_failed:
+                    exec_status = ExecutionStatus.RETRIEVAL_FAILED
+                elif mapping_res and mapping_res.mapping_status == ClaimMappingStatus.EXTRACTION_FAILURE:
+                    exec_status = ExecutionStatus.EXTRACTION_FAILED
+                else:
+                    exec_status = ExecutionStatus.CLAIM_MAPPING_FAILED
 
             return EvaluationResultRecord(
                 case_id=record.case_id,
@@ -527,16 +558,31 @@ class EvaluationRunner:
                     break
                 curr = getattr(curr, "__cause__", None) or getattr(curr, "__context__", None)
 
+            from verity.claims.matcher import (
+                MatcherAPIError,
+                MatcherError,
+                MatcherIncompleteError,
+                MatcherParsingError,
+            )
+
             if is_quota:
                 exec_status = ExecutionStatus.QUOTA_EXHAUSTED
             elif is_rate:
                 exec_status = ExecutionStatus.RATE_LIMITED
+            elif isinstance(exc, MatcherIncompleteError):
+                exec_status = ExecutionStatus.MATCHER_INCOMPLETE
+            elif isinstance(exc, MatcherParsingError):
+                exec_status = ExecutionStatus.INVALID_RESPONSE
+            elif isinstance(exc, MatcherAPIError):
+                exec_status = ExecutionStatus.MODEL_API_FAILED
+            elif isinstance(exc, MatcherError):
+                exec_status = ExecutionStatus.MATCHER_FAILED
             elif isinstance(exc, ClaimExtractionFailureError):
                 exec_status = ExecutionStatus.EXTRACTION_FAILED
             elif isinstance(exc, EvidenceRetrievalFailureError):
                 exec_status = ExecutionStatus.RETRIEVAL_FAILED
             elif "API" in error_type or "Connection" in error_type or "Timeout" in error_type:
-                exec_status = ExecutionStatus.API_FAILURE
+                exec_status = ExecutionStatus.MODEL_API_FAILED
             else:
                 exec_status = ExecutionStatus.PIPELINE_ERROR
 
@@ -599,6 +645,10 @@ class EvaluationRunner:
             split=self.config.split,
             scheme=self.config.scheme,
         )
+
+        if self.config.case_ids:
+            target_ids = set(self.config.case_ids)
+            target_records = [r for r in target_records if r.case_id in target_ids]
 
         if self.config.limit is not None and self.config.limit > 0:
             target_records = target_records[: self.config.limit]

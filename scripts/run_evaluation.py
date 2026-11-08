@@ -80,6 +80,12 @@ def parse_args() -> argparse.Namespace:
         help="Optional scheme filter (e.g. 'PM-KISAN', 'Ayushman Bharat PM-JAY').",
     )
     parser.add_argument(
+        "--case-ids",
+        type=str,
+        default=None,
+        help="Optional comma-separated list of specific benchmark case IDs to evaluate.",
+    )
+    parser.add_argument(
         "--limit",
         type=int,
         default=5,
@@ -129,11 +135,13 @@ def main() -> int:
 
     # Build config
     limit_val = args.limit if args.limit > 0 else None
+    case_ids_list = [c.strip() for c in args.case_ids.split(",") if c.strip()] if args.case_ids else None
     config = EvaluationRunConfig(
         dataset_path=args.dataset,
         output_path=args.output,
         split=target_split,
         scheme=args.scheme,
+        case_ids=case_ids_list,
         limit=limit_val,
         batch_size=args.batch_size,
         resume=args.resume,

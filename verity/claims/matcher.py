@@ -78,6 +78,20 @@ class MatcherParsingError(MatcherError):
     """Raised when the LLM output cannot be parsed into valid matches."""
 
 
+class MatcherIncompleteError(MatcherError):
+    """Raised when the LLM response has incomplete evidence index coverage after retry."""
+
+    def __init__(
+        self,
+        message: str,
+        missing_indices: list[int] | None = None,
+        received_indices: list[int] | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.missing_indices = missing_indices or []
+        self.received_indices = received_indices or []
+
+
 class InvalidRelationshipError(MatcherError):
     """Raised when an unrecognized relationship label is encountered."""
 
@@ -219,7 +233,16 @@ Relationships:
 5. INSUFFICIENT_EVIDENCE:
    The passage mentions the scheme or topic, but is too vague, partial, or ambiguous to determine a meaningful support or contradiction.
 
-Crucial rules:
+MANDATORY INDEX COVERAGE RULES:
+- You are provided with N evidence passages labeled [Evidence 0] through [Evidence N-1].
+- You MUST evaluate EVERY single evidence passage and return EXACTLY ONE match object for each evidence index from 0 to N-1 in the 'matches' list.
+- Every index from 0 through N-1 must be present in 'matches'.
+- NEVER omit an evidence passage. If an evidence passage does not mention or relate to the claim, you MUST explicitly assign it relationship "NOT_RELEVANT".
+- If an evidence passage cannot be conclusively assessed, you MUST explicitly assign it relationship "INSUFFICIENT_EVIDENCE". Do NOT omit it.
+- NO duplicate evidence indices are permitted.
+- NO out-of-range evidence indices (less than 0 or greater than or equal to N) are permitted.
+
+Other crucial rules:
 - Do NOT treat missing evidence as a contradiction. If the evidence simply does not mention something, label it NOT_RELEVANT or INSUFFICIENT_EVIDENCE.
 - Preserve and strictly evaluate numbers, dates, currency, negations, eligibility conditions, and exclusion criteria.
 - Do NOT decide whether the claim is ultimately true or false in reality; evaluate ONLY the relationship to the provided text.
@@ -250,10 +273,29 @@ _MATCHER_JSON_SCHEMA: dict[str, Any] = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "evidence_index": {"type": "integer"},
-                    "relationship": {"type": "string"},
-                    "confidence": {"type": "number"},
-                    "rationale": {"type": "string"},
+                    "evidence_index": {
+                        "type": "integer",
+                        "description": "0-based integer index of the evaluated evidence passage.",
+                    },
+                    "relationship": {
+                        "type": "string",
+                        "enum": [
+                            "SUPPORTS",
+                            "CONTRADICTS",
+                            "PARTIALLY_SUPPORTS",
+                            "NOT_RELEVANT",
+                            "INSUFFICIENT_EVIDENCE",
+                        ],
+                        "description": "Factual semantic relationship to the claim.",
+                    },
+                    "confidence": {
+                        "type": "number",
+                        "description": "Confidence score between 0.0 and 1.0.",
+                    },
+                    "rationale": {
+                        "type": "string",
+                        "description": "Concise factual explanation for the assigned relationship.",
+                    },
                     "matched_details": {"type": "array", "items": {"type": "string"}},
                     "conflicting_details": {"type": "array", "items": {"type": "string"}},
                     "missing_details": {"type": "array", "items": {"type": "string"}},
@@ -350,11 +392,16 @@ class ClaimEvidenceMatcher:
 
         user_prompt = (
             f"Factual Claim:\n\"{claim_text}\"\n\n"
-            f"Evidence Passages to evaluate:\n{formatted_evidence}"
+            f"Evidence Passages to evaluate ({len(evidence_list)} passages, indices 0 through {len(evidence_list) - 1}):\n"
+            f"{formatted_evidence}\n\n"
+            f"MANDATORY: Return a JSON object with 'matches' containing exactly {len(evidence_list)} items, "
+            f"one for each index 0 through {len(evidence_list) - 1}. "
+            f"Assign 'NOT_RELEVANT' to any passage that does not relate to the claim. Do not omit any index."
         )
 
         client = self._get_client()
 
+        # Step 1: Initial call
         try:
             raw_response = client.generate(
                 prompt=user_prompt,
@@ -367,9 +414,133 @@ class ClaimEvidenceMatcher:
             raise MatcherAPIError(f"Claim-evidence matching API call failed: {exc}") from exc
 
         parsed_data = self._parse_response(raw_response, expected_count=len(evidence_list))
-        return self._build_matches(parsed_data, claim_id, claim_text, evidence_list)
+        raw_matches = parsed_data["matches"]
 
-    def _parse_response(self, response: dict | str, expected_count: int) -> dict[str, Any]:
+        # Step 2: Validate indices, duplicates, and coverage
+        indexed, missing, duplicates, out_of_range = self._index_and_validate_matches(
+            raw_matches=raw_matches,
+            expected_count=len(evidence_list),
+        )
+
+        # Step 3: If incomplete, make AT MOST ONE targeted repair/retry using original claim and evidence
+        if missing or duplicates or out_of_range:
+            logger.warning(
+                "C4 matcher received incomplete/invalid response for claim '%s': missing=%s, duplicates=%s, out_of_range=%s. "
+                "Executing targeted repair retry (attempt 1/1)...",
+                claim_id,
+                missing,
+                duplicates,
+                out_of_range,
+            )
+            repair_prompt = (
+                f"Factual Claim:\n\"{claim_text}\"\n\n"
+                f"Evidence Passages to evaluate ({len(evidence_list)} passages, indices 0 through {len(evidence_list) - 1}):\n"
+                f"{formatted_evidence}\n\n"
+                f"CORRECTION REQUIRED:\n"
+                f"Your previous response had matching coverage issues:\n"
+            )
+            if missing:
+                repair_prompt += f"- Missing evidence indices: {missing}\n"
+            if duplicates:
+                repair_prompt += f"- Duplicate evidence indices: {duplicates}\n"
+            if out_of_range:
+                repair_prompt += f"- Out-of-range evidence indices: {out_of_range}\n"
+            repair_prompt += (
+                f"\nYou MUST output EXACTLY {len(evidence_list)} match objects in 'matches', "
+                f"representing indices 0 through {len(evidence_list) - 1}. "
+                f"Every index must appear exactly once. If a passage is irrelevant, assign relationship 'NOT_RELEVANT'. "
+                f"Do not omit any index."
+            )
+
+            try:
+                repaired_response = client.generate(
+                    prompt=repair_prompt,
+                    json_mode=True,
+                    response_schema=_MATCHER_JSON_SCHEMA,
+                    system_instruction=_MATCHER_SYSTEM_INSTRUCTION,
+                )
+                repaired_parsed = self._parse_response(repaired_response, expected_count=len(evidence_list))
+                repaired_matches = repaired_parsed["matches"]
+                repaired_indexed, rep_missing, rep_dup, rep_oor = self._index_and_validate_matches(
+                    raw_matches=repaired_matches,
+                    expected_count=len(evidence_list),
+                )
+                if not rep_missing and not rep_dup and not rep_oor:
+                    indexed = repaired_indexed
+                    missing = rep_missing
+                    duplicates = rep_dup
+                    out_of_range = rep_oor
+                else:
+                    # Check if combining valid entries from initial response with repaired entries provides complete coverage
+                    combined = dict(indexed)
+                    for k, v in repaired_indexed.items():
+                        combined[k] = v
+                    comb_missing = [i for i in range(len(evidence_list)) if i not in combined]
+                    if not comb_missing and not rep_dup and not rep_oor:
+                        indexed = combined
+                        missing = []
+                    else:
+                        missing = rep_missing if rep_missing else comb_missing
+                        duplicates = rep_dup if rep_dup else duplicates
+                        out_of_range = rep_oor if rep_oor else out_of_range
+            except Exception as exc:
+                logger.warning("Targeted repair retry failed for claim '%s': %s", claim_id, exc)
+
+        # Step 4: If STILL incomplete or invalid, raise clear exception without fabricating data
+        if duplicates:
+            raise MatcherParsingError(f"Duplicate evidence index(es) in matcher response: {duplicates}.")
+        if out_of_range:
+            raise MatcherParsingError(
+                f"Out-of-range evidence index(es) in matcher response: {out_of_range}. Valid range: [0, {len(evidence_list) - 1}]."
+            )
+        if missing:
+            raise MatcherIncompleteError(
+                f"C4 evidence matcher returned incomplete index coverage after repair retry: missing indices {missing} "
+                f"(received {sorted(indexed.keys())} of {len(evidence_list)} expected).",
+                missing_indices=missing,
+                received_indices=sorted(indexed.keys()),
+            )
+
+        return self._build_matches(indexed, claim_id, claim_text, evidence_list)
+
+    @staticmethod
+    def _index_and_validate_matches(
+        raw_matches: list[Any],
+        expected_count: int,
+    ) -> tuple[dict[int, dict[str, Any]], list[int], list[int], list[int]]:
+        """
+        Validate evidence index integrity across raw match dictionaries.
+
+        Returns
+        -------
+        tuple: (indexed_dict, missing_indices, duplicate_indices, out_of_range_indices)
+        """
+        indexed: dict[int, dict[str, Any]] = {}
+        seen_indices: list[int] = []
+        duplicates: list[int] = []
+        out_of_range: list[int] = []
+
+        for item in raw_matches:
+            if not isinstance(item, dict):
+                raise MatcherParsingError(f"Match item must be a dictionary, got {type(item).__name__}")
+            if "evidence_index" not in item:
+                raise MatcherParsingError("Missing 'evidence_index' in match item.")
+            idx = item["evidence_index"]
+            if not isinstance(idx, int) or isinstance(idx, bool):
+                raise MatcherParsingError(f"'evidence_index' must be integer, got {type(idx).__name__}")
+
+            if idx < 0 or idx >= expected_count:
+                out_of_range.append(idx)
+            elif idx in indexed:
+                duplicates.append(idx)
+            else:
+                indexed[idx] = item
+            seen_indices.append(idx)
+
+        missing = [i for i in range(expected_count) if i not in indexed]
+        return indexed, missing, duplicates, out_of_range
+
+    def _parse_response(self, response: dict | str, expected_count: int | None = None) -> dict[str, Any]:
         """Validate JSON envelope from LLM."""
         if isinstance(response, str):
             try:
@@ -395,36 +566,22 @@ class ClaimEvidenceMatcher:
 
     def _build_matches(
         self,
-        data: dict[str, Any],
+        indexed: dict[int, dict[str, Any]],
         claim_id: str,
         claim_text: str,
         evidence_list: list[EvidenceResult],
     ) -> list[ClaimEvidenceMatch]:
         """Validate fields, relationship labels, confidence values, and build result objects."""
-        raw_matches = data["matches"]
-
-        # Map by evidence_index for order alignment
-        indexed: dict[int, dict[str, Any]] = {}
-        for item in raw_matches:
-            if not isinstance(item, dict):
-                raise MatcherParsingError(f"Match item must be a dictionary, got {type(item).__name__}")
-            if "evidence_index" not in item:
-                raise MatcherParsingError("Missing 'evidence_index' in match item.")
-            idx = item["evidence_index"]
-            if not isinstance(idx, int):
-                raise MatcherParsingError(f"'evidence_index' must be integer, got {type(idx).__name__}")
-            indexed[idx] = item
-
         matches: list[ClaimEvidenceMatch] = []
 
         for i, ev in enumerate(evidence_list):
             item = indexed.get(i)
             if item is None:
-                # Fallback to positional alignment if evidence_index is misaligned
-                if i < len(raw_matches) and isinstance(raw_matches[i], dict):
-                    item = raw_matches[i]
-                else:
-                    raise MatcherParsingError(f"Missing matching result for evidence index {i}.")
+                raise MatcherIncompleteError(
+                    f"Missing matching result for evidence index {i}.",
+                    missing_indices=[i],
+                    received_indices=sorted(indexed.keys()),
+                )
 
             rel_raw = item.get("relationship")
             if not rel_raw or not isinstance(rel_raw, str):

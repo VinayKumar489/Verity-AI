@@ -28,15 +28,20 @@ from verity.verification.final_decision import DecisionCategory
 class ExecutionStatus(str, Enum):
     """Execution status of an individual benchmark evaluation case."""
 
-    SUCCESS = "SUCCESS"                      # Completed successfully through D8
-    PIPELINE_ERROR = "PIPELINE_ERROR"        # Unhandled pipeline exception
-    EXTRACTION_FAILED = "EXTRACTION_FAILED"  # C1 claim extractor failed or extracted 0 claims
-    RETRIEVAL_FAILED = "RETRIEVAL_FAILED"    # C3 evidence retrieval crashed
-    API_FAILURE = "API_FAILURE"              # External LLM / network communication error
-    QUOTA_EXHAUSTED = "QUOTA_EXHAUSTED"      # Daily LLM provider quota exhausted (pause batch)
-    RATE_LIMITED = "RATE_LIMITED"            # Transient per-minute rate limit encountered
+    SUCCESS = "SUCCESS"                            # Completed successfully through D8
+    PIPELINE_ERROR = "PIPELINE_ERROR"              # Unhandled pipeline exception
+    EXTRACTION_FAILED = "EXTRACTION_FAILED"        # C1 claim extractor failed or extracted 0 claims
+    CLASSIFICATION_FAILED = "CLASSIFICATION_FAILED"# C2 claim classifier failed
+    RETRIEVAL_FAILED = "RETRIEVAL_FAILED"          # C3 evidence retrieval crashed
+    MATCHER_FAILED = "MATCHER_FAILED"              # C4 claim-evidence matcher failed (parsing, schema, etc.)
+    MATCHER_INCOMPLETE = "MATCHER_INCOMPLETE"      # C4 matcher returned incomplete index coverage after retry
     CLAIM_MAPPING_FAILED = "CLAIM_MAPPING_FAILED"  # Unable to map extracted claims to benchmark
-    SKIPPED = "SKIPPED"                      # Skipped due to resume or filter criteria
+    MODEL_API_FAILED = "MODEL_API_FAILED"          # External LLM / network communication error
+    INVALID_RESPONSE = "INVALID_RESPONSE"          # Malformed or unparseable structured response
+    API_FAILURE = "API_FAILURE"                    # Alias for backwards compatibility
+    QUOTA_EXHAUSTED = "QUOTA_EXHAUSTED"            # Daily LLM provider quota exhausted (pause batch)
+    RATE_LIMITED = "RATE_LIMITED"                  # Transient per-minute rate limit encountered
+    SKIPPED = "SKIPPED"                            # Skipped due to resume or filter criteria
 
 
 class ClaimMappingStatus(str, Enum):
@@ -224,6 +229,10 @@ class EvaluationRunConfig(BaseModel):
     scheme: Optional[str] = Field(
         default=None,
         description="Optional filter for a specific canonical scheme (e.g. 'PM-KISAN').",
+    )
+    case_ids: Optional[list[str]] = Field(
+        default=None,
+        description="Optional explicit list of case IDs to evaluate (e.g. ['BENCH-PMK-001']).",
     )
     limit: Optional[int] = Field(
         default=5,

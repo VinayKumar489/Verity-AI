@@ -45,6 +45,7 @@ from verity.claims.matcher import (
     MatcherError,
     MatcherAPIError,
     MatcherParsingError,
+    MatcherIncompleteError,
     InvalidRelationshipError,
     InvalidConfidenceError as MatcherConfidenceError,
 )
@@ -78,6 +79,7 @@ __all__ = [
     "MatcherError",
     "MatcherAPIError",
     "MatcherParsingError",
+    "MatcherIncompleteError",
     "InvalidRelationshipError",
     "MatcherConfidenceError",
 ]

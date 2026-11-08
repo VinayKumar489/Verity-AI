@@ -403,13 +403,20 @@ class VerificationService:
             except Exception as exc:
                 logger.exception("Verification failed for claim '%s': %s", claim_obj.claim_id, exc)
                 # Claim isolation: error in one claim does not corrupt others
+                stage_status = "STAGE_FAILED"
+                from verity.claims.matcher import MatcherError, MatcherIncompleteError
+                if isinstance(exc, MatcherIncompleteError):
+                    stage_status = "MATCHER_INCOMPLETE"
+                elif isinstance(exc, MatcherError):
+                    stage_status = "MATCHER_FAILED"
+
                 claim_results.append(
                     ClaimVerificationResult(
                         claim_id=claim_obj.claim_id,
                         claim_text=claim_obj.claim_text,
                         claim_index=c_idx,
-                        status="STAGE_FAILED",
-                        error_message=f"Processing failed for this claim: {exc}",
+                        status=stage_status,
+                        error_message=f"Processing failed for this claim: [{type(exc).__name__}] {exc}",
                     )
                 )
 
