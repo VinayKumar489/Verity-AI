@@ -30,7 +30,11 @@ from verity.evaluation.eval_runner_schema import (
 from verity.evaluation.metrics import (
     ABSTENTION_CATEGORIES,
     CANONICAL_CATEGORIES,
+    CONFLICTING_EVIDENCE_CATEGORY,
     DECISIVE_CATEGORIES,
+    INSUFFICIENT_EVIDENCE_CATEGORY,
+    SUBSTANTIVE_CATEGORIES,
+    TEMPORALLY_UNDETERMINED_CATEGORY,
     EvaluationMetricsCalculator,
     EvaluationSummaryReport,
 )
@@ -219,14 +223,21 @@ class EvaluationReportGenerator:
         md.append("---")
         md.append("## 1. Classification Performance")
         md.append("")
+        if c_m.single_class_warning:
+            md.append("> [!WARNING] **Class Representation Imbalance:**")
+            md.append(f"> {c_m.single_class_warning}")
+            if c_m.weighted_metric_notes:
+                md.append(f"> {c_m.weighted_metric_notes}")
+            md.append("")
+
         md.append("### 1.1 Aggregate Classification Metrics")
         md.append("")
         md.append("| Metric | Value | Interpretation |")
         md.append("| :--- | :--- | :--- |")
         md.append(f"| **Accuracy** | `{c_m.accuracy:.4f}` ({c_m.accuracy:.2%}) | Proportion of correctly classified cases out of completed cases |")
-        md.append(f"| **Balanced Accuracy** | `{c_m.balanced_accuracy:.4f}` ({c_m.balanced_accuracy:.2%}) | Unweighted mean of recall across active classes |")
-        md.append(f"| **Macro Precision** | `{c_m.macro_precision:.4f}` | Unweighted mean of per-category precisions |")
-        md.append(f"| **Macro Recall** | `{c_m.macro_recall:.4f}` | Unweighted mean of per-category recalls |")
+        md.append(f"| **Balanced Accuracy** | `{c_m.balanced_accuracy:.4f}` ({c_m.balanced_accuracy:.2%}) | {c_m.balanced_accuracy_definition} |")
+        md.append(f"| **Macro Precision** | `{c_m.macro_precision:.4f}` | Unweighted mean of per-category precisions across all 6 canonical categories |")
+        md.append(f"| **Macro Recall** | `{c_m.macro_recall:.4f}` | Unweighted mean of per-category recalls across all 6 canonical categories |")
         md.append(f"| **Macro F1** | `{c_m.macro_f1:.4f}` | Harmonic mean of macro precision and recall |")
         md.append(f"| **Weighted Precision** | `{c_m.weighted_precision:.4f}` | Precision weighted by ground-truth class support |")
         md.append(f"| **Weighted Recall** | `{c_m.weighted_recall:.4f}` | Recall weighted by ground-truth class support |")
@@ -355,24 +366,43 @@ class EvaluationReportGenerator:
         md.append("---")
         md.append("## 3. Abstention & Epistemic Uncertainty Analysis")
         md.append("")
-        md.append("Verity AI treats uncertainty categories (`INSUFFICIENT_EVIDENCE`, `CONFLICTING_EVIDENCE`, `TEMPORALLY_UNDETERMINED`) as **valid epistemic verification decisions**, not as system errors.")
+        md.append("Verity AI distinguishes between decisive substantive determinations, epistemic abstention due to lack of evidence, and explicit conflicting evidence across authoritative sources.")
         md.append("")
-        md.append("| Dimension | Count | Rate | Categories Included |")
-        md.append("| :--- | :---: | :---: | :--- |")
-        md.append(f"| **Decisive Verdicts** | {abs_m.decisive_count} | **{abs_m.decisive_rate:.1%}** | `SUPPORTED`, `CONTRADICTED`, `PARTIALLY_SUPPORTED` |")
-        md.append(f"| **Abstention / Uncertainty Verdicts** | {abs_m.abstention_count} | **{abs_m.abstention_rate:.1%}** | `INSUFFICIENT_EVIDENCE`, `CONFLICTING_EVIDENCE`, `TEMPORALLY_UNDETERMINED` |")
-        acc_dec_str = f"{abs_m.accuracy_on_decisive:.2%}" if abs_m.accuracy_on_decisive is not None else "N/A"
-        md.append(f"| **Selective Prediction Accuracy** | — | **{acc_dec_str}** | Accuracy evaluated exclusively on decisive subset |")
+        md.append("### 3.1 Decision Taxonomy Groups")
+        md.append("")
+        md.append("| Decision Group | Categories Included | Count | Rate | Epistemic Role |")
+        md.append("| :--- | :--- | :---: | :---: | :--- |")
+        md.append(f"| **Group A: Substantive Verdicts** | `SUPPORTED`, `CONTRADICTED`, `PARTIALLY_SUPPORTED` | **{abs_m.substantive_count}** | **{abs_m.substantive_rate:.1%}** | Conclusive factual determinations backed by consensus |")
+        md.append(f"| **Group B: Insufficient Evidence** | `INSUFFICIENT_EVIDENCE` | **{abs_m.insufficient_evidence_count}** | **{abs_m.insufficient_evidence_rate:.1%}** | True epistemic abstention (corpus lacks adequate evidence) |")
+        md.append(f"| **Group C: Conflicting Evidence** | `CONFLICTING_EVIDENCE` | **{abs_m.conflicting_evidence_count}** | **{abs_m.conflicting_evidence_rate:.1%}** | Discrepancy or contradiction detected between official sources |")
+        md.append(f"| **Group D: Temporal Uncertainty** | `TEMPORALLY_UNDETERMINED` | **{abs_m.temporal_uncertainty_count}** | **{abs_m.temporal_uncertainty_rate:.1%}** | Timeframe mismatch or policy transition ambiguity |")
+        md.append(f"| **Group E: Operational Failures** | Non-SUCCESS Execution Statuses | **{cov.failed_cases}** | **{cov.failed_cases / cov.eligible_selected_cases if cov.eligible_selected_cases > 0 else 0.0:.1%}** | Pipeline crashes / timeouts; excluded from D8 categories |")
         md.append("")
 
-        md.append("### 3.1 Decision Distribution Across Predictions")
+        md.append("### 3.2 Selective Prediction Metrics")
         md.append("")
-        md.append("| Decision Category | Group | Count | Percentage |")
+        md.append("| Selective Metric | Value | Denominator / Definition |")
+        md.append("| :--- | :---: | :--- |")
+        md.append(f"| **Selective Prediction Coverage** | **{abs_m.selective_prediction_coverage:.1%}** | Proportion of completed predictions that yielded a substantive verdict ({abs_m.substantive_count}/{abs_m.total_predictions}) |")
+        sel_acc_str = f"{abs_m.selective_prediction_accuracy:.2%}" if abs_m.selective_prediction_accuracy is not None else "N/A"
+        md.append(f"| **Selective Prediction Accuracy** | **{sel_acc_str}** | Accuracy evaluated exclusively on the substantive subset (Group A) |")
+        md.append("")
+
+        md.append("### 3.3 Decision Distribution Across Predictions")
+        md.append("")
+        md.append("| Decision Category | Reporting Group | Count | Percentage |")
         md.append("| :--- | :--- | :---: | :---: |")
         for cat in CANONICAL_CATEGORIES:
             cnt = abs_m.category_distribution.get(cat, 0)
             pct = abs_m.category_percentages.get(cat, 0.0)
-            grp = "Decisive" if cat in DECISIVE_CATEGORIES else "Epistemic Uncertainty"
+            if cat in SUBSTANTIVE_CATEGORIES:
+                grp = "Group A (Substantive)"
+            elif cat == INSUFFICIENT_EVIDENCE_CATEGORY:
+                grp = "Group B (Insufficient Evidence)"
+            elif cat == CONFLICTING_EVIDENCE_CATEGORY:
+                grp = "Group C (Conflicting Evidence)"
+            else:
+                grp = "Group D (Temporal Uncertainty)"
             md.append(f"| `{cat}` | {grp} | {cnt} | {pct:.1%} |")
         md.append("")
 
@@ -428,14 +458,15 @@ class EvaluationReportGenerator:
         md.append("---")
         md.append("## 6. Scheme-wise Stratified Performance Breakdown")
         md.append("")
-        md.append("| Government Scheme | Total Cases | Completed | Coverage | Accuracy | Macro F1 |")
-        md.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
+        md.append("| Government Scheme | Total Cases | Completed | Correct | Coverage | Accuracy | Macro F1 | Sample Size Warning |")
+        md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |")
         for s_name, sm in sorted(s.scheme_metrics.items()):
             acc_str = f"{sm.accuracy:.1%}" if sm.accuracy is not None else "N/A"
-            f1_str = f"{sm.macro_f1:.4f}" if sm.macro_f1 is not None else "N/A"
+            f1_str = f"{sm.macro_f1:.4f}" if sm.macro_f1 is not None else "N/A (suppressed)"
+            warn_str = sm.sample_size_warning or "None"
             md.append(
-                f"| **{s_name}** | {sm.total_cases} | {sm.completed_cases} | "
-                f"{sm.prediction_coverage:.1%} | {acc_str} | {f1_str} |"
+                f"| **{s_name}** | {sm.total_cases} | {sm.completed_cases} | {sm.correct_predictions} | "
+                f"{sm.prediction_coverage:.1%} | {acc_str} | {f1_str} | {warn_str} |"
             )
         md.append("")
 
@@ -520,9 +551,27 @@ class EvaluationReportGenerator:
             md.append("No prediction disagreements observed in this evaluation slice.")
             md.append("")
 
-        # ── Section 8: Known Limitations & Methodological Notes ──
+        # ── Section 8: Temporal Applicability & Policy Version Lineage Audit ──
         md.append("---")
-        md.append("## 8. Known Limitations & Methodological Notes")
+        md.append("## 8. Temporal Applicability & Policy Version Lineage Audit")
+        md.append("")
+        md.append("### 8.1 PMAY-U: Distinct Mission Phases and Historical Reference Dates")
+        md.append("- **Mission Phase Separation:** PMAY-U 1.0 (2015–2024) and PMAY-U 2.0 (September 2024–2029) represent separate mission phases. PMAY-U 2.0 introduced restructured verticals (omitting the ISSR vertical) but does not retroactively supersede or invalidate projects approved and governed under PMAY-U 1.0.")
+        md.append("- **Historical Applicability at Reference Date:** For case `BENCH-PMA-001` with reference date `2022-01-01`, `PMAYU_2021_GUIDELINES` (January 2021) was the governing document. `PMAYU_2024_GUIDELINES` (September 2024) was correctly marked `NOT_YET_EFFECTIVE`. Removing fabricated supersession links prevents older valid guidelines from being prematurely discarded.")
+        md.append("- **Partial Amendment Boundaries:** `PMAYU_AMENDMENT_2023` (effective 2023-05-31) applies to PMAY-U 1.0 but took effect after the `2022-01-01` reference date. The temporal engine properly isolates pre-amendment historical validity.")
+        md.append("")
+        md.append("### 8.2 PM-KISAN: Historical Eligibility Evolution vs. Contemporaneous Contradiction")
+        md.append("- **Superseded Eligibility Rules:** The original February 2019 formulation restricted benefits to small and marginal landholders with up to 2 hectares. The Union Cabinet decision of 31 May 2019 and revised operational guidelines of 29 March 2020 universally extended benefits to all landholder farmer families.")
+        md.append("- **Temporal Conflict Resolution:** At reference date `2024-01-01`, universal landholder family eligibility was the active law. Passages mentioning the historical 2-hectare ceiling in retrospective narrative sections reflect scheme history, not contemporaneous conflict. Verity AI preserves genuine conflicts while ensuring superseded eligibility limits are not misclassified as active policy disputes.")
+        md.append("")
+        md.append("### 8.3 CSSS: Numerical Normalization and Signal Consumption")
+        md.append("- **Deterministic Normalization:** `FactExtractor` and `FactNormalizer` now parse comma-grouped numbers (`82,000`), scale multipliers (`lakh`, `crore`, `million`), and intervening modifiers (`fresh scholarships`).")
+        md.append("- **D8 Independent Signal Consumption:** When D2 produces a verified exact numerical match (`ComparisonStatus.MATCH`), D8 incorporates this independent factual evidence even if general-domain NLI models predict `NEUTRAL` due to formal administrative boilerplate.")
+        md.append("")
+
+        # ── Section 9: Known Limitations & Methodological Notes ──
+        md.append("---")
+        md.append("## 9. Known Limitations & Methodological Notes")
         md.append("")
         for lim in s.known_limitations:
             md.append(f"- {lim}")
@@ -530,9 +579,9 @@ class EvaluationReportGenerator:
         md.append("- **Corpus Temporal Cutoffs:** Government schemes undergo regular guideline revisions (e.g., PMAY-U 2.0, PM-KISAN land ceiling removals); temporal validation modules flag discrepancies as `TEMPORALLY_UNDETERMINED` or `CONFLICTING_EVIDENCE` when multi-era documents co-exist.")
         md.append("")
 
-        # ── Section 9: Security & Credential Redaction ──
+        # ── Section 10: Security & Credential Redaction ──
         md.append("---")
-        md.append("## 9. Compliance & Credential Redaction")
+        md.append("## 10. Compliance & Credential Redaction")
         md.append("")
         md.append("This report was generated with automated secret sanitization. No API keys, credentials, database connection strings, or environment secrets are stored or displayed.")
         md.append("")

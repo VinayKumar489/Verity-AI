@@ -385,3 +385,215 @@ class TestBatchAndSingletonAPIs:
 
         info = resolve_source_version("SRC_FUNC", validator=validator)
         assert info.source_id == "SRC_FUNC"
+
+
+class TestStep931TemporalLineageAndEligibilityAudits:
+    """
+    Step 9.3.1 Regression Tests for Temporal Applicability and Policy Lineage:
+    - Separate mission phases (PMAY-U 1.0 vs PMAY-U 2.0)
+    - Historical reference dates
+    - Explicit full-document supersession vs non-superseding revisions
+    - Partial amendments and timeline boundaries
+    - Missing temporal applicability handling
+    - Newer publications without automatic supersession
+    - PM-KISAN historical vs current eligibility rules
+    """
+
+    def test_separate_mission_phases_no_automatic_supersession(self):
+        """PMAY-U 1.0 and PMAY-U 2.0 represent distinct phases; 2.0 does not supersede 1.0."""
+        sources = [
+            _make_source(
+                source_id="PMAYU_1",
+                scheme="PM Awas Yojana Urban",
+                published_date=date(2021, 1, 1),
+                effective_date=date(2021, 1, 1),
+                title="PMAY-U 1.0 Guidelines",
+            ),
+            _make_source(
+                source_id="PMAYU_2",
+                scheme="PM Awas Yojana Urban",
+                published_date=date(2024, 9, 1),
+                effective_date=date(2024, 9, 1),
+                title="PMAY-U 2.0 Guidelines",
+                supersedes_source_id=None,  # Distinct mission phase; no supersession
+            ),
+        ]
+        validator = TemporalValidator(sources=sources)
+
+        # At reference date 2022-01-01 (PMAY-U 1.0 era)
+        res_1 = validator.validate(
+            evidence={"id": "ev-1", "source_id": "PMAYU_1"},
+            reference_date="2022-01-01",
+        )
+        assert res_1.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE
+
+        # PMAY-U 2.0 was not yet effective in 2022
+        res_2 = validator.validate(
+            evidence={"id": "ev-2", "source_id": "PMAYU_2"},
+            reference_date="2022-01-01",
+        )
+        assert res_2.temporal_status == TemporalStatus.NOT_YET_EFFECTIVE
+
+    def test_historical_reference_dates(self):
+        """A historical document is valid when evaluated against a historical reference date."""
+        sources = [
+            _make_source(
+                source_id="HIST_DOC",
+                scheme="PM-KISAN",
+                published_date=date(2019, 2, 1),
+                effective_date=date(2019, 2, 1),
+            ),
+        ]
+        validator = TemporalValidator(sources=sources)
+        res = validator.validate(
+            evidence={"id": "ev-h", "source_id": "HIST_DOC"},
+            reference_date="2019-06-01",
+        )
+        assert res.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE
+
+    def test_explicit_full_document_supersession(self):
+        """Explicit supersession replaces the older document only on/after the replacement date."""
+        sources = [
+            _make_source(
+                source_id="DOC_OLD",
+                scheme="TEST",
+                published_date=date(2018, 1, 1),
+                effective_date=date(2018, 1, 1),
+            ),
+            _make_source(
+                source_id="DOC_NEW",
+                scheme="TEST",
+                published_date=date(2022, 1, 1),
+                effective_date=date(2022, 1, 1),
+                supersedes_source_id="DOC_OLD",
+            ),
+        ]
+        validator = TemporalValidator(sources=sources)
+
+        # Before supersession: old document is valid
+        res_before = validator.validate(
+            evidence={"id": "ev-o1", "source_id": "DOC_OLD"},
+            reference_date="2020-01-01",
+        )
+        assert res_before.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE
+
+        # After supersession: old document is superseded
+        res_after = validator.validate(
+            evidence={"id": "ev-o2", "source_id": "DOC_OLD"},
+            reference_date="2023-01-01",
+        )
+        assert res_after.temporal_status == TemporalStatus.SUPERSEDED
+        assert "DOC_NEW" in res_after.related_source_ids
+
+    def test_partial_amendments_boundary_and_base_association(self):
+        """Amendments only bind to preceding base documents and take effect on/after their date."""
+        sources = [
+            _make_source(
+                source_id="BASE_2021",
+                scheme="PMAY-U",
+                published_date=date(2021, 1, 1),
+                effective_date=date(2021, 1, 1),
+                title="PMAY-U Guidelines",
+            ),
+            _make_source(
+                source_id="AMEND_2023",
+                scheme="PMAY-U",
+                published_date=date(2023, 5, 31),
+                effective_date=date(2023, 5, 31),
+                title="Amendments in PMAY-U guidelines",
+            ),
+            _make_source(
+                source_id="PHASE_2024",
+                scheme="PMAY-U",
+                published_date=date(2024, 9, 1),
+                effective_date=date(2024, 9, 1),
+                title="PMAY-U 2.0 Guidelines",
+            ),
+        ]
+        validator = TemporalValidator(sources=sources)
+
+        # Verify AMEND_2023 associated with BASE_2021, NOT PHASE_2024
+        info_2021 = validator.version_graph.resolve_version_info("BASE_2021")
+        assert "AMEND_2023" in info_2021.amendments
+
+        info_2024 = validator.version_graph.resolve_version_info("PHASE_2024")
+        assert "AMEND_2023" not in info_2024.amendments
+
+        # Prior to amendment date (2022-01-01), BASE_2021 is valid without amendment ambiguity
+        res_pre = validator.validate(
+            evidence={"id": "ev-p", "source_id": "BASE_2021"},
+            reference_date="2022-01-01",
+        )
+        assert res_pre.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE
+
+        # After amendment date (2024-01-01), provision-unknown check returns TEMPORAL_UNDETERMINED
+        res_post = validator.validate(
+            evidence={"id": "ev-post", "source_id": "BASE_2021"},
+            reference_date="2024-01-01",
+        )
+        assert res_post.temporal_status == TemporalStatus.TEMPORAL_UNDETERMINED
+
+    def test_missing_temporal_applicability(self):
+        """When dates are absent, temporal validity is determined undetermined without fabrication."""
+        sources = [
+            _make_source(
+                source_id="NODATE_DOC",
+                scheme="TEST",
+                published_date=None,
+                effective_date=None,
+            ),
+        ]
+        validator = TemporalValidator(sources=sources)
+        res = validator.validate(
+            evidence={"id": "ev-nd", "source_id": "NODATE_DOC"},
+            reference_date="2024-01-01",
+        )
+        assert res.temporal_status == TemporalStatus.TEMPORAL_UNDETERMINED
+        assert "lacks both effective date and publication date" in res.explanation
+
+    def test_newer_publication_does_not_automatically_supersede(self):
+        """Two documents in the same scheme without supersession link remain independently valid."""
+        sources = [
+            _make_source(
+                source_id="SCHEME_POLICY_A",
+                scheme="SCHEME_X",
+                published_date=date(2020, 1, 1),
+                effective_date=date(2020, 1, 1),
+            ),
+            _make_source(
+                source_id="SCHEME_POLICY_B",
+                scheme="SCHEME_X",
+                published_date=date(2023, 1, 1),
+                effective_date=date(2023, 1, 1),
+                supersedes_source_id=None,
+            ),
+        ]
+        validator = TemporalValidator(sources=sources)
+        res_a = validator.validate(
+            evidence={"id": "ev-a", "source_id": "SCHEME_POLICY_A"},
+            reference_date="2024-01-01",
+        )
+        res_b = validator.validate(
+            evidence={"id": "ev-b", "source_id": "SCHEME_POLICY_B"},
+            reference_date="2024-01-01",
+        )
+        assert res_a.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE
+        assert res_b.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE
+
+    def test_pm_kisan_historical_vs_current_eligibility_scenarios(self):
+        """At 2024-01-01 reference date, PM-KISAN revised 2020 guidelines are valid and active."""
+        validator = TemporalValidator()  # Uses data/sources.csv
+        # PM-KISAN revised operational guidelines (2020-03-29)
+        res_2020 = validator.validate(
+            evidence={"id": "ev-pmk20", "source_id": "PMK_2020_GUIDELINES"},
+            reference_date="2024-01-01",
+        )
+        assert res_2020.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE
+
+        # PMK 2026 continuation announcement (effective 2026-04-01) is not yet effective at 2024-01-01
+        res_2026 = validator.validate(
+            evidence={"id": "ev-pmk26", "source_id": "PMK_CABINET_2026"},
+            reference_date="2024-01-01",
+        )
+        assert res_2026.temporal_status == TemporalStatus.NOT_YET_EFFECTIVE
+

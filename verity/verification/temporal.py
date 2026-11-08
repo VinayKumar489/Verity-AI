@@ -305,8 +305,16 @@ class PolicyVersionGraph:
             and not self._is_amendment(s)
             and ("guidelines" in (s.title or "").lower() or "manual" in (s.title or "").lower())
         ]
+        amend_pub = parse_date_safe(amend_src.published_date or amend_src.effective_date)
+        if amend_pub and candidates:
+            # An amendment can only amend a base document published on or prior to the amendment
+            candidates = [
+                s for s in candidates
+                if (parse_date_safe(s.published_date or s.effective_date) or date.min) <= amend_pub
+            ]
+
         if candidates:
-            # Sort by publication date or source_id
+            # Sort by publication date descending to find the closest preceding base document
             candidates.sort(key=lambda x: str(x.published_date or ""), reverse=True)
             return candidates[0].source_id
         return None

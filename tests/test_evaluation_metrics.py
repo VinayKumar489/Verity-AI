@@ -233,8 +233,48 @@ class TestAbstentionAndUncertaintyMetrics:
             )
         ]
         abs_m = calc.compute_abstention_metrics(records)
-        assert abs_m.abstention_count == 1
+        assert abs_m.conflicting_evidence_count == 1
+        assert abs_m.insufficient_evidence_count == 0  # Conflicting evidence is NOT an abstention
         assert abs_m.category_distribution[DecisionCategory.CONFLICTING_EVIDENCE.value] == 1
+
+    def test_reporting_groups_separation(self):
+        calc = EvaluationMetricsCalculator()
+        records = [
+            _make_record("BENCH-1", predicted=DecisionCategory.SUPPORTED),
+            _make_record("BENCH-2", predicted=DecisionCategory.INSUFFICIENT_EVIDENCE),
+            _make_record("BENCH-3", predicted=DecisionCategory.CONFLICTING_EVIDENCE),
+            _make_record("BENCH-4", predicted=DecisionCategory.TEMPORALLY_UNDETERMINED),
+        ]
+        abs_m = calc.compute_abstention_metrics(records)
+        assert abs_m.substantive_count == 1  # SUPPORTED
+        assert abs_m.insufficient_evidence_count == 1  # INSUFFICIENT_EVIDENCE
+        assert abs_m.conflicting_evidence_count == 1  # CONFLICTING_EVIDENCE
+        assert abs_m.temporal_uncertainty_count == 1  # TEMPORALLY_UNDETERMINED
+        assert abs_m.selective_prediction_coverage == 0.25
+
+    def test_single_class_dataset_warning(self):
+        calc = EvaluationMetricsCalculator()
+        records = [
+            _make_record("BENCH-1", expected=DecisionCategory.SUPPORTED, predicted=DecisionCategory.SUPPORTED),
+            _make_record("BENCH-2", expected=DecisionCategory.SUPPORTED, predicted=DecisionCategory.PARTIALLY_SUPPORTED),
+        ]
+        cm = calc.compute_classification_metrics(records)
+        assert cm.single_class_warning is not None
+        assert "Single-class dataset representation warning" in cm.single_class_warning
+        assert cm.weighted_metric_notes is not None
+
+    def test_scheme_metrics_suppresses_macro_f1_for_small_sample(self):
+        calc = EvaluationMetricsCalculator()
+        records = [
+            _make_record("BENCH-1", scheme="PM-KISAN", expected=DecisionCategory.SUPPORTED, predicted=DecisionCategory.SUPPORTED)
+        ]
+        sm_dict = calc.compute_scheme_metrics(records)
+        pmk = sm_dict["PM-KISAN"]
+        assert pmk.total_cases == 1
+        assert pmk.correct_predictions == 1
+        assert pmk.macro_f1 is None
+        assert pmk.sample_size_warning is not None
+        assert "is too small for meaningful statistical performance estimation" in pmk.sample_size_warning
 
 
 class TestClaimLevelAndMappingMetrics:

@@ -46,12 +46,25 @@ CANONICAL_CATEGORIES: list[str] = [
     DecisionCategory.TEMPORALLY_UNDETERMINED.value,
 ]
 
-DECISIVE_CATEGORIES: set[str] = {
+# Reporting Groups for Decision Categories:
+# Group A: Substantive verdicts (active epistemic consensus)
+SUBSTANTIVE_CATEGORIES: set[str] = {
     DecisionCategory.SUPPORTED.value,
     DecisionCategory.CONTRADICTED.value,
     DecisionCategory.PARTIALLY_SUPPORTED.value,
 }
 
+# Group B: Insufficient evidence (true epistemic abstention due to lack of evidence)
+INSUFFICIENT_EVIDENCE_CATEGORY: str = DecisionCategory.INSUFFICIENT_EVIDENCE.value
+
+# Group C: Conflicting evidence (corpus discrepancy, not an abstention)
+CONFLICTING_EVIDENCE_CATEGORY: str = DecisionCategory.CONFLICTING_EVIDENCE.value
+
+# Group D: Temporal uncertainty (timeframe mismatch or policy transition)
+TEMPORALLY_UNDETERMINED_CATEGORY: str = DecisionCategory.TEMPORALLY_UNDETERMINED.value
+
+# Backwards compatibility alias
+DECISIVE_CATEGORIES: set[str] = SUBSTANTIVE_CATEGORIES
 ABSTENTION_CATEGORIES: set[str] = {
     DecisionCategory.INSUFFICIENT_EVIDENCE.value,
     DecisionCategory.CONFLICTING_EVIDENCE.value,
@@ -94,6 +107,9 @@ class ClassificationMetrics:
     categories: list[str] = field(default_factory=lambda: list(CANONICAL_CATEGORIES))
     bootstrap_ci: dict[str, Any] | None = None
     statistical_advisory: str | None = None
+    single_class_warning: str | None = None
+    weighted_metric_notes: str | None = None
+    balanced_accuracy_definition: str = "Unweighted mean of recall across active classes with ground-truth support > 0."
 
 
 @dataclass(frozen=True)
@@ -115,16 +131,45 @@ class CoverageReliabilityMetrics:
 
 @dataclass(frozen=True)
 class AbstentionMetrics:
-    """Analysis of selective prediction, evidence coverage, and epistemic uncertainty."""
+    """
+    Detailed analysis of selective prediction, substantive verdicts, epistemic abstention,
+    evidence conflicts, and temporal uncertainty.
+    """
 
     total_predictions: int
-    decisive_count: int
-    decisive_rate: float
-    abstention_count: int
-    abstention_rate: float
-    accuracy_on_decisive: float | None
+    substantive_count: int
+    substantive_rate: float
+    insufficient_evidence_count: int
+    insufficient_evidence_rate: float
+    conflicting_evidence_count: int
+    conflicting_evidence_rate: float
+    temporal_uncertainty_count: int
+    temporal_uncertainty_rate: float
+    selective_prediction_coverage: float
+    selective_prediction_accuracy: float | None
     category_distribution: dict[str, int]
     category_percentages: dict[str, float]
+    definitions: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def decisive_count(self) -> int:
+        return self.substantive_count
+
+    @property
+    def decisive_rate(self) -> float:
+        return self.substantive_rate
+
+    @property
+    def abstention_count(self) -> int:
+        return self.insufficient_evidence_count
+
+    @property
+    def abstention_rate(self) -> float:
+        return self.insufficient_evidence_rate
+
+    @property
+    def accuracy_on_decisive(self) -> float | None:
+        return self.selective_prediction_accuracy
 
 
 @dataclass(frozen=True)
@@ -175,9 +220,13 @@ class SchemeMetrics:
     scheme: str
     total_cases: int
     completed_cases: int
+    correct_predictions: int
     prediction_coverage: float
     accuracy: float | None
     macro_f1: float | None
+    sample_size_warning: str | None
+    predicted_distribution: dict[str, int]
+    expected_distribution: dict[str, int]
     status_counts: dict[str, int]
 
 
@@ -324,6 +373,27 @@ class EvaluationMetricsCalculator:
             weighted_rec = 0.0
             weighted_f1 = 0.0
 
+        # Single-class and class-imbalance audit warnings
+        single_class_warning: str | None = None
+        weighted_notes: str | None = None
+        supported_cats = [c for c, s in zip(CANONICAL_CATEGORIES, supports) if s > 0]
+        if len(supported_cats) == 1:
+            single_class_warning = (
+                f"Single-class dataset representation warning: Evaluated gold annotations contain only 1 distinct category "
+                f"('{supported_cats[0]}'). Macro-recall ({macro_rec:.4f}), balanced accuracy ({balanced_acc:.4f}), and weighted precision ({weighted_prec:.4f}) "
+                "are heavily influenced by this single-class support and do not reflect multi-class discriminative performance across the six D8 categories."
+            )
+            weighted_notes = (
+                f"Weighted precision ({weighted_prec:.4f}) reflects support-weighting where 100% of gold support belongs to '{supported_cats[0]}'. "
+                f"It indicates that {weighted_prec:.1%} of pipeline predictions for this category were correct, but does not measure precision on unrepresented categories."
+            )
+        elif 0 < len(supported_cats) < num_classes:
+            unrep = [c for c, s in zip(CANONICAL_CATEGORIES, supports) if s == 0]
+            weighted_notes = (
+                f"Evaluated slice contains {len(supported_cats)} of 6 categories in ground truth. "
+                f"Unrepresented gold categories in this slice: {', '.join(unrep)}."
+            )
+
         # Bootstrap Confidence Intervals (Guarded by sample size threshold)
         bootstrap_ci, advisory = self._compute_bootstrap_ci(valid_records)
 
@@ -342,6 +412,9 @@ class EvaluationMetricsCalculator:
             categories=list(CANONICAL_CATEGORIES),
             bootstrap_ci=bootstrap_ci,
             statistical_advisory=advisory,
+            single_class_warning=single_class_warning,
+            weighted_metric_notes=weighted_notes,
+            balanced_accuracy_definition="Unweighted mean of recall across active classes with ground-truth support > 0.",
         )
 
     def _compute_bootstrap_ci(
@@ -395,15 +468,20 @@ class EvaluationMetricsCalculator:
         low_idx = int(0.025 * self.bootstrap_resamples)
         high_idx = int(0.975 * self.bootstrap_resamples)
 
+        obs_tp = sum(1 for g, p in pairs if g == p)
+        obs_acc = round(obs_tp / n, 4) if n > 0 else 0.0
+
         ci = {
             "resamples": self.bootstrap_resamples,
             "confidence_level": 0.95,
             "random_seed": self.random_seed,
             "accuracy": {
+                "point_estimate": obs_acc,
                 "ci_lower": round(boot_accs[low_idx], 4),
                 "ci_upper": round(boot_accs[high_idx], 4),
             },
             "macro_f1": {
+                "point_estimate": round(sum(boot_f1s) / len(boot_f1s), 4),
                 "ci_lower": round(boot_f1s[low_idx], 4),
                 "ci_upper": round(boot_f1s[high_idx], 4),
             },
@@ -481,15 +559,18 @@ class EvaluationMetricsCalculator:
         records: Sequence[EvaluationResultRecord],
     ) -> AbstentionMetrics:
         """
-        Analyze distribution of evidence-supported vs epistemic abstention decisions.
+        Analyze distribution of substantive verdicts, epistemic abstention,
+        evidence conflicts, and temporal uncertainty.
         """
         valid_predictions = [r for r in records if r.predicted_category is not None]
         n_pred = len(valid_predictions)
 
         cat_dist: dict[str, int] = {c: 0 for c in CANONICAL_CATEGORIES}
-        decisive_count = 0
-        abstention_count = 0
-        decisive_correct = 0
+        substantive_count = 0
+        insufficient_count = 0
+        conflict_count = 0
+        temporal_count = 0
+        substantive_correct = 0
 
         for r in valid_predictions:
             c_val = (
@@ -499,8 +580,8 @@ class EvaluationMetricsCalculator:
             )
             cat_dist[c_val] = cat_dist.get(c_val, 0) + 1
 
-            if c_val in DECISIVE_CATEGORIES:
-                decisive_count += 1
+            if c_val in SUBSTANTIVE_CATEGORIES:
+                substantive_count += 1
                 if r.expected_category is not None:
                     g_val = (
                         r.expected_category.value
@@ -508,15 +589,22 @@ class EvaluationMetricsCalculator:
                         else str(r.expected_category)
                     )
                     if c_val == g_val:
-                        decisive_correct += 1
-            elif c_val in ABSTENTION_CATEGORIES:
-                abstention_count += 1
+                        substantive_correct += 1
+            elif c_val == INSUFFICIENT_EVIDENCE_CATEGORY:
+                insufficient_count += 1
+            elif c_val == CONFLICTING_EVIDENCE_CATEGORY:
+                conflict_count += 1
+            elif c_val == TEMPORALLY_UNDETERMINED_CATEGORY:
+                temporal_count += 1
 
-        dec_rate = round(decisive_count / n_pred, 4) if n_pred > 0 else 0.0
-        abs_rate = round(abstention_count / n_pred, 4) if n_pred > 0 else 0.0
-        acc_dec = (
-            round(decisive_correct / decisive_count, 4)
-            if decisive_count > 0
+        sub_rate = round(substantive_count / n_pred, 4) if n_pred > 0 else 0.0
+        ins_rate = round(insufficient_count / n_pred, 4) if n_pred > 0 else 0.0
+        cnf_rate = round(conflict_count / n_pred, 4) if n_pred > 0 else 0.0
+        tmp_rate = round(temporal_count / n_pred, 4) if n_pred > 0 else 0.0
+
+        sel_acc = (
+            round(substantive_correct / substantive_count, 4)
+            if substantive_count > 0
             else None
         )
 
@@ -525,15 +613,31 @@ class EvaluationMetricsCalculator:
             for k, v in cat_dist.items()
         }
 
+        definitions = {
+            "group_a_substantive": "SUPPORTED, CONTRADICTED, PARTIALLY_SUPPORTED: Active epistemic consensus.",
+            "group_b_insufficient_evidence": "INSUFFICIENT_EVIDENCE: Epistemic abstention due to lack of verifiable evidence passages in the corpus.",
+            "group_c_conflicting_evidence": "CONFLICTING_EVIDENCE: Explicit discrepancy or unresolved contradiction across authoritative sources (not an abstention).",
+            "group_d_temporal_uncertainty": "TEMPORALLY_UNDETERMINED: Reference timeframe discrepancy or policy version transition.",
+            "group_e_operational_failures": "Execution status errors (API failures, schema mismatches, timeouts); tracked in coverage metrics, never as D8 categories.",
+            "selective_prediction_coverage": "Proportion of completed predictions that produced a substantive verdict (Substantive / Total Predictions).",
+            "selective_prediction_accuracy": "Accuracy evaluated exclusively on the substantive subset (Substantive Correct / Substantive Count).",
+        }
+
         return AbstentionMetrics(
             total_predictions=n_pred,
-            decisive_count=decisive_count,
-            decisive_rate=dec_rate,
-            abstention_count=abstention_count,
-            abstention_rate=abs_rate,
-            accuracy_on_decisive=acc_dec,
+            substantive_count=substantive_count,
+            substantive_rate=sub_rate,
+            insufficient_evidence_count=insufficient_count,
+            insufficient_evidence_rate=ins_rate,
+            conflicting_evidence_count=conflict_count,
+            conflicting_evidence_rate=cnf_rate,
+            temporal_uncertainty_count=temporal_count,
+            temporal_uncertainty_rate=tmp_rate,
+            selective_prediction_coverage=sub_rate,
+            selective_prediction_accuracy=sel_acc,
             category_distribution=cat_dist,
             category_percentages=cat_pcts,
+            definitions=definitions,
         )
 
     # ── Phase 5: Claim-Level & Mapping Metrics ────────────────────────────────
@@ -654,31 +758,123 @@ class EvaluationMetricsCalculator:
             cov = round(n_comp / n_tot, 4) if n_tot > 0 else 0.0
 
             st_counts: dict[str, int] = {}
+            pred_dist: dict[str, int] = {}
+            exp_dist: dict[str, int] = {}
+            correct_count = 0
+
             for r in s_records:
                 st = r.execution_status.value if hasattr(r.execution_status, "value") else str(r.execution_status)
                 st_counts[st] = st_counts.get(st, 0) + 1
 
-            # Accuracy on completed cases
-            acc = None
+                if r.predicted_category is not None:
+                    p = r.predicted_category.value if hasattr(r.predicted_category, "value") else str(r.predicted_category)
+                    pred_dist[p] = pred_dist.get(p, 0) + 1
+                if r.expected_category is not None:
+                    e = r.expected_category.value if hasattr(r.expected_category, "value") else str(r.expected_category)
+                    exp_dist[e] = exp_dist.get(e, 0) + 1
+
+                if r.predicted_category is not None and r.expected_category is not None:
+                    p_str = r.predicted_category.value if hasattr(r.predicted_category, "value") else str(r.predicted_category)
+                    e_str = r.expected_category.value if hasattr(r.expected_category, "value") else str(r.expected_category)
+                    if p_str == e_str:
+                        correct_count += 1
+
+            # Accuracy and Macro-F1 on completed cases
+            acc = round(correct_count / n_comp, 4) if n_comp > 0 else None
             macro_f1 = None
-            if n_comp > 0:
+            sample_warning: str | None = None
+
+            if n_tot < 5:
+                # Suppress macro metrics for small or single-case sample sizes
+                sample_warning = (
+                    f"Sample size (N={n_tot}) is too small for meaningful statistical performance estimation; "
+                    "macro-F1 is suppressed."
+                )
+            elif n_comp > 0:
                 cm = self.compute_classification_metrics(completed)
-                acc = cm.accuracy
                 macro_f1 = cm.macro_f1
 
             scheme_results[s_name] = SchemeMetrics(
                 scheme=s_name,
                 total_cases=n_tot,
                 completed_cases=n_comp,
+                correct_predictions=correct_count,
                 prediction_coverage=cov,
                 accuracy=acc,
                 macro_f1=macro_f1,
+                sample_size_warning=sample_warning,
+                predicted_distribution=pred_dist,
+                expected_distribution=exp_dist,
                 status_counts=st_counts,
             )
 
         return scheme_results
 
     # ── Master Report Aggregator ──────────────────────────────────────────────
+
+    def compute_disagreement_audit(
+        self,
+        records: Sequence[EvaluationResultRecord],
+    ) -> list[dict[str, Any]]:
+        """
+        Identify cases where predicted and expected categories disagree and assemble
+        detailed diagnostic inspection summaries.
+        """
+        audit_items: list[dict[str, Any]] = []
+        for r in records:
+            if r.execution_status != ExecutionStatus.SUCCESS:
+                continue
+            p_cat = (
+                r.predicted_category.value
+                if hasattr(r.predicted_category, "value")
+                else str(r.predicted_category) if r.predicted_category is not None else None
+            )
+            e_cat = (
+                r.expected_category.value
+                if hasattr(r.expected_category, "value")
+                else str(r.expected_category) if r.expected_category is not None else None
+            )
+            if p_cat is not None and e_cat is not None and p_cat != e_cat:
+                extracted = []
+                for c in r.extracted_claims:
+                    extracted.append({
+                        "claim_id": c.claim_id,
+                        "claim_text": c.claim_text,
+                        "predicted_category": (
+                            c.predicted_category.value
+                            if hasattr(c.predicted_category, "value")
+                            else str(c.predicted_category)
+                        ),
+                        "decision_strength": c.decision_strength,
+                        "evidence_count": c.evidence_count,
+                        "decision_reasons": c.decision_reasons,
+                    })
+
+                audit_items.append({
+                    "case_id": r.case_id,
+                    "scheme": r.scheme,
+                    "input_claim": r.input_claim,
+                    "expected_category": e_cat,
+                    "predicted_category": p_cat,
+                    "overall_decision_category": (
+                        r.overall_decision_category.value
+                        if hasattr(r.overall_decision_category, "value")
+                        else str(r.overall_decision_category) if r.overall_decision_category is not None else None
+                    ),
+                    "decision_strength": r.decision_strength,
+                    "claim_mapping_status": (
+                        r.claim_mapping_status.value
+                        if hasattr(r.claim_mapping_status, "value")
+                        else str(r.claim_mapping_status)
+                    ),
+                    "is_ambiguous_mapping": r.is_ambiguous_mapping,
+                    "extracted_claims": extracted,
+                    "retrieved_sources": sorted(list(set(r.retrieved_source_ids))),
+                    "decision_reasons": r.decision_reasons,
+                    "processing_time_ms": r.processing_time_ms,
+                })
+
+        return audit_items
 
     def generate_summary_report(
         self,
@@ -702,6 +898,7 @@ class EvaluationMetricsCalculator:
         claim_metrics = self.compute_claim_level_metrics(records)
         perf_metrics = self.compute_performance_metrics(records)
         scheme_metrics = self.compute_scheme_metrics(records)
+        disagreement_audit = self.compute_disagreement_audit(records)
 
         limitations = [
             "Decision strength scores reflect rule-based signal weightings, not calibrated posterior probabilities.",
@@ -721,6 +918,7 @@ class EvaluationMetricsCalculator:
             claim_level_metrics=claim_metrics,
             performance_metrics=perf_metrics,
             scheme_metrics=scheme_metrics,
+            pilot_disagreement_audit=disagreement_audit,
             known_limitations=limitations,
         )
 
