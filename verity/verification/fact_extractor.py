@@ -181,14 +181,17 @@ _DURATION_RE = re.compile(
     re.IGNORECASE,
 )
 
-# 5. Quantities: 3 installments, 4 beneficiaries, 2 lakh farmers
+# 5. Quantities: 3 installments, 4 beneficiaries, 2 lakh farmers, 82,000 fresh scholarships
 _QUANTITY_NOUNS = (
     r'installments?|beneficiar(?:y|ies)|applications?|farmers?|families?|family|'
     r'hectares?|acres?|members?|units?|attempts?|districts?|villages?|cards?|'
-    r'accounts?|candidates?|persons?|citizens?|panchayats?'
+    r'accounts?|candidates?|persons?|citizens?|panchayats?|scholarships?|'
+    r'connections?|houses?|homes?|cylinders?|patients?|treatments?'
 )
+_QUANTITY_MODIFIERS = r'(?:fresh|new|eligible|annual|total|additional|free)\s+'
 _QUANTITY_RE = re.compile(
-    r'\b(?P<value>\d+(?:,\d+)*(?:\.\d+)?)(?:\s*(?P<scale>lakhs?|lacs?|crores?|thousand|k))?\s*'
+    r'\b(?P<value>\d+(?:,\d+)*(?:\.\d+)?)(?:\s*(?P<scale>lakhs?|lacs?|crores?|millions?|billions?|thousand|k))?\s*'
+    r'(?:' + _QUANTITY_MODIFIERS + r')?'
     r'(?P<noun>' + _QUANTITY_NOUNS + r')\b',
     re.IGNORECASE,
 )

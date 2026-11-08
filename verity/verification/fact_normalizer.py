@@ -59,6 +59,10 @@ _SCALE_MULTIPLIERS: dict[str, float] = {
     "lacs": 100_000.0,
     "crore": 10_000_000.0,
     "crores": 10_000_000.0,
+    "million": 1_000_000.0,
+    "millions": 1_000_000.0,
+    "billion": 1_000_000_000.0,
+    "billions": 1_000_000_000.0,
     "thousand": 1_000.0,
     "k": 1_000.0,
 }
@@ -105,6 +109,13 @@ _NOUN_SINGULAR_MAP: dict[str, str] = {
     "persons": "person", "person": "person",
     "citizens": "citizen", "citizen": "citizen",
     "panchayats": "panchayat", "panchayat": "panchayat",
+    "scholarships": "scholarship", "scholarship": "scholarship",
+    "connections": "connection", "connection": "connection",
+    "houses": "house", "house": "house",
+    "homes": "home", "home": "home",
+    "cylinders": "cylinder", "cylinder": "cylinder",
+    "patients": "patient", "patient": "patient",
+    "treatments": "treatment", "treatment": "treatment",
 }
 
 
@@ -352,7 +363,7 @@ class FactNormalizer:
     def _normalize_quantity(self, fact: Fact) -> Fact:
         text = fact.original_text
         match = re.search(
-            r'(\d+(?:,\d+)*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|thousand|k)?\s*([a-zA-Z_]+)',
+            r'(\d+(?:,\d+)*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|millions?|billions?|thousand|k)?\s*(?:(?:fresh|new|eligible|annual|total|additional|free)\s+)?([a-zA-Z_]+)',
             text,
             re.IGNORECASE,
         )

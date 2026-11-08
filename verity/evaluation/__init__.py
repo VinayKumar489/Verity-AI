@@ -39,31 +39,65 @@ from verity.evaluation.eval_runner_schema import (
     ExtractedClaimDetail,
     ModuleSignalsSummary,
 )
+from verity.evaluation.metrics import (
+    ABSTENTION_CATEGORIES,
+    CANONICAL_CATEGORIES,
+    DECISIVE_CATEGORIES,
+    AbstentionMetrics,
+    ClassificationMetrics,
+    ClaimLevelMetrics,
+    CoverageReliabilityMetrics,
+    EvaluationMetricsCalculator,
+    EvaluationSummaryReport,
+    LatencyPercentiles,
+    PerCategoryMetrics,
+    PerformanceMetrics,
+    SchemeMetrics,
+)
+from verity.evaluation.reporter import (
+    EvaluationReportGenerator,
+    load_evaluation_results,
+    sanitize_config,
+)
 
 # Convenience aliases
 ValidationIssue = BenchmarkValidationIssue
 ValidationReport = BenchmarkValidationReport
 
 __all__ = [
+    "ABSTENTION_CATEGORIES",
+    "CANONICAL_CATEGORIES",
     "CANONICAL_SCHEMES",
+    "DECISIVE_CATEGORIES",
     "SCHEME_ALIASES",
+    "AbstentionMetrics",
     "AnnotationStatus",
     "BenchmarkRecord",
     "BenchmarkValidationIssue",
     "BenchmarkValidationReport",
     "BenchmarkValidator",
+    "ClaimLevelMetrics",
     "ClaimMappingResult",
     "ClaimMappingStatus",
+    "ClassificationMetrics",
+    "CoverageReliabilityMetrics",
     "DifficultyLevel",
+    "EvaluationMetricsCalculator",
+    "EvaluationReportGenerator",
     "EvaluationResultRecord",
     "EvaluationRunConfig",
     "EvaluationRunManifest",
     "EvaluationRunner",
+    "EvaluationSummaryReport",
     "EvidenceRelationship",
     "ExecutionStatus",
     "ExtractedClaimDetail",
     "GoldEvidencePassage",
+    "LatencyPercentiles",
     "ModuleSignalsSummary",
+    "PerCategoryMetrics",
+    "PerformanceMetrics",
+    "SchemeMetrics",
     "SplitType",
     "ValidationIssue",
     "ValidationReport",
@@ -72,5 +106,7 @@ __all__ = [
     "get_dataset_summary",
     "load_benchmark_csv",
     "load_benchmark_jsonl",
+    "load_evaluation_results",
+    "sanitize_config",
     "save_benchmark_jsonl",
 ]
