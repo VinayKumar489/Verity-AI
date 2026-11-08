@@ -35,6 +35,7 @@ htmlcov/
 # ── Data (raw docs are large; keep processed & eval in git if small) ──────────
 data/raw/
 data/vector_store/
+data/vector_store_backup/
 *.index
 
 # ── LLM response cache (on-disk, keyed by prompt hash) ───────────────────────

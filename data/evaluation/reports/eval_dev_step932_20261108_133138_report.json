@@ -1,0 +1,578 @@
+{
+  "run_id": "eval-pilot-step932",
+  "evaluation_timestamp": "2026-11-08T08:01:49.453343+00:00",
+  "git_commit": "6c66e62afb5814a0da4ca4e902d6125eee73bb79",
+  "dataset_split": "dev",
+  "configuration_fingerprint": {
+    "llm_provider": "groq",
+    "llm_model": "openai/gpt-oss-20b",
+    "llm_temperature": 0.0,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_dimension": 384,
+    "vector_store_storage_path": "data/vector_store",
+    "search_max_results": 5,
+    "search_min_local_threshold": 0.65,
+    "persistence_enabled_default": false,
+    "runner_external_search": false,
+    "fingerprint_hash": "40585d6e94a2c0bf"
+  },
+  "classification_metrics": {
+    "total_evaluated": 5,
+    "accuracy": 0.4,
+    "balanced_accuracy": 0.4,
+    "macro_precision": 0.1667,
+    "macro_recall": 0.0667,
+    "macro_f1": 0.0952,
+    "weighted_precision": 1.0,
+    "weighted_recall": 0.4,
+    "weighted_f1": 0.5714,
+    "per_category": {
+      "SUPPORTED": {
+        "category": "SUPPORTED",
+        "support": 5,
+        "predicted_count": 2,
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1_score": 0.5714
+      },
+      "CONTRADICTED": {
+        "category": "CONTRADICTED",
+        "support": 0,
+        "predicted_count": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "PARTIALLY_SUPPORTED": {
+        "category": "PARTIALLY_SUPPORTED",
+        "support": 0,
+        "predicted_count": 2,
+        "true_positives": 0,
+        "false_positives": 2,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "category": "INSUFFICIENT_EVIDENCE",
+        "support": 0,
+        "predicted_count": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "CONFLICTING_EVIDENCE": {
+        "category": "CONFLICTING_EVIDENCE",
+        "support": 0,
+        "predicted_count": 1,
+        "true_positives": 0,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "TEMPORALLY_UNDETERMINED": {
+        "category": "TEMPORALLY_UNDETERMINED",
+        "support": 0,
+        "predicted_count": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "categories": [
+      "SUPPORTED",
+      "CONTRADICTED",
+      "PARTIALLY_SUPPORTED",
+      "INSUFFICIENT_EVIDENCE",
+      "CONFLICTING_EVIDENCE",
+      "TEMPORALLY_UNDETERMINED"
+    ],
+    "bootstrap_ci": null,
+    "statistical_advisory": "Sample size (N=5) is below minimum threshold (N=30) for stable asymptotic bootstrap confidence intervals. Point estimates reflect sample observed proportions only.",
+    "single_class_warning": "Single-class dataset representation warning: Evaluated gold annotations contain only 1 distinct category ('SUPPORTED'). Macro-recall (0.0667), balanced accuracy (0.4000), and weighted precision (1.0000) are heavily influenced by this single-class support and do not reflect multi-class discriminative performance across the six D8 categories.",
+    "weighted_metric_notes": "Weighted precision (1.0000) reflects support-weighting where 100% of gold support belongs to 'SUPPORTED'. It indicates that 100.0% of pipeline predictions for this category were correct, but does not measure precision on unrepresented categories.",
+    "balanced_accuracy_definition": "Unweighted mean of recall across active classes with ground-truth support > 0."
+  },
+  "coverage_metrics": {
+    "total_selected_cases": 5,
+    "total_executed_cases": 5,
+    "successful_completions": 5,
+    "failed_cases": 0,
+    "skipped_cases": 0,
+    "eligible_selected_cases": 5,
+    "prediction_coverage": 1.0,
+    "execution_completion_rate": 1.0,
+    "status_distribution": {
+      "SUCCESS": 5,
+      "PIPELINE_ERROR": 0,
+      "EXTRACTION_FAILED": 0,
+      "CLASSIFICATION_FAILED": 0,
+      "RETRIEVAL_FAILED": 0,
+      "MATCHER_FAILED": 0,
+      "MATCHER_INCOMPLETE": 0,
+      "CLAIM_MAPPING_FAILED": 0,
+      "MODEL_API_FAILED": 0,
+      "INVALID_RESPONSE": 0,
+      "API_FAILURE": 0,
+      "QUOTA_EXHAUSTED": 0,
+      "RATE_LIMITED": 0,
+      "SKIPPED": 0
+    },
+    "failure_breakdown": {},
+    "denominators": {
+      "prediction_coverage": "successful_D8_predictions (5) / eligible_selected_cases (5)",
+      "execution_completion_rate": "total_executed_cases (5) / eligible_selected_cases (5)",
+      "failure_rate": "failed_cases (0) / eligible_selected_cases (5)"
+    }
+  },
+  "abstention_metrics": {
+    "total_predictions": 5,
+    "substantive_count": 4,
+    "substantive_rate": 0.8,
+    "insufficient_evidence_count": 0,
+    "insufficient_evidence_rate": 0.0,
+    "conflicting_evidence_count": 1,
+    "conflicting_evidence_rate": 0.2,
+    "temporal_uncertainty_count": 0,
+    "temporal_uncertainty_rate": 0.0,
+    "selective_prediction_coverage": 0.8,
+    "selective_prediction_accuracy": 0.5,
+    "category_distribution": {
+      "SUPPORTED": 2,
+      "CONTRADICTED": 0,
+      "PARTIALLY_SUPPORTED": 2,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "CONFLICTING_EVIDENCE": 1,
+      "TEMPORALLY_UNDETERMINED": 0
+    },
+    "category_percentages": {
+      "SUPPORTED": 0.4,
+      "CONTRADICTED": 0.0,
+      "PARTIALLY_SUPPORTED": 0.4,
+      "INSUFFICIENT_EVIDENCE": 0.0,
+      "CONFLICTING_EVIDENCE": 0.2,
+      "TEMPORALLY_UNDETERMINED": 0.0
+    },
+    "definitions": {
+      "group_a_substantive": "SUPPORTED, CONTRADICTED, PARTIALLY_SUPPORTED: Active epistemic consensus.",
+      "group_b_insufficient_evidence": "INSUFFICIENT_EVIDENCE: Epistemic abstention due to lack of verifiable evidence passages in the corpus.",
+      "group_c_conflicting_evidence": "CONFLICTING_EVIDENCE: Explicit discrepancy or unresolved contradiction across authoritative sources (not an abstention).",
+      "group_d_temporal_uncertainty": "TEMPORALLY_UNDETERMINED: Reference timeframe discrepancy or policy version transition.",
+      "group_e_operational_failures": "Execution status errors (API failures, schema mismatches, timeouts); tracked in coverage metrics, never as D8 categories.",
+      "selective_prediction_coverage": "Proportion of completed predictions that produced a substantive verdict (Substantive / Total Predictions).",
+      "selective_prediction_accuracy": "Accuracy evaluated exclusively on the substantive subset (Substantive Correct / Substantive Count)."
+    }
+  },
+  "claim_level_metrics": {
+    "total_records_evaluated": 5,
+    "mapping_strategy_distribution": {
+      "EXACT_SINGLE_CLAIM": 1,
+      "BEST_TEXT_MATCH": 2,
+      "MULTI_CLAIM_UNANIMOUS": 0,
+      "MULTI_CLAIM_SYNTHESIZED": 2,
+      "AMBIGUOUS_MULTI_CLAIM": 0,
+      "EXTRACTION_FAILURE": 0,
+      "NO_MAPPING": 0
+    },
+    "mapping_strategy_percentages": {
+      "EXACT_SINGLE_CLAIM": 0.2,
+      "BEST_TEXT_MATCH": 0.4,
+      "MULTI_CLAIM_UNANIMOUS": 0.0,
+      "MULTI_CLAIM_SYNTHESIZED": 0.4,
+      "AMBIGUOUS_MULTI_CLAIM": 0.0,
+      "EXTRACTION_FAILURE": 0.0,
+      "NO_MAPPING": 0.0
+    },
+    "ambiguous_mapping_count": 2,
+    "total_extracted_claims_count": 16,
+    "average_extracted_claims_per_case": 3.2,
+    "methodological_note": "Claim-level ground-truth annotations are not separately provided in the benchmark dataset; individual sub-claim predictions reflect pipeline intermediate decomposition."
+  },
+  "performance_metrics": {
+    "latency": {
+      "count": 5,
+      "mean_ms": 4353.92,
+      "median_ms": 1741.82,
+      "p90_ms": 14869.71,
+      "p95_ms": 14869.71,
+      "min_ms": 1396.53,
+      "max_ms": 14869.71
+    },
+    "mean_llm_calls_per_case": null,
+    "total_retries_detected": null,
+    "rate_limit_occurrences": null,
+    "model_provider_distribution": {
+      "groq:openai/gpt-oss-20b": 5
+    },
+    "instrumentation_notes": [
+      "Per-request token usage and cost accounting require future live API telemetry capture.",
+      "Latencies reflect end-to-end CPU execution including sentence-transformers embedding and CrossEncoder NLI."
+    ]
+  },
+  "scheme_metrics": {
+    "Ayushman Bharat PM-JAY": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "total_cases": 1,
+      "completed_cases": 1,
+      "correct_predictions": 0,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.0,
+      "macro_f1": null,
+      "sample_size_warning": "Sample size (N=1) is too small for meaningful statistical performance estimation; macro-F1 is suppressed.",
+      "predicted_distribution": {
+        "PARTIALLY_SUPPORTED": 1
+      },
+      "expected_distribution": {
+        "SUPPORTED": 1
+      },
+      "status_counts": {
+        "SUCCESS": 1
+      }
+    },
+    "National Scholarship Portal - CSSS": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "total_cases": 1,
+      "completed_cases": 1,
+      "correct_predictions": 1,
+      "prediction_coverage": 1.0,
+      "accuracy": 1.0,
+      "macro_f1": null,
+      "sample_size_warning": "Sample size (N=1) is too small for meaningful statistical performance estimation; macro-F1 is suppressed.",
+      "predicted_distribution": {
+        "SUPPORTED": 1
+      },
+      "expected_distribution": {
+        "SUPPORTED": 1
+      },
+      "status_counts": {
+        "SUCCESS": 1
+      }
+    },
+    "PM Awas Yojana Urban": {
+      "scheme": "PM Awas Yojana Urban",
+      "total_cases": 1,
+      "completed_cases": 1,
+      "correct_predictions": 0,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.0,
+      "macro_f1": null,
+      "sample_size_warning": "Sample size (N=1) is too small for meaningful statistical performance estimation; macro-F1 is suppressed.",
+      "predicted_distribution": {
+        "PARTIALLY_SUPPORTED": 1
+      },
+      "expected_distribution": {
+        "SUPPORTED": 1
+      },
+      "status_counts": {
+        "SUCCESS": 1
+      }
+    },
+    "PM Ujjwala Yojana": {
+      "scheme": "PM Ujjwala Yojana",
+      "total_cases": 1,
+      "completed_cases": 1,
+      "correct_predictions": 1,
+      "prediction_coverage": 1.0,
+      "accuracy": 1.0,
+      "macro_f1": null,
+      "sample_size_warning": "Sample size (N=1) is too small for meaningful statistical performance estimation; macro-F1 is suppressed.",
+      "predicted_distribution": {
+        "SUPPORTED": 1
+      },
+      "expected_distribution": {
+        "SUPPORTED": 1
+      },
+      "status_counts": {
+        "SUCCESS": 1
+      }
+    },
+    "PM-KISAN": {
+      "scheme": "PM-KISAN",
+      "total_cases": 1,
+      "completed_cases": 1,
+      "correct_predictions": 0,
+      "prediction_coverage": 1.0,
+      "accuracy": 0.0,
+      "macro_f1": null,
+      "sample_size_warning": "Sample size (N=1) is too small for meaningful statistical performance estimation; macro-F1 is suppressed.",
+      "predicted_distribution": {
+        "CONFLICTING_EVIDENCE": 1
+      },
+      "expected_distribution": {
+        "SUPPORTED": 1
+      },
+      "status_counts": {
+        "SUCCESS": 1
+      }
+    }
+  },
+  "pilot_disagreement_audit": [
+    {
+      "case_id": "BENCH-JAY-001",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "input_claim": "The Union Cabinet approved health coverage under Ayushman Bharat PM-JAY to all senior citizens aged 70 years and above irrespective of their income.",
+      "expected_category": "SUPPORTED",
+      "predicted_category": "PARTIALLY_SUPPORTED",
+      "overall_decision_category": "PARTIALLY_SUPPORTED",
+      "decision_strength": 0.77,
+      "claim_mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+      "is_ambiguous_mapping": true,
+      "extracted_claims": [
+        {
+          "claim_id": "ans-039c26973d2e64eb-c0-6011d4156383",
+          "claim_text": "The Union Cabinet approved health coverage under Ayushman Bharat PM-JAY.",
+          "predicted_category": "CONFLICTING_EVIDENCE",
+          "decision_strength": 0.75,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "source_conflict_unresolved"
+          ]
+        },
+        {
+          "claim_id": "ans-039c26973d2e64eb-c1-1e47a89a99b6",
+          "claim_text": "The health coverage under Ayushman Bharat PM-JAY is for all senior citizens aged 70 years and above.",
+          "predicted_category": "SUPPORTED",
+          "decision_strength": 0.78,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "corroborated_by_official_source",
+            "numerical_and_rule_consistent",
+            "temporally_current"
+          ]
+        },
+        {
+          "claim_id": "ans-039c26973d2e64eb-c2-2a6723c7e596",
+          "claim_text": "The health coverage under Ayushman Bharat PM-JAY is irrespective of income.",
+          "predicted_category": "SUPPORTED",
+          "decision_strength": 0.78,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+      ],
+      "decision_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 3 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.77. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "processing_time_ms": 1396.53
+    },
+    {
+      "case_id": "BENCH-PMA-001",
+      "scheme": "PM Awas Yojana Urban",
+      "input_claim": "The Housing for All (Urban) Mission under PMAY-U consists of four distinct verticals: In-situ Slum Redevelopment, Credit Linked Subsidy Scheme, Affordable Housing in Partnership, and Beneficiary-led individual house construction or enhancement.",
+      "expected_category": "SUPPORTED",
+      "predicted_category": "PARTIALLY_SUPPORTED",
+      "overall_decision_category": "PARTIALLY_SUPPORTED",
+      "decision_strength": 0.748,
+      "claim_mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+      "is_ambiguous_mapping": true,
+      "extracted_claims": [
+        {
+          "claim_id": "ans-0fdef1737d0fef29-c0-50d65b3f8662",
+          "claim_text": "The Housing for All (Urban) Mission under PMAY-U consists of four distinct verticals.",
+          "predicted_category": "TEMPORALLY_UNDETERMINED",
+          "decision_strength": 0.7,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "all_evidence_ineligible",
+            "temporal_future_policy_period"
+          ]
+        },
+        {
+          "claim_id": "ans-0fdef1737d0fef29-c1-aec8edce4db7",
+          "claim_text": "The four distinct verticals include In-situ Slum Redevelopment.",
+          "predicted_category": "SUPPORTED",
+          "decision_strength": 0.78,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ]
+        },
+        {
+          "claim_id": "ans-0fdef1737d0fef29-c2-fb645e2feac0",
+          "claim_text": "The four distinct verticals include Credit Linked Subsidy Scheme.",
+          "predicted_category": "SUPPORTED",
+          "decision_strength": 0.78,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ]
+        },
+        {
+          "claim_id": "ans-0fdef1737d0fef29-c3-b537c96121bc",
+          "claim_text": "The four distinct verticals include Affordable Housing in Partnership.",
+          "predicted_category": "TEMPORALLY_UNDETERMINED",
+          "decision_strength": 0.7,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "all_evidence_ineligible",
+            "temporal_future_policy_period"
+          ]
+        },
+        {
+          "claim_id": "ans-0fdef1737d0fef29-c4-85c61645413c",
+          "claim_text": "The four distinct verticals include Beneficiary-led individual house construction or enhancement.",
+          "predicted_category": "SUPPORTED",
+          "decision_strength": 0.78,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "decision_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 5 atomic factual claim(s). Breakdown: 3 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 2 temporally undetermined. Average decision strength: 0.75."
+      ],
+      "processing_time_ms": 2088.43
+    },
+    {
+      "case_id": "BENCH-PMK-001",
+      "scheme": "PM-KISAN",
+      "input_claim": "Under PM-KISAN, eligible landholder farmer families receive a financial benefit of Rs. 6,000 per year payable in three equal installments of Rs. 2,000 every four months.",
+      "expected_category": "SUPPORTED",
+      "predicted_category": "CONFLICTING_EVIDENCE",
+      "overall_decision_category": "PARTIALLY_SUPPORTED",
+      "decision_strength": 0.6525,
+      "claim_mapping_status": "BEST_TEXT_MATCH",
+      "is_ambiguous_mapping": false,
+      "extracted_claims": [
+        {
+          "claim_id": "ans-796bac024b228afc-c0-9bca1b92e0ed",
+          "claim_text": "Under PM-KISAN, eligible landholder farmer families receive a financial benefit of Rs. 6,000 per year.",
+          "predicted_category": "CONFLICTING_EVIDENCE",
+          "decision_strength": 0.75,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "source_conflict_unresolved"
+          ]
+        },
+        {
+          "claim_id": "ans-796bac024b228afc-c1-d23d550018b7",
+          "claim_text": "The benefit is payable in three equal installments.",
+          "predicted_category": "SUPPORTED",
+          "decision_strength": 0.78,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ]
+        },
+        {
+          "claim_id": "ans-796bac024b228afc-c2-ac4466bff651",
+          "claim_text": "Each installment is Rs. 2,000.",
+          "predicted_category": "SUPPORTED",
+          "decision_strength": 0.78,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "corroborated_by_official_source",
+            "numerical_and_rule_consistent",
+            "temporally_current"
+          ]
+        },
+        {
+          "claim_id": "ans-796bac024b228afc-c3-728e681192df",
+          "claim_text": "Installments are paid every four months.",
+          "predicted_category": "INSUFFICIENT_EVIDENCE",
+          "decision_strength": 0.3,
+          "evidence_count": 5,
+          "decision_reasons": [
+            "no_relevant_evidence"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+        "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY",
+        "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+        "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+        "PM-KISAN official scheme portal",
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "decision_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 4 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.65. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "processing_time_ms": 1741.82
+    }
+  ],
+  "known_limitations": [
+    "Decision strength scores reflect rule-based signal weightings, not calibrated posterior probabilities.",
+    "Evaluations with small sample sizes (N < 30) exhibit high statistical variance.",
+    "Gold benchmark annotations reflect answer-level ground truth; sub-claims reflect C1 extraction."
+  ]
+}

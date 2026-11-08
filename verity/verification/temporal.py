@@ -427,11 +427,11 @@ class TemporalValidator:
         # Lookup canonical metadata from sources catalogue if available
         if src_id and src_id in self.sources:
             canonical = self.sources[src_id]
-            scheme = scheme or canonical.scheme
-            pub_str = pub_str or (str(canonical.published_date) if canonical.published_date else None)
-            eff_str = eff_str or (str(canonical.effective_date) if canonical.effective_date else None)
-            ver_str = ver_str or canonical.version_label
-            sup_str = sup_str or canonical.supersedes_source_id
+            scheme = canonical.scheme or scheme
+            pub_str = (str(canonical.published_date) if canonical.published_date else None) or pub_str
+            eff_str = (str(canonical.effective_date) if canonical.effective_date else None) or eff_str
+            ver_str = canonical.version_label or ver_str
+            sup_str = canonical.supersedes_source_id
 
         # Resolve reference date
         ref_date = self._resolve_reference_date(reference_date, claim_text)

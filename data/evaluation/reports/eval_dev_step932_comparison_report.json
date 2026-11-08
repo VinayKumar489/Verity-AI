@@ -1,0 +1,170 @@
+{
+  "report_title": "Verity AI Step 9.3.2 Before-and-After Comparison Report",
+  "timestamp": "2026-11-08T13:35:00+00:00",
+  "sample_size": 5,
+  "split": "DEV",
+  "old_run_id": "eval-pilot-step93 (eval_dev_20261108_053602.jsonl)",
+  "new_run_id": "eval-pilot-step932 (eval_dev_step932_20261108_133138.jsonl)",
+  "corpus_metadata_sync": {
+    "backup_path": "data/vector_store_backup/",
+    "total_chunks": 1114,
+    "synchronized_chunks": 898,
+    "updated_sources": [
+      "PMAYU_2021_GUIDELINES",
+      "PMAYU_2024_GUIDELINES",
+      "CSSS_GUIDELINES_2019",
+      "CSSS_FAQ_2025_26"
+    ],
+    "vector_count_verified": 1114,
+    "schemes_verified": 5
+  },
+  "metrics_comparison": {
+    "accuracy": {
+      "before": 0.2,
+      "after": 0.4,
+      "delta": 0.2
+    },
+    "macro_f1": {
+      "before": 0.0555,
+      "after": 0.0952,
+      "delta": 0.0397
+    },
+    "selective_prediction_coverage": {
+      "before": 0.6,
+      "after": 0.8,
+      "delta": 0.2
+    },
+    "selective_prediction_accuracy": {
+      "before": 0.3333,
+      "after": 0.5,
+      "delta": 0.1667
+    },
+    "decisive_accuracy": {
+      "before": 0.3333,
+      "after": 0.5,
+      "delta": 0.1667
+    },
+    "insufficient_evidence_count": {
+      "before": 1,
+      "after": 0,
+      "delta": -1
+    }
+  },
+  "case_comparisons": [
+    {
+      "case_id": "BENCH-CSS-001",
+      "scheme": "National Scholarship Portal - CSSS",
+      "claim_text": "Under the Central Sector Scheme of Scholarship for College and University Students (CSSS), a total of 82,000 fresh scholarships are awarded per annum.",
+      "gold_category": "SUPPORTED",
+      "old_run": {
+        "predicted_category": "INSUFFICIENT_EVIDENCE",
+        "overall_category": "INSUFFICIENT_EVIDENCE",
+        "decision_strength": 0.3,
+        "mapping_status": "EXACT_SINGLE_CLAIM",
+        "execution_status": "SUCCESS",
+        "matched_gold": false
+      },
+      "new_run": {
+        "predicted_category": "SUPPORTED",
+        "overall_category": "SUPPORTED",
+        "decision_strength": 0.78,
+        "mapping_status": "EXACT_SINGLE_CLAIM",
+        "execution_status": "SUCCESS",
+        "matched_gold": true
+      },
+      "status_change": "IMPROVED (Resolved false negative)"
+    },
+    {
+      "case_id": "BENCH-JAY-001",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "claim_text": "The Union Cabinet approved health coverage under Ayushman Bharat PM-JAY to all senior citizens aged 70 years and above irrespective of their income.",
+      "gold_category": "SUPPORTED",
+      "old_run": {
+        "predicted_category": "PARTIALLY_SUPPORTED",
+        "overall_category": "PARTIALLY_SUPPORTED",
+        "decision_strength": 0.77,
+        "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+        "execution_status": "SUCCESS",
+        "matched_gold": false
+      },
+      "new_run": {
+        "predicted_category": "PARTIALLY_SUPPORTED",
+        "overall_category": "PARTIALLY_SUPPORTED",
+        "decision_strength": 0.77,
+        "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+        "execution_status": "SUCCESS",
+        "matched_gold": false
+      },
+      "status_change": "STABLE_DISAGREED"
+    },
+    {
+      "case_id": "BENCH-PMA-001",
+      "scheme": "PM Awas Yojana Urban",
+      "claim_text": "The Housing for All (Urban) Mission under PMAY-U consists of four distinct verticals: In-situ Slum Redevelopment, Credit Linked Subsidy Scheme, Affordable Housing in Partnership, and Beneficiary-led individual house construction or enhancement.",
+      "gold_category": "SUPPORTED",
+      "old_run": {
+        "predicted_category": "PARTIALLY_SUPPORTED",
+        "overall_category": "PARTIALLY_SUPPORTED",
+        "decision_strength": 0.748,
+        "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+        "execution_status": "SUCCESS",
+        "matched_gold": false
+      },
+      "new_run": {
+        "predicted_category": "PARTIALLY_SUPPORTED",
+        "overall_category": "PARTIALLY_SUPPORTED",
+        "decision_strength": 0.748,
+        "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+        "execution_status": "SUCCESS",
+        "matched_gold": false
+      },
+      "status_change": "STABLE_DISAGREED"
+    },
+    {
+      "case_id": "BENCH-PMK-001",
+      "scheme": "PM-KISAN",
+      "claim_text": "Under PM-KISAN, eligible landholder farmer families receive a financial benefit of Rs. 6,000 per year payable in three equal installments of Rs. 2,000 every four months.",
+      "gold_category": "SUPPORTED",
+      "old_run": {
+        "predicted_category": "CONFLICTING_EVIDENCE",
+        "overall_category": "PARTIALLY_SUPPORTED",
+        "decision_strength": 0.6525,
+        "mapping_status": "BEST_TEXT_MATCH",
+        "execution_status": "SUCCESS",
+        "matched_gold": false
+      },
+      "new_run": {
+        "predicted_category": "CONFLICTING_EVIDENCE",
+        "overall_category": "PARTIALLY_SUPPORTED",
+        "decision_strength": 0.6525,
+        "mapping_status": "BEST_TEXT_MATCH",
+        "execution_status": "SUCCESS",
+        "matched_gold": false
+      },
+      "status_change": "STABLE_DISAGREED"
+    },
+    {
+      "case_id": "BENCH-PMU-001",
+      "scheme": "PM Ujjwala Yojana",
+      "claim_text": "Under PM Ujjwala Yojana, the applicant for a new deposit-free LPG connection must be an adult woman aged 18 years and above from a poor household.",
+      "gold_category": "SUPPORTED",
+      "old_run": {
+        "predicted_category": "SUPPORTED",
+        "overall_category": "PARTIALLY_SUPPORTED",
+        "decision_strength": 0.46,
+        "mapping_status": "BEST_TEXT_MATCH",
+        "execution_status": "SUCCESS",
+        "matched_gold": true
+      },
+      "new_run": {
+        "predicted_category": "SUPPORTED",
+        "overall_category": "PARTIALLY_SUPPORTED",
+        "decision_strength": 0.46,
+        "mapping_status": "BEST_TEXT_MATCH",
+        "execution_status": "SUCCESS",
+        "matched_gold": true
+      },
+      "status_change": "STABLE_AGREED"
+    }
+  ]
+}
