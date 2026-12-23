@@ -1,0 +1,5 @@
+metric_or_figure,status,reason
+Recall@K / Precision@K / MRR / nDCG,UNAVAILABLE,"No independent chunk-level relevance ground truth exists across all 1,114 C4 chunks."
+6-Class ROC-AUC (B1-B3),PARTIAL (4-CLASS ONLY),Traditional ML models were trained on DEV (4 classes); 2 TEST classes lack training/score columns.
+"ROC-AUC / PR Curves (B4, B5-B7)",UNAVAILABLE,B4 outputs uncalibrated decision_function margins; B5-B7 output hard verdict labels only.
+Active Macro Recall/F1 DEV vs TEST,QUALIFIED,DEV has 4 gold classes; TEST has 6 gold classes.

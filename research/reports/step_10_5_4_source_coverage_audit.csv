@@ -1,0 +1,31 @@
+source_id,scheme,doc_type,file_exists,file_size_bytes,c4_chunks,c5_chunks,status,root_cause_or_notes
+PMK_2020_GUIDELINES,PM-KISAN,pdf,True,824649,63,63,PRESERVED_C4,"Downloaded and uploaded by user; inspected PDF: revised 29-03-2020 operational guidelines, 12 pages."
+PMK_HOME,PM-KISAN,html,True,2294933,14,14,PRESERVED_C4,User reported saving official PM-KISAN portal page as HTML; retain any companion *_files folder created by Chrome.
+PMK_CABINET_2026,PM-KISAN,pdf,True,295688,12,12,PRESERVED_C4,Downloaded and uploaded by user as PDF; inspected PIB release dated 31-07-2026; 3 pages.
+PMJAY_OPERATION_MANUAL_2022,Ayushman Bharat PM-JAY,pdf,False,0,0,0,UNAVAILABLE_MISSING_FILE,SKIPPED: NHA PDF URL displayed a blank/white page for the user; do not mark as downloaded.
+PMJAY_PORTAL,Ayushman Bharat PM-JAY,html,False,0,0,0,UNAVAILABLE_MISSING_FILE,Official NHA resources page; user should retain only if successfully saved as an actual HTML page.
+PMJAY_CABINET_2024,Ayushman Bharat PM-JAY,pdf,True,107724,9,9,PRESERVED_C4,Downloaded and uploaded by user as PDF; inspected PIB release dated 11-09-2024 on 70+ senior-citizen coverage.
+PMAYU_2021_GUIDELINES,PM Awas Yojana Urban,pdf,True,5279301,381,381,PRESERVED_C4,Downloaded and uploaded by user; inspected official PMAY-U January 2021 guidelines PDF.
+PMAYU_2024_GUIDELINES,PM Awas Yojana Urban,pdf,True,5771975,452,452,PRESERVED_C4,Downloaded and uploaded by user; inspected official PMAY-U 2.0 September 2024 guidelines PDF. Represents distinct Phase 2.0 mission; does not retroactively supersede PMAY-U 1.0.
+PMAYU_GUIDELINES_INDEX,PM Awas Yojana Urban,html,False,0,0,0,UNAVAILABLE_MISSING_FILE,Official guideline index page; user reported completing remaining source collection; verify saved HTML file and companion assets exist locally.
+PMAYU_AMENDMENT_2023,PM Awas Yojana Urban,pdf,True,1198967,0,0,UNINDEXED_IMAGE_PDF,Downloaded and uploaded by user as PDF; inspected 3-page official amendment dated 31-05-2023.
+PMUY_FAQ,PM Ujjwala Yojana,html,True,73313,42,42,PRESERVED_C4,Official PMUY FAQ page; user reported completing remaining source collection; verify saved HTML file and companion assets exist locally.
+PMUY_2_GUIDANCE,PM Ujjwala Yojana,html,True,39248,15,15,PRESERVED_C4,Official PMUY 2.0 guidance page; user reported completing remaining source collection; verify saved HTML file and companion assets exist locally.
+PMUY_CABINET_2016,PM Ujjwala Yojana,pdf,True,104007,7,7,PRESERVED_C4,Downloaded and uploaded by user as PDF; inspected PIB release dated 10-03-2016 on original PMUY approval.
+PMUY_SUBSIDY_2025,PM Ujjwala Yojana,pdf,True,106620,6,6,PRESERVED_C4,Downloaded and uploaded by user as PDF; inspected PIB release dated 08-08-2025 on FY 2025-26 targeted subsidy.
+CSSS_GUIDELINES_2019,National Scholarship Portal - CSSS,pdf,True,119580,21,21,PRESERVED_C4,User reported downloading an alternative government-hosted CSSS 2019 guidelines PDF; verify actual local file and source host before finalizing authority tier.
+CSSS_FAQ_2025_26,National Scholarship Portal - CSSS,pdf,True,329156,44,44,PRESERVED_C4,"Replaced old 2020 FAQ record with the 2025-26 FAQ. User reported downloading an alternative link; verify exact PDF and metadata. This is an FAQ, not a guideline version."
+NSP_ALL_SCHEMES,National Scholarship Portal - CSSS,html,True,220241,31,31,PRESERVED_C4,Official NSP scholarship listing; user reported completing remaining source collection; verify saved HTML file and companion assets exist locally.
+CSSS_MINISTRY_PAGE,National Scholarship Portal - CSSS,html,False,0,0,0,UNAVAILABLE_MISSING_FILE,Official Ministry of Education scholarship page; user reported completing remaining source collection; verify saved HTML file and companion assets exist locally.
+PMK_CABINET_2019,PM-KISAN,html,True,90847,17,17,PRESERVED_C4,"Official PIB release dated 31-05-2019 on expansion to all eligible farmer families irrespective of landholding size; retain as a change announcement, not a replacement guideline."
+PMJAY_BE_IDENTIFICATION_2022,Ayushman Bharat PM-JAY,pdf,True,3560550,0,33,NEW_C5_INDEXED,Official NHA guideline PDF (16 pages) acquired via ayushmanbharat.haryana.gov.in.
+PMJAY_PORTABILITY_2022,Ayushman Bharat PM-JAY,pdf,True,494825,0,3,NEW_C5_INDEXED,Official NHA portability guideline PDF (2 pages).
+PMJAY_CLAIM_SETTLEMENT_2022,Ayushman Bharat PM-JAY,pdf,True,519726,0,9,NEW_C5_INDEXED,Official NHA claim settlement guideline PDF (4 pages).
+PMJAY_HOSPITAL_TXN_2022,Ayushman Bharat PM-JAY,pdf,True,778365,0,20,NEW_C5_INDEXED,Official NHA hospital transaction guideline PDF (10 pages).
+PMJAY_GRIEVANCE_2022,Ayushman Bharat PM-JAY,pdf,True,774805,0,41,NEW_C5_INDEXED,Official NHA grievance redressal guideline PDF (19 pages).
+PMJAY_PIB_UHC_NOTE,Ayushman Bharat PM-JAY,html,True,226957,0,19,NEW_C5_INDEXED,Verified PIB Press Note 160081.
+PMJAY_PIB_EXPANSION,Ayushman Bharat PM-JAY,html,True,82099,0,5,NEW_C5_INDEXED,Verified PIB PRID 2294278.
+PMJAY_PIB_OVERVIEW,Ayushman Bharat PM-JAY,html,True,101754,0,11,NEW_C5_INDEXED,Verified PIB PRID 2290627.
+PMUY_ABOUT_PORTAL,PM Ujjwala Yojana,html,True,37206,0,8,NEW_C5_INDEXED,Verified official pmuy.gov.in About HTML.
+PMUY_PIB_SUBSIDY_2025,PM Ujjwala Yojana,html,True,88393,0,6,NEW_C5_INDEXED,Verified PIB PRID 2154117.
+PMUY_PIB_UJJWALA2_2021,PM Ujjwala Yojana,html,True,84332,0,5,NEW_C5_INDEXED,Verified PIB PRID 1743813.

@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-22T11:41:35Z",
+  "part_a_gemini_pm_kisan": {
+    "status": "PASSED",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "scheme": "PM-KISAN",
+    "reference_date": "2026-12-22",
+    "wall_seconds": 21.784,
+    "token_usage": {
+      "cache_hit": false,
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "input_tokens": 2101,
+      "output_tokens": 734
+    },
+    "citations_count": 5,
+    "citation_sources": [
+      "PMK_CABINET_2019",
+      "PMK_2020_GUIDELINES",
+      "PMK_CABINET_2026",
+      "PMK_2020_GUIDELINES",
+      "PMK_HOME"
+    ],
+    "verification_status": "NOT_YET_VERIFIED",
+    "generated_answer": "Under the PM-KISAN scheme, eligible landholding farmer families receive financial assistance, and the initial 2-hectare landholding cap was removed by a Cabinet decision to extend benefits to all eligible farmer families irrespective of landholding size.\n\n### Direct Eligibility and Beneficiary Definition\n\nEligible landholding farmer families receive financial assistance under the PM-KISAN scheme.\n\n- The scheme was extended by a Cabinet decision to all eligible farmer families irrespective of landholding size, removing the initial 2-hectare landholding cap.\n- A small and marginal landholder farmer family for the calculation of benefits is historically defined as a family comprising husband, wife, and minor children (up to 18 years of age) who collectively own cultivable land up to 2 hectares as per land records, noting that the landholding cap was later removed.\n- In cases where a land owner is deceased, the family is still eligible if the spouse or minor children own cultivable land and remain eligible per guidelines, requiring fresh self-declarations and updated details.\n\n### Exclusion Criteria and Verification\n\nState nodal officers must account for specified exclusion categories before e-signing verified farmer lists.\n\n- Exclusions include farmers who acquired land ownership after 01-02-2019.\n- Exclusions also cover cases where more than one family member is receiving benefits, such as both husband and wife or an adult member and minor.\n- Benefits for such excluded cases are temporarily withheld until physical verification is completed."
+  },
+  "part_b_background_verify_job": {
+    "status": "PASSED",
+    "submit_status_code": 202,
+    "job_id": "job-7e9664ed4f22",
+    "elapsed_s": 202.5,
+    "wall_seconds": 203.207,
+    "worker_busy_after": false,
+    "verification_id": "68ac05fa-d117-42bd-973c-d33999986b8d",
+    "persistence_status": "PERSISTED",
+    "overall_verdict": "INSUFFICIENT_EVIDENCE",
+    "claim_count": 1
+  }
+}

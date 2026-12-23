@@ -1,0 +1,609 @@
+{
+  "step": "9.2.10.6.1",
+  "description": "Independent Metrics and Transition Integrity Audit for Step 9.2.10.6",
+  "verified_checksums": {
+    "canonical_benchmark": {
+      "actual_sha": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "expected_sha": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "verified": true
+    },
+    "baseline_step_9_2_10_2": {
+      "actual_sha": "415a372068627d9f22e6972d50d4c2177d087fd8ba785d18e97aeee3394c8cf7",
+      "expected_sha": "415a372068627d9f22e6972d50d4c2177d087fd8ba785d18e97aeee3394c8cf7",
+      "verified": true
+    },
+    "step_9_2_10_4": {
+      "actual_sha": "2f3480ba14977ae112606d0ec66af8216c06e3ee9e1832721aaf2ccb954ea580",
+      "expected_sha": "2f3480ba14977ae112606d0ec66af8216c06e3ee9e1832721aaf2ccb954ea580",
+      "verified": true
+    },
+    "step_9_2_10_5": {
+      "actual_sha": "18cf9bcd499a0679f7af8a2ea9a756f1f01eaffbec94108be475a8ac30235c43",
+      "expected_sha": "18cf9bcd499a0679f7af8a2ea9a756f1f01eaffbec94108be475a8ac30235c43",
+      "verified": true
+    },
+    "step_9_2_10_6": {
+      "actual_sha": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+      "expected_sha": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+      "verified": true
+    }
+  },
+  "reported_metrics": {
+    "step": "9.2.10.6",
+    "description": "Condition-Specific Exclusion Precedence and Multi-Passage Complementary Aggregation",
+    "timestamp": "2026-11-14T12:14:20Z",
+    "output_file": "eval_dev_ollama_100case_step_9_2_10_6_remediated.jsonl",
+    "output_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+    "total_cases": 100,
+    "correct_predictions": 61,
+    "accuracy": 0.61,
+    "balanced_accuracy": 0.6449,
+    "macro_f1_all": 0.3559,
+    "macro_f1_active": 0.5338,
+    "weighted_precision": 0.7684,
+    "weighted_recall": 0.61,
+    "weighted_f1": 0.6274,
+    "confusion_matrix": [
+      [
+        25,
+        10,
+        7,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        26,
+        3,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "per_class_metrics": {
+      "SUPPORTED": {
+        "precision": 0.9615,
+        "recall": 0.463,
+        "f1_score": 0.625,
+        "support": 54
+      },
+      "CONTRADICTED": {
+        "precision": 0.6667,
+        "recall": 0.8387,
+        "f1_score": 0.7429,
+        "support": 31
+      },
+      "PARTIALLY_SUPPORTED": {
+        "precision": 0.2308,
+        "recall": 0.5,
+        "f1_score": 0.3158,
+        "support": 6
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "precision": 0.3182,
+        "recall": 0.7778,
+        "f1_score": 0.4516,
+        "support": 9
+      },
+      "CONFLICTING_EVIDENCE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 0
+      },
+      "TEMPORALLY_UNDETERMINED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 0
+      }
+    },
+    "scheme_metrics": {
+      "Ayushman Bharat PM-JAY": {
+        "total_cases": 20,
+        "correct_predictions": 14,
+        "accuracy": 0.7
+      },
+      "National Scholarship Portal - CSSS": {
+        "total_cases": 20,
+        "correct_predictions": 14,
+        "accuracy": 0.7
+      },
+      "PM Awas Yojana Urban": {
+        "total_cases": 20,
+        "correct_predictions": 11,
+        "accuracy": 0.55
+      },
+      "PM Ujjwala Yojana": {
+        "total_cases": 20,
+        "correct_predictions": 9,
+        "accuracy": 0.45
+      },
+      "PM-KISAN": {
+        "total_cases": 20,
+        "correct_predictions": 13,
+        "accuracy": 0.65
+      }
+    },
+    "historical_comparison": {
+      "step_9_2_10_2_baseline": {
+        "accuracy": 0.47,
+        "balanced_accuracy": 0.5095,
+        "macro_f1_active": 0.4324,
+        "weighted_f1": 0.5019,
+        "correct_predictions": 47
+      },
+      "step_9_2_10_4_phase": {
+        "accuracy": 0.49,
+        "balanced_accuracy": 0.5257,
+        "macro_f1_active": 0.4431,
+        "weighted_f1": 0.5186,
+        "correct_predictions": 49
+      },
+      "step_9_2_10_5_metadata": {
+        "accuracy": 0.53,
+        "balanced_accuracy": 0.5975,
+        "macro_f1_active": 0.4758,
+        "weighted_f1": 0.542,
+        "correct_predictions": 53
+      },
+      "step_9_2_10_6_exclusion_multipassage": {
+        "accuracy": 0.61,
+        "balanced_accuracy": 0.6449,
+        "macro_f1_active": 0.5338,
+        "weighted_f1": 0.6274,
+        "correct_predictions": 61
+      }
+    }
+  },
+  "independently_recalculated_metrics": {
+    "step_9_2_10_6": {
+      "total_cases": 100,
+      "correct_predictions": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "macro_precision_active": 0.5443,
+      "macro_recall_active": 0.6449,
+      "macro_f1_active": 0.5338,
+      "macro_f1_all": 0.3559,
+      "weighted_precision": 0.7684,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6274,
+      "active_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 25,
+          "CONTRADICTED": 10,
+          "PARTIALLY_SUPPORTED": 7,
+          "INSUFFICIENT_EVIDENCE": 12,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 26,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9615,
+          "recall": 0.463,
+          "f1_score": 0.625,
+          "support": 54,
+          "pred_count": 26,
+          "true_positive": 25
+        },
+        "CONTRADICTED": {
+          "precision": 0.6667,
+          "recall": 0.8387,
+          "f1_score": 0.7429,
+          "support": 31,
+          "pred_count": 39,
+          "true_positive": 26
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.2308,
+          "recall": 0.5,
+          "f1_score": 0.3158,
+          "support": 6,
+          "pred_count": 13,
+          "true_positive": 3
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.3182,
+          "recall": 0.7778,
+          "f1_score": 0.4516,
+          "support": 9,
+          "pred_count": 22,
+          "true_positive": 7
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0,
+          "pred_count": 0,
+          "true_positive": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0,
+          "pred_count": 0,
+          "true_positive": 0
+        }
+      },
+      "scheme_metrics": {
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        }
+      }
+    }
+  },
+  "discrepancies": {
+    "scalar_metric_discrepancies": [],
+    "confusion_matrix_discrepancies": []
+  },
+  "targeted_transition_reconciliation": {
+    "total_targeted_cohort": 14,
+    "remediation_candidates": 11,
+    "controls": 3,
+    "exact_corrections": [
+      "BENCH-PMK-001",
+      "BENCH-JAY-004",
+      "BENCH-JAY-011",
+      "BENCH-PMA-001",
+      "BENCH-PMA-007",
+      "BENCH-CSS-008",
+      "BENCH-CSS-019",
+      "BENCH-CSS-020"
+    ],
+    "improvements_still_incorrect": [
+      "BENCH-CSS-016"
+    ],
+    "preserved_correct_controls": [
+      "BENCH-PMK-002",
+      "BENCH-JAY-003",
+      "BENCH-PMA-002"
+    ],
+    "unchanged_incorrect": [
+      "BENCH-PMU-005",
+      "BENCH-CSS-012"
+    ],
+    "regressions": [],
+    "percentages": {
+      "exact_corrections_full_cohort": 57.14,
+      "exact_corrections_candidate_cohort": 72.73,
+      "improvements_full_cohort": 7.14,
+      "preserved_controls_rate": 100.0,
+      "regression_rate": 0.0
+    },
+    "transitions_detail": [
+      {
+        "case_id": "BENCH-PMK-001",
+        "scheme": "PM-KISAN",
+        "gold": "SUPPORTED",
+        "step_5_pred": "PARTIALLY_SUPPORTED",
+        "step_6_pred": "SUPPORTED",
+        "transition_class": "EXACT_CORRECTION",
+        "input_claim": "Under PM-KISAN, eligible landholder farmer families receive a financial benefit of Rs. 6,000 per year payable in three equal installments of Rs. 2,000 every four months."
+      },
+      {
+        "case_id": "BENCH-PMK-002",
+        "scheme": "PM-KISAN",
+        "gold": "CONTRADICTED",
+        "step_5_pred": "CONTRADICTED",
+        "step_6_pred": "CONTRADICTED",
+        "transition_class": "PRESERVED_CORRECT_CONTROL",
+        "input_claim": "The annual financial benefit under PM-KISAN is Rs. 12,000 disbursed in six bi-monthly installments."
+      },
+      {
+        "case_id": "BENCH-JAY-003",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "gold": "SUPPORTED",
+        "step_5_pred": "SUPPORTED",
+        "step_6_pred": "SUPPORTED",
+        "transition_class": "PRESERVED_CORRECT_CONTROL",
+        "input_claim": "Senior citizens aged 70 and above whose families are already covered under AB PM-JAY receive an additional top-up cover of up to Rs. 5 lakh per year for themselves."
+      },
+      {
+        "case_id": "BENCH-JAY-004",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "gold": "CONTRADICTED",
+        "step_5_pred": "SUPPORTED",
+        "step_6_pred": "CONTRADICTED",
+        "transition_class": "EXACT_CORRECTION",
+        "input_claim": "Senior citizens aged 70 and above must share their Rs. 5 lakh additional top-up cover with all family members under 70 years of age."
+      },
+      {
+        "case_id": "BENCH-JAY-011",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "gold": "SUPPORTED",
+        "step_5_pred": "PARTIALLY_SUPPORTED",
+        "step_6_pred": "SUPPORTED",
+        "transition_class": "EXACT_CORRECTION",
+        "input_claim": "The senior citizen 70+ expansion under AB PM-JAY aims to benefit approximately 6 crore senior citizens from 4.5 crore families."
+      },
+      {
+        "case_id": "BENCH-PMA-001",
+        "scheme": "PM Awas Yojana Urban",
+        "gold": "SUPPORTED",
+        "step_5_pred": "PARTIALLY_SUPPORTED",
+        "step_6_pred": "SUPPORTED",
+        "transition_class": "EXACT_CORRECTION",
+        "input_claim": "The Housing for All (Urban) Mission under PMAY-U consists of four distinct verticals: In-situ Slum Redevelopment, Credit Linked Subsidy Scheme, Affordable Housing in Partnership, and Beneficiary-led individual house construction or enhancement."
+      },
+      {
+        "case_id": "BENCH-PMA-002",
+        "scheme": "PM Awas Yojana Urban",
+        "gold": "CONTRADICTED",
+        "step_5_pred": "CONTRADICTED",
+        "step_6_pred": "CONTRADICTED",
+        "transition_class": "PRESERVED_CORRECT_CONTROL",
+        "input_claim": "PMAY-U provides housing assistance exclusively through a single vertical that constructs only high-rise luxury apartments in metropolitan capitals."
+      },
+      {
+        "case_id": "BENCH-PMA-007",
+        "scheme": "PM Awas Yojana Urban",
+        "gold": "SUPPORTED",
+        "step_5_pred": "INSUFFICIENT_EVIDENCE",
+        "step_6_pred": "SUPPORTED",
+        "transition_class": "EXACT_CORRECTION",
+        "input_claim": "Houses constructed under PMAY-U must have basic civic infrastructure facilities like water supply, sanitation, sewerage, road, and electricity."
+      },
+      {
+        "case_id": "BENCH-PMU-005",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "step_5_pred": "PARTIALLY_SUPPORTED",
+        "step_6_pred": "PARTIALLY_SUPPORTED",
+        "transition_class": "UNCHANGED_INCORRECT",
+        "input_claim": "The Rs. 1,600 financial assistance under PMUY covers cylinder security deposit, pressure regulator, LPG hose, Domestic Gas Consumer Card, and installation charges."
+      },
+      {
+        "case_id": "BENCH-CSS-008",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold": "CONTRADICTED",
+        "step_5_pred": "SUPPORTED",
+        "step_6_pred": "CONTRADICTED",
+        "transition_class": "EXACT_CORRECTION",
+        "input_claim": "Students pursuing correspondence courses or distance-education degrees are eligible for the CSSS scholarship."
+      },
+      {
+        "case_id": "BENCH-CSS-012",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold": "SUPPORTED",
+        "step_5_pred": "PARTIALLY_SUPPORTED",
+        "step_6_pred": "PARTIALLY_SUPPORTED",
+        "transition_class": "UNCHANGED_INCORRECT",
+        "input_claim": "CSSS applications and renewals are processed online through the National Scholarship Portal (NSP)."
+      },
+      {
+        "case_id": "BENCH-CSS-016",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold": "CONTRADICTED",
+        "step_5_pred": "SUPPORTED",
+        "step_6_pred": "INSUFFICIENT_EVIDENCE",
+        "transition_class": "IMPROVEMENT_STILL_INCORRECT",
+        "input_claim": "Under CSSS, students are eligible to apply if they are already receiving a full state government merit scholarship covering their full tuition."
+      },
+      {
+        "case_id": "BENCH-CSS-019",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold": "CONTRADICTED",
+        "step_5_pred": "SUPPORTED",
+        "step_6_pred": "CONTRADICTED",
+        "transition_class": "EXACT_CORRECTION",
+        "input_claim": "Under CSSS, diploma students who completed a 3-year polytechnic course without Class XII are eligible for fresh scholarship entry."
+      },
+      {
+        "case_id": "BENCH-CSS-020",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold": "SUPPORTED",
+        "step_5_pred": "INSUFFICIENT_EVIDENCE",
+        "step_6_pred": "SUPPORTED",
+        "transition_class": "EXACT_CORRECTION",
+        "input_claim": "Under CSSS, reservations for SC, ST, OBC, and PwD categories are applicable as per Central Government reservation norms."
+      }
+    ]
+  },
+  "headline_claims_validation": {
+    "accuracy_61_of_100": {
+      "verified": true,
+      "value": 0.61
+    },
+    "supported_precision_96_15": {
+      "verified": true,
+      "value": 0.9615
+    },
+    "contradicted_recall_83_87": {
+      "verified": true,
+      "value": 0.8387
+    },
+    "zero_false_positive_contradictions": {
+      "verified": true,
+      "value": 0
+    },
+    "zero_predicted_conflicts": {
+      "verified": true,
+      "value": 0
+    },
+    "execution_success_100_percent": {
+      "verified": true,
+      "value": 100
+    },
+    "conflict_recall_caveat": "DEV contains 0 gold CONFLICTING_EVIDENCE cases (support=0). Zero conflict predictions confirms absence of false conflict classifications, but empirical conflict recall cannot be measured on this split."
+  },
+  "cross_run_unified_comparison": {
+    "baseline_step_9_2_10_2": {
+      "accuracy": 0.47,
+      "balanced_accuracy": 0.5096,
+      "macro_f1_active": 0.4324,
+      "macro_f1_all": 0.2883,
+      "weighted_precision": 0.7162,
+      "weighted_recall": 0.47,
+      "weighted_f1": 0.5019,
+      "false_conflicts": 11,
+      "gold_contra_as_supp": 2,
+      "scheme_accuracy": {
+        "Ayushman Bharat PM-JAY": 0.55,
+        "National Scholarship Portal - CSSS": 0.45,
+        "PM Awas Yojana Urban": 0.45,
+        "PM Ujjwala Yojana": 0.4,
+        "PM-KISAN": 0.5
+      }
+    },
+    "step_9_2_10_4": {
+      "accuracy": 0.49,
+      "balanced_accuracy": 0.5257,
+      "macro_f1_active": 0.4256,
+      "macro_f1_all": 0.2837,
+      "weighted_precision": 0.6999,
+      "weighted_recall": 0.49,
+      "weighted_f1": 0.4997,
+      "false_conflicts": 3,
+      "gold_contra_as_supp": 2,
+      "scheme_accuracy": {
+        "Ayushman Bharat PM-JAY": 0.6,
+        "National Scholarship Portal - CSSS": 0.5,
+        "PM Awas Yojana Urban": 0.45,
+        "PM Ujjwala Yojana": 0.4,
+        "PM-KISAN": 0.5
+      }
+    },
+    "step_9_2_10_5": {
+      "accuracy": 0.53,
+      "balanced_accuracy": 0.5975,
+      "macro_f1_active": 0.4758,
+      "macro_f1_all": 0.3172,
+      "weighted_precision": 0.6687,
+      "weighted_recall": 0.53,
+      "weighted_f1": 0.542,
+      "false_conflicts": 0,
+      "gold_contra_as_supp": 4,
+      "scheme_accuracy": {
+        "Ayushman Bharat PM-JAY": 0.6,
+        "National Scholarship Portal - CSSS": 0.55,
+        "PM Awas Yojana Urban": 0.45,
+        "PM Ujjwala Yojana": 0.45,
+        "PM-KISAN": 0.6
+      }
+    },
+    "step_9_2_10_6": {
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "macro_f1_active": 0.5338,
+      "macro_f1_all": 0.3559,
+      "weighted_precision": 0.7684,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6274,
+      "false_conflicts": 0,
+      "gold_contra_as_supp": 0,
+      "scheme_accuracy": {
+        "Ayushman Bharat PM-JAY": 0.7,
+        "National Scholarship Portal - CSSS": 0.7,
+        "PM Awas Yojana Urban": 0.55,
+        "PM Ujjwala Yojana": 0.45,
+        "PM-KISAN": 0.65
+      }
+    }
+  },
+  "final_audit_verdict": "VERIFIED_ACCURATE_AND_AUTHENTIC"
+}

@@ -172,6 +172,13 @@ class BenchmarkRecord(BaseModel):
         ...,
         description="Canonical name of the Indian government scheme evaluated.",
     )
+    retrieval_scheme: Optional[str] = Field(
+        default=None,
+        description=(
+            "Optional runtime retrieval target scheme override "
+            "for controlled robustness evaluation."
+        ),
+    )
     claim_text: str = Field(
         ...,
         min_length=5,
@@ -247,6 +254,16 @@ class BenchmarkRecord(BaseModel):
         raise ValueError(
             f"Invalid scheme: {v!r}. Must be one of: {list(CANONICAL_SCHEMES)}"
         )
+
+    @field_validator("retrieval_scheme")
+    @classmethod
+    def validate_retrieval_scheme(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None:
+            trimmed = v.strip()
+            if not trimmed:
+                raise ValueError("retrieval_scheme cannot be empty or whitespace-only if provided.")
+            return trimmed
+        return None
 
     @field_validator("claim_text")
     @classmethod

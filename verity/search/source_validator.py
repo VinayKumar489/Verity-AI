@@ -350,19 +350,9 @@ class ExternalSourceValidator:
 
         # 7. Scheme Relevance Verification
         if scheme:
-            scheme_norm = scheme.lower().replace("-", "").replace(" ", "")
-            text_context = (result.title + " " + parsed.path + " " + result.content).lower()
-            text_norm = text_context.replace("-", "").replace(" ", "")
-
-            acronyms = {
-                "pmkisan": ["kisan", "pmkisan", "farmer", "agriculture"],
-                "ayushmanbharatpmjay": ["pmjay", "ayushman", "health", "arogya", "nha"],
-                "pmawasyojanaurban": ["pmay", "awas", "urban", "housing"],
-                "pmujjwalayojana": ["pmuy", "ujjwala", "lpg", "cylinder", "gas"],
-                "nationalscholarshipportalcsss": ["scholarship", "csss", "nsp", "education", "student"],
-            }
-            expected_tokens = acronyms.get(scheme_norm, [scheme.lower().split()[0]])
-            if not any(t in text_norm for t in expected_tokens):
+            from verity.search.scheme_validation import matches_scheme_relevance
+            text_context = (result.title + " " + parsed.path + " " + result.content)
+            if not matches_scheme_relevance(scheme, text_context):
                 return SourceCandidate(
                     url=raw_url,
                     domain=host,
@@ -371,7 +361,7 @@ class ExternalSourceValidator:
                     score=result.score,
                     status=SourceValidationStatus.RELEVANCE_MISMATCH,
                     authority_tier=tier,
-                    rejection_reason=f"Content lacks core relevance keywords for scheme {scheme!r}.",
+                    rejection_reason=f"Content lacks distinctive relevance keywords for scheme {scheme!r}.",
                     is_valid=False,
                 )
 

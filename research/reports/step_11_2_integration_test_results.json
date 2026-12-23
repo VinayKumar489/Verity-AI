@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-11T15:51:33.271189+00:00",
+  "frontend": {
+    "dependency_remediation": "nodeLinker: hoisted in Frontend/pnpm-workspace.yaml; pnpm install --node-linker hoisted --offline --frozen-lockfile (+343 packages reused, 0 downloaded)",
+    "tsc_noEmit": {
+      "command": "cd Frontend; pnpm exec tsc --noEmit",
+      "exit_code": 0,
+      "status": "PASSED"
+    },
+    "next_build": {
+      "command": "cd Frontend; pnpm build",
+      "exit_code": 0,
+      "status": "PASSED",
+      "ignoreBuildErrors_removed": true,
+      "security_advisory_note": "Next.js 16.4.1 emitted SecurityFatalError upgrade recommendation on first build; retry succeeded"
+    }
+  },
+  "backend_synthetic": {
+    "command": "python -m pytest tests/test_api_integration_step_11_2.py -v",
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      "test_health_and_cors_headers",
+      "test_verify_request_validation_rejects_empty_and_bad_date",
+      "test_verify_all_six_verdict_categories[SUPPORTED]",
+      "test_verify_all_six_verdict_categories[CONTRADICTED]",
+      "test_verify_all_six_verdict_categories[PARTIALLY_SUPPORTED]",
+      "test_verify_all_six_verdict_categories[INSUFFICIENT_EVIDENCE]",
+      "test_verify_all_six_verdict_categories[CONFLICTING_EVIDENCE]",
+      "test_verify_all_six_verdict_categories[TEMPORALLY_UNDETERMINED]",
+      "test_verify_without_evidence_and_persistence_warning",
+      "test_verify_concurrency_lock_returns_429_when_busy",
+      "test_local_ollama_env_overrides"
+    ]
+  },
+  "live_smoke_test": {
+    "frontend_get_3000": {
+      "status_code": 200,
+      "has_VerityAI": true
+    },
+    "backend_health": {
+      "status_code": 200
+    },
+    "backend_db_health": {
+      "status_code": 200,
+      "database": "connected",
+      "status": "healthy"
+    },
+    "post_verify": {
+      "status_code": 200,
+      "request_id": "req-f88acc01d5af",
+      "verification_id": "e40c670f-c76e-4896-b137-7d90079e8d91",
+      "persistence_status": "PERSISTED",
+      "overall_verdict": "SUPPORTED",
+      "claim_count": 1,
+      "duration_seconds": 441.12
+    },
+    "history_check": {
+      "total_runs": 4,
+      "latest_id": "e40c670f-c76e-4896-b137-7d90079e8d91"
+    },
+    "browser_devtools_limitation": "Chrome DevTools remote debugging (DevToolsActivePort) was unavailable; live verification was executed against the running Next.js (:3000) and FastAPI (:8000) servers via HTTP."
+  }
+}

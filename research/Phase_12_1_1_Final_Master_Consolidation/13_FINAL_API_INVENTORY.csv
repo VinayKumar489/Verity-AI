@@ -1,0 +1,18 @@
+method,path,router,purpose,notes
+GET,/api/v1/health,health.py,Basic API liveness,Returns status=ok
+GET,/api/v1/health/database,health.py,PostgreSQL health check,Verifies DB connectivity
+GET,/api/v1/health/runtime,health.py,Runtime profile & capability flags,Exposes O0 fingerprint assistant_runtime and external_search flags (no secrets)
+POST,/api/v1/verify,verification.py,Synchronous claim-by-claim verification,Supports LOCAL_C4 and EXTERNAL_OFFICIAL with shared inference lock
+GET,/api/v1/verify/progress,verification.py,Latest verification progress,Returns stage and worker_busy
+GET,/api/v1/verify/progress/{client_request_id},verification.py,Request-specific progress,Returns stage and elapsed_s
+POST,/api/v1/verify/jobs,verification.py,Submit background verification job (HTTP 202),Uses dedup_key and durable cache/verify_jobs/*.json
+GET,/api/v1/verify/jobs/{job_id},verification.py,Poll background job status,Returns QUEUED/RUNNING/COMPLETED/FAILED/INTERRUPTED
+GET,/api/v1/verify/jobs/{job_id}/result,verification.py,Retrieve completed job VerifyResponse,Returns HTTP 202 if still active or HTTP 409 on failure
+POST,/api/v1/verify/jobs/{job_id}/cancel,verification.py,Cancel queued job,In-flight synchronous jobs return BROWSER_WAIT_ONLY
+POST,/api/v1/assistant/generate,assistant.py,Generate evidence-grounded answer,Supports Ollama/Gemini and LOCAL_C4/EXTERNAL_OFFICIAL
+GET,/api/v1/assistant/progress/{client_request_id},assistant.py,Assistant generation progress,Returns active stage and elapsed_s
+GET,/api/v1/verifications,history.py,List persisted verification runs,Paginated history
+GET,/api/v1/verifications/{verification_id},history.py,Get verification run detail,Includes summary and timestamps
+GET,/api/v1/verifications/{verification_id}/claims,history.py,List claims for a run,Ordered by claim_index
+GET,/api/v1/claims/{claim_id}/evidence,history.py,List evidence for a claim,Includes is_external content_sha256 and source_url
+GET,/api/v1/claims/{claim_id}/signals,history.py,List D1-D7 signals for a claim,Includes JSON details

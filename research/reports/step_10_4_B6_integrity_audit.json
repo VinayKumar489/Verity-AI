@@ -1,0 +1,15 @@
+{
+  "baseline_id": "B6",
+  "baseline_name": "Standard RAG",
+  "total_records": 100,
+  "empty_retrieved_evidence_count": 100,
+  "empty_retrieved_evidence_rate": 1.0,
+  "predicted_label_distribution": {
+    "INSUFFICIENT_EVIDENCE": 96,
+    "CONFLICTING_EVIDENCE": 4
+  },
+  "implementation_defect_confirmed": true,
+  "root_cause_analysis": "In scripts/run_standard_rag_baseline.py, get_vector_store() instantiates an uninitialized VectorStore(dimension=384) with self.size=0. VectorStore.load(directory) was never invoked, causing vector_store.search() to hit 'if self.size == 0: return []' and return an empty list for 100/100 queries. The prompt formatter inserted '[No evidence excerpts retrieved]' into every LLM prompt, causing Qwen3-4B to abstain with INSUFFICIENT_EVIDENCE (96/100) or CONFLICTING_EVIDENCE (4/100). B6 never performed retrieval-augmented generation. The Phase 10.3 narrative attributing this to 'context fragmentation' was factually incorrect and predicated on an uninitialized retrieval baseline.",
+  "verdict_category": "B. A baseline implementation defect",
+  "material_integrity_issue": true
+}

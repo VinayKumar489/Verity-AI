@@ -1,0 +1,42 @@
+{
+  "phase": "10.2",
+  "audit_name": "DEV Fold Integrity and Policy-Family Leakage Validation",
+  "generated_at": "2026-11-25T15:37:00+05:30",
+  "manifest_reference": "research/reports/step_10_1_dev_fold_manifest.json",
+  "fold_partition_validation": {
+    "protocol": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+    "total_claims": 100,
+    "total_folds": 5,
+    "train_size_per_fold": 80,
+    "validation_size_per_fold": 20,
+    "train_val_disjointness": "VERIFIED_EMPTY_INTERSECTION",
+    "oof_coverage": "EXACTLY_1_PREDICTION_PER_CLAIM",
+    "active_class_representation": {
+      "SUPPORTED": "Present in all 5 train folds",
+      "CONTRADICTED": "Present in all 5 train folds",
+      "PARTIALLY_SUPPORTED": "Present in all 5 train folds",
+      "INSUFFICIENT_EVIDENCE": "Present in all 5 train folds"
+    },
+    "absent_class_handling": {
+      "CONFLICTING_EVIDENCE": "0 true instances in DEV (predicted count strictly 0, dual-metric reporting enabled)",
+      "TEMPORALLY_UNDETERMINED": "0 true instances in DEV (predicted count strictly 0, dual-metric reporting enabled)"
+    }
+  },
+  "policy_family_leakage_audit": {
+    "total_claims_assessed": 100,
+    "duplicate_claim_count": 0,
+    "pairwise_jaccard_similarity_analysis": {
+      "pairs_evaluated": 4950,
+      "max_pairwise_similarity": 0.5526,
+      "max_similarity_pair": [
+        "BENCH-JAY-003",
+        "BENCH-JAY-006"
+      ],
+      "pairs_ge_0_70": 0,
+      "pairs_ge_0_80": 0
+    },
+    "leakage_assessment_verdict": "MINIMAL_LEXICAL_LEAKAGE_RISK",
+    "methodological_qualification": "Standard 5-fold Stratified CV is methodologically defensible on DEV benchmark claims because claims within the same scheme represent distinct policy parameters and provisions rather than syntactic permutations. Dual reporting of pooled OOF metrics and unweighted fold-level standard deviations will be maintained."
+  }
+}
+

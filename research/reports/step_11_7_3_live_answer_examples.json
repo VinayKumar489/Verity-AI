@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-22T10:36:15Z",
+  "cache_dir_used": "isolated_fresh_cache_step_11_7_3",
+  "budget": {
+    "max_initial_requests": 3,
+    "initial_requests_executed": 3,
+    "transient_retries_executed": 2,
+    "max_retries_per_request": 1
+  },
+  "cases": [
+    {
+      "case_id": "CASE_A",
+      "label": "Comprehensive eligibility",
+      "status": "PASSED",
+      "scheme": "PM-KISAN",
+      "reference_date": "2026-12-21",
+      "question": "Who is eligible to receive benefits under the PM-KISAN scheme?",
+      "provider": "gemini",
+      "model_identifier": "gemini-2.5-flash",
+      "generation_status": "COMPLETED",
+      "verification_status": "NOT_YET_VERIFIED",
+      "elapsed_seconds": 13.199,
+      "token_usage": {
+        "cache_hit": false,
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "input_tokens": 1926,
+        "output_tokens": 644
+      },
+      "generated_answer": "Under the PM-KISAN scheme, eligible landholding farmer families receive financial assistance, subject to state verification and exclusion criteria.\n\n### Beneficiary Definition and Eligibility\n\nEligible landholding farmer families receive financial assistance under the PM-KISAN scheme.\n\nA small and marginal landholder farmer family for the calculation of the benefit is defined as a family comprising a husband, wife, and minor children up to 18 years of age who collectively own cultivable land up to 2 hectares as per land records of the concerned State or UT.\n\n- Eligible landholding farmer families receive financial assistance of Rs.6,000 per year.\n- States prepare a database of eligible beneficiary landholder farmer families capturing details such as Name, Age, Gender, Category (SC/ST), Aadhaar Number, Bank Account Number, and Mobile Number.\n\n### Exclusion Criteria and Specific Conditions\n\nFarmers may fall under exclusion criteria outlined in the PM-KISAN scheme guidelines, and such exclusion categories must be taken care of before e-signing the verified farmers list.\n\n- Farmers who acquired land ownership after 01-02-2019.\n- Cases where more than one family member is receiving benefits, such as both husband and wife, or an adult member and minor.",
+      "citations_count": 5,
+      "citation_sources": [
+        "PMK_CABINET_2019",
+        "PMK_CABINET_2026",
+        "PMK_2020_GUIDELINES",
+        "PMK_HOME",
+        "PMK_2020_GUIDELINES"
+      ]
+    },
+    {
+      "case_id": "CASE_B",
+      "label": "Concise factual question",
+      "status": "PASSED",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "question": "How much financial assistance is provided annually under PM-KISAN?",
+      "provider": "gemini",
+      "model_identifier": "gemini-2.5-flash",
+      "generation_status": "COMPLETED",
+      "verification_status": "NOT_YET_VERIFIED",
+      "elapsed_seconds": 1.591,
+      "token_usage": {
+        "cache_hit": false,
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "input_tokens": 1146,
+        "output_tokens": 371
+      },
+      "generated_answer": "Under PM-KISAN, financial assistance of Rs. 6,000 per year is provided to eligible farmers in three equal installments of Rs. 2,000 each.\n\n### Financial Assistance Overview\n\nEligible farmers receive a financial benefit of Rs. 6,000 per year, which is transferred directly into their bank accounts in three equal installments of Rs. 2,000 each.\n\n- Annual financial assistance rate is Rs. 6,000 per year.\n- Benefits are disbursed in three equal installments of Rs. 2,000 each.",
+      "citations_count": 2,
+      "citation_sources": [
+        "PMK_CABINET_2019",
+        "PMK_2020_GUIDELINES"
+      ]
+    },
+    {
+      "case_id": "CASE_C",
+      "label": "Other-scheme generalization",
+      "status": "FAILED",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "reference_date": "2024-12-01",
+      "question": "What benefits does Ayushman Bharat PM-JAY provide?",
+      "wall_seconds": 5.133,
+      "error_type": "AssistantUnavailableError",
+      "error": "Provider temporarily unavailable (gemini): Gemini API call failed (status=503) after 1 retries: 503 UNAVAILABLE."
+    }
+  ]
+}

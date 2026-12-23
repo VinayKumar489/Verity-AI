@@ -1,0 +1,33 @@
+{
+  "step": "Step 9.2.11.14",
+  "title": "A4.2 Derived Stress Cohort C Manifest",
+  "timestamp": "2026-11-25T08:40:57.866435Z",
+  "base_benchmark": {
+    "path": "data/evaluation/benchmark_dataset.jsonl",
+    "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "total_claims": 100,
+    "split": "DEV"
+  },
+  "cohort_c_specification": {
+    "target_component": "TemporalValidator",
+    "perturbation_type": "runtime non-destructive in-chunk temporal metadata clearance",
+    "perturbed_fields": [
+      "published_date",
+      "effective_date"
+    ],
+    "preserved_fields": [
+      "scheme",
+      "version_label",
+      "supersedes_source_id",
+      "source_id",
+      "evidence_id",
+      "text",
+      "ranking_score",
+      "authority_tier",
+      "provenance_metadata"
+    ],
+    "execution_mechanism": "simulate_temporal_metadata_loss: bool flag",
+    "separate_jsonl_required": false,
+    "design_rationale": "Runtime boundary perturbation guarantees identical claim texts, gold labels, retrieval candidates, and dense embeddings without duplicate storage or cache drift."
+  }
+}

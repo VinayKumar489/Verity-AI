@@ -1,0 +1,14 @@
+{
+  "job_id": "job-a89d270a6838",
+  "exact_reproduction_error": "FrozenInstanceError: cannot assign to field 'exclude_not_relevant_from_decisive_sets'",
+  "failing_file": "verity/services/verification_service.py",
+  "failing_function": "VerificationService._process_single_claim",
+  "failing_lines": "1473-1477",
+  "d8_was_invoked": false,
+  "exception_silently_suppressed_at": "verity/services/verification_service.py:1495-1496",
+  "observed_persisted_overall_decision": null,
+  "observed_persisted_claim_final_decisions": [
+    null,
+    null
+  ]
+}

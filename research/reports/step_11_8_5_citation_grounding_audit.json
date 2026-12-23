@@ -1,0 +1,42 @@
+{
+  "phase": "11.8.5",
+  "fabricated_citations_observed": 0,
+  "tests": [
+    {
+      "test_id": "TEST_B",
+      "citations_count": 3,
+      "all_is_external_true": true,
+      "all_retrieval_mode_external": true,
+      "domains": ["pmvishwakarma.gov.in"],
+      "document_content_hash_present": true,
+      "temporal_status": "TEMPORAL_UNDETERMINED",
+      "note": "Grounded in official PM Vishwakarma Guidelines PDF (21.45 MB); properly disclosed TEMPORAL_UNDETERMINED."
+    },
+    {
+      "test_id": "TEST_C",
+      "citations_count": 2,
+      "all_is_external_true": true,
+      "all_retrieval_mode_external": true,
+      "domains": ["www.pmindia.gov.in", "static.pib.gov.in"],
+      "document_content_hash_present": true,
+      "temporal_status": "TEMPORAL_UNDETERMINED",
+      "note": "Grounded in official PMIndia update and PIB 11 Years of PMMY PDF; explicitly disclosed Shishu/Kishore omitted from retrieved chunks."
+    },
+    {
+      "test_id": "TEST_D",
+      "citations_count": 1,
+      "all_is_external_true": true,
+      "all_retrieval_mode_external": true,
+      "domains": ["sspensions.ap.gov.in"],
+      "document_content_hash_present": true,
+      "temporal_status": "TEMPORAL_UNDETERMINED",
+      "note": "Grounded in AP Government signed memo PDF; explicitly disclosed network access and missing granular income/age criteria."
+    },
+    {
+      "test_id": "TEST_E",
+      "citations_count": 0,
+      "llm_called": false,
+      "note": "Zero citations, zero unsupported assertions; all 5/5 Tavily candidates rejected by distinctive-token relevance filter."
+    }
+  ]
+}

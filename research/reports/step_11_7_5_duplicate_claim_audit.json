@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-22T11:32:00+00:00",
+  "total_extracted_claims": 10,
+  "exact_duplicates": 0,
+  "semantic_duplicate_pairs": [
+    {
+      "claims": [3, 4],
+      "claim_3": "A small and marginal landholder farmer family for the calculation of the benefit is defined as a family comprising a husband, wife, and minor children up to 18 years of age who collectively own cultivable land up to 2 hectares as per the land records of the concerned State or UT.",
+      "claim_4": "A family is defined as husband, wife, and minor children (up to 18 years of age) who collectively own cultivable land up to 2 hectares.",
+      "cause": "StructuredAnswer repeated the same definition in both a section paragraph and a bullet before structuredToPlainVerificationText concatenated them."
+    },
+    {
+      "claims": [8, 9],
+      "claim_8": "Benefits for cases where more than one family member is receiving benefits may be temporarily withheld pending physical verification.",
+      "claim_9": "Benefits are temporarily withheld until physical verification is completed for excluded cases.",
+      "cause": "StructuredAnswer repeated the withholding statement across paragraph and bullet text; minor wording difference caused divergent verdicts (SUPPORTED vs CONTRADICTED)."
+    }
+  ],
+  "unnecessary_verification_calls_pct": 20.0,
+  "recommended_mitigation": "In structuredToPlainVerificationText (or assistant prompt), omit redundant summary paragraphs when bullets already state the atomic facts, and apply conservative normalized-sentence deduplication in the handoff builder only when numeric values, dates, and polarity match."
+}

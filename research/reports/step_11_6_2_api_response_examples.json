@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-21T15:08:51.045744+00:00",
+  "completed_example": {
+    "request_id": "asst-example00001",
+    "question": "What financial benefit is provided under PM-KISAN?",
+    "generated_answer": "Eligible farmer families receive Rs. 6,000 per year.",
+    "scheme": "PM-KISAN",
+    "reference_date": "2024-06-01",
+    "generation_status": "COMPLETED",
+    "verification_status": "NOT_YET_VERIFIED",
+    "model_identifier": "qwen3:4b-instruct-2507-q4_K_M",
+    "runtime_profile": "O0"
+  },
+  "insufficient_evidence_example": {
+    "generation_status": "INSUFFICIENT_EVIDENCE",
+    "verification_status": "NOT_YET_VERIFIED",
+    "citations": []
+  }
+}

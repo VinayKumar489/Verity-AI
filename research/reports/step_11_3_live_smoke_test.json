@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-11T16:03:50.784313+00:00",
+  "smoke_run_executed_in": "Phase 11.2 (not repeated in Phase 11.3 per Section 16; DB record re-verified in Phase 11.3)",
+  "claim": "Under PM-KISAN, eligible farmer families receive financial benefit support of Rs. 6,000 per year.",
+  "scheme": "PM-KISAN",
+  "verification_id": "e40c670f-c76e-4896-b137-7d90079e8d91",
+  "overall_verdict": "SUPPORTED",
+  "decision_strength": 0.75,
+  "duration_seconds": 441.12,
+  "db_reverification_in_phase_11_3": {
+    "status_code": 200,
+    "status": "COMPLETED",
+    "claims_count": 1,
+    "evidence_count": 5
+  },
+  "automated_browser_smoke_status": "BLOCKED_NO_BROWSER_AUTOMATION (manual browser checklist provided)"
+}

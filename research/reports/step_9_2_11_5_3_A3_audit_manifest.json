@@ -1,0 +1,585 @@
+{
+  "step": "9.2.11.5.3",
+  "audit_timestamp": "2026-11-19T09:05:38.725148+00:00",
+  "audit_verdict": "VERIFIED ACCURATE",
+  "architecture_decision": "KEEP ENABLED",
+  "artifact_checksums": {
+    "canonical_benchmark_jsonl": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "arm_a0_result_jsonl": "bf7312ad4fbea786234ec30ef3539ef2227cab0dc6b016fc40d20bc16009179d",
+    "arm_a3_result_jsonl": "5cda311c515a8b0584eb3dcb7004bc28adc4a7faa75bd35190e318f31ee934a6",
+    "sources_csv": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+    "faiss_index": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+    "chunks_json": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd"
+  },
+  "fingerprints": {
+    "arm_a0": "ecc66bcea2705ef7",
+    "arm_a3": "35ddc025b81d3eb5"
+  },
+  "reconstructed_metrics": {
+    "arm_a0": {
+      "total": 100,
+      "correct": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "macro_precision_active": 0.5392,
+      "macro_recall_active": 0.6449,
+      "macro_f1_active": 0.5371,
+      "macro_f1_all": 0.358,
+      "weighted_precision": 0.7468,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6228,
+      "supported_precision": 0.9259,
+      "supported_recall": 0.463,
+      "contradicted_precision": 0.65,
+      "contradicted_recall": 0.8387,
+      "false_conflicts": 0,
+      "false_insufficient": 13,
+      "false_positive_supported_for_gold_contradicted": 1,
+      "false_negative_contradicted_for_gold_supported": 11,
+      "per_class": {
+        "SUPPORTED": {
+          "tp": 25,
+          "pred_total": 27,
+          "gold_total": 54,
+          "precision": 0.9259,
+          "recall": 0.463,
+          "f1": 0.6173
+        },
+        "CONTRADICTED": {
+          "tp": 26,
+          "pred_total": 40,
+          "gold_total": 31,
+          "precision": 0.65,
+          "recall": 0.8387,
+          "f1": 0.7324
+        },
+        "PARTIALLY_SUPPORTED": {
+          "tp": 3,
+          "pred_total": 13,
+          "gold_total": 6,
+          "precision": 0.2308,
+          "recall": 0.5,
+          "f1": 0.3158
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "tp": 7,
+          "pred_total": 20,
+          "gold_total": 9,
+          "precision": 0.35,
+          "recall": 0.7778,
+          "f1": 0.4828
+        },
+        "CONFLICTING_EVIDENCE": {
+          "tp": 0,
+          "pred_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "tp": 0,
+          "pred_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 25,
+          "CONTRADICTED": 11,
+          "PARTIALLY_SUPPORTED": 8,
+          "INSUFFICIENT_EVIDENCE": 10,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 26,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      }
+    },
+    "arm_a3": {
+      "total": 100,
+      "correct": 56,
+      "accuracy": 0.56,
+      "balanced_accuracy": 0.5442,
+      "macro_precision_active": 0.5169,
+      "macro_recall_active": 0.5442,
+      "macro_f1_active": 0.4823,
+      "macro_f1_all": 0.3215,
+      "weighted_precision": 0.7553,
+      "weighted_recall": 0.56,
+      "weighted_f1": 0.5924,
+      "supported_precision": 0.9583,
+      "supported_recall": 0.4259,
+      "contradicted_precision": 0.641,
+      "contradicted_recall": 0.8065,
+      "false_conflicts": 8,
+      "false_insufficient": 12,
+      "false_positive_supported_for_gold_contradicted": 1,
+      "false_negative_contradicted_for_gold_supported": 11,
+      "per_class": {
+        "SUPPORTED": {
+          "tp": 23,
+          "pred_total": 24,
+          "gold_total": 54,
+          "precision": 0.9583,
+          "recall": 0.4259,
+          "f1": 0.5897
+        },
+        "CONTRADICTED": {
+          "tp": 25,
+          "pred_total": 39,
+          "gold_total": 31,
+          "precision": 0.641,
+          "recall": 0.8065,
+          "f1": 0.7143
+        },
+        "PARTIALLY_SUPPORTED": {
+          "tp": 1,
+          "pred_total": 10,
+          "gold_total": 6,
+          "precision": 0.1,
+          "recall": 0.1667,
+          "f1": 0.125
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "tp": 7,
+          "pred_total": 19,
+          "gold_total": 9,
+          "precision": 0.3684,
+          "recall": 0.7778,
+          "f1": 0.5
+        },
+        "CONFLICTING_EVIDENCE": {
+          "tp": 0,
+          "pred_total": 8,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "tp": 0,
+          "pred_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 23,
+          "CONTRADICTED": 11,
+          "PARTIALLY_SUPPORTED": 7,
+          "INSUFFICIENT_EVIDENCE": 9,
+          "CONFLICTING_EVIDENCE": 4,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 25,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 1,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 1,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 3,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      }
+    }
+  },
+  "paired_contingency": {
+    "both_correct_a": 56,
+    "regressions_b": 5,
+    "rescues_c": 0,
+    "both_incorrect_d": 39,
+    "mcnemar_chi2": 3.2,
+    "mcnemar_p": 0.073638,
+    "exact_two_sided_binomial_p": 0.0625,
+    "exact_one_sided_binomial_p": 0.03125,
+    "newcombe_95_ci": [
+      -15.11,
+      5.11
+    ],
+    "delta_accuracy_pp": -5.0
+  },
+  "phase_sensitive_cohort_n25": {
+    "a0_correct": 12,
+    "a3_correct": 7,
+    "delta_pp": -20.0,
+    "cases": [
+      {
+        "case_id": "BENCH-CSS-007",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold": "SUPPORTED",
+        "a0_prediction": "CONTRADICTED",
+        "a3_prediction": "CONTRADICTED",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-CSS-012",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold": "SUPPORTED",
+        "a0_prediction": "PARTIALLY_SUPPORTED",
+        "a3_prediction": "PARTIALLY_SUPPORTED",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-CSS-013",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold": "CONTRADICTED",
+        "a0_prediction": "SUPPORTED",
+        "a3_prediction": "SUPPORTED",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMK-001",
+        "scheme": "PM-KISAN",
+        "gold": "SUPPORTED",
+        "a0_prediction": "SUPPORTED",
+        "a3_prediction": "CONFLICTING_EVIDENCE",
+        "a0_correct": true,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": true,
+        "change_type": "INCORRECT_REGRESSION"
+      },
+      {
+        "case_id": "BENCH-PMK-002",
+        "scheme": "PM-KISAN",
+        "gold": "CONTRADICTED",
+        "a0_prediction": "CONTRADICTED",
+        "a3_prediction": "CONFLICTING_EVIDENCE",
+        "a0_correct": true,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": true,
+        "change_type": "INCORRECT_REGRESSION"
+      },
+      {
+        "case_id": "BENCH-PMK-007",
+        "scheme": "PM-KISAN",
+        "gold": "SUPPORTED",
+        "a0_prediction": "INSUFFICIENT_EVIDENCE",
+        "a3_prediction": "CONFLICTING_EVIDENCE",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": true,
+        "change_type": "CHANGED_INCORRECT"
+      },
+      {
+        "case_id": "BENCH-PMK-008",
+        "scheme": "PM-KISAN",
+        "gold": "CONTRADICTED",
+        "a0_prediction": "CONTRADICTED",
+        "a3_prediction": "CONTRADICTED",
+        "a0_correct": true,
+        "a3_correct": true,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMK-009",
+        "scheme": "PM-KISAN",
+        "gold": "SUPPORTED",
+        "a0_prediction": "CONTRADICTED",
+        "a3_prediction": "CONTRADICTED",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMK-010",
+        "scheme": "PM-KISAN",
+        "gold": "CONTRADICTED",
+        "a0_prediction": "CONTRADICTED",
+        "a3_prediction": "CONTRADICTED",
+        "a0_correct": true,
+        "a3_correct": true,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": true,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMK-014",
+        "scheme": "PM-KISAN",
+        "gold": "PARTIALLY_SUPPORTED",
+        "a0_prediction": "PARTIALLY_SUPPORTED",
+        "a3_prediction": "CONFLICTING_EVIDENCE",
+        "a0_correct": true,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": true,
+        "change_type": "INCORRECT_REGRESSION"
+      },
+      {
+        "case_id": "BENCH-PMK-015",
+        "scheme": "PM-KISAN",
+        "gold": "PARTIALLY_SUPPORTED",
+        "a0_prediction": "PARTIALLY_SUPPORTED",
+        "a3_prediction": "CONFLICTING_EVIDENCE",
+        "a0_correct": true,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": true,
+        "change_type": "INCORRECT_REGRESSION"
+      },
+      {
+        "case_id": "BENCH-PMK-016",
+        "scheme": "PM-KISAN",
+        "gold": "SUPPORTED",
+        "a0_prediction": "SUPPORTED",
+        "a3_prediction": "SUPPORTED",
+        "a0_correct": true,
+        "a3_correct": true,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-003",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "a0_prediction": "SUPPORTED",
+        "a3_prediction": "CONFLICTING_EVIDENCE",
+        "a0_correct": true,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": true,
+        "change_type": "INCORRECT_REGRESSION"
+      },
+      {
+        "case_id": "BENCH-PMU-004",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "CONTRADICTED",
+        "a0_prediction": "CONTRADICTED",
+        "a3_prediction": "CONTRADICTED",
+        "a0_correct": true,
+        "a3_correct": true,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-005",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "a0_prediction": "PARTIALLY_SUPPORTED",
+        "a3_prediction": "CONFLICTING_EVIDENCE",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": true,
+        "change_type": "CHANGED_INCORRECT"
+      },
+      {
+        "case_id": "BENCH-PMU-006",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "a0_prediction": "PARTIALLY_SUPPORTED",
+        "a3_prediction": "PARTIALLY_SUPPORTED",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-011",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "a0_prediction": "CONTRADICTED",
+        "a3_prediction": "CONTRADICTED",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-012",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "a0_prediction": "PARTIALLY_SUPPORTED",
+        "a3_prediction": "PARTIALLY_SUPPORTED",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-013",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "a0_prediction": "CONTRADICTED",
+        "a3_prediction": "CONTRADICTED",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-014",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "CONTRADICTED",
+        "a0_prediction": "CONTRADICTED",
+        "a3_prediction": "CONTRADICTED",
+        "a0_correct": true,
+        "a3_correct": true,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-015",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "PARTIALLY_SUPPORTED",
+        "a0_prediction": "SUPPORTED",
+        "a3_prediction": "CONFLICTING_EVIDENCE",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": true,
+        "change_type": "CHANGED_INCORRECT"
+      },
+      {
+        "case_id": "BENCH-PMU-016",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "a0_prediction": "SUPPORTED",
+        "a3_prediction": "SUPPORTED",
+        "a0_correct": true,
+        "a3_correct": true,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-018",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "a0_prediction": "INSUFFICIENT_EVIDENCE",
+        "a3_prediction": "INSUFFICIENT_EVIDENCE",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-019",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "INSUFFICIENT_EVIDENCE",
+        "a0_prediction": "INSUFFICIENT_EVIDENCE",
+        "a3_prediction": "INSUFFICIENT_EVIDENCE",
+        "a0_correct": true,
+        "a3_correct": true,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      },
+      {
+        "case_id": "BENCH-PMU-020",
+        "scheme": "PM Ujjwala Yojana",
+        "gold": "SUPPORTED",
+        "a0_prediction": "INSUFFICIENT_EVIDENCE",
+        "a3_prediction": "INSUFFICIENT_EVIDENCE",
+        "a0_correct": false,
+        "a3_correct": false,
+        "d8_escalation_a0": false,
+        "d8_escalation_a3": false,
+        "change_type": "NO_ACCURACY_CHANGE"
+      }
+    ]
+  },
+  "discrepancies_found": []
+}

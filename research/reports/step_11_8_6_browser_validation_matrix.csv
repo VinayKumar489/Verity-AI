@@ -1,0 +1,7 @@
+area,check,status,notes
+Frontend_TypeScript,npx tsc --noEmit,PASSED,exit_code=0 after cleaning stray blocks in Frontend/app/page.tsx
+Frontend_Production_Build,pnpm build (Next.js 16.4.6 Turbopack),PASSED,exit_code=0
+Backend_API_Contract,16-suite regression (286 tests),PASSED,286 passed / 0 failed / 0 skipped in 152.25s
+Browser_Other_Scheme_Selector,Other Government Scheme + Central/State + Consent UI,PENDING MANUAL VALIDATION,Automated browser E2E not executed after TEST_F RAM skip
+Browser_Job_Progress_And_Recovery,HTTP 202 polling + refresh recovery,PENDING MANUAL VALIDATION,Automated browser E2E not executed after TEST_F RAM skip
+Browser_History_And_Explorer,External badges and URLs in History & Evidence Explorer,PENDING MANUAL VALIDATION,Automated browser E2E not executed after TEST_F RAM skip

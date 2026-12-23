@@ -1,0 +1,4 @@
+system,n_4class_test,micro_roc_auc,micro_ap
+B1,91,0.8366,0.6245
+B2,91,0.7563,0.4815
+B3,91,0.8235,0.583

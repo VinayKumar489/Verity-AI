@@ -1,0 +1,25 @@
+{
+  "baseline_id": "B1",
+  "baseline_name": "TF-IDF + Logistic Regression",
+  "execution_phase": "10.3",
+  "split": "DEV",
+  "evaluation_mode": "5-fold Stratified Cross-Validation (Pooled OOF)",
+  "total_cases_evaluated": 100,
+  "output_file": "data\\evaluation\\results\\eval_dev_step_10_3_B1_logistic_regression.jsonl",
+  "output_file_sha256": "a860bd5ca7079c06123026531c2fc656533de4ad47baed02facb8829ead03b5d",
+  "successful_cases": 100,
+  "failed_cases": 0,
+  "feature_configuration": {
+    "vectorizer": "TfidfVectorizer",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 500,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "feature_fingerprint": "2d840d0f5ba6e05e"
+  },
+  "model_configuration_fingerprint": "a3ee8627b3d6efb8"
+}

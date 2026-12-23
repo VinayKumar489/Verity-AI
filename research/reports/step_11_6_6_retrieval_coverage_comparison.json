@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-12-21T16:19:32.110982+00:00",
+  "schemes": {
+    "PM-KISAN": {
+      "question": "Who is eligible to receive benefits under the PM-KISAN scheme?",
+      "intent": "eligibility",
+      "old_top3_sources": [
+        "PMK_CABINET_2019",
+        "PMK_CABINET_2026",
+        "PMK_HOME"
+      ],
+      "old_top3_source_count": 3,
+      "new_pool_sources": [
+        "PMK_2020_GUIDELINES",
+        "PMK_CABINET_2019",
+        "PMK_CABINET_2026",
+        "PMK_HOME"
+      ],
+      "new_pool_source_count": 4,
+      "new_pool_unique_chunks": 17
+    },
+    "Ayushman Bharat PM-JAY": {
+      "question": "Who is eligible to receive benefits under Ayushman Bharat PM-JAY?",
+      "intent": "eligibility",
+      "old_top3_sources": [
+        "PMJAY_CABINET_2024"
+      ],
+      "old_top3_source_count": 1,
+      "new_pool_sources": [
+        "PMAYU_2021_GUIDELINES",
+        "PMJAY_CABINET_2024",
+        "PMK_HOME"
+      ],
+      "new_pool_source_count": 3,
+      "new_pool_unique_chunks": 14
+    },
+    "PM Awas Yojana Urban": {
+      "question": "Who is eligible under PM Awas Yojana Urban?",
+      "intent": "eligibility",
+      "old_top3_sources": [
+        "PMAYU_2021_GUIDELINES"
+      ],
+      "old_top3_source_count": 1,
+      "new_pool_sources": [
+        "PMAYU_2021_GUIDELINES"
+      ],
+      "new_pool_source_count": 1,
+      "new_pool_unique_chunks": 16
+    },
+    "PM Ujjwala Yojana": {
+      "question": "Who is eligible for a deposit-free LPG connection under PM Ujjwala Yojana?",
+      "intent": "eligibility",
+      "old_top3_sources": [
+        "PMUY_2_GUIDANCE",
+        "PMUY_CABINET_2016",
+        "PMUY_FAQ"
+      ],
+      "old_top3_source_count": 3,
+      "new_pool_sources": [
+        "PMAYU_2021_GUIDELINES",
+        "PMK_HOME",
+        "PMUY_2_GUIDANCE",
+        "PMUY_CABINET_2016",
+        "PMUY_FAQ",
+        "PMUY_SUBSIDY_2025"
+      ],
+      "new_pool_source_count": 6,
+      "new_pool_unique_chunks": 19
+    },
+    "National Scholarship Portal - CSSS": {
+      "question": "What are the eligibility criteria for CSSS scholarships?",
+      "intent": "eligibility",
+      "old_top3_sources": [
+        "CSSS_GUIDELINES_2019",
+        "NSP_ALL_SCHEMES"
+      ],
+      "old_top3_source_count": 2,
+      "new_pool_sources": [
+        "CSSS_FAQ_2025_26",
+        "CSSS_GUIDELINES_2019",
+        "NSP_ALL_SCHEMES"
+      ],
+      "new_pool_source_count": 3,
+      "new_pool_unique_chunks": 15
+    }
+  }
+}

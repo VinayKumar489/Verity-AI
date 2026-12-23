@@ -1,0 +1,20 @@
+category,technology,verified_version,purpose,execution,usage_phase
+Language,Python,3.10.11 (runtime) / >=3.11 (pyproject),Backend ML retrieval and API services,Local,Both
+Language,TypeScript,5.7.3,Frontend static typing,Local,Post-benchmark
+Framework,FastAPI,>=0.111.0,REST API and background jobs,Local,Post-benchmark
+Framework,Next.js,16.4.6 (Turbopack),Frontend web application,Local,Post-benchmark
+Library,React,^19,UI component rendering,Local,Post-benchmark
+Library,Tailwind CSS,^4.3.3,Utility-first styling,Local,Post-benchmark
+Library,FAISS (faiss-cpu),>=1.8.0,Dense IndexFlatIP vector similarity search,Local,Both
+Library,Sentence-Transformers,>=3.0.0,Embedding & NLI model execution,Local,Both
+Library,PyMuPDF,>=1.24.0,Official PDF text extraction,Local,Both
+Library,BeautifulSoup4,>=4.12.0,Official HTML parsing,Local,Post-benchmark
+Library,httpx,>=0.27.0,Streaming HTTPS document acquisition,Local,Post-benchmark
+Library,Pydantic / pydantic-settings,>=2.7.0 / >=2.3.0,Typed schemas and hierarchical config,Local,Both
+Library,SQLAlchemy / Alembic,>=2.0.0 / >=1.13.0,PostgreSQL ORM and migrations,Local,Post-benchmark
+Library,google-genai,>=1.0.0,Gemini Cloud SDK for AI Assistant,Cloud,Post-benchmark
+API,Ollama REST API,Local server (11434),Local Qwen3-4B inference,Local,Both
+API,Tavily Search API,REST (via tavily_client.py),External gov.in/nic.in discovery,Cloud,Post-benchmark
+Database,PostgreSQL,Local instance,Verification history & provenance persistence,Local,Post-benchmark
+Testing,pytest,9.2.0,367-test deterministic regression suite,Local,Both
+Package Manager,pnpm,12.3.4,Frontend dependency management,Local,Post-benchmark

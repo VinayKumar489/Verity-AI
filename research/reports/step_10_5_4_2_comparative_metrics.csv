@@ -1,0 +1,4 @@
+arm_id,accuracy,balanced_accuracy,active_macro_precision,active_macro_recall,active_macro_f1,weighted_f1,mcc,cohens_kappa,false_sup_total,false_sup_on_con,exec_failures
+K0_c4_reference,0.61,0.6449,0.5392,0.6449,0.5371,0.6228,0.4814,0.4463,2,1,0
+O1_opt2_reference,0.64,0.6553,0.5612,0.6553,0.5646,0.6578,0.5072,0.478,2,1,0
+K1_c5_decoupled,0.55,0.6646,0.5404,0.6646,0.5178,0.565,0.44,0.395,2,1,0

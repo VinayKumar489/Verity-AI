@@ -1,0 +1,146 @@
+{
+  "step_id": "step_10_4_1",
+  "title": "Targeted Standard RAG Baseline Remediation and Final Comparative Reconciliation",
+  "timestamp": "2026-11-26T06:05:00+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "final_verdict": "VERIFIED WITH DOCUMENTED LIMITATIONS — READY FOR FINAL CONFIGURATION FREEZE",
+  "recommended_next_step": "Phase 10.5: Final Configuration Freeze and TEST Evaluation Readiness",
+  "summary_of_findings": {
+    "total_records_audited": 700,
+    "canonical_dev_cases": 100,
+    "test_split_access_count": 0,
+    "supervised_cv_fits": 20,
+    "supervised_full_dev_fits": 0,
+    "live_llm_inference_calls_for_remediation": 100,
+    "live_llm_calls_on_unaffected_systems": 0,
+    "model_retraining_calls": 0,
+    "frozen_reference_artifacts_preserved": true,
+    "b6_remediation_status": "RESOLVED_AND_VERIFIED",
+    "b6_retrieval_integrity": "100/100 claims retrieved non-empty evidence from 1,114 indexed chunks",
+    "b6_corrected_accuracy": 0.57,
+    "b6_corrected_balanced_accuracy": 0.4897,
+    "b6_corrected_active_macro_f1": 0.5064,
+    "b7_accuracy": 0.61,
+    "b7_balanced_accuracy": 0.6449,
+    "b7_active_macro_f1": 0.5371,
+    "safety_performance": {
+      "best_traditional_b4_false_supported": 20,
+      "best_traditional_b4_false_supported_on_con": 15,
+      "verity_ai_b7_false_supported": 2,
+      "verity_ai_b7_false_supported_on_con": 1,
+      "overall_false_supported_reduction_pct": 90.0,
+      "contradicted_false_supported_reduction_pct": 93.33
+    },
+    "primary_hypotheses": {
+      "P1_B7_vs_B5": {
+        "status": "CONFIRMED_STATISTICALLY_SIGNIFICANT",
+        "diff_pp": 24.0,
+        "exact_mcnemar_p": 0.0002715392342906853,
+        "newcombe_95_ci": [0.1185773922187686, 0.3504164946535172]
+      },
+      "P2_B7_vs_B6": {
+        "status": "SUPPORTED_POINT_ESTIMATE_UNDERPOWERED_ON_DEV",
+        "diff_pp": 4.0,
+        "exact_mcnemar_p": 0.6271025701571489,
+        "newcombe_95_ci": [-0.07938449678230727, 0.1576268195291501],
+        "balanced_accuracy_diff_pp": 15.52,
+        "active_macro_f1_diff": 0.0307
+      }
+    },
+    "secondary_hypotheses": {
+      "H3_B6_vs_B5": {
+        "status": "CONFIRMED_STATISTICALLY_SIGNIFICANT",
+        "diff_pp": 20.0,
+        "exact_mcnemar_p_raw": 0.0005350527353584766,
+        "bh_adjusted_p": 0.0010701054707169533,
+        "newcombe_95_ci": [0.09415501326526853, 0.2979121990268966]
+      },
+      "H4_B7_vs_B4": {
+        "status": "NOT_SIGNIFICANT_IN_DOMAIN_KEYWORD_MEMORIZATION",
+        "diff_pp": -1.0,
+        "exact_mcnemar_p_raw": 1.0,
+        "bh_adjusted_p": 1.0,
+        "newcombe_95_ci": [-0.1649898793431082, 0.14558747610157038]
+      }
+    }
+  },
+  "raw_result_hashes": {
+    "B1": "a860bd5ca7079c06123026531c2fc656533de4ad47baed02facb8829ead03b5d",
+    "B2": "cee5958a3ea5612ab71a281ab7f9c71656f530f043738593add17aeb3f201f72",
+    "B3": "d0d970437dd35145e90e5da2dd61006a871f9842581e3293912319014caef353",
+    "B4": "d653de230acd07f3489f7a5ed24b5c0ef792ec19f203dce31794718b8b733fd1",
+    "B5": "fe229a7f9e2965e514a08c66ac6d0fde46e4830a36cf5bfbb429e2ab4732910d",
+    "B6": "f587df9162b0fed089f32f8ebd40e6b7281e325d9dc7be554fb74232a99ce8da",
+    "B7": "80a8080f994acd551f743526d0a3bb036e1d82c2b91a38fb829580ad1eb73009"
+  },
+  "manifest_hashes": {
+    "B1": "1b48ce0a634611e6a9d4460ff1220cce881e4f58faf332b6d4d0b62ecaaec1ad",
+    "B2": "2e0587cdb53309fccb5a5121c3e30c4c39439eea641686a67ff962f56640f87b",
+    "B3": "6051e25bf42c7f97e74fe0f14c1d0da59850c2f6116ff425826ff673e4b705ca",
+    "B4": "9f18ee823aaa172ec361043fd32261bc5d0c5dbc243cba124e8cfb19e654d3be",
+    "B5": "761e7f2a1ae5e0e3d6ca3f716f4a3847304d9044bcefbd9203ab9e0e6925b959",
+    "B6": "9b95dcda0e25dfec57a530ca7890f5cb68d506d2d3aee36da90014a60f6dbdc1",
+    "B7": "b526f74c01d766787dfd58c1931fca8ec8c969200296161d92f014ebecc68bc2"
+  },
+  "frozen_artifacts_verification": {
+    "canonical_dev_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "status": "VERIFIED",
+      "expected": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "actual": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2"
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "status": "VERIFIED",
+      "expected": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "actual": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb"
+    },
+    "historical_canonical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "status": "VERIFIED",
+      "expected": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "actual": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b"
+    },
+    "source_registry": {
+      "path": "data/sources.csv",
+      "status": "VERIFIED",
+      "expected": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "actual": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34"
+    },
+    "faiss_index": {
+      "path": "data/vector_store/faiss.index",
+      "status": "VERIFIED",
+      "expected": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "actual": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0"
+    },
+    "chunk_metadata": {
+      "path": "data/vector_store/chunks.json",
+      "status": "VERIFIED",
+      "expected": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "actual": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd"
+    }
+  },
+  "deliverables": [
+    "scripts/run_standard_rag_baseline.py",
+    "tests/test_b6_standard_rag_remediation.py",
+    "data/evaluation/results/eval_dev_step_10_4_1_B6_standard_rag_corrected.jsonl",
+    "data/evaluation/results/eval_dev_step_10_4_1_B6_standard_rag_corrected.manifest.json",
+    "scripts/evaluate_step_10_4_1_reconciled.py",
+    "research/reports/step_10_4_1_B6_execution_manifest.json",
+    "research/reports/step_10_4_1_authoritative_metrics.json",
+    "research/reports/step_10_4_1_corrected_comparative_metrics.csv",
+    "research/reports/step_10_4_1_statistical_reconciliation.json",
+    "research/reports/step_10_4_1_final_audit_manifest.json",
+    "docs/research/step_10_4_1_B6_remediation_and_comparative_closure.md",
+    "research/figures/fig_10_3_01_accuracy_comparison.png",
+    "research/figures/fig_10_3_02_active_macro_f1.png",
+    "research/figures/fig_10_3_03_fixed_macro_f1.png",
+    "research/figures/fig_10_3_04_weighted_f1.png",
+    "research/figures/fig_10_3_05_prf_grouped.png",
+    "research/figures/fig_10_3_06_confusion_matrices.png",
+    "research/figures/fig_10_3_07_scheme_accuracy_heatmap.png",
+    "research/figures/fig_10_3_09_safety_false_supported.png",
+    "research/figures/fig_10_3_10_paired_accuracy_differences.png"
+  ]
+}
+

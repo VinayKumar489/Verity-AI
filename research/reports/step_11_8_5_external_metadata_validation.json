@@ -1,0 +1,11 @@
+{
+  "phase": "11.8.5",
+  "telemetry_field_bug_fixed": true,
+  "previous_bug": "ExternalPolicyEvidenceService read non-existent attributes (candidates_discovered, candidates_validated, documents_acquired) instead of ExternalSearchSummary's actual fields (candidate_count, validated_count, rejected_count, acquired_count).",
+  "live_metadata_observed": {
+    "TEST_B": { "retrieval_mode": "EXTERNAL_OFFICIAL", "runtime_profile": "EXT-OFFICIAL-V1", "candidates_discovered": 5, "candidates_validated": 5, "candidates_rejected": 0, "documents_acquired": 2, "documents_failed": 0, "passages_returned": 7, "summary_status": "SUCCESS", "failure_category": null },
+    "TEST_C": { "retrieval_mode": "EXTERNAL_OFFICIAL", "runtime_profile": "EXT-OFFICIAL-V1", "candidates_discovered": 5, "candidates_validated": 5, "candidates_rejected": 0, "documents_acquired": 2, "documents_failed": 0, "passages_returned": 7, "summary_status": "SUCCESS", "failure_category": null },
+    "TEST_D": { "retrieval_mode": "EXTERNAL_OFFICIAL", "runtime_profile": "EXT-OFFICIAL-V1", "candidates_discovered": 5, "candidates_validated": 5, "candidates_rejected": 0, "documents_acquired": 2, "documents_failed": 0, "passages_returned": 5, "summary_status": "SUCCESS", "failure_category": null },
+    "TEST_E": { "retrieval_mode": "EXTERNAL_OFFICIAL", "runtime_profile": "EXT-OFFICIAL-V1", "candidates_discovered": 5, "candidates_validated": 0, "candidates_rejected": 5, "documents_acquired": 0, "documents_failed": 0, "passages_returned": 0, "summary_status": "NO_VALID_GOV_SOURCES", "failure_category": null, "eligible_evidence_count": 0 }
+  }
+}

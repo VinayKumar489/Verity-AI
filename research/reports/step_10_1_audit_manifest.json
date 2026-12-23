@@ -1,0 +1,59 @@
+{
+  "step": "Phase 10.1",
+  "title": "Comparative Machine Learning and LLM Baseline Architecture Audit and Experimental Design",
+  "timestamp": "2026-11-25T15:15:00+05:30",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "verdicts": {
+    "verdict_A_ablation_phase_closure": "CLOSED AND FROZEN",
+    "verdict_B_traditional_supervised_baselines": "APPROVED WITH DOCUMENTED LIMITATIONS",
+    "verdict_C_standalone_llm_baseline": "APPROVED FOR IMPLEMENTATION",
+    "verdict_D_standard_rag_baseline": "APPROVED FOR IMPLEMENTATION",
+    "verdict_E_comparative_evaluation_readiness": "READY FOR CONTROLLED BASELINE IMPLEMENTATION"
+  },
+  "candidate_baseline_statuses": {
+    "B1_logistic_regression": "APPROVED WITH DOCUMENTED LIMITATIONS",
+    "B2_decision_tree": "APPROVED WITH DOCUMENTED LIMITATIONS",
+    "B3_random_forest": "APPROVED WITH DOCUMENTED LIMITATIONS",
+    "B4_linear_svm": "APPROVED WITH DOCUMENTED LIMITATIONS",
+    "B5_standalone_qwen3_4b": "APPROVED FOR IMPLEMENTATION",
+    "B6_standard_rag": "APPROVED FOR IMPLEMENTATION",
+    "B7_proposed_verity_ai": "APPROVED FOR IMPLEMENTATION (Fresh execution required)"
+  },
+  "frozen_artifacts_verification": {
+    "canonical_dev_benchmark": {
+      "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "PASS"
+    },
+    "derived_acronym_cohort_b": {
+      "sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "status": "PASS"
+    },
+    "historical_canonical_a0": {
+      "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "PASS"
+    },
+    "source_registry": {
+      "sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "status": "PASS"
+    },
+    "faiss_index": {
+      "sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "status": "PASS"
+    },
+    "chunk_metadata": {
+      "sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "status": "PASS"
+    }
+  },
+  "deliverables": [
+    "docs/research/phase_9_ablation_final_closure.md",
+    "docs/research/step_10_1_comparative_baseline_experimental_design.md",
+    "research\\reports\\step_10_1_baseline_inventory.json",
+    "research\\reports\\step_10_1_dataset_feasibility.json",
+    "research\\reports\\step_10_1_dev_fold_manifest.json",
+    "research\\reports\\step_10_1_information_access_matrix.csv",
+    "research\\reports\\step_10_1_candidate_model_configurations.json",
+    "research\\reports\\step_10_1_statistical_analysis_plan.json",
+    "research/reports/step_10_1_audit_manifest.json"
+  ]
+}

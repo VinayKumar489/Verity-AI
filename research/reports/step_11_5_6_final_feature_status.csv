@@ -1,0 +1,9 @@
+section,status,notes
+Overview,Fully functional,"Live API, PostgreSQL, Ollama, O0 profile, and run counts"
+Verify Answer,Fully functional,"Scheme selection, ISO date validation, 2s stage polling, elapsed timer, HTTP 429 guard"
+Verification Report,Fully functional,"Overall/claim verdicts, evidence quotes, provenance, dates, duration, O0 profile"
+Verification History,Fully functional,PostgreSQL persisted runs and drill-down
+Evidence Explorer,Fully functional,Exact persisted evidence & metadata
+Analytics,Fully functional,Separated Phase 10.7 DEV (61.00%) vs TEST (33.00%) and unpromoted L6/L7 (58.00%)
+AI Assistant,Deferred (honest UI),Explicitly marked deferred; not part of core verification
+Settings,Fully functional,"Read-only O0 config, hardware limits, client timeout/persistence controls"

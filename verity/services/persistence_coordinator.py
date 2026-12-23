@@ -188,6 +188,7 @@ class VerificationPersistenceCoordinator:
                 confidence=ev.confidence,
                 relationship_type=rel_type,
                 is_external=ev.is_external,
+                content_sha256=getattr(ev, "content_sha256", None),
             )
             ev_id_to_record_id[ev.evidence_id] = ev_rec.id
 
@@ -229,6 +230,7 @@ class VerificationPersistenceCoordinator:
             search_meta = {
                 "validated_count": claim_res.external_search.validated_count,
                 "rejected_count": claim_res.external_search.rejected_count,
+                "failure_category": getattr(claim_res.external_search, "failure_category", None),
                 "warnings": claim_res.external_search.warnings,
             }
             search_repo.create(

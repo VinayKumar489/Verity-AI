@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-11-29T13:31:12.873692+00:00",
+  "phase": "10.5.5",
+  "decoupled_three_phase_pipeline": {
+    "script": "scripts/run_step_10_5_4_2_decoupled.py",
+    "phase_1": "C1 ClaimExtractor + C2 ClaimClassifier (Qwen3-4B only, no embedder/FAISS) -> ollama stop",
+    "phase_2": "C3 EvidenceRetriever (isolated subprocess, vector store + multilingual-e5-small) -> OS exit frees 100% PyTorch/FAISS RAM",
+    "phase_3": "C4 ClaimEvidenceMatcher + C5 EvidenceRanker + D1-D8 (D0 fact normalization integrated inside D2/fact_normalizer) -> final JSONL",
+    "d0_d8_reconciliation": "VerificationService docstring cites D1-D7 (+ D8 EvidenceAwareDecisionEngine); D0 FactExtractor/FactNormalizer operates within D2 ConsistencyChecker; no stage is bypassed.",
+    "equivalence_scope": "Validated 100% exact prompt, retrieval, and D8 decision parity on deterministic mocked fixtures; full production equivalence is not claimed solely from mocked fixtures."
+  },
+  "timeout_policy": {
+    "historical_dev_timeout_s": 240.0,
+    "k1_decoupled_timeout_s": 480.0,
+    "k1_phase3_cases_exceeding_240s_end_to_end": 26,
+    "recommended_phase_10_6_common_timeout_s": 480.0
+  },
+  "c4_synthetic_readiness_verified": true
+}

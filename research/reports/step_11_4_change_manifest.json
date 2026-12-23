@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-11T16:13:04.519318+00:00",
+  "created_scripts": [
+    "scripts/start_verity_ai.ps1",
+    "scripts/stop_verity_ai.ps1",
+    "scripts/check_verity_ai.ps1"
+  ],
+  "created_packaging": [
+    "deliverables/Verity_AI_Final_Project/README.md",
+    "deliverables/Verity_AI_Final_Project/FINAL_SUBMISSION_CHECKLIST.md"
+  ],
+  "created_research_supplement": [
+    "research/Verity_AI_Research_Evaluation/13_B4_Linear_SVM_Supplement/fig13_b4_linear_svm_roc_pr.png",
+    "research/Verity_AI_Research_Evaluation/13_B4_Linear_SVM_Supplement/fig13_b4_linear_svm_roc_pr.pdf",
+    "research/Verity_AI_Research_Evaluation/13_B4_Linear_SVM_Supplement/fig13_b4_linear_svm_roc_pr.svg",
+    "research/Verity_AI_Research_Evaluation/13_B4_Linear_SVM_Supplement/b4_roc_pr_summary.csv",
+    "research/Verity_AI_Research_Evaluation/13_B4_Linear_SVM_Supplement/b4_supplement_metadata.json"
+  ],
+  "updated_catalog": [
+    "research/Verity_AI_Research_Evaluation/FIGURE_CATALOG.csv"
+  ]
+}

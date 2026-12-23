@@ -30,13 +30,6 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import os
-# Use currently active Gemini model endpoint if default was gemini-2.0-flash
-if os.environ.get("LLM__MODEL") is None:
-    from verity.config import get_settings as _gs
-    if _gs().llm.model == "gemini-2.0-flash":
-        os.environ["LLM__MODEL"] = "gemini-2.5-flash"
-        _gs.cache_clear()
-
 from verity.evaluation.benchmark_schema import SplitType
 from verity.evaluation.eval_runner import EvaluationRunner
 from verity.evaluation.eval_runner_schema import EvaluationRunConfig
@@ -118,11 +111,30 @@ def parse_args() -> argparse.Namespace:
         default=0.0,
         help="Delay in seconds between consecutive case evaluations to prevent rate-limiting.",
     )
+    parser.add_argument(
+        "--top-n-evidence",
+        type=int,
+        default=5,
+        choices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        help="Number of retrieved evidence passages evaluated in C4 matching (default: 5).",
+    )
+    parser.add_argument(
+        "--compact-schema",
+        action="store_true",
+        help="Use compact C4 response schema with deterministic detail normalization.",
+    )
 
     return parser.parse_args()
 
 
 def main() -> int:
+    # Use currently active Gemini model endpoint if default was gemini-2.0-flash
+    if os.environ.get("LLM__MODEL") is None:
+        from verity.config import get_settings as _gs
+        if _gs().llm.model == "gemini-2.0-flash":
+            os.environ["LLM__MODEL"] = "gemini-2.5-flash"
+            _gs.cache_clear()
+
     args = parse_args()
 
     # Map split
@@ -149,6 +161,8 @@ def main() -> int:
         enable_external_search=args.enable_external_search,
         rate_limit_delay_seconds=args.delay,
         persist=False,  # Strictly False for evaluation
+        top_n_evidence=args.top_n_evidence,
+        compact_schema=args.compact_schema,
     )
 
     runner = EvaluationRunner(config=config)
@@ -160,6 +174,8 @@ def main() -> int:
     logger.info("  Scheme: %s", args.scheme or "ALL")
     logger.info("  Limit: %s", limit_val or "ALL")
     logger.info("  Allow Test: %s", args.allow_test)
+    logger.info("  Top-N Evidence: %d", args.top_n_evidence)
+    logger.info("  Compact Schema: %s", args.compact_schema)
 
     try:
         manifest = runner.run_evaluation()

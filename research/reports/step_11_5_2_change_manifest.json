@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-18T15:46:59.339996+00:00",
+  "modified_files": [
+    "verity/config.py",
+    "verity/verification/consistency.py",
+    "verity/verification/final_decision.py",
+    "verity/services/verification_service.py",
+    "verity/evaluation/eval_runner_schema.py",
+    "verity/evaluation/eval_runner.py"
+  ],
+  "added_test_files": [
+    "tests/test_step_11_5_2_corrective_c4_revised.py"
+  ],
+  "preserved_untouched": [
+    "configs/default.yaml",
+    "All 6 frozen historical reference artifacts",
+    "All historical DEV/TEST prediction files and Phase 10.7 research package",
+    "All persisted PostgreSQL verification records"
+  ]
+}

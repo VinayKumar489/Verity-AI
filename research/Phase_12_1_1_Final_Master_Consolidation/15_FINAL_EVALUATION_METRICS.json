@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-22T22:00:00+05:30",
+  "phase": "12.1.1",
+  "source": "research/Verity_AI_Research_Evaluation/AUTHORITATIVE_DEV_METRICS.csv & AUTHORITATIVE_TEST_METRICS.csv",
+  "dev_n": 100,
+  "test_n": 100,
+  "ablation_dev_accuracy": {
+    "A0_full_O0": 0.61,
+    "A1_no_temporal_filtering": 0.56,
+    "A2_no_scheme_isolation": 0.55,
+    "A3_no_phase_aware_contradiction": 0.56,
+    "A4_1_no_alias_norm_cohort_b": 0.55,
+    "A4_2_no_metadata_fallback_stress": 0.61
+  },
+  "primary_test_comparisons": {
+    "P1_B7_vs_B5": { "diff": 0.06, "b7_only": 20, "comparator_only": 14, "exact_mcnemar_p": 0.3915, "newcombe_95_ci": [-0.0536, 0.1715], "wald_95_ci": [-0.0537, 0.1737] },
+    "P2_B7_vs_B6": { "diff": -0.07, "b7_only": 16, "comparator_only": 23, "exact_mcnemar_p": 0.3368, "newcombe_95_ci": [-0.1883, 0.0513], "wald_95_ci": [-0.1916, 0.0516] }
+  },
+  "roc_pr_4class_n91": {
+    "B1": { "micro_roc_auc": 0.8366, "micro_ap": 0.6245 },
+    "B2": { "micro_roc_auc": 0.7563, "micro_ap": 0.4815 },
+    "B3": { "micro_roc_auc": 0.8235, "micro_ap": 0.5830 },
+    "B4": { "micro_roc_auc": 0.8228, "micro_ap": 0.6192 }
+  },
+  "exploratory_dev_optimization": {
+    "O0_K0": { "accuracy": 0.61, "balanced_accuracy": 0.6449, "active_macro_f1": 0.5371, "weighted_f1": 0.6228 },
+    "O1": { "accuracy": 0.64, "balanced_accuracy": 0.6553, "active_macro_f1": 0.5646, "weighted_f1": 0.6578 },
+    "O2": { "accuracy": 0.49, "balanced_accuracy": 0.5781, "active_macro_f1": 0.4562, "weighted_f1": 0.5411 },
+    "O3": { "accuracy": 0.52, "balanced_accuracy": 0.5920, "active_macro_f1": 0.4898, "weighted_f1": 0.5776 },
+    "K1_C5": { "accuracy": 0.55, "balanced_accuracy": 0.6646, "active_macro_f1": 0.5178, "weighted_f1": 0.5650 }
+  },
+  "post_benchmark_regression_suite": {
+    "suites": 19,
+    "passed": 367,
+    "failed": 0,
+    "skipped": 0
+  }
+}

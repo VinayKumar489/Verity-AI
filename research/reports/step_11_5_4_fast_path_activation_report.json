@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-18T16:22:35.534808+00:00",
+  "l5_cases": [
+    {
+      "case_id": "SMOKE-11-5-3-CASE1",
+      "actual_verdict": "CONTRADICTED",
+      "expected_verdict": "CONTRADICTED",
+      "verdict_match": true,
+      "fast_path_audit": [
+        {
+          "claim_id": "L5-SMOKE-11-5-3-CASE1-c0-ea8948ca2f63",
+          "eligible": true,
+          "gates": {
+            "scheme_unambiguous": true,
+            "no_conditional_clauses": true,
+            "explicit_currency_in_claim": true,
+            "single_unambiguous_numeric_intent": true,
+            "period_aligned": true,
+            "subject_aligned": true,
+            "comparable_fact_established": true,
+            "temporal_applicable": true,
+            "authority_and_provenance_verified": true,
+            "no_unresolved_conflict": true,
+            "scheme_isolation_ok": true
+          },
+          "abstain_reason": null
+        }
+      ],
+      "c4_llm_calls_skipped": true
+    },
+    {
+      "case_id": "SMOKE-11-5-3-CASE2",
+      "actual_verdict": "SUPPORTED",
+      "expected_verdict": "SUPPORTED",
+      "verdict_match": true,
+      "fast_path_audit": [
+        {
+          "claim_id": "L5-SMOKE-11-5-3-CASE2-c0-832d0235e0ab",
+          "eligible": true,
+          "gates": {
+            "scheme_unambiguous": true,
+            "no_conditional_clauses": true,
+            "explicit_currency_in_claim": true,
+            "single_unambiguous_numeric_intent": true,
+            "period_aligned": true,
+            "subject_aligned": true,
+            "comparable_fact_established": true,
+            "temporal_applicable": true,
+            "authority_and_provenance_verified": true,
+            "no_unresolved_conflict": true,
+            "scheme_isolation_ok": true
+          },
+          "abstain_reason": null
+        }
+      ],
+      "c4_llm_calls_skipped": true
+    }
+  ],
+  "prior_abstain_fallback_observation": {
+    "case_id": "SMOKE-11-5-4-FALLBACK",
+    "note": "Observed during initial L5 run (task-19894): fast path safely abstained (eligible=False) on non-monetary conditional claim ('e-KYC ... unless exempted'), falling back to L4 ultra-compact matching (73.87s, 3 LLM calls)."
+  }
+}

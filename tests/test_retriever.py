@@ -438,3 +438,240 @@ class TestExportsAndRegressions:
         assert VectorStore is not None
         assert extract_claims is not None
         assert classify_claim is not None
+
+
+class TestQueryBuilderEnhancements:
+    def test_query_builder_scheme_typo_normalization(self):
+        """Hyphenated or spaced scheme acronyms are normalized in retrieval queries."""
+        from verity.retrieval.retriever import RetrievalQueryBuilder
+        builder = RetrievalQueryBuilder()
+        q = builder.build("The installments of the PM-KIS-AN scheme are paid every four months.")
+        assert "PM-KISAN" in q
+        assert "PM-KIS-AN" not in q
+
+    def test_query_builder_periodicity_expansion(self):
+        """Periodicity phrases ('every four months') are expanded to enrich dense embeddings."""
+        from verity.retrieval.retriever import RetrievalQueryBuilder
+        builder = RetrievalQueryBuilder()
+        q = builder.build("PM-KISAN payments are disbursed every four months.")
+        assert "three equal installments every 4 months" in q
+
+    def test_query_builder_structural_verticals_expansion(self):
+        """Structural mission vertical claims are expanded to enrich dense embeddings."""
+        from verity.retrieval.retriever import RetrievalQueryBuilder
+        builder = RetrievalQueryBuilder()
+        q = builder.build("The mission consists of four distinct verticals.")
+        assert "four verticals: In-situ Slum Redevelopment" in q
+
+
+class TestTemporalAwareRetrievalAndSelection:
+    """Step 9.2.9.9 Unit Tests: Reference-date-aware candidate selection and evidence integrity."""
+
+    def test_historical_document_not_displaced_by_future_document_with_higher_similarity(self):
+        """A historically applicable document is not displaced solely because a future document has higher similarity."""
+        from verity.retrieval.retriever import EvidenceRetriever
+        from verity.retrieval.vector_store import VectorSearchResult
+
+        raw_matches = [
+            VectorSearchResult(
+                chunk_id="chunk-future-1",
+                text="Future 2026 continuation",
+                score=0.95,
+                source_file="future.pdf",
+                file_type="pdf",
+                start_page=1,
+                end_page=1,
+                chunk_index=0,
+                metadata={"source_id": "SRC_FUTURE", "effective_date": "2026-04-01"},
+            ),
+            VectorSearchResult(
+                chunk_id="chunk-hist-1",
+                text="Historical 2020 guidelines",
+                score=0.85,
+                source_file="hist.pdf",
+                file_type="pdf",
+                start_page=1,
+                end_page=1,
+                chunk_index=0,
+                metadata={"source_id": "SRC_HIST", "effective_date": "2020-03-29"},
+            ),
+        ]
+
+        selected = EvidenceRetriever._select_reference_date_aware(
+            raw_matches=raw_matches,
+            reference_date="2024-01-01",
+            top_k=1,
+        )
+
+        assert len(selected) == 1
+        assert selected[0].chunk_id == "chunk-hist-1"
+        assert selected[0].score == 0.85  # Original score preserved verbatim
+
+    def test_future_effective_document_retained_as_context_when_slots_remain(self):
+        """Relevant future documents remain available as contextual evidence when slots remain."""
+        from verity.retrieval.retriever import EvidenceRetriever
+        from verity.retrieval.vector_store import VectorSearchResult
+
+        raw_matches = [
+            VectorSearchResult(
+                chunk_id="chunk-future-1",
+                text="Future 2026 continuation",
+                score=0.92,
+                source_file="future.pdf",
+                file_type="pdf",
+                start_page=1,
+                end_page=1,
+                chunk_index=0,
+                metadata={"source_id": "SRC_FUTURE", "effective_date": "2026-04-01"},
+            ),
+            VectorSearchResult(
+                chunk_id="chunk-hist-1",
+                text="Historical 2020 guidelines",
+                score=0.88,
+                source_file="hist.pdf",
+                file_type="pdf",
+                start_page=1,
+                end_page=1,
+                chunk_index=0,
+                metadata={"source_id": "SRC_HIST", "effective_date": "2020-03-29"},
+            ),
+        ]
+
+        selected = EvidenceRetriever._select_reference_date_aware(
+            raw_matches=raw_matches,
+            reference_date="2024-01-01",
+            top_k=2,
+        )
+
+        assert len(selected) == 2
+        assert selected[0].chunk_id == "chunk-hist-1"
+        assert selected[1].chunk_id == "chunk-future-1"
+
+    def test_source_diversity_prevents_single_document_monopoly(self):
+        """Passages from distinct sources are selected before a single source fills all slots."""
+        from verity.retrieval.retriever import EvidenceRetriever
+        from verity.retrieval.vector_store import VectorSearchResult
+
+        raw_matches = [
+            VectorSearchResult(
+                chunk_id=f"chunk-srcA-{i}",
+                text=f"Source A chunk {i}",
+                score=0.90 - i * 0.01,
+                source_file="a.pdf",
+                file_type="pdf",
+                start_page=1,
+                end_page=1,
+                chunk_index=i,
+                metadata={"source_id": "SRC_A", "effective_date": "2020-01-01"},
+            )
+            for i in range(5)
+        ] + [
+            VectorSearchResult(
+                chunk_id="chunk-srcB-0",
+                text="Source B chunk 0",
+                score=0.85,
+                source_file="b.pdf",
+                file_type="pdf",
+                start_page=1,
+                end_page=1,
+                chunk_index=0,
+                metadata={"source_id": "SRC_B", "effective_date": "2020-01-01"},
+            )
+        ]
+
+        selected = EvidenceRetriever._select_reference_date_aware(
+            raw_matches=raw_matches,
+            reference_date="2024-01-01",
+            top_k=3,
+            max_per_source=1,
+        )
+
+        assert len(selected) == 3
+        sids = [s.metadata["source_id"] for s in selected]
+        assert "SRC_A" in sids
+        assert "SRC_B" in sids
+
+    def test_original_scores_and_provenance_strictly_preserved(self):
+        """Original cosine scores and metadata dictionaries are strictly unaltered."""
+        from verity.retrieval.retriever import EvidenceRetriever
+        from verity.retrieval.vector_store import VectorSearchResult
+
+        orig = VectorSearchResult(
+            chunk_id="chunk-exact",
+            text="Exact passage text",
+            score=0.7654321,
+            source_file="exact.pdf",
+            file_type="pdf",
+            start_page=12,
+            end_page=14,
+            chunk_index=3,
+            metadata={"source_id": "SRC_EXACT", "effective_date": "2021-06-01", "authority_tier": 1},
+        )
+
+        selected = EvidenceRetriever._select_reference_date_aware(
+            raw_matches=[orig],
+            reference_date="2022-01-01",
+            top_k=1,
+        )
+
+        assert len(selected) == 1
+        res = selected[0]
+        assert res.score == 0.7654321
+        assert res.start_page == 12
+        assert res.end_page == 14
+        assert res.metadata["authority_tier"] == 1
+
+    def test_scheme_isolation_prioritizes_same_scheme_over_cross_scheme(self):
+        """Cross-scheme chunks are not selected over same-scheme chunks even when diversifying sources."""
+        from verity.retrieval.retriever import EvidenceRetriever
+        from verity.retrieval.vector_store import VectorSearchResult
+
+        raw_matches = [
+            VectorSearchResult(
+                chunk_id="chunk-pmjay-1",
+                text="AB PM-JAY senior citizen expansion chunk 1",
+                score=0.93,
+                source_file="pmjay.pdf",
+                file_type="pdf",
+                start_page=1,
+                end_page=1,
+                chunk_index=0,
+                metadata={"source_id": "SRC_PMJAY", "scheme": "Ayushman Bharat PM-JAY", "effective_date": "2024-09-11"},
+            ),
+            VectorSearchResult(
+                chunk_id="chunk-pmjay-2",
+                text="AB PM-JAY senior citizen expansion chunk 2",
+                score=0.91,
+                source_file="pmjay.pdf",
+                file_type="pdf",
+                start_page=1,
+                end_page=1,
+                chunk_index=1,
+                metadata={"source_id": "SRC_PMJAY", "scheme": "Ayushman Bharat PM-JAY", "effective_date": "2024-09-11"},
+            ),
+            VectorSearchResult(
+                chunk_id="chunk-pmk-1",
+                text="PM-KISAN farmers assistance chunk",
+                score=0.88,
+                source_file="pmk.pdf",
+                file_type="pdf",
+                start_page=1,
+                end_page=1,
+                chunk_index=0,
+                metadata={"source_id": "SRC_PMK", "scheme": "PM-KISAN", "effective_date": "2019-05-31"},
+            ),
+        ]
+
+        selected = EvidenceRetriever._select_reference_date_aware(
+            raw_matches=raw_matches,
+            reference_date="2024-10-01",
+            top_k=2,
+            scheme="Ayushman Bharat PM-JAY",
+            max_per_source=1,
+        )
+
+        assert len(selected) == 2
+        # Both selected chunks must belong to Ayushman Bharat PM-JAY (relaxing source limit within scheme)
+        assert all(s.metadata["scheme"] == "Ayushman Bharat PM-JAY" for s in selected)
+        assert selected[0].chunk_id == "chunk-pmjay-1"
+        assert selected[1].chunk_id == "chunk-pmjay-2"

@@ -1,0 +1,3232 @@
+{
+  "metadata": {
+    "experiment": "Step 9.2.11.3.2: Controlled A1 Temporal Retrieval Ablation",
+    "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+    "benchmark_dataset_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "a0_result_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+    "a1_result_sha256": "14b37846cfb99915ce8927e576d3fcf0527b303a175abad17e194ab9db4d5bc5",
+    "a0_fingerprint_hash": "ecc66bcea2705ef7",
+    "a1_fingerprint_hash": "20753965a186e5ac",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "temperature": 0.0,
+    "top_n_evidence": 3,
+    "compact_schema": true,
+    "enable_exclusion_precedence": true,
+    "a0_enable_temporal_retrieval_filtering": true,
+    "a1_enable_temporal_retrieval_filtering": false
+  },
+  "metrics": {
+    "a0": {
+      "total_cases": 100,
+      "correct_predictions": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "macro_precision_active": 0.5443,
+      "macro_recall_active": 0.6449,
+      "macro_f1_active": 0.5338,
+      "macro_f1_all": 0.3559,
+      "weighted_precision": 0.7684,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6274,
+      "supported_precision": 0.9615,
+      "supported_recall": 0.463,
+      "contradicted_precision": 0.6667,
+      "contradicted_recall": 0.8387,
+      "false_conflicts": 0,
+      "false_positive_supported_for_gold_contradicted": 0,
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 25,
+          "predicted_total": 26,
+          "gold_total": 54,
+          "precision": 0.9615,
+          "recall": 0.463,
+          "f1": 0.625
+        },
+        "CONTRADICTED": {
+          "true_positives": 26,
+          "predicted_total": 39,
+          "gold_total": 31,
+          "precision": 0.6667,
+          "recall": 0.8387,
+          "f1": 0.7429
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 13,
+          "gold_total": 6,
+          "precision": 0.2308,
+          "recall": 0.5,
+          "f1": 0.3158
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 22,
+          "gold_total": 9,
+          "precision": 0.3182,
+          "recall": 0.7778,
+          "f1": 0.4516
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 25,
+          "CONTRADICTED": 10,
+          "PARTIALLY_SUPPORTED": 7,
+          "INSUFFICIENT_EVIDENCE": 12,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 26,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "scheme_metrics": {
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        }
+      },
+      "token_usage": {
+        "total_tokens": 412923,
+        "input_tokens": 334200,
+        "output_tokens": 78723
+      },
+      "latency_ms": {
+        "mean": 47336.61,
+        "median": 1905.89
+      }
+    },
+    "a1": {
+      "total_cases": 100,
+      "correct_predictions": 56,
+      "accuracy": 0.56,
+      "balanced_accuracy": 0.608,
+      "macro_precision_active": 0.5175,
+      "macro_recall_active": 0.608,
+      "macro_f1_active": 0.4971,
+      "macro_f1_all": 0.3314,
+      "weighted_precision": 0.7366,
+      "weighted_recall": 0.56,
+      "weighted_f1": 0.5879,
+      "supported_precision": 0.9231,
+      "supported_recall": 0.4444,
+      "contradicted_precision": 0.6471,
+      "contradicted_recall": 0.7097,
+      "false_conflicts": 0,
+      "false_positive_supported_for_gold_contradicted": 1,
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 24,
+          "predicted_total": 26,
+          "gold_total": 54,
+          "precision": 0.9231,
+          "recall": 0.4444,
+          "f1": 0.6
+        },
+        "CONTRADICTED": {
+          "true_positives": 22,
+          "predicted_total": 34,
+          "gold_total": 31,
+          "precision": 0.6471,
+          "recall": 0.7097,
+          "f1": 0.6769
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 12,
+          "gold_total": 6,
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 28,
+          "gold_total": 9,
+          "precision": 0.25,
+          "recall": 0.7778,
+          "f1": 0.3784
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 24,
+          "CONTRADICTED": 9,
+          "PARTIALLY_SUPPORTED": 7,
+          "INSUFFICIENT_EVIDENCE": 14,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 22,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "scheme_metrics": {
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 8,
+          "accuracy": 0.4
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        }
+      },
+      "token_usage": {
+        "total_tokens": 405337,
+        "input_tokens": 327540,
+        "output_tokens": 77797
+      },
+      "latency_ms": {
+        "mean": 149308.78,
+        "median": 130542.36
+      }
+    },
+    "source_recall_at_3": {
+      "a0": {
+        "annotated_cases": 91,
+        "hits": 71,
+        "any_hit_rate": 0.7802,
+        "mean_source_recall_at_k": 0.7802
+      },
+      "a1": {
+        "annotated_cases": 91,
+        "hits": 81,
+        "any_hit_rate": 0.8901,
+        "mean_source_recall_at_k": 0.8901
+      }
+    }
+  },
+  "retrieval_audit": {
+    "cases_with_retrieval_differences_count": 82,
+    "cases_with_retrieval_differences": [
+      {
+        "case_id": "BENCH-PMK-001",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-796bac024b228afc-c0-ce6e38163d58-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-796bac024b228afc-c0-ce6e38163d58-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "ev-ans-796bac024b228afc-c0-ce6e38163d58-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-796bac024b228afc-c1-9b2a4feb3c0d-a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+          "ev-ans-796bac024b228afc-c1-9b2a4feb3c0d-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-796bac024b228afc-c1-9b2a4feb3c0d-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-796bac024b228afc-c2-3742e29363e5-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-796bac024b228afc-c2-3742e29363e5-a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+          "ev-ans-796bac024b228afc-c2-3742e29363e5-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-796bac024b228afc-c3-3488165a6f54-7e61f2194f3ceda7c0da4b996072d2c0aa1e0b44ad03e98dbe8f8df1c7cd5b18",
+          "ev-ans-796bac024b228afc-c3-3488165a6f54-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-796bac024b228afc-c3-3488165a6f54-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+        ],
+        "a1_chunks": [
+          "ev-ans-796bac024b228afc-c0-ce6e38163d58-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-796bac024b228afc-c0-ce6e38163d58-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "ev-ans-796bac024b228afc-c0-ce6e38163d58-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "ev-ans-796bac024b228afc-c1-9b2a4feb3c0d-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-796bac024b228afc-c1-9b2a4feb3c0d-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-796bac024b228afc-c1-9b2a4feb3c0d-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-796bac024b228afc-c2-3742e29363e5-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-796bac024b228afc-c2-3742e29363e5-686aaa5d59b859cd01cc63f33ccb6fb53fee5790141ac86ab83c9ff61765b3d1",
+          "ev-ans-796bac024b228afc-c2-3742e29363e5-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-796bac024b228afc-c3-3488165a6f54-7e61f2194f3ceda7c0da4b996072d2c0aa1e0b44ad03e98dbe8f8df1c7cd5b18",
+          "ev-ans-796bac024b228afc-c3-3488165a6f54-5685f9b60cd6953fc69f99682470c30394a185d64e1a4a989735d4299669b5c0",
+          "ev-ans-796bac024b228afc-c3-3488165a6f54-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+        ],
+        "a0_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "PM-KISAN official scheme portal"
+        ],
+        "a1_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "PM-KISAN official scheme portal"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMK-002",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-d5f913b0ed105e05-c0-ef1c923eb5fa-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-d5f913b0ed105e05-c0-ef1c923eb5fa-a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+          "ev-ans-d5f913b0ed105e05-c0-ef1c923eb5fa-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-d5f913b0ed105e05-c1-315db91c8ca9-a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+          "ev-ans-d5f913b0ed105e05-c1-315db91c8ca9-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-d5f913b0ed105e05-c1-315db91c8ca9-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "a1_chunks": [
+          "ev-ans-d5f913b0ed105e05-c0-ef1c923eb5fa-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-d5f913b0ed105e05-c0-ef1c923eb5fa-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-d5f913b0ed105e05-c0-ef1c923eb5fa-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-d5f913b0ed105e05-c1-315db91c8ca9-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-d5f913b0ed105e05-c1-315db91c8ca9-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-d5f913b0ed105e05-c1-315db91c8ca9-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "a0_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "PM-KISAN official scheme portal"
+        ],
+        "a1_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "PM-KISAN official scheme portal"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMK-005",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-16a6c4286e2ba2cd-c0-ceee733c1989-5e1c30e4c60f9dcac32d832d7a42dfb33569e2c4d2cb4d71d91a87021c5f3c1a",
+          "ev-ans-16a6c4286e2ba2cd-c0-ceee733c1989-aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+          "ev-ans-16a6c4286e2ba2cd-c0-ceee733c1989-deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49"
+        ],
+        "a1_chunks": [
+          "ev-ans-16a6c4286e2ba2cd-c0-ceee733c1989-5e1c30e4c60f9dcac32d832d7a42dfb33569e2c4d2cb4d71d91a87021c5f3c1a",
+          "ev-ans-16a6c4286e2ba2cd-c0-ceee733c1989-aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+          "ev-ans-16a6c4286e2ba2cd-c0-ceee733c1989-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77"
+        ],
+        "a0_sources": [
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+        ],
+        "a1_sources": [
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMK-006",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-b82d08ec0d8a4cdd-c0-fe0b27264c20-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-b82d08ec0d8a4cdd-c0-fe0b27264c20-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-b82d08ec0d8a4cdd-c0-fe0b27264c20-b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4",
+          "ev-ans-b82d08ec0d8a4cdd-c1-e2a1d44095b2-aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+          "ev-ans-b82d08ec0d8a4cdd-c1-e2a1d44095b2-e9ba476fa8af72b11ea6fab522222e30ba008e2c1c03d373e104adef59797e87",
+          "ev-ans-b82d08ec0d8a4cdd-c1-e2a1d44095b2-be4ffccdda4e1a6c9e86672fd42eaffed90f9e4e76913cc8b678cf8426aadaaf"
+        ],
+        "a1_chunks": [
+          "ev-ans-b82d08ec0d8a4cdd-c0-fe0b27264c20-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-b82d08ec0d8a4cdd-c0-fe0b27264c20-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-b82d08ec0d8a4cdd-c0-fe0b27264c20-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-b82d08ec0d8a4cdd-c1-e2a1d44095b2-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-b82d08ec0d8a4cdd-c1-e2a1d44095b2-e9ba476fa8af72b11ea6fab522222e30ba008e2c1c03d373e104adef59797e87",
+          "ev-ans-b82d08ec0d8a4cdd-c1-e2a1d44095b2-be4ffccdda4e1a6c9e86672fd42eaffed90f9e4e76913cc8b678cf8426aadaaf"
+        ],
+        "a0_sources": [
+          "PM-KISAN official scheme portal",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+        ],
+        "a1_sources": [
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "PM-KISAN official scheme portal",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMK-007",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-3ce7963c77c4f590-c0-019400d843ea-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "ev-ans-3ce7963c77c4f590-c0-019400d843ea-6f9e3235493db7a01bf1229ab74fc321b68b6e6eb396eb56db3378534afdcc8d",
+          "ev-ans-3ce7963c77c4f590-c0-019400d843ea-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+          "ev-ans-3ce7963c77c4f590-c1-2422ba16494d-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "ev-ans-3ce7963c77c4f590-c1-2422ba16494d-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+          "ev-ans-3ce7963c77c4f590-c1-2422ba16494d-921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8"
+        ],
+        "a1_chunks": [
+          "ev-ans-3ce7963c77c4f590-c0-019400d843ea-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+          "ev-ans-3ce7963c77c4f590-c0-019400d843ea-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "ev-ans-3ce7963c77c4f590-c0-019400d843ea-6f9e3235493db7a01bf1229ab74fc321b68b6e6eb396eb56db3378534afdcc8d",
+          "ev-ans-3ce7963c77c4f590-c1-2422ba16494d-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+          "ev-ans-3ce7963c77c4f590-c1-2422ba16494d-921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+          "ev-ans-3ce7963c77c4f590-c1-2422ba16494d-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77"
+        ],
+        "a0_sources": [
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN official scheme portal"
+        ],
+        "a1_sources": [
+          "PM-KISAN official scheme portal",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMK-008",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-048c28db3309ceea-c0-1c79a3f935b4-921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+          "ev-ans-048c28db3309ceea-c0-1c79a3f935b4-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+          "ev-ans-048c28db3309ceea-c0-1c79a3f935b4-be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156"
+        ],
+        "a1_chunks": [
+          "ev-ans-048c28db3309ceea-c0-1c79a3f935b4-be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156",
+          "ev-ans-048c28db3309ceea-c0-1c79a3f935b4-921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+          "ev-ans-048c28db3309ceea-c0-1c79a3f935b4-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "a0_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN official scheme portal",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+        ],
+        "a1_sources": [
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN official scheme portal"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMK-009",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-c95eed2b6588a1b5-c0-4ab57c48fab9-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-c95eed2b6588a1b5-c0-4ab57c48fab9-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-c95eed2b6588a1b5-c0-4ab57c48fab9-8f4238c3364d36a2fe0cf44575f6a791528c4a535b755847bb93a75975772d2c",
+          "ev-ans-c95eed2b6588a1b5-c1-94ed740bbbe4-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-c95eed2b6588a1b5-c1-94ed740bbbe4-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-c95eed2b6588a1b5-c1-94ed740bbbe4-be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156",
+          "ev-ans-c95eed2b6588a1b5-c2-a43538620bf4-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-c95eed2b6588a1b5-c2-a43538620bf4-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-c95eed2b6588a1b5-c2-a43538620bf4-be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156",
+          "ev-ans-c95eed2b6588a1b5-c3-a1e9a17bccd1-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-c95eed2b6588a1b5-c3-a1e9a17bccd1-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-c95eed2b6588a1b5-c3-a1e9a17bccd1-be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156"
+        ],
+        "a1_chunks": [
+          "ev-ans-c95eed2b6588a1b5-c0-4ab57c48fab9-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-c95eed2b6588a1b5-c0-4ab57c48fab9-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-c95eed2b6588a1b5-c0-4ab57c48fab9-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-c95eed2b6588a1b5-c1-94ed740bbbe4-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-c95eed2b6588a1b5-c1-94ed740bbbe4-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-c95eed2b6588a1b5-c1-94ed740bbbe4-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-c95eed2b6588a1b5-c2-a43538620bf4-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-c95eed2b6588a1b5-c2-a43538620bf4-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-c95eed2b6588a1b5-c2-a43538620bf4-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-c95eed2b6588a1b5-c3-a1e9a17bccd1-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-c95eed2b6588a1b5-c3-a1e9a17bccd1-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-c95eed2b6588a1b5-c3-a1e9a17bccd1-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+        ],
+        "a0_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN official scheme portal",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+        ],
+        "a1_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "PM-KISAN official scheme portal"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMK-010",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-f88e5513a09d1cf7-c0-36dabaeeb37e-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-f88e5513a09d1cf7-c0-36dabaeeb37e-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-f88e5513a09d1cf7-c0-36dabaeeb37e-b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4",
+          "ev-ans-f88e5513a09d1cf7-c1-f9560ea0e7b0-6f9e3235493db7a01bf1229ab74fc321b68b6e6eb396eb56db3378534afdcc8d",
+          "ev-ans-f88e5513a09d1cf7-c1-f9560ea0e7b0-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-f88e5513a09d1cf7-c1-f9560ea0e7b0-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "ev-ans-f88e5513a09d1cf7-c2-7727af61e994-a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+          "ev-ans-f88e5513a09d1cf7-c2-7727af61e994-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-f88e5513a09d1cf7-c2-7727af61e994-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-f88e5513a09d1cf7-c3-ad29c00d66be-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-f88e5513a09d1cf7-c3-ad29c00d66be-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-f88e5513a09d1cf7-c3-ad29c00d66be-1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36"
+        ],
+        "a1_chunks": [
+          "ev-ans-f88e5513a09d1cf7-c0-36dabaeeb37e-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-f88e5513a09d1cf7-c0-36dabaeeb37e-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-f88e5513a09d1cf7-c0-36dabaeeb37e-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-f88e5513a09d1cf7-c1-f9560ea0e7b0-6f9e3235493db7a01bf1229ab74fc321b68b6e6eb396eb56db3378534afdcc8d",
+          "ev-ans-f88e5513a09d1cf7-c1-f9560ea0e7b0-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-f88e5513a09d1cf7-c1-f9560ea0e7b0-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-f88e5513a09d1cf7-c2-7727af61e994-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "ev-ans-f88e5513a09d1cf7-c2-7727af61e994-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-f88e5513a09d1cf7-c2-7727af61e994-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-f88e5513a09d1cf7-c3-ad29c00d66be-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-f88e5513a09d1cf7-c3-ad29c00d66be-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-f88e5513a09d1cf7-c3-ad29c00d66be-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+        ],
+        "a0_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN official scheme portal",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+        ],
+        "a1_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN official scheme portal",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMK-012",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-23a729f9c4743a85-c0-c21cda0f020d-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-23a729f9c4743a85-c0-c21cda0f020d-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "ev-ans-23a729f9c4743a85-c0-c21cda0f020d-aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+          "ev-ans-23a729f9c4743a85-c1-0008512c6b72-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-23a729f9c4743a85-c1-0008512c6b72-1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+          "ev-ans-23a729f9c4743a85-c1-0008512c6b72-aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b"
+        ],
+        "a1_chunks": [
+          "ev-ans-23a729f9c4743a85-c0-c21cda0f020d-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-23a729f9c4743a85-c0-c21cda0f020d-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "ev-ans-23a729f9c4743a85-c0-c21cda0f020d-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-23a729f9c4743a85-c1-0008512c6b72-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-23a729f9c4743a85-c1-0008512c6b72-1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+          "ev-ans-23a729f9c4743a85-c1-0008512c6b72-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77"
+        ],
+        "a0_sources": [
+          "PM-KISAN official scheme portal",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+        ],
+        "a1_sources": [
+          "PM-KISAN official scheme portal",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMK-013",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "a1_chunks": [
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "a0_sources": [
+          "PM-KISAN official scheme portal",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+        ],
+        "a1_sources": [
+          "PM-KISAN official scheme portal",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMK-014",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-292db11cb9a321f1-c0-5093a8775716-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-292db11cb9a321f1-c0-5093a8775716-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "ev-ans-292db11cb9a321f1-c0-5093a8775716-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-292db11cb9a321f1-c1-548986b4c548-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-292db11cb9a321f1-c1-548986b4c548-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-292db11cb9a321f1-c1-548986b4c548-b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4"
+        ],
+        "a1_chunks": [
+          "ev-ans-292db11cb9a321f1-c0-5093a8775716-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "ev-ans-292db11cb9a321f1-c0-5093a8775716-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-292db11cb9a321f1-c0-5093a8775716-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "ev-ans-292db11cb9a321f1-c1-548986b4c548-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-292db11cb9a321f1-c1-548986b4c548-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-292db11cb9a321f1-c1-548986b4c548-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001"
+        ],
+        "a0_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "PM-KISAN official scheme portal"
+        ],
+        "a1_sources": [
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "PM-KISAN official scheme portal"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMK-015",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-b3f1dd6c3686038c-c0-d9ced194195a-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-b3f1dd6c3686038c-c0-d9ced194195a-a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+          "ev-ans-b3f1dd6c3686038c-c0-d9ced194195a-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-b3f1dd6c3686038c-c1-b0d19c0687a3-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-b3f1dd6c3686038c-c1-b0d19c0687a3-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-b3f1dd6c3686038c-c1-b0d19c0687a3-b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4"
+        ],
+        "a1_chunks": [
+          "ev-ans-b3f1dd6c3686038c-c0-d9ced194195a-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-b3f1dd6c3686038c-c0-d9ced194195a-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "ev-ans-b3f1dd6c3686038c-c0-d9ced194195a-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-b3f1dd6c3686038c-c1-b0d19c0687a3-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-b3f1dd6c3686038c-c1-b0d19c0687a3-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-b3f1dd6c3686038c-c1-b0d19c0687a3-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77"
+        ],
+        "a0_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "PM-KISAN official scheme portal"
+        ],
+        "a1_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "PM-KISAN official scheme portal"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMK-017",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-18ab01e922d5518e-c0-ac3c691fbda5-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "ev-ans-18ab01e922d5518e-c0-ac3c691fbda5-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-18ab01e922d5518e-c0-ac3c691fbda5-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "a1_chunks": [
+          "ev-ans-18ab01e922d5518e-c0-ac3c691fbda5-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-18ab01e922d5518e-c0-ac3c691fbda5-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "ev-ans-18ab01e922d5518e-c0-ac3c691fbda5-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+        ],
+        "a0_sources": [
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN official scheme portal"
+        ],
+        "a1_sources": [
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMK-018",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-b3f7ef54679727ac-c0-68248f686f71-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-b3f7ef54679727ac-c0-68248f686f71-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+          "ev-ans-b3f7ef54679727ac-c0-68248f686f71-a813ac16974e722fb203a3a0986f913f6b6375686c96fef2f1b34e48bad9661d"
+        ],
+        "a1_chunks": [
+          "ev-ans-b3f7ef54679727ac-c0-68248f686f71-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-b3f7ef54679727ac-c0-68248f686f71-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-b3f7ef54679727ac-c0-68248f686f71-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "a0_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN official scheme portal",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+        ],
+        "a1_sources": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "PM-KISAN official scheme portal"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMK-019",
+        "scheme": "PM-KISAN",
+        "a0_chunks": [
+          "ev-ans-3059c07427ad4ad2-c0-db23888d2402-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-3059c07427ad4ad2-c0-db23888d2402-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-3059c07427ad4ad2-c0-db23888d2402-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-3059c07427ad4ad2-c1-8f4e4d910990-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-3059c07427ad4ad2-c1-8f4e4d910990-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+          "ev-ans-3059c07427ad4ad2-c1-8f4e4d910990-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70"
+        ],
+        "a1_chunks": [
+          "ev-ans-3059c07427ad4ad2-c0-db23888d2402-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+          "ev-ans-3059c07427ad4ad2-c0-db23888d2402-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-ans-3059c07427ad4ad2-c0-db23888d2402-686aaa5d59b859cd01cc63f33ccb6fb53fee5790141ac86ab83c9ff61765b3d1",
+          "ev-ans-3059c07427ad4ad2-c1-8f4e4d910990-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-3059c07427ad4ad2-c1-8f4e4d910990-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "ev-ans-3059c07427ad4ad2-c1-8f4e4d910990-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "a0_sources": [
+          "PM-KISAN official scheme portal",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+        ],
+        "a1_sources": [
+          "PM-KISAN official scheme portal",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-JAY-006",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "a0_chunks": [
+          "ev-ans-675cb1d7b75865ee-c0-b8333f91c80c-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-675cb1d7b75865ee-c0-b8333f91c80c-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-675cb1d7b75865ee-c0-b8333f91c80c-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633"
+        ],
+        "a1_chunks": [
+          "ev-ans-675cb1d7b75865ee-c0-b8333f91c80c-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-675cb1d7b75865ee-c0-b8333f91c80c-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-675cb1d7b75865ee-c0-b8333f91c80c-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a0_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "a1_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-JAY-007",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "a0_chunks": [
+          "ev-ans-f35d0a1a23e9685a-c0-f1db04920066-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-f35d0a1a23e9685a-c0-f1db04920066-7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce",
+          "ev-ans-f35d0a1a23e9685a-c0-f1db04920066-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a1_chunks": [
+          "ev-ans-f35d0a1a23e9685a-c0-f1db04920066-7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce",
+          "ev-ans-f35d0a1a23e9685a-c0-f1db04920066-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-f35d0a1a23e9685a-c0-f1db04920066-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633"
+        ],
+        "a0_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "a1_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-JAY-012",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "a0_chunks": [
+          "ev-ans-d653e9600e68dc25-c0-026d6aca7d68-a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "ev-ans-d653e9600e68dc25-c0-026d6aca7d68-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-d653e9600e68dc25-c0-026d6aca7d68-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+        ],
+        "a1_chunks": [
+          "ev-ans-d653e9600e68dc25-c0-026d6aca7d68-a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "ev-ans-d653e9600e68dc25-c0-026d6aca7d68-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-d653e9600e68dc25-c0-026d6aca7d68-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a0_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "a1_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-JAY-013",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "a0_chunks": [
+          "ev-ans-4d7a3ee5f64cc9e9-c0-098ba4e6c4b2-a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "ev-ans-4d7a3ee5f64cc9e9-c0-098ba4e6c4b2-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-4d7a3ee5f64cc9e9-c0-098ba4e6c4b2-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-4d7a3ee5f64cc9e9-c1-3a68511adc45-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-4d7a3ee5f64cc9e9-c1-3a68511adc45-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-4d7a3ee5f64cc9e9-c1-3a68511adc45-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+        ],
+        "a1_chunks": [
+          "ev-ans-4d7a3ee5f64cc9e9-c0-098ba4e6c4b2-a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "ev-ans-4d7a3ee5f64cc9e9-c0-098ba4e6c4b2-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-4d7a3ee5f64cc9e9-c0-098ba4e6c4b2-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-4d7a3ee5f64cc9e9-c1-3a68511adc45-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-4d7a3ee5f64cc9e9-c1-3a68511adc45-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-4d7a3ee5f64cc9e9-c1-3a68511adc45-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+        ],
+        "a0_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "a1_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-JAY-014",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "a0_chunks": [
+          "ev-ans-4a1ad721a89cb04c-c0-eb49cbb49b86-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-4a1ad721a89cb04c-c0-eb49cbb49b86-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-4a1ad721a89cb04c-c0-eb49cbb49b86-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-4a1ad721a89cb04c-c1-1b0bf0b527d9-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-4a1ad721a89cb04c-c1-1b0bf0b527d9-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-4a1ad721a89cb04c-c1-1b0bf0b527d9-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a1_chunks": [
+          "ev-ans-4a1ad721a89cb04c-c0-eb49cbb49b86-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-4a1ad721a89cb04c-c0-eb49cbb49b86-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-4a1ad721a89cb04c-c0-eb49cbb49b86-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-4a1ad721a89cb04c-c1-1b0bf0b527d9-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-4a1ad721a89cb04c-c1-1b0bf0b527d9-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-4a1ad721a89cb04c-c1-1b0bf0b527d9-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a0_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "a1_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-JAY-015",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "a0_chunks": [
+          "ev-ans-363d887c936ef106-c0-bf5e128b56f8-73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+          "ev-ans-363d887c936ef106-c0-bf5e128b56f8-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-363d887c936ef106-c0-bf5e128b56f8-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-363d887c936ef106-c1-1519dd883b26-a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "ev-ans-363d887c936ef106-c1-1519dd883b26-7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce",
+          "ev-ans-363d887c936ef106-c1-1519dd883b26-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a1_chunks": [
+          "ev-ans-363d887c936ef106-c0-bf5e128b56f8-73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+          "ev-ans-363d887c936ef106-c0-bf5e128b56f8-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-363d887c936ef106-c0-bf5e128b56f8-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-363d887c936ef106-c1-1519dd883b26-a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "ev-ans-363d887c936ef106-c1-1519dd883b26-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-363d887c936ef106-c1-1519dd883b26-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+        ],
+        "a0_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "a1_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-JAY-016",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "a0_chunks": [
+          "ev-ans-037c2f9fb53ed40d-c0-43d253e4ebba-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-037c2f9fb53ed40d-c0-43d253e4ebba-73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+          "ev-ans-037c2f9fb53ed40d-c0-43d253e4ebba-931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9"
+        ],
+        "a1_chunks": [
+          "ev-ans-037c2f9fb53ed40d-c0-43d253e4ebba-73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+          "ev-ans-037c2f9fb53ed40d-c0-43d253e4ebba-931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9",
+          "ev-ans-037c2f9fb53ed40d-c0-43d253e4ebba-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a0_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "a1_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-JAY-017",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "a0_chunks": [
+          "ev-ans-42a20a0b6c680e20-c0-4d51127056e7-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-42a20a0b6c680e20-c0-4d51127056e7-73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+          "ev-ans-42a20a0b6c680e20-c0-4d51127056e7-931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9"
+        ],
+        "a1_chunks": [
+          "ev-ans-42a20a0b6c680e20-c0-4d51127056e7-73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+          "ev-ans-42a20a0b6c680e20-c0-4d51127056e7-931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9",
+          "ev-ans-42a20a0b6c680e20-c0-4d51127056e7-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a0_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "a1_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-JAY-019",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "a0_chunks": [
+          "ev-ans-278298075bb99460-c0-4a86e7239aea-a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "ev-ans-278298075bb99460-c0-4a86e7239aea-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-278298075bb99460-c0-4a86e7239aea-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-278298075bb99460-c1-7f89eb82f19a-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-278298075bb99460-c1-7f89eb82f19a-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-278298075bb99460-c1-7f89eb82f19a-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a1_chunks": [
+          "ev-ans-278298075bb99460-c0-4a86e7239aea-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+          "ev-ans-278298075bb99460-c0-4a86e7239aea-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-278298075bb99460-c0-4a86e7239aea-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-278298075bb99460-c1-7f89eb82f19a-64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "ev-ans-278298075bb99460-c1-7f89eb82f19a-97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+          "ev-ans-278298075bb99460-c1-7f89eb82f19a-74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+        ],
+        "a0_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "a1_sources": [
+          "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMA-001",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-0fdef1737d0fef29-c0-869f65dea49c-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c0-869f65dea49c-7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+          "ev-ans-0fdef1737d0fef29-c0-869f65dea49c-6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+          "ev-ans-0fdef1737d0fef29-c1-837654efc98e-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c1-837654efc98e-6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+          "ev-ans-0fdef1737d0fef29-c1-837654efc98e-7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+          "ev-ans-0fdef1737d0fef29-c2-43f8dbd737e4-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c2-43f8dbd737e4-7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+          "ev-ans-0fdef1737d0fef29-c2-43f8dbd737e4-6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+          "ev-ans-0fdef1737d0fef29-c3-b5de57396c83-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c3-b5de57396c83-7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+          "ev-ans-0fdef1737d0fef29-c3-b5de57396c83-6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+          "ev-ans-0fdef1737d0fef29-c4-d756c22b98ef-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c4-d756c22b98ef-7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+          "ev-ans-0fdef1737d0fef29-c4-d756c22b98ef-dce247d959fadb27cb55289f95e03871a8105a82e9499d0cf08b070f184bdb21"
+        ],
+        "a1_chunks": [
+          "ev-ans-0fdef1737d0fef29-c0-869f65dea49c-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c0-869f65dea49c-c17fb3bca398460e76d09a1d922a49b5e0902a3c8ccf32bb36fa0b5fe6648743",
+          "ev-ans-0fdef1737d0fef29-c0-869f65dea49c-09296302a5048be0de2fbbe3a48077a4222c3c3773d4aa8428b13daadb55500f",
+          "ev-ans-0fdef1737d0fef29-c1-837654efc98e-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c1-837654efc98e-c17fb3bca398460e76d09a1d922a49b5e0902a3c8ccf32bb36fa0b5fe6648743",
+          "ev-ans-0fdef1737d0fef29-c1-837654efc98e-7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+          "ev-ans-0fdef1737d0fef29-c2-43f8dbd737e4-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c2-43f8dbd737e4-7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+          "ev-ans-0fdef1737d0fef29-c2-43f8dbd737e4-c17fb3bca398460e76d09a1d922a49b5e0902a3c8ccf32bb36fa0b5fe6648743",
+          "ev-ans-0fdef1737d0fef29-c3-b5de57396c83-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c3-b5de57396c83-8d7ee8ae504fd9e8f93d8ac3e58afd7bb9e11ed45256403ff79f860dbee2e943",
+          "ev-ans-0fdef1737d0fef29-c3-b5de57396c83-c17fb3bca398460e76d09a1d922a49b5e0902a3c8ccf32bb36fa0b5fe6648743",
+          "ev-ans-0fdef1737d0fef29-c4-d756c22b98ef-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+          "ev-ans-0fdef1737d0fef29-c4-d756c22b98ef-8d7ee8ae504fd9e8f93d8ac3e58afd7bb9e11ed45256403ff79f860dbee2e943",
+          "ev-ans-0fdef1737d0fef29-c4-d756c22b98ef-09296302a5048be0de2fbbe3a48077a4222c3c3773d4aa8428b13daadb55500f"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-002",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-605a57b477789a50-c0-7e05f6f7f9f9-70d448911622b96aaccc99014f21d8ce76052bdedd538acbc2ce76627e115033",
+          "ev-ans-605a57b477789a50-c0-7e05f6f7f9f9-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-605a57b477789a50-c0-7e05f6f7f9f9-f29ac4d0f8f76eb63eb032e56ea0a001b7c298288fea203ab0cf7abe405ebd70",
+          "ev-ans-605a57b477789a50-c1-d20e92af2dab-852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+          "ev-ans-605a57b477789a50-c1-d20e92af2dab-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-605a57b477789a50-c1-d20e92af2dab-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+          "ev-ans-605a57b477789a50-c2-c87729419a8c-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-605a57b477789a50-c2-c87729419a8c-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+          "ev-ans-605a57b477789a50-c2-c87729419a8c-8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+        ],
+        "a1_chunks": [
+          "ev-ans-605a57b477789a50-c0-7e05f6f7f9f9-acbb1fc459a1d268c462c216e4b0ea6d56aeced8454c0dd8658b6e0cfca9cbe1",
+          "ev-ans-605a57b477789a50-c0-7e05f6f7f9f9-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-605a57b477789a50-c0-7e05f6f7f9f9-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-605a57b477789a50-c1-d20e92af2dab-acbb1fc459a1d268c462c216e4b0ea6d56aeced8454c0dd8658b6e0cfca9cbe1",
+          "ev-ans-605a57b477789a50-c1-d20e92af2dab-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-605a57b477789a50-c1-d20e92af2dab-852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+          "ev-ans-605a57b477789a50-c2-c87729419a8c-acbb1fc459a1d268c462c216e4b0ea6d56aeced8454c0dd8658b6e0cfca9cbe1",
+          "ev-ans-605a57b477789a50-c2-c87729419a8c-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-605a57b477789a50-c2-c87729419a8c-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMA-003",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-238e9a945a9fea81-c0-e30ccabe797e-8b34bd672da244f24029aed97bff4e0d1ad55338160f4ef550414245ddcb3fb6",
+          "ev-ans-238e9a945a9fea81-c0-e30ccabe797e-3cf51646ec9dd0fb92f0553c5d14ab4d58cec6855cb79be330e9500b874bcc3c",
+          "ev-ans-238e9a945a9fea81-c0-e30ccabe797e-fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73"
+        ],
+        "a1_chunks": [
+          "ev-ans-238e9a945a9fea81-c0-e30ccabe797e-9ff257e6b6bd09837be7a4e06134806dfbc9a6d0417c023e231e759653c31f7e",
+          "ev-ans-238e9a945a9fea81-c0-e30ccabe797e-3cf51646ec9dd0fb92f0553c5d14ab4d58cec6855cb79be330e9500b874bcc3c",
+          "ev-ans-238e9a945a9fea81-c0-e30ccabe797e-fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-004",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-5f73c11842bd70c5-c0-50dbf5e2c96b-3cf51646ec9dd0fb92f0553c5d14ab4d58cec6855cb79be330e9500b874bcc3c",
+          "ev-ans-5f73c11842bd70c5-c0-50dbf5e2c96b-8b34bd672da244f24029aed97bff4e0d1ad55338160f4ef550414245ddcb3fb6",
+          "ev-ans-5f73c11842bd70c5-c0-50dbf5e2c96b-fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73",
+          "ev-ans-5f73c11842bd70c5-c1-937f768aa216-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-5f73c11842bd70c5-c1-937f768aa216-852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+          "ev-ans-5f73c11842bd70c5-c1-937f768aa216-fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73"
+        ],
+        "a1_chunks": [
+          "ev-ans-5f73c11842bd70c5-c0-50dbf5e2c96b-b872f9483e15f941bd2b8ead11588616603294aad39432003a5a561edbd222a8",
+          "ev-ans-5f73c11842bd70c5-c0-50dbf5e2c96b-9ff257e6b6bd09837be7a4e06134806dfbc9a6d0417c023e231e759653c31f7e",
+          "ev-ans-5f73c11842bd70c5-c0-50dbf5e2c96b-fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73",
+          "ev-ans-5f73c11842bd70c5-c1-937f768aa216-acbb1fc459a1d268c462c216e4b0ea6d56aeced8454c0dd8658b6e0cfca9cbe1",
+          "ev-ans-5f73c11842bd70c5-c1-937f768aa216-9be67c1e8e68bbdce40239d5bcdf01b2a33a007a4b33b51cfeca4ac345aa6aa2",
+          "ev-ans-5f73c11842bd70c5-c1-937f768aa216-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMA-005",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-c7d6d872a14a59c6-c0-299d7399410b-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-c7d6d872a14a59c6-c0-299d7399410b-a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+          "ev-ans-c7d6d872a14a59c6-c0-299d7399410b-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-c7d6d872a14a59c6-c1-e32b4c95ddf2-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-c7d6d872a14a59c6-c1-e32b4c95ddf2-a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+          "ev-ans-c7d6d872a14a59c6-c1-e32b4c95ddf2-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a"
+        ],
+        "a1_chunks": [
+          "ev-ans-c7d6d872a14a59c6-c0-299d7399410b-2e6dc5bd7a582056d0bb25188a629571d9e1bfbaa1e28f7b7e106da5a1014efb",
+          "ev-ans-c7d6d872a14a59c6-c0-299d7399410b-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-c7d6d872a14a59c6-c0-299d7399410b-7dce06d3d08442366d04d3a1d0e915687db2d4fa4a0857dac70eee8c82d69c9c",
+          "ev-ans-c7d6d872a14a59c6-c1-e32b4c95ddf2-2e6dc5bd7a582056d0bb25188a629571d9e1bfbaa1e28f7b7e106da5a1014efb",
+          "ev-ans-c7d6d872a14a59c6-c1-e32b4c95ddf2-9fd55f8dfb3cece3c79693159cee0857e27edaca6875a4a929d2836be5a38131",
+          "ev-ans-c7d6d872a14a59c6-c1-e32b4c95ddf2-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-006",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-e9d30029285c84a3-c0-bdcbc05bdf8b-faa55d130de8d8dfc48ac7f7693c8d5f079202b24a6ba5da10c775f33456317e",
+          "ev-ans-e9d30029285c84a3-c0-bdcbc05bdf8b-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-e9d30029285c84a3-c0-bdcbc05bdf8b-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-e9d30029285c84a3-c1-424265d17bcf-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-e9d30029285c84a3-c1-424265d17bcf-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-e9d30029285c84a3-c1-424265d17bcf-8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+        ],
+        "a1_chunks": [
+          "ev-ans-e9d30029285c84a3-c0-bdcbc05bdf8b-faa55d130de8d8dfc48ac7f7693c8d5f079202b24a6ba5da10c775f33456317e",
+          "ev-ans-e9d30029285c84a3-c0-bdcbc05bdf8b-2e6dc5bd7a582056d0bb25188a629571d9e1bfbaa1e28f7b7e106da5a1014efb",
+          "ev-ans-e9d30029285c84a3-c0-bdcbc05bdf8b-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-e9d30029285c84a3-c1-424265d17bcf-2e6dc5bd7a582056d0bb25188a629571d9e1bfbaa1e28f7b7e106da5a1014efb",
+          "ev-ans-e9d30029285c84a3-c1-424265d17bcf-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-e9d30029285c84a3-c1-424265d17bcf-aed8a0f46001e9dcce831bda8e2911467ede9bbc8f2d2384e7a46d899980c8f6"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMA-007",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-388c350f1ae7c5ff-c0-00376200d035-b10d000c0972636ee96d27ea01f3d8d09f45948671af285a8a596ef21e0257bc",
+          "ev-ans-388c350f1ae7c5ff-c0-00376200d035-584c72c2f2949c6bb0a2d8a26e13e903381dc88e4c054f6c9b6026c445087288",
+          "ev-ans-388c350f1ae7c5ff-c0-00376200d035-c83e861c42e7f6dc270ddc349d26462abea1cb7c5626535f6291951c96285bc3"
+        ],
+        "a1_chunks": [
+          "ev-ans-388c350f1ae7c5ff-c0-00376200d035-584c72c2f2949c6bb0a2d8a26e13e903381dc88e4c054f6c9b6026c445087288",
+          "ev-ans-388c350f1ae7c5ff-c0-00376200d035-917d649140f535a8457524fc1f98d9a7018d66fd60e995ca9ac2693fb96efb92",
+          "ev-ans-388c350f1ae7c5ff-c0-00376200d035-91080405c3bfa9c2c4ed16706dfba2448b6318c5bf91a5066b48a56ec264841f"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-008",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-11aabc01d917ae02-c0-2251030061b4-fa3d51325c2db2a2a7d46225215f8f2e71ea07d8646bbab0850ec2c73ecbbdae",
+          "ev-ans-11aabc01d917ae02-c0-2251030061b4-30f5d8fd12ce0d75a14ba022a5fec50b05bbdb383b6ec9128a99c75a99fe3fc7",
+          "ev-ans-11aabc01d917ae02-c0-2251030061b4-f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0"
+        ],
+        "a1_chunks": [
+          "ev-ans-11aabc01d917ae02-c0-2251030061b4-30f5d8fd12ce0d75a14ba022a5fec50b05bbdb383b6ec9128a99c75a99fe3fc7",
+          "ev-ans-11aabc01d917ae02-c0-2251030061b4-f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0",
+          "ev-ans-11aabc01d917ae02-c0-2251030061b4-acbb1fc459a1d268c462c216e4b0ea6d56aeced8454c0dd8658b6e0cfca9cbe1"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-009",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-f1b7aa7f272052f9-c0-62b78cb6eea8-fd3f8544426855319efd1a7a8d7aee175d10480cb13dcc02e57cfb27c625d670",
+          "ev-ans-f1b7aa7f272052f9-c0-62b78cb6eea8-36c82b9cc598d7eb97995369ef009f820712796f7b5b766c5437e76a8d7f3a9c",
+          "ev-ans-f1b7aa7f272052f9-c0-62b78cb6eea8-0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af"
+        ],
+        "a1_chunks": [
+          "ev-ans-f1b7aa7f272052f9-c0-62b78cb6eea8-36c82b9cc598d7eb97995369ef009f820712796f7b5b766c5437e76a8d7f3a9c",
+          "ev-ans-f1b7aa7f272052f9-c0-62b78cb6eea8-50fbe623e2abe40b1542def9fb76cd3cbd30d8ebb0c34c009b0dbf059398cf61",
+          "ev-ans-f1b7aa7f272052f9-c0-62b78cb6eea8-6c0e01db92a4a44e612f307c28ec359687074b11f08acbafcf37272541183aa5"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-010",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-59fc87930d10362e-c0-c960c5555283-e9551b589772ef431255445954d6d16dfb8af154efb3c289690c34d60ff4398f",
+          "ev-ans-59fc87930d10362e-c0-c960c5555283-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-59fc87930d10362e-c0-c960c5555283-f66ff0bc603a7b8b8ddcb5cebd4faf5be27853aeddc62e8feea3824feaf2facd"
+        ],
+        "a1_chunks": [
+          "ev-ans-59fc87930d10362e-c0-c960c5555283-e9551b589772ef431255445954d6d16dfb8af154efb3c289690c34d60ff4398f",
+          "ev-ans-59fc87930d10362e-c0-c960c5555283-2e6dc5bd7a582056d0bb25188a629571d9e1bfbaa1e28f7b7e106da5a1014efb",
+          "ev-ans-59fc87930d10362e-c0-c960c5555283-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-011",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-da1fabd59ff2a16a-c0-047ab1046de1-0e9f30ea34ecae83ef064324bdca274654dea80de6ff51a583ce1cf5be8d7e39",
+          "ev-ans-da1fabd59ff2a16a-c0-047ab1046de1-0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+          "ev-ans-da1fabd59ff2a16a-c0-047ab1046de1-852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084"
+        ],
+        "a1_chunks": [
+          "ev-ans-da1fabd59ff2a16a-c0-047ab1046de1-0e9f30ea34ecae83ef064324bdca274654dea80de6ff51a583ce1cf5be8d7e39",
+          "ev-ans-da1fabd59ff2a16a-c0-047ab1046de1-0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+          "ev-ans-da1fabd59ff2a16a-c0-047ab1046de1-1fb07b741c5e4cad460d714a1e0fa1f76de40497a2524749091255549a823041"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-012",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-d187bac496825e64-c0-2452c993cc89-82daed1bd09e2930be5f103266ffda077a1cbda67eb19eea209163efb088d16e",
+          "ev-ans-d187bac496825e64-c0-2452c993cc89-d23c78853898284a0ca7732eb20b33592d8d8920c2d61c83aefec9d9a1f3accb",
+          "ev-ans-d187bac496825e64-c0-2452c993cc89-8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+        ],
+        "a1_chunks": [
+          "ev-ans-d187bac496825e64-c0-2452c993cc89-82daed1bd09e2930be5f103266ffda077a1cbda67eb19eea209163efb088d16e",
+          "ev-ans-d187bac496825e64-c0-2452c993cc89-b017d72d1d2b3f4c6d3457ea5339dd21ee04d9f692028a7d6a8f47183fca65fe",
+          "ev-ans-d187bac496825e64-c0-2452c993cc89-b9d03f34eae39545bac243c676a34e6fc1f6e15b73c17f2512f5501e4bdcd5a7"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-013",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-fae1b3fd70c48cbc-c0-8188db889055-f3930025b3862d0f08c1518eccceb33c11f8bf8d342c7ffb407e5d7735e21ea8",
+          "ev-ans-fae1b3fd70c48cbc-c0-8188db889055-8cfaa915bea910931ca2729ab7979e487e69a93092e6bbc6f80f0d4447bf4374",
+          "ev-ans-fae1b3fd70c48cbc-c0-8188db889055-a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e"
+        ],
+        "a1_chunks": [
+          "ev-ans-fae1b3fd70c48cbc-c0-8188db889055-a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+          "ev-ans-fae1b3fd70c48cbc-c0-8188db889055-3ae356bc802ccb3d2dc22e7ace61c8326a5cd281fcd6df46cbde49de17d8bf39",
+          "ev-ans-fae1b3fd70c48cbc-c0-8188db889055-acbb1fc459a1d268c462c216e4b0ea6d56aeced8454c0dd8658b6e0cfca9cbe1"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMA-014",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-d10f83925525c017-c0-df435e75414a-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-d10f83925525c017-c0-df435e75414a-9498369c5f959f4f9a459d2ec33ab8b64e7b8d0b467a86df91a649a8e3e70fb3",
+          "ev-ans-d10f83925525c017-c0-df435e75414a-8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+          "ev-ans-d10f83925525c017-c1-691269b51f6a-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-d10f83925525c017-c1-691269b51f6a-138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+          "ev-ans-d10f83925525c017-c1-691269b51f6a-8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+        ],
+        "a1_chunks": [
+          "ev-ans-d10f83925525c017-c0-df435e75414a-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-d10f83925525c017-c0-df435e75414a-9498369c5f959f4f9a459d2ec33ab8b64e7b8d0b467a86df91a649a8e3e70fb3",
+          "ev-ans-d10f83925525c017-c0-df435e75414a-8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+          "ev-ans-d10f83925525c017-c1-691269b51f6a-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-d10f83925525c017-c1-691269b51f6a-f4013d31567239c750a8ef7878989747e2492eb828c40ebf0674c6996ec214a2",
+          "ev-ans-d10f83925525c017-c1-691269b51f6a-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a"
+        ],
+        "a0_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-015",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-e67cee2b95a8b725-c0-92f61321dee0-852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+          "ev-ans-e67cee2b95a8b725-c0-92f61321dee0-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+          "ev-ans-e67cee2b95a8b725-c0-92f61321dee0-138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+          "ev-ans-e67cee2b95a8b725-c1-af287073fa55-138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+          "ev-ans-e67cee2b95a8b725-c1-af287073fa55-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+          "ev-ans-e67cee2b95a8b725-c1-af287073fa55-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a"
+        ],
+        "a1_chunks": [
+          "ev-ans-e67cee2b95a8b725-c0-92f61321dee0-b0a6afb63f34e977494131997fd786764b9bb5887fd7529da6f41612ff8ff860",
+          "ev-ans-e67cee2b95a8b725-c0-92f61321dee0-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-e67cee2b95a8b725-c0-92f61321dee0-b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+          "ev-ans-e67cee2b95a8b725-c1-af287073fa55-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+          "ev-ans-e67cee2b95a8b725-c1-af287073fa55-408c31fc17d9404e502e0e6d5a12e69dade8f51e2823e0b803e856395bd8463e",
+          "ev-ans-e67cee2b95a8b725-c1-af287073fa55-138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-016",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-6548cb3200fb76b4-c0-cdcfa9c0458e-fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73",
+          "ev-ans-6548cb3200fb76b4-c0-cdcfa9c0458e-a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+          "ev-ans-6548cb3200fb76b4-c0-cdcfa9c0458e-852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084"
+        ],
+        "a1_chunks": [
+          "ev-ans-6548cb3200fb76b4-c0-cdcfa9c0458e-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-6548cb3200fb76b4-c0-cdcfa9c0458e-a3b471763e9f94aeb18c8f540fea3721156980a5acbd634d628759387b1866fe",
+          "ev-ans-6548cb3200fb76b4-c0-cdcfa9c0458e-fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMA-017",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-5783efcab8e68aa4335a27c177c9d04b6f57d044421e4c32554fe4514225f89d",
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-223e5bb9bc52f04e98e60a911ed9c045b57357a4861192c8b749d90470fb889d",
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-81c9c031768fd19234e6c68a59bfbf5f5a1e5062869749dd637ca276061c13bc",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-09296302a5048be0de2fbbe3a48077a4222c3c3773d4aa8428b13daadb55500f",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8"
+        ],
+        "a1_chunks": [
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-223e5bb9bc52f04e98e60a911ed9c045b57357a4861192c8b749d90470fb889d",
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-c2835022a4237d4a7d48640af651bcaefd155efdf56b781908aa9db271c0be5a",
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-27c0d28fc323876bf7c845e3cce1d17a718dadb2e224b77a03e6e3464c722582",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-b7d61257debd3f1a626f4f03272954f8999d2870a468aa04216c0efa756243ed",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-c2835022a4237d4a7d48640af651bcaefd155efdf56b781908aa9db271c0be5a",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-09296302a5048be0de2fbbe3a48077a4222c3c3773d4aa8428b13daadb55500f"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "CONTRADICTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-018",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-ba1d00233a9c2251-c0-9b7f8da7c4e9-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+          "ev-ans-ba1d00233a9c2251-c0-9b7f8da7c4e9-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-ba1d00233a9c2251-c0-9b7f8da7c4e9-138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+          "ev-ans-ba1d00233a9c2251-c1-ebc744d55d7e-69e7abc3979d929cca860f0ab9434159dbda35ff4ed31737a352ceaa965162ce",
+          "ev-ans-ba1d00233a9c2251-c1-ebc744d55d7e-e82fea7d28eb8e5f4d37ddd0ca8cbe5b724c0e88dc95968fd14efaec504210c9",
+          "ev-ans-ba1d00233a9c2251-c1-ebc744d55d7e-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84"
+        ],
+        "a1_chunks": [
+          "ev-ans-ba1d00233a9c2251-c0-9b7f8da7c4e9-e921b3177ad836cb4017850763b381a0bbf12261511f7c38746125e900531012",
+          "ev-ans-ba1d00233a9c2251-c0-9b7f8da7c4e9-1a6a1e228cfafa7781ace32a8a24318173c4e94560fdff2a38e4a132ee0f7eb2",
+          "ev-ans-ba1d00233a9c2251-c0-9b7f8da7c4e9-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+          "ev-ans-ba1d00233a9c2251-c1-ebc744d55d7e-e82fea7d28eb8e5f4d37ddd0ca8cbe5b724c0e88dc95968fd14efaec504210c9",
+          "ev-ans-ba1d00233a9c2251-c1-ebc744d55d7e-151246a9aeec404954dc0e326aa6b8b7f6747118052a8964a1496b22db50b709",
+          "ev-ans-ba1d00233a9c2251-c1-ebc744d55d7e-e705fb8c84f5f814649fba937e406872c10b207ec05f92d17a3bdbeb1a18b547"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-019",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-532ac24c2dd004a3-c0-cd1171bb2e7a-761ad2790483909aefb5c8d8cfa58bbb744f0de1de23d26bb146a66298c2f280",
+          "ev-ans-532ac24c2dd004a3-c0-cd1171bb2e7a-c1e456192848d6182afb961eff4852b3ecfd7f541933e3fdfc67b970aaade4fb",
+          "ev-ans-532ac24c2dd004a3-c0-cd1171bb2e7a-d3f30a48cf8e60d8c28d6e08461291ba5eb521fea43b88a0a36669c2e2df5e02",
+          "ev-ans-532ac24c2dd004a3-c1-331ccab60581-761ad2790483909aefb5c8d8cfa58bbb744f0de1de23d26bb146a66298c2f280",
+          "ev-ans-532ac24c2dd004a3-c1-331ccab60581-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+          "ev-ans-532ac24c2dd004a3-c1-331ccab60581-138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440"
+        ],
+        "a1_chunks": [
+          "ev-ans-532ac24c2dd004a3-c0-cd1171bb2e7a-d3f30a48cf8e60d8c28d6e08461291ba5eb521fea43b88a0a36669c2e2df5e02",
+          "ev-ans-532ac24c2dd004a3-c0-cd1171bb2e7a-761ad2790483909aefb5c8d8cfa58bbb744f0de1de23d26bb146a66298c2f280",
+          "ev-ans-532ac24c2dd004a3-c0-cd1171bb2e7a-9498369c5f959f4f9a459d2ec33ab8b64e7b8d0b467a86df91a649a8e3e70fb3",
+          "ev-ans-532ac24c2dd004a3-c1-331ccab60581-761ad2790483909aefb5c8d8cfa58bbb744f0de1de23d26bb146a66298c2f280",
+          "ev-ans-532ac24c2dd004a3-c1-331ccab60581-f0f93f26b3fc14c2ef0ea2865229544de31106109a83d721295f2f95d574eb91",
+          "ev-ans-532ac24c2dd004a3-c1-331ccab60581-9498369c5f959f4f9a459d2ec33ab8b64e7b8d0b467a86df91a649a8e3e70fb3"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMA-020",
+        "scheme": "PM Awas Yojana Urban",
+        "a0_chunks": [
+          "ev-ans-1906c1e410297066-c0-7435b6a6a3b3-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-1906c1e410297066-c0-7435b6a6a3b3-b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+          "ev-ans-1906c1e410297066-c0-7435b6a6a3b3-8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+          "ev-ans-1906c1e410297066-c1-becf76dc30c2-b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+          "ev-ans-1906c1e410297066-c1-becf76dc30c2-138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+          "ev-ans-1906c1e410297066-c1-becf76dc30c2-8153f03a08b460e232f8f645bca4f7e7e1f458728120ae2dd1ebac647b408855",
+          "ev-ans-1906c1e410297066-c2-1ee2b805e340-852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+          "ev-ans-1906c1e410297066-c2-1ee2b805e340-272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+          "ev-ans-1906c1e410297066-c2-1ee2b805e340-e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84"
+        ],
+        "a1_chunks": [
+          "ev-ans-1906c1e410297066-c0-7435b6a6a3b3-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-1906c1e410297066-c0-7435b6a6a3b3-acbb1fc459a1d268c462c216e4b0ea6d56aeced8454c0dd8658b6e0cfca9cbe1",
+          "ev-ans-1906c1e410297066-c0-7435b6a6a3b3-b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+          "ev-ans-1906c1e410297066-c1-becf76dc30c2-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-1906c1e410297066-c1-becf76dc30c2-acbb1fc459a1d268c462c216e4b0ea6d56aeced8454c0dd8658b6e0cfca9cbe1",
+          "ev-ans-1906c1e410297066-c1-becf76dc30c2-b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+          "ev-ans-1906c1e410297066-c2-1ee2b805e340-acbb1fc459a1d268c462c216e4b0ea6d56aeced8454c0dd8658b6e0cfca9cbe1",
+          "ev-ans-1906c1e410297066-c2-1ee2b805e340-8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "ev-ans-1906c1e410297066-c2-1ee2b805e340-852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084"
+        ],
+        "a0_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMU-001",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-de454bbd4c26cbc5-c0-861aaf9b9042-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-de454bbd4c26cbc5-c0-861aaf9b9042-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-de454bbd4c26cbc5-c0-861aaf9b9042-80592901ba8df8a51cf8ccff8d927a9a9c6d9ed36f54eebb0248f36ed7f77a1b",
+          "ev-ans-de454bbd4c26cbc5-c1-988f7567ead9-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-de454bbd4c26cbc5-c1-988f7567ead9-764235cdddcbb69abe3fe5997fa2bf16587588550acdda0751367d35093c0083",
+          "ev-ans-de454bbd4c26cbc5-c1-988f7567ead9-b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3"
+        ],
+        "a1_chunks": [
+          "ev-ans-de454bbd4c26cbc5-c0-861aaf9b9042-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-de454bbd4c26cbc5-c0-861aaf9b9042-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-de454bbd4c26cbc5-c0-861aaf9b9042-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-de454bbd4c26cbc5-c1-988f7567ead9-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-de454bbd4c26cbc5-c1-988f7567ead9-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-de454bbd4c26cbc5-c1-988f7567ead9-b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY official Frequently Asked Questions"
+        ],
+        "a1_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "PMUY official Frequently Asked Questions"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-003",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-4165722553d659c6-c0-c1a566690eeb-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-4165722553d659c6-c0-c1a566690eeb-6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+          "ev-ans-4165722553d659c6-c0-c1a566690eeb-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+        ],
+        "a1_chunks": [
+          "ev-ans-4165722553d659c6-c0-c1a566690eeb-6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+          "ev-ans-4165722553d659c6-c0-c1a566690eeb-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-4165722553d659c6-c0-c1a566690eeb-d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f"
+        ],
+        "a0_sources": [
+          "PMUY official Frequently Asked Questions",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "a1_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-004",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-7f388dc37c377f89-c0-5e283a499b08-6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+          "ev-ans-7f388dc37c377f89-c0-5e283a499b08-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-7f388dc37c377f89-c0-5e283a499b08-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+        ],
+        "a1_chunks": [
+          "ev-ans-7f388dc37c377f89-c0-5e283a499b08-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-7f388dc37c377f89-c0-5e283a499b08-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-7f388dc37c377f89-c0-5e283a499b08-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "a1_sources": [
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMU-005",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-ca3bda0f9934f594-c0-b32c80ef48de-6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+          "ev-ans-ca3bda0f9934f594-c0-b32c80ef48de-e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+          "ev-ans-ca3bda0f9934f594-c0-b32c80ef48de-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-ca3bda0f9934f594-c1-44ba9a1e7708-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-ca3bda0f9934f594-c1-44ba9a1e7708-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-ca3bda0f9934f594-c1-44ba9a1e7708-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-ca3bda0f9934f594-c2-73de16b00091-e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+          "ev-ans-ca3bda0f9934f594-c2-73de16b00091-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-ca3bda0f9934f594-c2-73de16b00091-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-ca3bda0f9934f594-c3-332a88bfb69d-e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+          "ev-ans-ca3bda0f9934f594-c3-332a88bfb69d-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-ca3bda0f9934f594-c3-332a88bfb69d-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-ca3bda0f9934f594-c4-6454836bcb57-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-ca3bda0f9934f594-c4-6454836bcb57-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-ca3bda0f9934f594-c4-6454836bcb57-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+        ],
+        "a1_chunks": [
+          "ev-ans-ca3bda0f9934f594-c0-b32c80ef48de-e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+          "ev-ans-ca3bda0f9934f594-c0-b32c80ef48de-6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+          "ev-ans-ca3bda0f9934f594-c0-b32c80ef48de-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ca3bda0f9934f594-c1-44ba9a1e7708-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-ca3bda0f9934f594-c1-44ba9a1e7708-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ca3bda0f9934f594-c1-44ba9a1e7708-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-ca3bda0f9934f594-c2-73de16b00091-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-ca3bda0f9934f594-c2-73de16b00091-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-ca3bda0f9934f594-c2-73de16b00091-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-ca3bda0f9934f594-c3-332a88bfb69d-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ca3bda0f9934f594-c3-332a88bfb69d-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-ca3bda0f9934f594-c3-332a88bfb69d-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-ca3bda0f9934f594-c4-6454836bcb57-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ca3bda0f9934f594-c4-6454836bcb57-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-ca3bda0f9934f594-c4-6454836bcb57-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "a1_sources": [
+          "PMUY official Frequently Asked Questions",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-006",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-c1195d9133223bf4-c0-caee6bd7ed4a-45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+          "ev-ans-c1195d9133223bf4-c0-caee6bd7ed4a-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-c1195d9133223bf4-c0-caee6bd7ed4a-5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+          "ev-ans-c1195d9133223bf4-c1-1d5999fe77d0-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-c1195d9133223bf4-c1-1d5999fe77d0-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-c1195d9133223bf4-c1-1d5999fe77d0-5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+          "ev-ans-c1195d9133223bf4-c2-5654c8e2a409-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-c1195d9133223bf4-c2-5654c8e2a409-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-c1195d9133223bf4-c2-5654c8e2a409-886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74"
+        ],
+        "a1_chunks": [
+          "ev-ans-c1195d9133223bf4-c0-caee6bd7ed4a-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-c1195d9133223bf4-c0-caee6bd7ed4a-45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+          "ev-ans-c1195d9133223bf4-c0-caee6bd7ed4a-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-c1195d9133223bf4-c1-1d5999fe77d0-45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+          "ev-ans-c1195d9133223bf4-c1-1d5999fe77d0-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-c1195d9133223bf4-c1-1d5999fe77d0-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-c1195d9133223bf4-c2-5654c8e2a409-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-c1195d9133223bf4-c2-5654c8e2a409-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-c1195d9133223bf4-c2-5654c8e2a409-886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74"
+        ],
+        "a0_sources": [
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "a1_sources": [
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY 2.0 new connection eligibility and required documents"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-007",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-2e77d5bb12168d1a-c0-378644878e01-45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+          "ev-ans-2e77d5bb12168d1a-c0-378644878e01-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-2e77d5bb12168d1a-c0-378644878e01-5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+          "ev-ans-2e77d5bb12168d1a-c1-64e34533a4ef-886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74",
+          "ev-ans-2e77d5bb12168d1a-c1-64e34533a4ef-5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+          "ev-ans-2e77d5bb12168d1a-c1-64e34533a4ef-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+        ],
+        "a1_chunks": [
+          "ev-ans-2e77d5bb12168d1a-c0-378644878e01-45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+          "ev-ans-2e77d5bb12168d1a-c0-378644878e01-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-2e77d5bb12168d1a-c0-378644878e01-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-2e77d5bb12168d1a-c1-64e34533a4ef-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-2e77d5bb12168d1a-c1-64e34533a4ef-886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74",
+          "ev-ans-2e77d5bb12168d1a-c1-64e34533a4ef-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+        ],
+        "a0_sources": [
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY 2.0 new connection eligibility and required documents"
+        ],
+        "a1_sources": [
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY 2.0 new connection eligibility and required documents"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMU-008",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-e371c69e0e2269b6-c0-c627fdeb2b04-b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+          "ev-ans-e371c69e0e2269b6-c0-c627fdeb2b04-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-e371c69e0e2269b6-c0-c627fdeb2b04-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+        ],
+        "a1_chunks": [
+          "ev-ans-e371c69e0e2269b6-c0-c627fdeb2b04-b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+          "ev-ans-e371c69e0e2269b6-c0-c627fdeb2b04-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-e371c69e0e2269b6-c0-c627fdeb2b04-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15"
+        ],
+        "a0_sources": [
+          "PMUY official Frequently Asked Questions",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "a1_sources": [
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "PMUY 2.0 new connection eligibility and required documents"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-009",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-4ad5675455e48c01-c0-47939ed03023-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-4ad5675455e48c01-c0-47939ed03023-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-4ad5675455e48c01-c0-47939ed03023-b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+          "ev-ans-4ad5675455e48c01-c1-bc53f152e4bd-b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+          "ev-ans-4ad5675455e48c01-c1-bc53f152e4bd-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-4ad5675455e48c01-c1-bc53f152e4bd-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+        ],
+        "a1_chunks": [
+          "ev-ans-4ad5675455e48c01-c0-47939ed03023-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-4ad5675455e48c01-c0-47939ed03023-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-4ad5675455e48c01-c0-47939ed03023-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-4ad5675455e48c01-c1-bc53f152e4bd-b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+          "ev-ans-4ad5675455e48c01-c1-bc53f152e4bd-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-4ad5675455e48c01-c1-bc53f152e4bd-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99"
+        ],
+        "a0_sources": [
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions"
+        ],
+        "a1_sources": [
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "PMUY official Frequently Asked Questions"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMU-010",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-cbd12319ebc25687-c0-82d300479969-05b57df4b7fb42c261c379d0fcadbfd025d4dffef4b97a3af02d6844b956ed11",
+          "ev-ans-cbd12319ebc25687-c0-82d300479969-886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74",
+          "ev-ans-cbd12319ebc25687-c0-82d300479969-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-cbd12319ebc25687-c1-8ea77c1dae99-764235cdddcbb69abe3fe5997fa2bf16587588550acdda0751367d35093c0083",
+          "ev-ans-cbd12319ebc25687-c1-8ea77c1dae99-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-cbd12319ebc25687-c1-8ea77c1dae99-80592901ba8df8a51cf8ccff8d927a9a9c6d9ed36f54eebb0248f36ed7f77a1b"
+        ],
+        "a1_chunks": [
+          "ev-ans-cbd12319ebc25687-c0-82d300479969-c8bbed66c70c8935f7c12a5b658687ef65837f1d9d7a12038f17eada954e0be5",
+          "ev-ans-cbd12319ebc25687-c0-82d300479969-05b57df4b7fb42c261c379d0fcadbfd025d4dffef4b97a3af02d6844b956ed11",
+          "ev-ans-cbd12319ebc25687-c0-82d300479969-ff52cfcbb67cfc4ba11199c7395bbd794e32ee83422b24528b45363376d8b120",
+          "ev-ans-cbd12319ebc25687-c1-8ea77c1dae99-764235cdddcbb69abe3fe5997fa2bf16587588550acdda0751367d35093c0083",
+          "ev-ans-cbd12319ebc25687-c1-8ea77c1dae99-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-cbd12319ebc25687-c1-8ea77c1dae99-80592901ba8df8a51cf8ccff8d927a9a9c6d9ed36f54eebb0248f36ed7f77a1b"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY official Frequently Asked Questions"
+        ],
+        "a1_sources": [
+          "PMUY official Frequently Asked Questions",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-011",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-ed875e9800d5e06a-c0-602f7754732a-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c0-602f7754732a-38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+          "ev-ans-ed875e9800d5e06a-c0-602f7754732a-b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7",
+          "ev-ans-ed875e9800d5e06a-c1-1482be06aa1a-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c1-1482be06aa1a-38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+          "ev-ans-ed875e9800d5e06a-c1-1482be06aa1a-b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7",
+          "ev-ans-ed875e9800d5e06a-c2-199583d72507-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c2-199583d72507-38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+          "ev-ans-ed875e9800d5e06a-c2-199583d72507-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-ed875e9800d5e06a-c3-fce983c181be-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c3-fce983c181be-38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+          "ev-ans-ed875e9800d5e06a-c3-fce983c181be-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-ed875e9800d5e06a-c4-5c659f8fa635-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c4-5c659f8fa635-38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+          "ev-ans-ed875e9800d5e06a-c4-5c659f8fa635-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-ed875e9800d5e06a-c5-b96316108891-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c5-b96316108891-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ed875e9800d5e06a-c5-b96316108891-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-ed875e9800d5e06a-c6-0e7e76298026-8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+          "ev-ans-ed875e9800d5e06a-c6-0e7e76298026-f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0",
+          "ev-ans-ed875e9800d5e06a-c6-0e7e76298026-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99"
+        ],
+        "a1_chunks": [
+          "ev-ans-ed875e9800d5e06a-c0-602f7754732a-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c0-602f7754732a-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ed875e9800d5e06a-c0-602f7754732a-38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+          "ev-ans-ed875e9800d5e06a-c1-1482be06aa1a-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c1-1482be06aa1a-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ed875e9800d5e06a-c1-1482be06aa1a-38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+          "ev-ans-ed875e9800d5e06a-c2-199583d72507-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c2-199583d72507-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ed875e9800d5e06a-c2-199583d72507-b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7",
+          "ev-ans-ed875e9800d5e06a-c3-fce983c181be-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c3-fce983c181be-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ed875e9800d5e06a-c3-fce983c181be-38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+          "ev-ans-ed875e9800d5e06a-c4-5c659f8fa635-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c4-5c659f8fa635-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ed875e9800d5e06a-c4-5c659f8fa635-38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+          "ev-ans-ed875e9800d5e06a-c5-b96316108891-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-ed875e9800d5e06a-c5-b96316108891-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-ed875e9800d5e06a-c5-b96316108891-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-ed875e9800d5e06a-c6-0e7e76298026-8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+          "ev-ans-ed875e9800d5e06a-c6-0e7e76298026-2e6dc5bd7a582056d0bb25188a629571d9e1bfbaa1e28f7b7e106da5a1014efb",
+          "ev-ans-ed875e9800d5e06a-c6-0e7e76298026-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "PMAY-U Scheme Guidelines (January 2021)"
+        ],
+        "a1_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "PMUY official Frequently Asked Questions",
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-012",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-6cdf388ab3be1ea1-c0-9886f0107499-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-6cdf388ab3be1ea1-c0-9886f0107499-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-6cdf388ab3be1ea1-c0-9886f0107499-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-6cdf388ab3be1ea1-c1-d12563f7d15a-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-6cdf388ab3be1ea1-c1-d12563f7d15a-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+          "ev-ans-6cdf388ab3be1ea1-c1-d12563f7d15a-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-6cdf388ab3be1ea1-c2-111ceb268bdb-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-6cdf388ab3be1ea1-c2-111ceb268bdb-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-6cdf388ab3be1ea1-c2-111ceb268bdb-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2"
+        ],
+        "a1_chunks": [
+          "ev-ans-6cdf388ab3be1ea1-c0-9886f0107499-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-6cdf388ab3be1ea1-c0-9886f0107499-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-6cdf388ab3be1ea1-c0-9886f0107499-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-6cdf388ab3be1ea1-c1-d12563f7d15a-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-6cdf388ab3be1ea1-c1-d12563f7d15a-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-6cdf388ab3be1ea1-c1-d12563f7d15a-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-6cdf388ab3be1ea1-c2-111ceb268bdb-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-6cdf388ab3be1ea1-c2-111ceb268bdb-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+          "ev-ans-6cdf388ab3be1ea1-c2-111ceb268bdb-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99"
+        ],
+        "a0_sources": [
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions"
+        ],
+        "a1_sources": [
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-013",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-2eb00b27e3a8d64e-c0-c842903d732b-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-2eb00b27e3a8d64e-c0-c842903d732b-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-2eb00b27e3a8d64e-c0-c842903d732b-5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de"
+        ],
+        "a1_chunks": [
+          "ev-ans-2eb00b27e3a8d64e-c0-c842903d732b-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-2eb00b27e3a8d64e-c0-c842903d732b-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-2eb00b27e3a8d64e-c0-c842903d732b-d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "a1_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-014",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-cd712ba385b4b6f8-c0-4a54835cd8c7-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-cd712ba385b4b6f8-c0-4a54835cd8c7-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-cd712ba385b4b6f8-c0-4a54835cd8c7-d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f",
+          "ev-ans-cd712ba385b4b6f8-c1-2ac46d3a7c7f-d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f",
+          "ev-ans-cd712ba385b4b6f8-c1-2ac46d3a7c7f-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-cd712ba385b4b6f8-c1-2ac46d3a7c7f-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+        ],
+        "a1_chunks": [
+          "ev-ans-cd712ba385b4b6f8-c0-4a54835cd8c7-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-cd712ba385b4b6f8-c0-4a54835cd8c7-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-cd712ba385b4b6f8-c0-4a54835cd8c7-d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f",
+          "ev-ans-cd712ba385b4b6f8-c1-2ac46d3a7c7f-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-cd712ba385b4b6f8-c1-2ac46d3a7c7f-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-cd712ba385b4b6f8-c1-2ac46d3a7c7f-d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "a1_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMU-015",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-4935f06750897511-c0-3ef73c16b8ab-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-4935f06750897511-c0-3ef73c16b8ab-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-4935f06750897511-c0-3ef73c16b8ab-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-4935f06750897511-c1-7ad9490ae3a5-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-4935f06750897511-c1-7ad9490ae3a5-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-4935f06750897511-c1-7ad9490ae3a5-e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40"
+        ],
+        "a1_chunks": [
+          "ev-ans-4935f06750897511-c0-3ef73c16b8ab-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-4935f06750897511-c0-3ef73c16b8ab-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-4935f06750897511-c0-3ef73c16b8ab-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-4935f06750897511-c1-7ad9490ae3a5-d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f",
+          "ev-ans-4935f06750897511-c1-7ad9490ae3a5-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-4935f06750897511-c1-7ad9490ae3a5-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "a1_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-016",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-830c2657e5fb70a6-c0-9b72da6aaa1c-6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+          "ev-ans-830c2657e5fb70a6-c0-9b72da6aaa1c-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-830c2657e5fb70a6-c0-9b72da6aaa1c-386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+        ],
+        "a1_chunks": [
+          "ev-ans-830c2657e5fb70a6-c0-9b72da6aaa1c-6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+          "ev-ans-830c2657e5fb70a6-c0-9b72da6aaa1c-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-830c2657e5fb70a6-c0-9b72da6aaa1c-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "a1_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-017",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-b7fe175ae92831df-c0-443052cc5c23-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-b7fe175ae92831df-c0-443052cc5c23-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+          "ev-ans-b7fe175ae92831df-c0-443052cc5c23-a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15"
+        ],
+        "a1_chunks": [
+          "ev-ans-b7fe175ae92831df-c0-443052cc5c23-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+          "ev-ans-b7fe175ae92831df-c0-443052cc5c23-306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+          "ev-ans-b7fe175ae92831df-c0-443052cc5c23-da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "a1_sources": [
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "PMUY 2.0 new connection eligibility and required documents",
+          "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMU-018",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-0814e75ae9bff6a5-c0-85aec813433d-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-0814e75ae9bff6a5-c0-85aec813433d-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-0814e75ae9bff6a5-c0-85aec813433d-b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3"
+        ],
+        "a1_chunks": [
+          "ev-ans-0814e75ae9bff6a5-c0-85aec813433d-2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+          "ev-ans-0814e75ae9bff6a5-c0-85aec813433d-20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+          "ev-ans-0814e75ae9bff6a5-c0-85aec813433d-b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99"
+        ],
+        "a0_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions"
+        ],
+        "a1_sources": [
+          "PMUY 2.0 new connection eligibility and required documents",
+          "PMUY official Frequently Asked Questions",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-019",
+        "scheme": "PM Ujjwala Yojana",
+        "a0_chunks": [
+          "ev-ans-21c09c217d175664-c0-c5edc8e59529-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-21c09c217d175664-c0-c5edc8e59529-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+          "ev-ans-21c09c217d175664-c0-c5edc8e59529-d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9"
+        ],
+        "a1_chunks": [
+          "ev-ans-21c09c217d175664-c0-c5edc8e59529-b8cf8e95ec602e8616504407e27eb190c05a41c10aa890223949d916194f450a",
+          "ev-ans-21c09c217d175664-c0-c5edc8e59529-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-21c09c217d175664-c0-c5edc8e59529-d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743"
+        ],
+        "a0_sources": [
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)"
+        ],
+        "a1_sources": [
+          "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+          "PMAY-U Scheme Guidelines (January 2021)",
+          "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-CSS-001",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-b69bf13c2ce2f358-c0-0f35c5e728ab-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-b69bf13c2ce2f358-c0-0f35c5e728ab-080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+          "ev-ans-b69bf13c2ce2f358-c0-0f35c5e728ab-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-b69bf13c2ce2f358-c0-0f35c5e728ab-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-b69bf13c2ce2f358-c0-0f35c5e728ab-922fee7acaecf44b2f5e15933b26fed8dd4bf226bf364265f99f2b09fd24ba6b",
+          "ev-ans-b69bf13c2ce2f358-c0-0f35c5e728ab-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-002",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-17e5647970a84776-c0-7b7358cd6256-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-17e5647970a84776-c0-7b7358cd6256-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-17e5647970a84776-c0-7b7358cd6256-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-17e5647970a84776-c0-7b7358cd6256-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-17e5647970a84776-c0-7b7358cd6256-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-17e5647970a84776-c0-7b7358cd6256-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-003",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-c712d64df4a522ef-c0-a1273600cf07-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-c712d64df4a522ef-c0-a1273600cf07-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-c712d64df4a522ef-c0-a1273600cf07-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-c712d64df4a522ef-c0-a1273600cf07-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-c712d64df4a522ef-c0-a1273600cf07-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-c712d64df4a522ef-c0-a1273600cf07-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-004",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-30eb7a46587f1410-c0-3de31e06ebdc-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-30eb7a46587f1410-c0-3de31e06ebdc-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-30eb7a46587f1410-c0-3de31e06ebdc-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-30eb7a46587f1410-c0-3de31e06ebdc-823039e9ecbea1c986e3e5acd5dc93bd97842bb5e513f6996ef1535942b274d3",
+          "ev-ans-30eb7a46587f1410-c0-3de31e06ebdc-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-30eb7a46587f1410-c0-3de31e06ebdc-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-005",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-046dbfe3bb92ff86-c0-76ca40e163b1-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-046dbfe3bb92ff86-c0-76ca40e163b1-a3914f1103aaddc109fd07ae18ce72d4e1ddf07cf896e5cfe98c20bf55c64e76",
+          "ev-ans-046dbfe3bb92ff86-c0-76ca40e163b1-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-046dbfe3bb92ff86-c0-76ca40e163b1-823039e9ecbea1c986e3e5acd5dc93bd97842bb5e513f6996ef1535942b274d3",
+          "ev-ans-046dbfe3bb92ff86-c0-76ca40e163b1-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-046dbfe3bb92ff86-c0-76ca40e163b1-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-006",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-8947ae351012bf62-c0-34c5c871ffb0-f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+          "ev-ans-8947ae351012bf62-c0-34c5c871ffb0-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-8947ae351012bf62-c0-34c5c871ffb0-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-8947ae351012bf62-c0-34c5c871ffb0-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-8947ae351012bf62-c0-34c5c871ffb0-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-8947ae351012bf62-c0-34c5c871ffb0-823039e9ecbea1c986e3e5acd5dc93bd97842bb5e513f6996ef1535942b274d3"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-007",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-08decaf2af1b86b7-c0-fadf21d6afdb-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-08decaf2af1b86b7-c0-fadf21d6afdb-f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+          "ev-ans-08decaf2af1b86b7-c0-fadf21d6afdb-a9c94c00149440855da99083ae2481ae335fbf86bd2ad3f621be76dc1d71b0a1",
+          "ev-ans-08decaf2af1b86b7-c1-d02c3db6c278-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-08decaf2af1b86b7-c1-d02c3db6c278-f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+          "ev-ans-08decaf2af1b86b7-c1-d02c3db6c278-14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98"
+        ],
+        "a1_chunks": [
+          "ev-ans-08decaf2af1b86b7-c0-fadf21d6afdb-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-08decaf2af1b86b7-c0-fadf21d6afdb-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-08decaf2af1b86b7-c0-fadf21d6afdb-14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+          "ev-ans-08decaf2af1b86b7-c1-d02c3db6c278-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-08decaf2af1b86b7-c1-d02c3db6c278-d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9",
+          "ev-ans-08decaf2af1b86b7-c1-d02c3db6c278-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "National Scholarship Portal - schemes listing",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)"
+        ],
+        "a1_sources": [
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-008",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-24836054fe5f86e4-c0-2887a4ed3832-950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+          "ev-ans-24836054fe5f86e4-c0-2887a4ed3832-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-24836054fe5f86e4-c0-2887a4ed3832-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-24836054fe5f86e4-c1-149d9b386c10-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-24836054fe5f86e4-c1-149d9b386c10-69dcee6e4b7fb8144324c5063d4e99c7d5fc75543694214ceb90e2d0a878850a",
+          "ev-ans-24836054fe5f86e4-c1-149d9b386c10-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-24836054fe5f86e4-c0-2887a4ed3832-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-24836054fe5f86e4-c0-2887a4ed3832-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-24836054fe5f86e4-c0-2887a4ed3832-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-24836054fe5f86e4-c1-149d9b386c10-823039e9ecbea1c986e3e5acd5dc93bd97842bb5e513f6996ef1535942b274d3",
+          "ev-ans-24836054fe5f86e4-c1-149d9b386c10-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-24836054fe5f86e4-c1-149d9b386c10-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-009",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-3d94daf2094a1da2-c0-0183bb4503b6-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-3d94daf2094a1da2-c0-0183bb4503b6-a3914f1103aaddc109fd07ae18ce72d4e1ddf07cf896e5cfe98c20bf55c64e76",
+          "ev-ans-3d94daf2094a1da2-c0-0183bb4503b6-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-3d94daf2094a1da2-c1-5d9f31c0b961-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-3d94daf2094a1da2-c1-5d9f31c0b961-080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+          "ev-ans-3d94daf2094a1da2-c1-5d9f31c0b961-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-3d94daf2094a1da2-c0-0183bb4503b6-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-3d94daf2094a1da2-c0-0183bb4503b6-0bc772028718ab8c9731a5dfc8e91b25f8c113dbe02f1359a6430a7d6cad234c",
+          "ev-ans-3d94daf2094a1da2-c0-0183bb4503b6-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-3d94daf2094a1da2-c1-5d9f31c0b961-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-3d94daf2094a1da2-c1-5d9f31c0b961-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-3d94daf2094a1da2-c1-5d9f31c0b961-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-010",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-9bd97cf78070c2a3fc46fbb2cf90c9b9f3dccabb3c8ebda5f815ad88ef9da915",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-0bc772028718ab8c9731a5dfc8e91b25f8c113dbe02f1359a6430a7d6cad234c",
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-62a163150a2908b6b0a2f7b57cd28e78dbf4c61dbd7934e7abcc85a7ecc6d8a9",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-62a163150a2908b6b0a2f7b57cd28e78dbf4c61dbd7934e7abcc85a7ecc6d8a9",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-011",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-c299d2b02f4ebb01-c0-c03b5621a9b3-9bd97cf78070c2a3fc46fbb2cf90c9b9f3dccabb3c8ebda5f815ad88ef9da915",
+          "ev-ans-c299d2b02f4ebb01-c0-c03b5621a9b3-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-c299d2b02f4ebb01-c0-c03b5621a9b3-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-c299d2b02f4ebb01-c1-686a52b2b8ed-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-c299d2b02f4ebb01-c1-686a52b2b8ed-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-c299d2b02f4ebb01-c1-686a52b2b8ed-080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108"
+        ],
+        "a1_chunks": [
+          "ev-ans-c299d2b02f4ebb01-c0-c03b5621a9b3-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-c299d2b02f4ebb01-c0-c03b5621a9b3-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-c299d2b02f4ebb01-c0-c03b5621a9b3-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-c299d2b02f4ebb01-c1-686a52b2b8ed-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-c299d2b02f4ebb01-c1-686a52b2b8ed-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-c299d2b02f4ebb01-c1-686a52b2b8ed-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-012",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-81dd3f69fb8e143f-c0-7f31963fbb02-f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+          "ev-ans-81dd3f69fb8e143f-c0-7f31963fbb02-a3914f1103aaddc109fd07ae18ce72d4e1ddf07cf896e5cfe98c20bf55c64e76",
+          "ev-ans-81dd3f69fb8e143f-c0-7f31963fbb02-bd4deef7c2beda427f7488d8bbd2498579739dfa7594b385adc2dd37c3cb64cf",
+          "ev-ans-81dd3f69fb8e143f-c1-77ef47ff40b5-f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+          "ev-ans-81dd3f69fb8e143f-c1-77ef47ff40b5-bd4deef7c2beda427f7488d8bbd2498579739dfa7594b385adc2dd37c3cb64cf",
+          "ev-ans-81dd3f69fb8e143f-c1-77ef47ff40b5-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-81dd3f69fb8e143f-c0-7f31963fbb02-b7edbcf3e6d98a032da3dc9374fef9e224b144664c8dc862da9f87b07da09233",
+          "ev-ans-81dd3f69fb8e143f-c0-7f31963fbb02-f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+          "ev-ans-81dd3f69fb8e143f-c0-7f31963fbb02-bd4deef7c2beda427f7488d8bbd2498579739dfa7594b385adc2dd37c3cb64cf",
+          "ev-ans-81dd3f69fb8e143f-c1-77ef47ff40b5-317d4035fbe61906b8b0ce506b2704e7788484f18aca74c7f3e1de2daa7efeaf",
+          "ev-ans-81dd3f69fb8e143f-c1-77ef47ff40b5-f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+          "ev-ans-81dd3f69fb8e143f-c1-77ef47ff40b5-bd4deef7c2beda427f7488d8bbd2498579739dfa7594b385adc2dd37c3cb64cf"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-013",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e"
+        ],
+        "a1_chunks": [
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-b7edbcf3e6d98a032da3dc9374fef9e224b144664c8dc862da9f87b07da09233",
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9",
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "National Scholarship Portal - schemes listing",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)"
+        ],
+        "a1_sources": [
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "SUPPORTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-014",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-298ff9ba5ceb1114-c0-5733eadfad52-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-298ff9ba5ceb1114-c0-5733eadfad52-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-298ff9ba5ceb1114-c0-5733eadfad52-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-298ff9ba5ceb1114-c1-d7c16d255953-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-298ff9ba5ceb1114-c1-d7c16d255953-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-298ff9ba5ceb1114-c1-d7c16d255953-7cbe24e424a4d31d22d152887750a703633e899022e90272b6c91717f5a1433d"
+        ],
+        "a1_chunks": [
+          "ev-ans-298ff9ba5ceb1114-c0-5733eadfad52-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-298ff9ba5ceb1114-c0-5733eadfad52-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-298ff9ba5ceb1114-c0-5733eadfad52-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-298ff9ba5ceb1114-c1-d7c16d255953-7cbe24e424a4d31d22d152887750a703633e899022e90272b6c91717f5a1433d",
+          "ev-ans-298ff9ba5ceb1114-c1-d7c16d255953-823039e9ecbea1c986e3e5acd5dc93bd97842bb5e513f6996ef1535942b274d3",
+          "ev-ans-298ff9ba5ceb1114-c1-d7c16d255953-080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-015",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-02a4ca10fbf3d86c-c0-65500f229c80-36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+          "ev-ans-02a4ca10fbf3d86c-c0-65500f229c80-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-02a4ca10fbf3d86c-c0-65500f229c80-897c36b860b4d30243db023ab50b8334c331a16e684515f52604da012c6e3a7e",
+          "ev-ans-02a4ca10fbf3d86c-c1-a5e031811977-897c36b860b4d30243db023ab50b8334c331a16e684515f52604da012c6e3a7e",
+          "ev-ans-02a4ca10fbf3d86c-c1-a5e031811977-36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+          "ev-ans-02a4ca10fbf3d86c-c1-a5e031811977-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-02a4ca10fbf3d86c-c0-65500f229c80-0ca17cd3e3abef92831f2288db854d4f718541ab7c776c8bcf1cd6f9121bb0e8",
+          "ev-ans-02a4ca10fbf3d86c-c0-65500f229c80-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-02a4ca10fbf3d86c-c0-65500f229c80-69dcee6e4b7fb8144324c5063d4e99c7d5fc75543694214ceb90e2d0a878850a",
+          "ev-ans-02a4ca10fbf3d86c-c1-a5e031811977-b7edbcf3e6d98a032da3dc9374fef9e224b144664c8dc862da9f87b07da09233",
+          "ev-ans-02a4ca10fbf3d86c-c1-a5e031811977-36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+          "ev-ans-02a4ca10fbf3d86c-c1-a5e031811977-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-016",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-f25549ac50bd977e-c0-a908d6b3df6a-14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+          "ev-ans-f25549ac50bd977e-c0-a908d6b3df6a-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-f25549ac50bd977e-c0-a908d6b3df6a-dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0"
+        ],
+        "a1_chunks": [
+          "ev-ans-f25549ac50bd977e-c0-a908d6b3df6a-14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+          "ev-ans-f25549ac50bd977e-c0-a908d6b3df6a-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3",
+          "ev-ans-f25549ac50bd977e-c0-a908d6b3df6a-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-017",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e",
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-b3434844dd2d75e374f1e12205e5009be9a91c3a5ca3601096fe2d81e68e35d7",
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-d63522ddb6d939b4eef54e7c2728b6d225cd055a3fe0ef903f83bc23d46c9165",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-a102b7b2064dd6c6efc2cf9ff8b6edf4d69a9f08e148b71e7bfccc1c708c03e2",
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e",
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-b3434844dd2d75e374f1e12205e5009be9a91c3a5ca3601096fe2d81e68e35d7",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-490b0164d08820f3f5be581107c4e9f792a2e23ef7f70924e622c35de245f35f",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-d63522ddb6d939b4eef54e7c2728b6d225cd055a3fe0ef903f83bc23d46c9165",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-5a508db722e223630834a365cd84f6d0701619c21cc084dd0b228a11c6156cf5"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-CSS-018",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-24141da94488b1af-c0-202dbe296597-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-24141da94488b1af-c0-202dbe296597-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-24141da94488b1af-c0-202dbe296597-b3434844dd2d75e374f1e12205e5009be9a91c3a5ca3601096fe2d81e68e35d7"
+        ],
+        "a1_chunks": [
+          "ev-ans-24141da94488b1af-c0-202dbe296597-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-24141da94488b1af-c0-202dbe296597-7d55e1e9b06d25598592472a8f433a84e16b2cc47c5639a9389ed7b8d2458b08",
+          "ev-ans-24141da94488b1af-c0-202dbe296597-0bc772028718ab8c9731a5dfc8e91b25f8c113dbe02f1359a6430a7d6cad234c"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+        ],
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "gold": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-CSS-019",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-155d36103c51d2a9-c0-c0dba280b786-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-155d36103c51d2a9-c0-c0dba280b786-d53bb12077c4aa26f15cc07035fb85b35e82b7b6c1d4b02a9663cafb998281a3",
+          "ev-ans-155d36103c51d2a9-c0-c0dba280b786-5bbaac50f3b3ccd25860766b2be0c5a42a589da11bc3afc0d34840352dd60026"
+        ],
+        "a1_chunks": [
+          "ev-ans-155d36103c51d2a9-c0-c0dba280b786-823039e9ecbea1c986e3e5acd5dc93bd97842bb5e513f6996ef1535942b274d3",
+          "ev-ans-155d36103c51d2a9-c0-c0dba280b786-c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+          "ev-ans-155d36103c51d2a9-c0-c0dba280b786-5bbaac50f3b3ccd25860766b2be0c5a42a589da11bc3afc0d34840352dd60026"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "p0": "CONTRADICTED",
+        "p1": "CONTRADICTED",
+        "gold": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-020",
+        "scheme": "National Scholarship Portal - CSSS",
+        "a0_chunks": [
+          "ev-ans-2cfc57e813c28bf8-c0-65fb50221901-dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0",
+          "ev-ans-2cfc57e813c28bf8-c0-65fb50221901-7cbe24e424a4d31d22d152887750a703633e899022e90272b6c91717f5a1433d",
+          "ev-ans-2cfc57e813c28bf8-c0-65fb50221901-a0d79a3031e9a274e94096b7b74dd980365c5b7ff2d58dcb2859cbc21e328442",
+          "ev-ans-2cfc57e813c28bf8-c1-77034de0f601-dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0",
+          "ev-ans-2cfc57e813c28bf8-c1-77034de0f601-950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+          "ev-ans-2cfc57e813c28bf8-c1-77034de0f601-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "a1_chunks": [
+          "ev-ans-2cfc57e813c28bf8-c0-65fb50221901-dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0",
+          "ev-ans-2cfc57e813c28bf8-c0-65fb50221901-7cbe24e424a4d31d22d152887750a703633e899022e90272b6c91717f5a1433d",
+          "ev-ans-2cfc57e813c28bf8-c0-65fb50221901-0bc772028718ab8c9731a5dfc8e91b25f8c113dbe02f1359a6430a7d6cad234c",
+          "ev-ans-2cfc57e813c28bf8-c1-77034de0f601-dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0",
+          "ev-ans-2cfc57e813c28bf8-c1-77034de0f601-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-2cfc57e813c28bf8-c1-77034de0f601-6bf6ffcdc7b950d61c7f56dd365c595600302e5273a2f390d6047e00a14e30b3"
+        ],
+        "a0_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing"
+        ],
+        "a1_sources": [
+          "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+          "National Scholarship Portal - schemes listing",
+          "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+        ],
+        "p0": "SUPPORTED",
+        "p1": "SUPPORTED",
+        "gold": "SUPPORTED"
+      }
+    ],
+    "pmayu_2024_retrieval_counts": {
+      "a0_count": 3,
+      "a0_cases": [
+        "BENCH-PMA-014",
+        "BENCH-PMA-017",
+        "BENCH-PMA-020"
+      ],
+      "a1_count": 22,
+      "a1_cases": [
+        "BENCH-PMA-001",
+        "BENCH-PMA-002",
+        "BENCH-PMA-003",
+        "BENCH-PMA-004",
+        "BENCH-PMA-005",
+        "BENCH-PMA-006",
+        "BENCH-PMA-007",
+        "BENCH-PMA-008",
+        "BENCH-PMA-009",
+        "BENCH-PMA-010",
+        "BENCH-PMA-011",
+        "BENCH-PMA-012",
+        "BENCH-PMA-013",
+        "BENCH-PMA-014",
+        "BENCH-PMA-015",
+        "BENCH-PMA-016",
+        "BENCH-PMA-017",
+        "BENCH-PMA-018",
+        "BENCH-PMA-019",
+        "BENCH-PMA-020",
+        "BENCH-PMU-011",
+        "BENCH-PMU-019"
+      ]
+    }
+  },
+  "transitions": {
+    "unchanged_correct_count": 53,
+    "unchanged_correct": [
+      "BENCH-PMK-001",
+      "BENCH-PMK-002",
+      "BENCH-PMK-003",
+      "BENCH-PMK-004",
+      "BENCH-PMK-006",
+      "BENCH-PMK-008",
+      "BENCH-PMK-010",
+      "BENCH-PMK-011",
+      "BENCH-PMK-014",
+      "BENCH-PMK-015",
+      "BENCH-PMK-016",
+      "BENCH-PMK-018",
+      "BENCH-PMK-020",
+      "BENCH-JAY-001",
+      "BENCH-JAY-002",
+      "BENCH-JAY-003",
+      "BENCH-JAY-004",
+      "BENCH-JAY-005",
+      "BENCH-JAY-006",
+      "BENCH-JAY-007",
+      "BENCH-JAY-008",
+      "BENCH-JAY-010",
+      "BENCH-JAY-011",
+      "BENCH-JAY-012",
+      "BENCH-JAY-014",
+      "BENCH-JAY-018",
+      "BENCH-JAY-019",
+      "BENCH-PMA-002",
+      "BENCH-PMA-003",
+      "BENCH-PMA-006",
+      "BENCH-PMA-007",
+      "BENCH-PMA-015",
+      "BENCH-PMA-016",
+      "BENCH-PMA-020",
+      "BENCH-PMU-001",
+      "BENCH-PMU-002",
+      "BENCH-PMU-003",
+      "BENCH-PMU-004",
+      "BENCH-PMU-007",
+      "BENCH-PMU-014",
+      "BENCH-PMU-016",
+      "BENCH-PMU-017",
+      "BENCH-PMU-019",
+      "BENCH-CSS-001",
+      "BENCH-CSS-002",
+      "BENCH-CSS-003",
+      "BENCH-CSS-004",
+      "BENCH-CSS-006",
+      "BENCH-CSS-009",
+      "BENCH-CSS-011",
+      "BENCH-CSS-018",
+      "BENCH-CSS-019",
+      "BENCH-CSS-020"
+    ],
+    "unchanged_incorrect_count": 32,
+    "unchanged_incorrect": [
+      {
+        "case_id": "BENCH-PMK-007",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMK-009",
+        "gold": "SUPPORTED",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMK-012",
+        "gold": "SUPPORTED",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMK-017",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMK-019",
+        "gold": "INSUFFICIENT_EVIDENCE",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-JAY-009",
+        "gold": "SUPPORTED",
+        "pred": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-JAY-013",
+        "gold": "CONTRADICTED",
+        "pred": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-JAY-015",
+        "gold": "CONTRADICTED",
+        "pred": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-JAY-016",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-JAY-017",
+        "gold": "INSUFFICIENT_EVIDENCE",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-JAY-020",
+        "gold": "SUPPORTED",
+        "pred": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMA-005",
+        "gold": "SUPPORTED",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMA-008",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMA-010",
+        "gold": "SUPPORTED",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMA-011",
+        "gold": "SUPPORTED",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMA-012",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMA-014",
+        "gold": "PARTIALLY_SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMA-018",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMU-005",
+        "gold": "SUPPORTED",
+        "pred": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-006",
+        "gold": "SUPPORTED",
+        "pred": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-008",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMU-009",
+        "gold": "CONTRADICTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMU-010",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMU-011",
+        "gold": "SUPPORTED",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMU-012",
+        "gold": "SUPPORTED",
+        "pred": "PARTIALLY_SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-015",
+        "gold": "PARTIALLY_SUPPORTED",
+        "pred": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-018",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMU-020",
+        "gold": "SUPPORTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-CSS-007",
+        "gold": "SUPPORTED",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-014",
+        "gold": "PARTIALLY_SUPPORTED",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-015",
+        "gold": "SUPPORTED",
+        "pred": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-CSS-016",
+        "gold": "CONTRADICTED",
+        "pred": "INSUFFICIENT_EVIDENCE"
+      }
+    ],
+    "regressions_count": 8,
+    "regressions": [
+      {
+        "case_id": "BENCH-PMA-001",
+        "gold": "SUPPORTED",
+        "p0": "SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "scheme": "PM Awas Yojana Urban"
+      },
+      {
+        "case_id": "BENCH-PMA-004",
+        "gold": "CONTRADICTED",
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "scheme": "PM Awas Yojana Urban"
+      },
+      {
+        "case_id": "BENCH-PMA-013",
+        "gold": "CONTRADICTED",
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "scheme": "PM Awas Yojana Urban"
+      },
+      {
+        "case_id": "BENCH-PMA-019",
+        "gold": "CONTRADICTED",
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "scheme": "PM Awas Yojana Urban"
+      },
+      {
+        "case_id": "BENCH-CSS-005",
+        "gold": "SUPPORTED",
+        "p0": "SUPPORTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "scheme": "National Scholarship Portal - CSSS"
+      },
+      {
+        "case_id": "BENCH-CSS-008",
+        "gold": "CONTRADICTED",
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE",
+        "scheme": "National Scholarship Portal - CSSS"
+      },
+      {
+        "case_id": "BENCH-CSS-010",
+        "gold": "SUPPORTED",
+        "p0": "SUPPORTED",
+        "p1": "PARTIALLY_SUPPORTED",
+        "scheme": "National Scholarship Portal - CSSS"
+      },
+      {
+        "case_id": "BENCH-CSS-013",
+        "gold": "CONTRADICTED",
+        "p0": "CONTRADICTED",
+        "p1": "SUPPORTED",
+        "scheme": "National Scholarship Portal - CSSS"
+      }
+    ],
+    "rescues_count": 3,
+    "rescues": [
+      {
+        "case_id": "BENCH-PMK-013",
+        "gold": "CONTRADICTED",
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "CONTRADICTED",
+        "scheme": "PM-KISAN"
+      },
+      {
+        "case_id": "BENCH-PMA-009",
+        "gold": "SUPPORTED",
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "SUPPORTED",
+        "scheme": "PM Awas Yojana Urban"
+      },
+      {
+        "case_id": "BENCH-CSS-017",
+        "gold": "SUPPORTED",
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "SUPPORTED",
+        "scheme": "National Scholarship Portal - CSSS"
+      }
+    ],
+    "changed_incorrect_count": 4,
+    "changed_incorrect": [
+      {
+        "case_id": "BENCH-PMK-005",
+        "gold": "SUPPORTED",
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-PMA-017",
+        "gold": "SUPPORTED",
+        "p0": "INSUFFICIENT_EVIDENCE",
+        "p1": "CONTRADICTED"
+      },
+      {
+        "case_id": "BENCH-PMU-013",
+        "gold": "SUPPORTED",
+        "p0": "CONTRADICTED",
+        "p1": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "case_id": "BENCH-CSS-012",
+        "gold": "SUPPORTED",
+        "p0": "PARTIALLY_SUPPORTED",
+        "p1": "INSUFFICIENT_EVIDENCE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-11T15:51:33.271189+00:00",
+  "hardware": {
+    "cpu": "Intel Core i5-1235U",
+    "ram_total_gb": 16.84,
+    "inference_backend": "CPU-only"
+  },
+  "ollama": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_id": "0edcdef34593",
+    "storage": "D:\\AI_Models\\Ollama",
+    "timeout_s": 480.0
+  },
+  "live_smoke_test_measurement": {
+    "ram_available_before_gb": 2.81,
+    "ram_used_pct_before": 83.3,
+    "ram_available_after_gb": 0.54,
+    "ram_used_pct_after": 96.8,
+    "duration_seconds": 441.12,
+    "concurrency_guard": "Single-worker asyncio.Lock returning HTTP 429 on overlapping POST /api/v1/verify"
+  },
+  "ram_available_post_shutdown_gb": 0.46
+}

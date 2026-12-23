@@ -1,0 +1,7 @@
+test_id,test_type,scheme,provider,status,wall_seconds,llm_called,notes
+TEST_A,LOCAL_C4_RETRIEVAL,PM-KISAN,local_faiss,PASSED,16.312,false,3 local C4 hits returned
+TEST_B,EXTERNAL_OFFICIAL_ASSISTANT,PM Vishwakarma,gemini-2.5-flash,PASSED_INSUFFICIENT_EVIDENCE,24.159,false,Tavily discovery + failed downloads (size limit + WinError 10051)
+TEST_C,EXTERNAL_OFFICIAL_ASSISTANT,Pradhan Mantri MUDRA Yojana,gemini-2.5-flash,PASSED_INSUFFICIENT_EVIDENCE,45.285,false,Tavily discovery + failed downloads (WinError 10051 x2)
+TEST_D,EXTERNAL_OFFICIAL_ASSISTANT,NTR Bharosa Pension Scheme,ollama,FAILED,6.636,false,FrozenInstanceError in _stamp_external_provenance
+TEST_E,EXTERNAL_OFFICIAL_ASSISTANT,National Blue Mango Student Welfare Scheme XZQ847,gemini-2.5-flash,FAILED,34.895,false,FrozenInstanceError in _stamp_external_provenance
+TEST_F,EXTERNAL_OFFICIAL_VERIFY_JOB,N/A,N/A,SKIPPED,,false,Skipped because Tests B/C yielded no grounded atomic claim

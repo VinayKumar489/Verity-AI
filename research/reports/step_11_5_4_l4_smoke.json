@@ -1,0 +1,204 @@
+{
+  "generated_at": "2026-12-18T16:16:32.880197+00:00",
+  "profile": "L4",
+  "results": [
+    {
+      "profile": "L4",
+      "case_id": "SMOKE-11-5-3-CASE1",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected_verdict": "CONTRADICTED",
+      "actual_verdict": "CONTRADICTED",
+      "verdict_match": true,
+      "claim_count": 2,
+      "claims": [
+        {
+          "claim_text": "The PM-KISAN scheme provides financial assistance of Rs. 12,000 per year.",
+          "verdict": "CONTRADICTED",
+          "decision_strength": 0.95,
+          "reasons": [
+            "numerical_or_factual_mismatch",
+            "multi_source_corroboration"
+          ],
+          "evidence_ids": [
+            "ev-L4-SMOKE-11-5-3-CASE1-c0-eca101a4d4b0-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "ev-L4-SMOKE-11-5-3-CASE1-c0-eca101a4d4b0-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+            "ev-L4-SMOKE-11-5-3-CASE1-c0-eca101a4d4b0-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001"
+          ]
+        },
+        {
+          "claim_text": "The financial assistance under the PM-KISAN scheme is provided in three equal instalments.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "decision_strength": 0.3,
+          "reasons": [
+            "no_relevant_evidence"
+          ],
+          "evidence_ids": [
+            "ev-L4-SMOKE-11-5-3-CASE1-c1-1621ff211661-a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+            "ev-L4-SMOKE-11-5-3-CASE1-c1-1621ff211661-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+            "ev-L4-SMOKE-11-5-3-CASE1-c1-1621ff211661-252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001"
+          ]
+        }
+      ],
+      "fast_path_audit": [],
+      "wall_clock_s": 201.486,
+      "stage_times_s": {
+        "C1_extract": 51.007,
+        "C2_classify": 42.22,
+        "C4_match": 86.912,
+        "D1_nli": 3.944,
+        "D2_consistency": 0.027,
+        "D3_temporal": 0.0,
+        "D4_contradiction": 0.003,
+        "D6_provenance": 0.055,
+        "D7_aggregate": 0.001,
+        "D8_decide_claim": 0.001,
+        "D8_decide_overall": 0.0
+      },
+      "llm_call_count": 4,
+      "llm_calls": [
+        {
+          "stage": "C1_extract",
+          "wall_s": 51.003,
+          "cache_hit": false,
+          "prompt_eval_count": 553,
+          "eval_count": 70,
+          "load_duration_s": 6.081,
+          "prompt_eval_duration_s": 30.056,
+          "eval_duration_s": 12.66,
+          "total_duration_s": 48.843,
+          "ram_avail_gb": 1.54,
+          "cpu_pct": 77.7
+        },
+        {
+          "stage": "C2_classify",
+          "wall_s": 42.218,
+          "cache_hit": false,
+          "prompt_eval_count": 490,
+          "eval_count": 101,
+          "load_duration_s": 0.015,
+          "prompt_eval_duration_s": 22.151,
+          "eval_duration_s": 17.897,
+          "total_duration_s": 40.116,
+          "ram_avail_gb": 1.61,
+          "cpu_pct": 74.6
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 46.81,
+          "cache_hit": false,
+          "prompt_eval_count": 647,
+          "eval_count": 47,
+          "load_duration_s": 0.017,
+          "prompt_eval_duration_s": 34.833,
+          "eval_duration_s": 9.793,
+          "total_duration_s": 44.727,
+          "ram_avail_gb": 1.18,
+          "cpu_pct": 81.6
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 40.047,
+          "cache_hit": false,
+          "prompt_eval_count": 631,
+          "eval_count": 50,
+          "load_duration_s": 0.015,
+          "prompt_eval_duration_s": 27.47,
+          "eval_duration_s": 10.423,
+          "total_duration_s": 37.975,
+          "ram_avail_gb": 0.52,
+          "cpu_pct": 88.4
+        }
+      ],
+      "ram_before_gb": 4.6,
+      "ram_after_gb": 0.55,
+      "ram_used_pct_after": 96.7
+    },
+    {
+      "profile": "L4",
+      "case_id": "SMOKE-11-5-3-CASE2",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected_verdict": "SUPPORTED",
+      "actual_verdict": "SUPPORTED",
+      "verdict_match": true,
+      "claim_count": 1,
+      "claims": [
+        {
+          "claim_text": "Under the PM-KISAN scheme, eligible farmer families receive financial assistance of Rs. 6,000 per year in three equal instalments.",
+          "verdict": "SUPPORTED",
+          "decision_strength": 0.78,
+          "reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ],
+          "evidence_ids": [
+            "ev-L4-SMOKE-11-5-3-CASE2-c0-87fd68f0b9f4-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "ev-L4-SMOKE-11-5-3-CASE2-c0-87fd68f0b9f4-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+            "ev-L4-SMOKE-11-5-3-CASE2-c0-87fd68f0b9f4-1b0fce7dc4a956300b83b38406ba4e734c6db84700618558c77d20c268794c97"
+          ]
+        }
+      ],
+      "fast_path_audit": [],
+      "wall_clock_s": 74.857,
+      "stage_times_s": {
+        "C1_extract": 13.682,
+        "C2_classify": 19.009,
+        "C4_match": 41.24,
+        "D1_nli": 0.791,
+        "D2_consistency": 0.017,
+        "D3_temporal": 0.0,
+        "D4_contradiction": 0.001,
+        "D6_provenance": 0.017,
+        "D7_aggregate": 0.0,
+        "D8_decide_claim": 0.0,
+        "D8_decide_overall": 0.0
+      },
+      "llm_call_count": 3,
+      "llm_calls": [
+        {
+          "stage": "C1_extract",
+          "wall_s": 13.679,
+          "cache_hit": false,
+          "prompt_eval_count": 552,
+          "eval_count": 51,
+          "load_duration_s": 0.023,
+          "prompt_eval_duration_s": 1.468,
+          "eval_duration_s": 9.973,
+          "total_duration_s": 11.579,
+          "ram_avail_gb": 0.83,
+          "cpu_pct": 89.2
+        },
+        {
+          "stage": "C2_classify",
+          "wall_s": 19.008,
+          "cache_hit": false,
+          "prompt_eval_count": 478,
+          "eval_count": 58,
+          "load_duration_s": 0.016,
+          "prompt_eval_duration_s": 2.632,
+          "eval_duration_s": 14.185,
+          "total_duration_s": 16.904,
+          "ram_avail_gb": 0.88,
+          "cpu_pct": 92.9
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 41.218,
+          "cache_hit": false,
+          "prompt_eval_count": 602,
+          "eval_count": 50,
+          "load_duration_s": 0.018,
+          "prompt_eval_duration_s": 29.95,
+          "eval_duration_s": 9.109,
+          "total_duration_s": 39.113,
+          "ram_avail_gb": 0.73,
+          "cpu_pct": 86.2
+        }
+      ],
+      "ram_before_gb": 0.55,
+      "ram_after_gb": 0.71,
+      "ram_used_pct_after": 95.8
+    }
+  ]
+}

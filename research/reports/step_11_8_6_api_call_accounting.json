@@ -1,0 +1,19 @@
+{
+  "phase": "11.8.6",
+  "usage": {
+    "external_verify_submissions": 0,
+    "tavily_logical_searches": 0,
+    "tavily_physical_http_attempts": 0,
+    "gemini_ops": 0,
+    "qwen_assistant_ops": 0
+  },
+  "authorized_budgets": {
+    "external_verify_submissions": 1,
+    "tavily_logical_searches": 1,
+    "tavily_physical_http_attempts": 3,
+    "gemini_ops": 0,
+    "qwen_assistant_ops": 0
+  },
+  "within_budget": true,
+  "note": "Zero live inference or search calls executed in Phase 11.8.6 because TEST_F was skipped at the 5.0 GB RAM preflight gate."
+}

@@ -1,0 +1,25 @@
+{
+  "baseline_id": "B4",
+  "baseline_name": "TF-IDF + Linear Support Vector Machine",
+  "execution_phase": "10.3",
+  "split": "DEV",
+  "evaluation_mode": "5-fold Stratified Cross-Validation (Pooled OOF)",
+  "total_cases_evaluated": 100,
+  "output_file": "data\\evaluation\\results\\eval_dev_step_10_3_B4_linear_svm.jsonl",
+  "output_file_sha256": "d653de230acd07f3489f7a5ed24b5c0ef792ec19f203dce31794718b8b733fd1",
+  "successful_cases": 100,
+  "failed_cases": 0,
+  "feature_configuration": {
+    "vectorizer": "TfidfVectorizer",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 500,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "feature_fingerprint": "2d840d0f5ba6e05e"
+  },
+  "model_configuration_fingerprint": "5bce653f52f3e10e"
+}

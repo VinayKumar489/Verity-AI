@@ -1,0 +1,308 @@
+{
+  "generated_at": "2026-11-29T12:19:27.549693+00:00",
+  "phase": "10.5.4.2",
+  "total_dev_cases": 100,
+  "cases_with_evidence_or_source_changes_vs_k0": 100,
+  "cases_retrieving_new_c5_sources": 38,
+  "new_c5_source_retrieval_counts": {
+    "PMJAY_PIB_UHC_NOTE": 20,
+    "PMJAY_BE_IDENTIFICATION_2022": 14,
+    "PMJAY_GRIEVANCE_2022": 2,
+    "PMUY_PIB_UJJWALA2_2021": 16,
+    "PMUY_ABOUT_PORTAL": 12
+  },
+  "cases_detail": [
+    {
+      "case_id": "BENCH-JAY-001",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-002",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-003",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-004",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-005",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-006",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-007",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-008",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-009",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_GRIEVANCE_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-010",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-011",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-012",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-013",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-014",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-015",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-016",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-017",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_GRIEVANCE_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-018",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-019",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-020",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "new_c5_sources": [
+        "PMJAY_BE_IDENTIFICATION_2022",
+        "PMJAY_PIB_UHC_NOTE"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-001",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-004",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-005",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-006",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-007",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-008",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-009",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-010",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-011",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMJAY_PIB_UHC_NOTE",
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-012",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-013",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-014",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-015",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-016",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-017",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-018",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-019",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-020",
+      "scheme": "PM Ujjwala Yojana",
+      "new_c5_sources": [
+        "PMUY_ABOUT_PORTAL",
+        "PMUY_PIB_UJJWALA2_2021"
+      ]
+    }
+  ]
+}

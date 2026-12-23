@@ -1,0 +1,7 @@
+test_id,scheme,url,domain,acquisition_status,failure_category,detail
+TEST_B,PM Vishwakarma,https://pmvishwakarma.gov.in/FileHandling/ViewFile/MiscFiles%5CPM%20Vishwakarma-Guidelines.pdf,pmvishwakarma.gov.in,FAILED,SIZE_LIMIT_EXCEEDED,Document size (21449357 bytes) exceeds limit (15728640 bytes / 15 MB)
+TEST_B,PM Vishwakarma,https://www.pib.gov.in/PressReleasePage.aspx?PRID=2215839,www.pib.gov.in,FAILED,NETWORK_UNREACHABLE,[WinError 10051] A socket operation was attempted to an unreachable network
+TEST_C,Pradhan Mantri MUDRA Yojana,https://www.pmindia.gov.in/en/news_updates/cabinet-approves-continuation-of-credit-guarantee-fund-for-micro-units,www.pmindia.gov.in,FAILED,NETWORK_UNREACHABLE,[WinError 10051] A socket operation was attempted to an unreachable network
+TEST_C,Pradhan Mantri MUDRA Yojana,https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf,static.pib.gov.in,FAILED,NETWORK_UNREACHABLE,[WinError 10051] A socket operation was attempted to an unreachable network
+TEST_D,NTR Bharosa Pension Scheme,<acquired-before-error>,,ACQUIRED_ABORTED_POST_PARSE,PROVENANCE_STAMP_BUG,FrozenInstanceError: cannot assign to field 'is_external'
+TEST_E,National Blue Mango Student Welfare Scheme XZQ847,<acquired-before-error>,,ACQUIRED_ABORTED_POST_PARSE,PROVENANCE_STAMP_BUG,FrozenInstanceError: cannot assign to field 'is_external'

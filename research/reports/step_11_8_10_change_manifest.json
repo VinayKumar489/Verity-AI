@@ -1,0 +1,14 @@
+{
+  "phase": "11.8.10",
+  "files_modified": [
+    "verity/services/verification_service.py",
+    "Frontend/components/live-verification.tsx"
+  ],
+  "files_created": [
+    "tests/test_step_11_8_10_external_decision_recovery.py"
+  ],
+  "configs_default_yaml_modified": false,
+  "env_modified": false,
+  "frozen_corpus_modified": false,
+  "job_a89d270a6838_modified": false
+}

@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-21T15:08:51.045744+00:00",
+  "added_files": [
+    "verity/api/concurrency.py",
+    "verity/services/assistant_service.py",
+    "verity/api/routes/assistant.py",
+    "tests/test_step_11_6_2_ai_assistant.py"
+  ],
+  "modified_files": [
+    "verity/api/routes/verification.py",
+    "verity/api/routes/__init__.py"
+  ],
+  "frontend_modified": false,
+  "frozen_artifacts_modified": false
+}

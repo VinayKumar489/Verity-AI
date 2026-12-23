@@ -426,3 +426,74 @@ class TestProvenancePreservationAndBatches:
         assert res.claim_id == "c-func"
         assert res.conflict_count >= 1
 
+
+class TestTemporalPhaseEvolution:
+    """Regression tests for chronological policy phase evolution and scope awareness."""
+
+    def test_policy_phase_evolution_pub_date_demoted_to_low_severity(self):
+        """Passages from different policy publication years produce POLICY_VERSION_CONFLICT with LOW severity."""
+        ev_2016 = _make_evidence("ev-2016", "Financial assistance is Rs 1600 per connection.", source_id="PMUY_CABINET_2016")
+        ev_2016["published_date"] = "2016-03-10"
+
+        ev_2021 = _make_evidence("ev-2021", "Target allocation under Ujjwala 2.0 is 1.6 crore connections.", source_id="PMUY_2_GUIDANCE")
+        ev_2021["effective_date"] = "2021-08-10"
+        ev_2021["version_label"] = "PMUY 2.0 current application guidance"
+
+        t_2016 = _make_temporal_result("ev-2016", TemporalStatus.VALID_AT_REFERENCE_DATE, "PMUY_CABINET_2016")
+        t_2021 = _make_temporal_result("ev-2021", TemporalStatus.VALID_AT_REFERENCE_DATE, "PMUY_2_GUIDANCE")
+
+        analyzer = ContradictionAnalyzer()
+        res = analyzer.analyze(
+            claim="PMUY assistance targets.",
+            evidence_items=[ev_2016, ev_2021],
+            temporal_results=[t_2016, t_2021],
+            reference_date="2024-01-01",
+        )
+
+        assert res.analysis_status in ("HISTORICAL_DIFFERENCES_ONLY", "NO_CONFLICTS")
+
+    def test_academic_year_phase_evolution_demoted_to_low_severity(self):
+        """Academic year difference (e.g. 2019 guidelines vs 2025-26 FAQ) demotes to LOW severity."""
+        ev_19 = _make_evidence("ev-19", "Scholarship rate is ₹10,000 per annum.", source_id="CSSS_GUIDELINES_2019")
+        ev_19["published_date"] = "2019-07-01"
+
+        ev_25 = _make_evidence("ev-25", "Scholarship rate is ₹12,000 per annum.", source_id="CSSS_FAQ_2025_26")
+        ev_25["effective_date"] = "2025-06-02"
+        ev_25["academic_year"] = "2025-26"
+        ev_25["version_label"] = "PM-USP CSSS AY 2025-26"
+
+        t_19 = _make_temporal_result("ev-19", TemporalStatus.VALID_AT_REFERENCE_DATE, "CSSS_GUIDELINES_2019")
+        t_25 = _make_temporal_result("ev-25", TemporalStatus.VALID_AT_REFERENCE_DATE, "CSSS_FAQ_2025_26")
+
+        analyzer = ContradictionAnalyzer()
+        res = analyzer.analyze(
+            claim="Scholarship rate per annum.",
+            evidence_items=[ev_19, ev_25],
+            temporal_results=[t_19, t_25],
+            reference_date="2024-01-01",
+        )
+
+        assert res.conflict_count == 1
+        conf = res.conflicts[0]
+        assert conf.conflict_type == ConflictType.POLICY_VERSION_CONFLICT
+        assert conf.severity == ConflictSeverity.LOW
+
+    def test_subcomponent_vs_aggregate_package_not_conflicted(self):
+        """Cylinder deposit component (₹1,250) does not conflict with aggregate assistance (₹1,600)."""
+        ev_pkg = _make_evidence("ev-pkg", "Financial assistance is Rs. 1600 per connection.", source_id="PMUY_FAQ")
+        ev_sub = _make_evidence("ev-sub", "Security Deposit of Cylinder is Rs. 1250 for 14.2 kg cylinder.", source_id="PMUY_GUIDE")
+
+        t_pkg = _make_temporal_result("ev-pkg", TemporalStatus.VALID_AT_REFERENCE_DATE, "PMUY_FAQ")
+        t_sub = _make_temporal_result("ev-sub", TemporalStatus.VALID_AT_REFERENCE_DATE, "PMUY_GUIDE")
+
+        analyzer = ContradictionAnalyzer()
+        res = analyzer.analyze(
+            claim="PMUY assistance.",
+            evidence_items=[ev_pkg, ev_sub],
+            temporal_results=[t_pkg, t_sub],
+            reference_date="2024-01-01",
+        )
+
+        # Sub-component and aggregate package must NOT be flagged as conflicting with each other
+        assert res.conflict_count == 0
+

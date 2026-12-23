@@ -1,0 +1,8 @@
+Evaluation Run,Total Cases,Completed (SUCCESS),Completion Rate (%),Timeout Count,Rate Limited Count,Quota Exhausted Count,Matcher Failed Count,Other Failures,Mean Latency (s),Median Latency (s),P90 Latency (s)
+Groq Canonical Pilot,9,8,88.9,0,0,1,0,0,35.57,29.65,72.68
+Ollama Baseline Pilot (Top-5 Full),5,4,80.0,1,0,0,0,0,236.11,247.07,281.6
+Ollama Top-3 Compact Pilot,5,5,100.0,0,0,0,0,0,132.55,135.96,151.85
+Ollama Post-Fix 5-Case Pilot,5,5,100.0,0,0,0,0,0,4.84,0.73,13.1
+Ollama 20-Case Baseline (Top-5),20,12,60.0,8,0,0,0,0,420.25,267.67,1025.74
+Ollama 20-Case Optimized (Top-3),20,20,100.0,0,0,0,0,0,215.26,153.33,516.77
+Full DEV Benchmark Pilot (100 Cases),100,29,29.0,0,69,0,2,0,11.09,0.35,49.2

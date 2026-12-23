@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-22T10:37:00+00:00",
+  "server_side_validation_rules": [
+    "All cited_indices across top-level, sections, bullets, and key_facts must be integers within 0..len(eligible)-1.",
+    "Boolean or out-of-range indices raise AssistantGenerationError (HTTP 502).",
+    "Non-empty cited_indices required when status == 'ANSWERED'.",
+    "All citation metadata (source_id, chunk_id, title, source_url, dates, authority_tier, temporal_status) resolved exclusively from trusted retrieved EvidenceResult objects.",
+    "verification_status is always 'NOT_YET_VERIFIED' until explicit user verification via POST /api/v1/verify."
+  ],
+  "live_audit": {
+    "CASE_A": {
+      "cited_indices": [0, 2, 3, 4, 6],
+      "all_indices_valid": true,
+      "all_metadata_from_trusted_corpus": true,
+      "verification_status": "NOT_YET_VERIFIED"
+    },
+    "CASE_B": {
+      "cited_indices": [0, 1],
+      "all_indices_valid": true,
+      "all_metadata_from_trusted_corpus": true,
+      "verification_status": "NOT_YET_VERIFIED"
+    },
+    "CASE_C": {
+      "status": "FAILED_503_UNAVAILABLE",
+      "silent_fallback_occurred": false
+    }
+  }
+}

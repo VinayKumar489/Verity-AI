@@ -758,6 +758,70 @@ class TestOverallAnswerDecision:
         assert overall.total_claims == 0
         assert overall.decision_strength == 0.0
 
+    def test_synthesis_combination_rules_matrix(self):
+        """Test comprehensive D8 multi-claim combination rules across all categories."""
+        engine = EvidenceAwareDecisionEngine()
+
+        def make_cd(cid: str, cat: DecisionCategory) -> ClaimDecision:
+            return ClaimDecision(
+                claim_id=cid,
+                claim_text=f"Claim {cid}",
+                category=cat,
+                decision_strength=0.8,
+                reasons=(DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE,),
+            )
+
+        # 1. Supported + Temporally Undetermined -> PARTIALLY_SUPPORTED
+        res1 = engine.decide_overall([
+            make_cd("c1", DecisionCategory.SUPPORTED),
+            make_cd("c2", DecisionCategory.TEMPORALLY_UNDETERMINED),
+        ])
+        assert res1.category == DecisionCategory.PARTIALLY_SUPPORTED
+
+        # 2. Supported + Insufficient Evidence -> PARTIALLY_SUPPORTED
+        res2 = engine.decide_overall([
+            make_cd("c1", DecisionCategory.SUPPORTED),
+            make_cd("c2", DecisionCategory.INSUFFICIENT_EVIDENCE),
+        ])
+        assert res2.category == DecisionCategory.PARTIALLY_SUPPORTED
+
+        # 3. 2 Supported + 1 Conflicting Evidence (<50% conflicting) -> PARTIALLY_SUPPORTED
+        res3 = engine.decide_overall([
+            make_cd("c1", DecisionCategory.SUPPORTED),
+            make_cd("c2", DecisionCategory.SUPPORTED),
+            make_cd("c3", DecisionCategory.CONFLICTING_EVIDENCE),
+        ])
+        assert res3.category == DecisionCategory.PARTIALLY_SUPPORTED
+
+        # 3b. 1 Supported + 1 Conflicting Evidence (>=50% conflicting) -> CONFLICTING_EVIDENCE
+        res3b = engine.decide_overall([
+            make_cd("c1", DecisionCategory.SUPPORTED),
+            make_cd("c2", DecisionCategory.CONFLICTING_EVIDENCE),
+        ])
+        assert res3b.category == DecisionCategory.CONFLICTING_EVIDENCE
+
+        # 4. Contradicted + Insufficient Evidence -> CONTRADICTED
+        res4 = engine.decide_overall([
+            make_cd("c1", DecisionCategory.CONTRADICTED),
+            make_cd("c2", DecisionCategory.INSUFFICIENT_EVIDENCE),
+        ])
+        assert res4.category == DecisionCategory.CONTRADICTED
+
+        # 5. All Temporally Undetermined -> TEMPORALLY_UNDETERMINED
+        res5 = engine.decide_overall([
+            make_cd("c1", DecisionCategory.TEMPORALLY_UNDETERMINED),
+            make_cd("c2", DecisionCategory.TEMPORALLY_UNDETERMINED),
+        ])
+        assert res5.category == DecisionCategory.TEMPORALLY_UNDETERMINED
+
+        # 6. Majority Conflicting -> CONFLICTING_EVIDENCE
+        res6 = engine.decide_overall([
+            make_cd("c1", DecisionCategory.CONFLICTING_EVIDENCE),
+            make_cd("c2", DecisionCategory.CONFLICTING_EVIDENCE),
+            make_cd("c3", DecisionCategory.SUPPORTED),
+        ])
+        assert res6.category == DecisionCategory.CONFLICTING_EVIDENCE
+
 
 # ── VerificationService and Persistence Integration Tests ─────────────────────
 
@@ -809,6 +873,7 @@ class TestServiceAndPersistenceIntegration:
 
     def test_persistence_coordinator_records_final_decision_signal(self):
         """Persistence coordinator records D8 as a VerificationSignal."""
+        pytest.importorskip("sqlalchemy")
         from verity.services.persistence_coordinator import VerificationPersistenceCoordinator
         from verity.services.schemas import ClaimDecisionSummary, ClaimVerificationResult, VerifyResponse
 
@@ -845,3 +910,521 @@ class TestServiceAndPersistenceIntegration:
         assert calls[0].kwargs["signal_status"] == "SUPPORTED"
         assert calls[0].kwargs["confidence"] == 0.88
         assert calls[0].kwargs["explanation"] == "Corroborated by official document."
+
+
+class TestStructuralEvidenceMatchingAndIntegrity:
+    """Step 9.2.9.9 Unit Tests: Structural claim verification and evidence matching integrity."""
+
+    def test_broad_structural_claim_not_supported_by_single_component_evidence(self):
+        """A multi-component claim with only partial evidence must be PARTIALLY_SUPPORTED, not SUPPORTED."""
+        engine = EvidenceAwareDecisionEngine()
+        ev_item = EligibleEvidence(
+            evidence_id="ev-1",
+            chunk_id="chunk-1",
+            source_id="PMAYU_2021",
+            doc_title="PMAY-U Guidelines",
+            authority_tier=1,
+            reliability_score=0.9,
+            relationship="partially_supports",
+            similarity_score=0.88,
+            ranking_score=0.88,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="In-situ Slum Redevelopment is one of the verticals.",
+        )
+
+        decision = engine.decide_claim(
+            claim_id="c-multi",
+            claim_text="The Mission consists of four distinct verticals: ISSR, CLSS, AHP, and BLC.",
+            eligible_evidence=[ev_item],
+            all_evaluated_evidence=[ev_item],
+            reference_date="2022-01-01",
+        )
+
+        assert decision.category == DecisionCategory.PARTIALLY_SUPPORTED
+        assert DecisionReason.PARTIAL_PREDICATE_MATCH in decision.reasons
+
+    def test_full_support_assigned_when_all_components_covered(self):
+        """Full SUPPORTED verdict assigned when evidence fully corroborates all components."""
+        engine = EvidenceAwareDecisionEngine()
+        ev_item = EligibleEvidence(
+            evidence_id="ev-full",
+            chunk_id="chunk-full",
+            source_id="PMAYU_2021",
+            doc_title="PMAY-U Guidelines",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="supports",
+            similarity_score=0.91,
+            ranking_score=0.91,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="The Mission will be implemented through four verticals: ISSR, CLSS, AHP, and BLC.",
+        )
+
+        decision = engine.decide_claim(
+            claim_id="c-multi",
+            claim_text="The Mission consists of four distinct verticals: ISSR, CLSS, AHP, and BLC.",
+            eligible_evidence=[ev_item],
+            all_evaluated_evidence=[ev_item],
+            reference_date="2022-01-01",
+        )
+
+        assert decision.category == DecisionCategory.SUPPORTED
+        assert DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE in decision.reasons
+
+    def test_unrelated_passages_not_treated_as_supporting_evidence(self):
+        """Unrelated passages below relevance threshold are marked ineligible."""
+        engine = EvidenceAwareDecisionEngine(DecisionConfig(min_similarity_threshold=0.65))
+        ev_item = RankedEvidence(
+            claim_id="c-1",
+            evidence_id="ev-unrelated",
+            chunk_id="chunk-unrel",
+            rank=1,
+            ranking_score=0.42,
+            relationship=MatchRelationship.NOT_RELEVANT,
+            similarity_score=0.42,
+            confidence=0.5,
+            evidence_text="Irrelevant text about civic parks.",
+            source_id="SRC_PARKS",
+        )
+
+        evaluated = engine.evaluate_evidence_eligibility([ev_item], reference_date="2022-01-01")
+        eligible = [e for e in evaluated if e.is_eligible]
+        assert len(eligible) == 0
+
+    def test_genuine_contradictions_remain_detectable(self):
+        """Contradicting official evidence refutes the claim even if other chunks are partially matching."""
+        engine = EvidenceAwareDecisionEngine()
+        ev_contra = EligibleEvidence(
+            evidence_id="ev-contra",
+            chunk_id="chunk-c",
+            source_id="GAZETTE_1",
+            doc_title="Official Gazette",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="contradicts",
+            similarity_score=0.89,
+            ranking_score=0.89,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="Houses must have carpet area up to 30 sq meters.",
+        )
+
+        decision = engine.decide_claim(
+            claim_id="c-contra",
+            claim_text="EWS houses must have a minimum carpet area of 200 square meters.",
+            eligible_evidence=[ev_contra],
+            all_evaluated_evidence=[ev_contra],
+            reference_date="2022-01-01",
+        )
+
+        assert decision.category == DecisionCategory.CONTRADICTED
+
+    def test_temporal_validation_independent_of_similarity(self):
+        """High similarity score cannot bypass temporal ineligibility."""
+        engine = EvidenceAwareDecisionEngine()
+        ev_future = EligibleEvidence(
+            evidence_id="ev-future",
+            chunk_id="chunk-f",
+            source_id="PMAYU_2026",
+            doc_title="PMAY-U 2026 Future Document",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="supports",
+            similarity_score=0.99,  # Extremely high similarity
+            ranking_score=0.99,
+            temporal_status="NOT_YET_EFFECTIVE",  # Future-dated policy
+            integrity_status="MATCH",
+            evidence_text="Future housing rules.",
+        )
+
+        decision = engine.decide_claim(
+            claim_id="c-temp",
+            claim_text="Housing assistance rule in 2022.",
+            eligible_evidence=[],  # Filtered out by eligibility gate
+            all_evaluated_evidence=[ev_future],
+            reference_date="2022-01-01",
+        )
+
+        assert decision.category == DecisionCategory.TEMPORALLY_UNDETERMINED
+        assert DecisionReason.ALL_EVIDENCE_INELIGIBLE in decision.reasons
+
+
+class TestPhaseAwareFinalDecisionRemediation:
+    """Step 9.2.10.4 regression tests for D8 final decision remediation."""
+
+    def test_same_source_differing_clauses_does_not_trigger_conflicting_evidence(self):
+        """
+        When chunks from the same document contain corroborating evidence alongside
+        other provisions (e.g. AHP Central Assistance ₹1.5 lakh vs MIG loan ₹12 lakh in BENCH-PMA-009),
+        D8 must NOT collapse into CONFLICTING_EVIDENCE when supporting and contradicting sources are identical.
+        """
+        engine = EvidenceAwareDecisionEngine()
+
+        ev1 = EligibleEvidence(
+            evidence_id="ev-1",
+            chunk_id="chk-1",
+            source_id="PMAYU_2021_GUIDELINES",
+            doc_title="PMAY-U Scheme Guidelines 2021",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="supports",
+            similarity_score=0.88,
+            ranking_score=0.88,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="Central Assistance of Rs. 1.5 lakh per EWS house under AHP projects.",
+        )
+        ev2 = EligibleEvidence(
+            evidence_id="ev-2",
+            chunk_id="chk-2",
+            source_id="PMAYU_2021_GUIDELINES",
+            doc_title="PMAY-U Scheme Guidelines 2021",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="contradicts",  # Mismatched clause from different section
+            similarity_score=0.72,
+            ranking_score=0.72,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="Loan up to Rs. 12 lakh with interest subsidy of 4% for MIG-II.",
+        )
+
+        nli1 = make_dummy_nli(
+            claim_id="c-ahp",
+            evidence_id="ev-1",
+            chunk_id="chk-1",
+            predicted_label=NLILabel.ENTAILMENT,
+            entailment_score=0.92,
+        )
+
+        cd = engine.decide_claim(
+            claim_id="c-ahp",
+            claim_text="Central Assistance of Rs. 1.5 lakh per EWS house is provided under AHP.",
+            eligible_evidence=[ev1, ev2],
+            all_evaluated_evidence=[ev1, ev2],
+            nli_results=[nli1],
+            reference_date="2024-01-01",
+        )
+
+        assert cd.category == DecisionCategory.SUPPORTED
+        assert DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE in cd.reasons
+        assert DecisionReason.SOURCE_CONFLICT_UNRESOLVED not in cd.reasons
+
+    def test_direct_refutation_dominates_over_generic_background_support(self):
+        """
+        In claims like BENCH-JAY-004 where seniors 70+ top-up cannot be shared with under-70s,
+        a direct NLI contradiction specifically refuting the claim premise dominates over
+        generic background support text.
+        """
+        engine = EvidenceAwareDecisionEngine()
+
+        ev_bg = EligibleEvidence(
+            evidence_id="ev-bg",
+            chunk_id="chk-bg",
+            source_id="PMJAY_POLICY_OVERVIEW",
+            doc_title="PM-JAY General Overview",
+            authority_tier=1,
+            reliability_score=0.90,
+            relationship="supports",
+            similarity_score=0.82,
+            ranking_score=0.82,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="Ayushman Bharat PM-JAY provides health cover up to Rs. 5 lakh per family.",
+        )
+        ev_rule = EligibleEvidence(
+            evidence_id="ev-rule",
+            chunk_id="chk-rule",
+            source_id="PMJAY_70_PLUS_CABINET_NOTE",
+            doc_title="PM-JAY Senior Citizens Guidelines",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="contradicts",
+            similarity_score=0.90,
+            ranking_score=0.90,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="The top-up cover for senior citizens aged 70 and above cannot be shared with other family members below 70.",
+        )
+
+        nli_rule = make_dummy_nli(
+            claim_id="c-seniors",
+            evidence_id="ev-rule",
+            chunk_id="chk-rule",
+            predicted_label=NLILabel.CONTRADICTION,
+            contradiction_score=0.95,
+        )
+
+        cd = engine.decide_claim(
+            claim_id="c-seniors",
+            claim_text="Seniors aged 70 and above can share their Rs. 5 lakh cover with family members below 70.",
+            eligible_evidence=[ev_bg, ev_rule],
+            all_evaluated_evidence=[ev_bg, ev_rule],
+            nli_results=[nli_rule],
+            reference_date="2024-10-01",
+        )
+
+        assert cd.category == DecisionCategory.CONTRADICTED
+        assert DecisionReason.DIRECT_NLI_CONTRADICTION in cd.reasons
+        assert DecisionReason.SOURCE_CONFLICT_UNRESOLVED not in cd.reasons
+
+    def test_undated_portal_page_does_not_manufacture_conflict_against_guidelines(self):
+        """Generic undated portal listing (NSP_ALL_SCHEMES) does not trigger CONFLICTING_EVIDENCE against official guidelines."""
+        engine = EvidenceAwareDecisionEngine()
+
+        ev_guide = EligibleEvidence(
+            evidence_id="ev-guide",
+            chunk_id="chk-guide",
+            source_id="CSSS_GUIDELINES_2019",
+            doc_title="Guidelines for Central Sector Scheme of Scholarship",
+            authority_tier=1,
+            reliability_score=0.98,
+            relationship="supports",
+            similarity_score=0.92,
+            ranking_score=0.92,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="Scholarship quota is distributed between Science, Commerce and Humanities in ratio 3:2:1.",
+            published_date="2019-07-01",
+            effective_date="2019-07-01",
+        )
+
+        ev_portal = EligibleEvidence(
+            evidence_id="ev-portal",
+            chunk_id="chk-portal",
+            source_id="NSP_ALL_SCHEMES",
+            doc_title="National Scholarship Portal - schemes listing",
+            authority_tier=1,
+            reliability_score=0.90,
+            relationship="contradicts",
+            similarity_score=0.75,
+            ranking_score=0.75,
+            temporal_status="TEMPORAL_UNDETERMINED",
+            integrity_status="MATCH",
+            evidence_text="General portal guidelines and technical helpdesk information.",
+            published_date=None,
+            effective_date=None,
+        )
+
+        nli_portal = make_dummy_nli(
+            claim_id="c-stream",
+            evidence_id="ev-portal",
+            chunk_id="chk-portal",
+            predicted_label=NLILabel.CONTRADICTION,
+            contradiction_score=0.80,
+        )
+
+        cd = engine.decide_claim(
+            claim_id="c-stream",
+            claim_text="The quota is distributed between Science, Commerce, and Humanities in ratio 3:2:1.",
+            eligible_evidence=[ev_guide, ev_portal],
+            all_evaluated_evidence=[ev_guide, ev_portal],
+            nli_results=[nli_portal],
+            reference_date="2024-01-01",
+        )
+
+        # The undated portal page must NOT override official scheme guidelines or produce CONFLICTING_EVIDENCE
+        assert cd.category == DecisionCategory.SUPPORTED
+        assert DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE in cd.reasons
+
+    def test_verified_numerical_match_prevents_false_nli_contradiction(self):
+        """Exact numerical match (Rs. 1,600) prevents an erroneous NLI contradiction from declaring CONTRADICTED."""
+        engine = EvidenceAwareDecisionEngine()
+
+        ev_pmuy = EligibleEvidence(
+            evidence_id="ev-pmuy",
+            chunk_id="chk-pmuy",
+            source_id="PMUY_FAQ",
+            doc_title="PMUY FAQ",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="supports",
+            similarity_score=0.90,
+            ranking_score=0.90,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="Financial assistance provided by Government of India is Rs. 1600 per connection.",
+            effective_date="2021-08-10",
+        )
+
+        from verity.verification.consistency import ConsistencyResult, FactComparison, ComparisonStatus
+        from verity.verification.fact_extractor import Fact, FactType
+
+        cf = Fact(fact_id="f1", fact_type=FactType.CURRENCY, original_text="Rs. 1,600", normalized_value=1600.0, normalized_unit="INR")
+        ef = Fact(fact_id="f2", fact_type=FactType.CURRENCY, original_text="Rs. 1600", normalized_value=1600.0, normalized_unit="INR")
+        comp = FactComparison(
+            comparison_id="cmp-1",
+            claim_id="c-num",
+            evidence_id="ev-pmuy",
+            claim_fact=cf,
+            evidence_fact=ef,
+            comparison_type="CURRENCY",
+            status=ComparisonStatus.MATCH,
+            explanation="Monetary amounts match: Rs. 1,600 agrees with Rs. 1600.",
+        )
+        cons = ConsistencyResult(
+            claim_id="c-num",
+            evidence_id="ev-pmuy",
+            overall_status="CONSISTENT",
+            matched_count=1,
+            mismatched_count=0,
+            ambiguous_count=0,
+            missing_count=0,
+            comparisons=[comp],
+        )
+
+        # Suppose noisy NLI predicted contradiction on this chunk
+        nli_noise = make_dummy_nli(
+            claim_id="c-num",
+            evidence_id="ev-pmuy",
+            chunk_id="chk-pmuy",
+            predicted_label=NLILabel.CONTRADICTION,
+            contradiction_score=0.85,
+        )
+
+        cd = engine.decide_claim(
+            claim_id="c-num",
+            claim_text="The Central Government provides financial assistance of Rs. 1,600 per connection.",
+            eligible_evidence=[ev_pmuy],
+            all_evaluated_evidence=[ev_pmuy],
+            nli_results=[nli_noise],
+            consistency_results=[cons],
+            reference_date="2024-01-01",
+        )
+
+        # Verified numerical consistency must prevent false CONTRADICTED verdict
+        assert cd.category == DecisionCategory.SUPPORTED
+        assert DecisionReason.NUMERICAL_AND_RULE_CONSISTENT in cd.reasons
+
+
+class TestExclusionPrecedenceAndMultiPassageAggregation:
+    """
+    Tests for Step 9.2.10.6: Condition-Specific Exclusion Precedence and Multi-Passage Aggregation.
+    """
+
+    def test_condition_specific_exclusion_refutes_affirmative_claim(self) -> None:
+        engine = EvidenceAwareDecisionEngine()
+        ev = EligibleEvidence(
+            evidence_id="ev-csss-excl",
+            chunk_id="chk-csss-excl",
+            source_id="src-csss-guidelines",
+            doc_title="Guidelines for Central Sector Scheme of Scholarship (July 2019)",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="contradicts",
+            similarity_score=0.88,
+            ranking_score=0.88,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="(not correspondence or distance mode) in Colleges/Institutions recognized by AICTE, UGC Act, 1956... are eligible under the scheme.",
+        )
+        from verity.verification.consistency import check_consistency
+        cons = check_consistency(
+            claim="Students pursuing correspondence courses or distance-education degrees are eligible for the CSSS scholarship.",
+            evidence=ev,
+        )
+
+        cd = engine.decide_claim(
+            claim_id="c-csss-excl",
+            claim_text="Students pursuing correspondence courses or distance-education degrees are eligible for the CSSS scholarship.",
+            eligible_evidence=[ev],
+            all_evaluated_evidence=[ev],
+            consistency_results=[cons],
+            reference_date="2025-06-01",
+        )
+        assert cd.category == DecisionCategory.CONTRADICTED
+        assert DecisionReason.OFFICIAL_EXCLUSION_RULE_TRIGGERED in cd.reasons
+
+    def test_senior_citizen_non_shareable_exclusion(self) -> None:
+        engine = EvidenceAwareDecisionEngine()
+        ev = EligibleEvidence(
+            evidence_id="ev-jay-excl",
+            chunk_id="chk-jay-excl",
+            source_id="src-jay-pib",
+            doc_title="Cabinet approves health coverage for senior citizens 70+ under AB PM-JAY",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="contradicts",
+            similarity_score=0.92,
+            ranking_score=0.92,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="Senior citizens aged 70 and above will get an additional top-up cover upto Rs. 5 lakh per year for themselves (which they do not have to share with the other members of the family who are below the age of 70 years).",
+        )
+        from verity.verification.consistency import check_consistency
+        cons = check_consistency(
+            claim="Senior citizens aged 70 and above must share their Rs. 5 lakh additional top-up cover with all family members under 70 years of age.",
+            evidence=ev,
+        )
+
+        cd = engine.decide_claim(
+            claim_id="c-jay-excl",
+            claim_text="Senior citizens aged 70 and above must share their Rs. 5 lakh additional top-up cover with all family members under 70 years of age.",
+            eligible_evidence=[ev],
+            all_evaluated_evidence=[ev],
+            consistency_results=[cons],
+            reference_date="2024-10-01",
+        )
+        assert cd.category == DecisionCategory.CONTRADICTED
+        assert DecisionReason.OFFICIAL_EXCLUSION_RULE_TRIGGERED in cd.reasons
+
+    def test_exclusion_for_different_population_does_not_refute_general_claim(self) -> None:
+        engine = EvidenceAwareDecisionEngine()
+        ev = EligibleEvidence(
+            evidence_id="ev-pmk-gen",
+            chunk_id="chk-pmk-gen",
+            source_id="src-pmk-guide",
+            doc_title="PM-KISAN Operational Guidelines",
+            authority_tier=1,
+            reliability_score=0.95,
+            relationship="supports",
+            similarity_score=0.85,
+            ranking_score=0.85,
+            temporal_status="VALID_AT_REFERENCE_DATE",
+            integrity_status="MATCH",
+            evidence_text="Under PM-KISAN, eligible landholder farmer families receive a financial benefit of Rs. 6,000 per year. The following categories of higher economic status shall not be eligible: All Institutional Landholders.",
+        )
+        from verity.verification.consistency import check_consistency
+        cons = check_consistency(
+            claim="Under PM-KISAN, eligible landholder farmer families receive a financial benefit of Rs. 6,000 per year.",
+            evidence=ev.evidence_text,
+        )
+
+        cd = engine.decide_claim(
+            claim_id="c-pmk-gen",
+            claim_text="Under PM-KISAN, eligible landholder farmer families receive a financial benefit of Rs. 6,000 per year.",
+            eligible_evidence=[ev],
+            all_evaluated_evidence=[ev],
+            consistency_results=[cons],
+            reference_date="2024-03-01",
+        )
+        assert cd.category == DecisionCategory.SUPPORTED
+        assert DecisionReason.OFFICIAL_EXCLUSION_RULE_TRIGGERED not in cd.reasons
+
+    def test_multi_passage_complementary_subclaims_corroboration(self) -> None:
+        engine = EvidenceAwareDecisionEngine()
+        # 4 subclaims: 3 supported across passages, 1 insufficient evidence, 0 contradicted
+        cd1 = ClaimDecision(
+            claim_id="c1", claim_text="Clause 1", category=DecisionCategory.SUPPORTED,
+            decision_strength=0.85, reasons=(DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE,)
+        )
+        cd2 = ClaimDecision(
+            claim_id="c2", claim_text="Clause 2", category=DecisionCategory.SUPPORTED,
+            decision_strength=0.80, reasons=(DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE,)
+        )
+        cd3 = ClaimDecision(
+            claim_id="c3", claim_text="Clause 3", category=DecisionCategory.SUPPORTED,
+            decision_strength=0.82, reasons=(DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE,)
+        )
+        cd4 = ClaimDecision(
+            claim_id="c4", claim_text="Clause 4", category=DecisionCategory.INSUFFICIENT_EVIDENCE,
+            decision_strength=0.30, reasons=(DecisionReason.NO_RELEVANT_EVIDENCE,)
+        )
+        overall = engine.decide_overall([cd1, cd2, cd3, cd4])
+        assert overall.category == DecisionCategory.SUPPORTED
+        assert overall.total_claims == 4
+        assert overall.claims_breakdown[DecisionCategory.SUPPORTED.value] == 3
+
+

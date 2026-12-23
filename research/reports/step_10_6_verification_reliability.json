@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-11-30T10:27:44.605439+00:00",
+  "systems": {
+    "B1": {
+      "false_supported_total": 21,
+      "false_supported_on_contradicted": 11,
+      "false_conflicting_evidence": 0,
+      "abstention_insufficient_count": 9,
+      "execution_failures": 0
+    },
+    "B2": {
+      "false_supported_total": 30,
+      "false_supported_on_contradicted": 19,
+      "false_conflicting_evidence": 0,
+      "abstention_insufficient_count": 20,
+      "execution_failures": 0
+    },
+    "B3": {
+      "false_supported_total": 23,
+      "false_supported_on_contradicted": 15,
+      "false_conflicting_evidence": 0,
+      "abstention_insufficient_count": 10,
+      "execution_failures": 0
+    },
+    "B4": {
+      "false_supported_total": 27,
+      "false_supported_on_contradicted": 16,
+      "false_conflicting_evidence": 0,
+      "abstention_insufficient_count": 8,
+      "execution_failures": 0
+    },
+    "B5": {
+      "false_supported_total": 0,
+      "false_supported_on_contradicted": 0,
+      "false_conflicting_evidence": 7,
+      "abstention_insufficient_count": 2,
+      "execution_failures": 0
+    },
+    "B6": {
+      "false_supported_total": 4,
+      "false_supported_on_contradicted": 0,
+      "false_conflicting_evidence": 17,
+      "abstention_insufficient_count": 14,
+      "execution_failures": 0
+    },
+    "B7": {
+      "false_supported_total": 2,
+      "false_supported_on_contradicted": 2,
+      "false_conflicting_evidence": 5,
+      "abstention_insufficient_count": 17,
+      "execution_failures": 0
+    }
+  }
+}

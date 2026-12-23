@@ -1,0 +1,97 @@
+{
+  "phase": "10.2",
+  "title": "Controlled Comparative Baseline Implementation and Deterministic Validation",
+  "generated_at": "2026-11-25T15:37:00+05:30",
+  "status": "COMPLETED_AND_VALIDATED",
+  "implemented_baselines": {
+    "Group_A": {
+      "B1": {
+        "id": "B1",
+        "name": "TF-IDF + Logistic Regression",
+        "type": "Traditional Supervised Classifier",
+        "runner_script": "scripts/run_traditional_baselines.py",
+        "validation_status": "DETERMINISTICALLY_VALIDATED"
+      },
+      "B2": {
+        "id": "B2",
+        "name": "TF-IDF + Decision Tree",
+        "type": "Traditional Supervised Classifier",
+        "runner_script": "scripts/run_traditional_baselines.py",
+        "validation_status": "DETERMINISTICALLY_VALIDATED"
+      },
+      "B3": {
+        "id": "B3",
+        "name": "TF-IDF + Random Forest",
+        "type": "Traditional Supervised Classifier",
+        "runner_script": "scripts/run_traditional_baselines.py",
+        "validation_status": "DETERMINISTICALLY_VALIDATED"
+      },
+      "B4": {
+        "id": "B4",
+        "name": "TF-IDF + Linear Support Vector Machine",
+        "type": "Traditional Supervised Classifier",
+        "runner_script": "scripts/run_traditional_baselines.py",
+        "validation_status": "DETERMINISTICALLY_VALIDATED"
+      }
+    },
+    "Group_B": {
+      "B5": {
+        "id": "B5",
+        "name": "Standalone Qwen3-4B",
+        "type": "Zero-shot Parametric LLM",
+        "runner_script": "scripts/run_standalone_llm_baseline.py",
+        "validation_status": "DETERMINISTICALLY_VALIDATED"
+      },
+      "B6": {
+        "id": "B6",
+        "name": "Standard RAG",
+        "type": "Unconstrained Dense RAG + LLM",
+        "runner_script": "scripts/run_standard_rag_baseline.py",
+        "validation_status": "DETERMINISTICALLY_VALIDATED"
+      },
+      "B7": {
+        "id": "B7",
+        "name": "Proposed Verity AI Architecture",
+        "type": "Evidence-Aware Verification Pipeline (C4 Research Profile)",
+        "runner_script": "verity/evaluation/eval_runner.py",
+        "validation_status": "CONFIGURATION_PRESERVED"
+      }
+    }
+  },
+  "shared_utilities": {
+    "module": "scripts/comparative_utils.py",
+    "features": [
+      "ComparativeEvaluationRecord dataclass",
+      "parse_llm_verdict_response (multi-stage parser with regex rescue)",
+      "compute_comparative_metrics (4-class active, 6-class fixed, balanced, weighted)",
+      "compute_paired_mcnemar_comparison (exact McNemar, Newcombe CI, Clopper-Pearson bound)",
+      "benjamini_hochberg_correction (FDR control at q=0.05)",
+      "holm_bonferroni_correction (FWER control at alpha=0.05)"
+    ]
+  },
+  "experimental_controls_audit": {
+    "dev_model_fits": 0,
+    "live_llm_inference_calls": 0,
+    "test_split_records_accessed": 0,
+    "frozen_reference_artifacts_verified": 6,
+    "frozen_reference_artifacts_hash_matches": 6
+  },
+  "test_execution_summary": {
+    "comparative_baseline_tests": {
+      "file": "tests/test_comparative_baselines.py",
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ingestion_regression_tests": {
+      "total": 150,
+      "passed": 150,
+      "failed": 0,
+      "skipped": 0
+    },
+    "total_suite_passed": 174,
+    "total_suite_failed": 0
+  }
+}
+

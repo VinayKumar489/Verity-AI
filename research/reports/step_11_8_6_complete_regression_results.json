@@ -1,0 +1,12 @@
+{
+  "phase": "11.8.6",
+  "command": "python3.10.exe -m pytest tests/test_step_11_8_5_tavily_reliability.py tests/test_step_11_8_2_tavily_backend.py tests/test_step_11_7_6_reliability.py tests/test_step_11_7_4_hybrid_frontend_api.py tests/test_step_11_7_3_structured_assistant.py tests/test_step_11_7_2_gemini_assistant.py tests/test_step_11_6_6_assistant_quality.py tests/test_step_11_6_2_ai_assistant.py tests/test_step_11_5_6_runtime_and_progress.py tests/test_api_health.py tests/test_api_history.py tests/test_api_verification.py tests/test_temporal.py tests/test_retriever.py tests/test_verification_service.py tests/test_config.py -q",
+  "suites_count": 16,
+  "collected": 286,
+  "passed": 286,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 1,
+  "duration_seconds": 152.25,
+  "legacy_unrelated_numerical_consistency_test_note": "Unrelated legacy numerical consistency test was excluded from this 16-suite matrix as established in Phase 11.8.2/11.8.3."
+}

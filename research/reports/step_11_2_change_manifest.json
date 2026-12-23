@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-11T15:51:33.271189+00:00",
+  "modified_existing_files": [
+    "Frontend/pnpm-workspace.yaml",
+    "Frontend/next.config.mjs",
+    "Frontend/.env.example",
+    "Frontend/lib/api.ts",
+    "Frontend/components/live-verification.tsx",
+    "Frontend/app/page.tsx",
+    "verity/api/routes/verification.py"
+  ],
+  "added_test_files": [
+    "tests/test_api_integration_step_11_2.py"
+  ],
+  "preserved_untouched": [
+    "configs/default.yaml (not modified; local Ollama & persistence enabled via env overrides)",
+    ".env (not modified)",
+    "All 6 frozen historical reference artifacts",
+    "Frontend/package.json and Frontend/pnpm-lock.yaml"
+  ]
+}

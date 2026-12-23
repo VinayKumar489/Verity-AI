@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-11-28T16:03:47.553311+00:00",
+  "phase": "10.5.4",
+  "processor": "Intel Core i5-1235U",
+  "inference_backend": "CPU",
+  "physical_ram_gb": 15.68,
+  "available_ram_at_preflight_gb": 2.66,
+  "available_ram_during_smoke_test_gb": 0.89,
+  "available_ram_post_audit_gb": 1.4,
+  "c_drive_free_gb": 28.24,
+  "d_drive_free_gb": 69.48,
+  "ollama_models_env": "D:\\AI_Models\\Ollama",
+  "existing_llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+  "existing_llm_model_id": "0edcdef34593",
+  "existing_embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_dimensions": 384,
+  "ollama_ping_smoke_test": "PASSED (11.20s -> READY)",
+  "k1_full_pipeline_smoke_test": "FAILED_TIMEOUT (240.0s timeout in claim_matcher.match; RAM dropped to 0.89 GB / 94.3% used with ollama app.exe=3765.8 MB + llama-server.exe=3169.8 MB)",
+  "execution_feasibility": "BLOCKED_FOR_FULL_100_CASE_DEV_RUN_UNDER_CURRENT_RAM_PRESSURE"
+}

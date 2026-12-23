@@ -1,0 +1,12 @@
+feature,status,notes
+Shared GovernmentSchemeSelector Component,IMPLEMENTED,5 canonical schemes + Other Government Scheme with 36 States/UTs
+Explicit External Search Consent,IMPLEMENTED,Unchecked by default; never persisted; resets on field change
+Health Availability Indicator,IMPLEMENTED,Reads GET /api/v1/health/runtime booleans without exposing keys
+Typed API Integration (api.ts),IMPLEMENTED,Isolates LOCAL_C4 vs EXTERNAL_OFFICIAL request payloads
+AI Assistant External Support,IMPLEMENTED,Adaptive suggested questions external citation badges and offline notice
+Key Facts & External Handoff,IMPLEMENTED,key_facts preserved; fresh consent required on Verify Answer
+Verify Answer External Support,IMPLEMENTED,HTTP 202 jobs EXT-OFFICIAL-V1 labels and dynamic progress text
+Evidence Explorer External Badges,IMPLEMENTED,Displays Official Web Evidence vs Local C4 Evidence
+Settings External Search Panel,IMPLEMENTED,Read-only display of gates consent caps and mode separation
+History retrieval_mode/runtime_profile Columns,CONTRACT_GAP_DOCUMENTED,Summary endpoint stores query_scheme without mode column; not fabricated
+Interactive Browser E2E Validation,PENDING_PHASE_11_8_4,Manual checklist provided; zero live external calls executed

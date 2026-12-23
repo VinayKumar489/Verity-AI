@@ -1,0 +1,63 @@
+{
+  "step_id": "step_10_5_1",
+  "title": "Performance Bottleneck and Root Cause Analysis Integrity Manifest",
+  "timestamp": "2026-11-26T07:45:00+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "zero_test_access_enforced": true,
+  "zero_live_llm_inference_enforced": true,
+  "zero_model_training_enforced": true,
+  "frozen_reference_artifacts": {
+    "canonical_dev_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "VERIFIED"
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "status": "VERIFIED"
+    },
+    "historical_canonical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "VERIFIED"
+    },
+    "source_registry": {
+      "path": "data/sources.csv",
+      "sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "status": "VERIFIED"
+    },
+    "faiss_index": {
+      "path": "data/vector_store/faiss.index",
+      "sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "status": "VERIFIED"
+    },
+    "chunk_metadata": {
+      "path": "data/vector_store/chunks.json",
+      "sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "status": "VERIFIED"
+    }
+  },
+  "b5_prompt_discrepancy_resolved": {
+    "status": "RESOLVED_DOCUMENTATION_ERROR",
+    "template_sha256": "6a673901fab5542d591aca8bced0c3fd9b2266efe63828b82816c07bdc683d59",
+    "case_001_rendered_sha256": "9ccb4b8b88fb759f600f8c4e5f855e04b0bad3dda5ab488129686692d932e895",
+    "explanation": "The B5 manifest previously recorded the rendered prompt hash of case 1 instead of the template string hash. Zero changes occurred to the actual prompt template."
+  },
+  "test_split_locator_verified": {
+    "status": "VERIFIED",
+    "file": "data/evaluation/benchmark_dataset.jsonl",
+    "selector": "split == 'TEST'",
+    "record_count": 100
+  },
+  "deliverables_generated": [
+    "docs/research/step_10_5_1_performance_bottleneck_analysis.md",
+    "research/reports/step_10_5_1_case_error_ledger.csv",
+    "research/reports/step_10_5_1_root_cause_distribution.json",
+    "research/reports/step_10_5_1_supported_claim_analysis.json",
+    "research/reports/step_10_5_1_B6_B7_disagreement_analysis.csv",
+    "research/reports/step_10_5_1_optimization_feasibility_matrix.csv",
+    "research/reports/step_10_5_1_prioritized_optimization_plan.json",
+    "research/reports/step_10_5_1_integrity_manifest.json"
+  ]
+}

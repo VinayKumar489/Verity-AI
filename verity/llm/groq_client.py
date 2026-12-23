@@ -109,6 +109,9 @@ class GroqClient(BaseLLMClient):
         self._max_retries = max_retries
         self._backoff_base = backoff_base
         self._last_usage: dict[str, Any] = {}
+        self._session_prompt_tokens: int = 0
+        self._session_completion_tokens: int = 0
+        self._has_session_telemetry: bool = False
 
         # Resolve cache directory relative to project root
         _root = Path(__file__).resolve().parent.parent.parent
@@ -128,6 +131,33 @@ class GroqClient(BaseLLMClient):
     def last_usage(self) -> dict[str, Any]:
         """Return token usage statistics reported by the last Groq API response."""
         return self._last_usage
+
+    def reset_token_usage(self) -> None:
+        """Reset session or case-level accumulated token telemetry counters."""
+        self._session_prompt_tokens = 0
+        self._session_completion_tokens = 0
+        self._has_session_telemetry = False
+
+    def get_token_usage(self) -> dict[str, int | None]:
+        """
+        Return token usage statistics accumulated since last reset.
+        If no telemetry was captured from the API or cache, return None for all fields.
+        """
+        if not self._has_session_telemetry:
+            return {
+                "input_tokens": None,
+                "output_tokens": None,
+                "total_tokens": None,
+                "prompt_tokens": None,
+                "completion_tokens": None,
+            }
+        return {
+            "input_tokens": self._session_prompt_tokens,
+            "output_tokens": self._session_completion_tokens,
+            "total_tokens": self._session_prompt_tokens + self._session_completion_tokens,
+            "prompt_tokens": self._session_prompt_tokens,
+            "completion_tokens": self._session_completion_tokens,
+        }
 
     def __repr__(self) -> str:
         # Credential redaction in string representations
@@ -180,7 +210,7 @@ class GroqClient(BaseLLMClient):
         else:
             result = response_text
 
-        self._write_cache(cache_key, result)
+        self._write_cache(cache_key, result, usage=self._last_usage)
         return result
 
     # ── Internal Call with Retry ──────────────────────────────────────────────
@@ -245,7 +275,16 @@ class GroqClient(BaseLLMClient):
                         choices = data.get("choices", [])
                         if not choices:
                             raise LLMResponseParsingError("Groq response contained empty choices array.")
-                        self._last_usage = data.get("usage", {})
+                        usage = data.get("usage", {})
+                        self._last_usage = usage
+                        p_tokens = usage.get("prompt_tokens")
+                        e_tokens = usage.get("completion_tokens")
+                        if p_tokens is not None or e_tokens is not None:
+                            self._has_session_telemetry = True
+                            if p_tokens is not None:
+                                self._session_prompt_tokens += int(p_tokens)
+                            if e_tokens is not None:
+                                self._session_completion_tokens += int(e_tokens)
                         return choices[0].get("message", {}).get("content", "")
 
                     # Error handling based on status code and message
@@ -364,7 +403,7 @@ class GroqClient(BaseLLMClient):
     def _make_cache_key(self, **kwargs: Any) -> str:
         """Return a hex SHA-256 string keying this exact call."""
         payload = json.dumps(
-            {"provider": self.provider, "model": self._model, **kwargs},
+            {"provider": self.provider, "model": self._model, "temperature": self._temperature, **kwargs},
             sort_keys=True,
             default=str,
         )
@@ -377,14 +416,33 @@ class GroqClient(BaseLLMClient):
         try:
             with cache_file.open("r", encoding="utf-8") as fh:
                 data = json.load(fh)
+                usage = data.get("usage")
+                if isinstance(usage, dict):
+                    p_tokens = usage.get("prompt_tokens")
+                    e_tokens = usage.get("completion_tokens")
+                    if p_tokens is not None or e_tokens is not None:
+                        self._has_session_telemetry = True
+                        if p_tokens is not None:
+                            self._session_prompt_tokens += int(p_tokens)
+                        if e_tokens is not None:
+                            self._session_completion_tokens += int(e_tokens)
+                    self._last_usage = usage
                 return data.get("result")
         except Exception:  # noqa: BLE001
             return None
 
-    def _write_cache(self, key: str, result: dict[str, Any] | str) -> None:
+    def _write_cache(
+        self,
+        key: str,
+        result: dict[str, Any] | str,
+        usage: dict[str, Any] | None = None,
+    ) -> None:
         cache_file = self._cache_dir / f"{key}.json"
         try:
+            payload: dict[str, Any] = {"key": key, "result": result}
+            if usage is not None:
+                payload["usage"] = usage
             with cache_file.open("w", encoding="utf-8") as fh:
-                json.dump({"key": key, "result": result}, fh, ensure_ascii=False, indent=2)
+                json.dump(payload, fh, ensure_ascii=False, indent=2)
         except Exception as exc:  # noqa: BLE001
             logger.warning("Could not write Groq cache file '%s': %s", cache_file, exc)

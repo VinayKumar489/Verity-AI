@@ -1,0 +1,394 @@
+{
+  "step_id": "step_10_3",
+  "title": "Controlled Seven-System Comparative DEV Training, Evaluation and Statistical Reconciliation",
+  "timestamp": "2026-11-25T14:31:06.490655+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "host_environment": {
+    "os": "Windows 10",
+    "python_version": "3.10.11",
+    "sklearn_version": "1.7.2",
+    "numpy_version": "1.26.4",
+    "faiss_version": "1.15.1",
+    "ollama_version": "0.40.17",
+    "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "llm_model_digest": "0edcdef345934be99b3b88939c824c329b32b380db36ee7bf26fe753b8908f97",
+    "cpu_cores": 12,
+    "memory_gb": 15.68
+  },
+  "frozen_reference_artifacts": {
+    "canonical_dev_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2"
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb"
+    },
+    "historical_canonical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b"
+    },
+    "source_registry": {
+      "path": "data/sources.csv",
+      "sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34"
+    },
+    "faiss_index": {
+      "path": "data/vector_store/faiss.index",
+      "sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0"
+    },
+    "chunk_metadata": {
+      "path": "data/vector_store/chunks.json",
+      "sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd"
+    }
+  },
+  "execution_summary": {
+    "total_systems_evaluated": 7,
+    "total_records_evaluated": 700,
+    "records_per_system": 100,
+    "total_execution_failures": 0,
+    "supervised_cv_fits_executed": 20,
+    "full_dev_fits_executed": 0,
+    "cache_isolation_verified": true
+  },
+  "baseline_systems": {
+    "B1": {
+      "system_id": "B1",
+      "system_name": "TF-IDF + Logistic Regression",
+      "group": "A",
+      "output_file": "data/evaluation/results/eval_dev_step_10_3_B1_logistic_regression.jsonl",
+      "output_sha256": "a860bd5ca7079c06123026531c2fc656533de4ad47baed02facb8829ead03b5d",
+      "manifest_file": "data/evaluation/results/eval_dev_step_10_3_B1_logistic_regression.manifest.json",
+      "manifest_sha256": "1b48ce0a634611e6a9d4460ff1220cce881e4f58faf332b6d4d0b62ecaaec1ad",
+      "record_count": 100,
+      "correct_count": 58,
+      "execution_failure_count": 0,
+      "cv_fits_executed": 5,
+      "full_dev_fits": 0,
+      "cache_path": null,
+      "accuracy": 0.58,
+      "balanced_accuracy": 0.4508661887694146,
+      "active_macro_f1": 0.45682069589702334,
+      "fixed_6class_macro_f1": 0.3045471305980156,
+      "weighted_f1": 0.5642895213193886,
+      "false_supported_count": 19,
+      "false_supported_on_contradicted": 15,
+      "false_conflicting_count": 0
+    },
+    "B2": {
+      "system_id": "B2",
+      "system_name": "TF-IDF + Decision Tree",
+      "group": "A",
+      "output_file": "data/evaluation/results/eval_dev_step_10_3_B2_decision_tree.jsonl",
+      "output_sha256": "cee5958a3ea5612ab71a281ab7f9c71656f530f043738593add17aeb3f201f72",
+      "manifest_file": "data/evaluation/results/eval_dev_step_10_3_B2_decision_tree.manifest.json",
+      "manifest_sha256": "2e0587cdb53309fccb5a5121c3e30c4c39439eea641686a67ff962f56640f87b",
+      "record_count": 100,
+      "correct_count": 42,
+      "execution_failure_count": 0,
+      "cv_fits_executed": 5,
+      "full_dev_fits": 0,
+      "cache_path": null,
+      "accuracy": 0.42,
+      "balanced_accuracy": 0.390531660692951,
+      "active_macro_f1": 0.35053119349005424,
+      "fixed_6class_macro_f1": 0.23368746232670282,
+      "weighted_f1": 0.4294801084990958,
+      "false_supported_count": 10,
+      "false_supported_on_contradicted": 7,
+      "false_conflicting_count": 0
+    },
+    "B3": {
+      "system_id": "B3",
+      "system_name": "TF-IDF + Random Forest",
+      "group": "A",
+      "output_file": "data/evaluation/results/eval_dev_step_10_3_B3_random_forest.jsonl",
+      "output_sha256": "d0d970437dd35145e90e5da2dd61006a871f9842581e3293912319014caef353",
+      "manifest_file": "data/evaluation/results/eval_dev_step_10_3_B3_random_forest.manifest.json",
+      "manifest_sha256": "6051e25bf42c7f97e74fe0f14c1d0da59850c2f6116ff425826ff673e4b705ca",
+      "record_count": 100,
+      "correct_count": 61,
+      "execution_failure_count": 0,
+      "cv_fits_executed": 5,
+      "full_dev_fits": 0,
+      "cache_path": null,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.4138291517323775,
+      "active_macro_f1": 0.4459920292534615,
+      "fixed_6class_macro_f1": 0.29732801950230764,
+      "weighted_f1": 0.5846460413328403,
+      "false_supported_count": 24,
+      "false_supported_on_contradicted": 16,
+      "false_conflicting_count": 0
+    },
+    "B4": {
+      "system_id": "B4",
+      "system_name": "TF-IDF + Linear SVM",
+      "group": "A",
+      "output_file": "data/evaluation/results/eval_dev_step_10_3_B4_linear_svm.jsonl",
+      "output_sha256": "d653de230acd07f3489f7a5ed24b5c0ef792ec19f203dce31794718b8b733fd1",
+      "manifest_file": "data/evaluation/results/eval_dev_step_10_3_B4_linear_svm.manifest.json",
+      "manifest_sha256": "9f18ee823aaa172ec361043fd32261bc5d0c5dbc243cba124e8cfb19e654d3be",
+      "record_count": 100,
+      "correct_count": 62,
+      "execution_failure_count": 0,
+      "cv_fits_executed": 5,
+      "full_dev_fits": 0,
+      "cache_path": null,
+      "accuracy": 0.62,
+      "balanced_accuracy": 0.46938470728793313,
+      "active_macro_f1": 0.47553929121725735,
+      "fixed_6class_macro_f1": 0.31702619414483824,
+      "weighted_f1": 0.5961941448382126,
+      "false_supported_count": 20,
+      "false_supported_on_contradicted": 15,
+      "false_conflicting_count": 0
+    },
+    "B5": {
+      "system_id": "B5",
+      "system_name": "Standalone Qwen3-4B-Instruct",
+      "group": "B",
+      "output_file": "data/evaluation/results/eval_dev_step_10_3_B5_standalone_qwen3.jsonl",
+      "output_sha256": "fe229a7f9e2965e514a08c66ac6d0fde46e4830a36cf5bfbb429e2ab4732910d",
+      "manifest_file": "data/evaluation/results/eval_dev_step_10_3_B5_standalone_qwen3.manifest.json",
+      "manifest_sha256": "761e7f2a1ae5e0e3d6ca3f716f4a3847304d9044bcefbd9203ab9e0e6925b959",
+      "record_count": 100,
+      "correct_count": 37,
+      "execution_failure_count": 0,
+      "cv_fits_executed": 0,
+      "full_dev_fits": 0,
+      "cache_path": "cache/comparative_b5",
+      "accuracy": 0.37,
+      "balanced_accuracy": 0.3484169653524492,
+      "active_macro_f1": 0.22614609738721275,
+      "fixed_6class_macro_f1": 0.1507640649248085,
+      "weighted_f1": 0.2871461470914724,
+      "false_supported_count": 0,
+      "false_supported_on_contradicted": 0,
+      "false_conflicting_count": 2
+    },
+    "B6": {
+      "system_id": "B6",
+      "system_name": "Standard RAG (Dense Top-3 + Qwen3-4B)",
+      "group": "C",
+      "output_file": "data/evaluation/results/eval_dev_step_10_3_B6_standard_rag.jsonl",
+      "output_sha256": "fce442b09267111daf697050571c038807f2cd95b790cfa57395dbccfa6d4f6c",
+      "manifest_file": "data/evaluation/results/eval_dev_step_10_3_B6_standard_rag.manifest.json",
+      "manifest_sha256": "068147852655fd1bd5f20bc3254f0372212d40b562bfaf57e96556e6c50680fe",
+      "record_count": 100,
+      "correct_count": 9,
+      "execution_failure_count": 0,
+      "cv_fits_executed": 0,
+      "full_dev_fits": 0,
+      "cache_path": "cache/comparative_b6",
+      "accuracy": 0.09,
+      "balanced_accuracy": 0.25,
+      "active_macro_f1": 0.04285714285714286,
+      "fixed_6class_macro_f1": 0.02857142857142857,
+      "weighted_f1": 0.015428571428571429,
+      "false_supported_count": 0,
+      "false_supported_on_contradicted": 0,
+      "false_conflicting_count": 4
+    },
+    "B7": {
+      "system_id": "B7",
+      "system_name": "Proposed Verity AI Architecture (C4 Profile)",
+      "group": "D",
+      "output_file": "data/evaluation/results/eval_dev_step_10_3_B7_verity_ai.jsonl",
+      "output_sha256": "80a8080f994acd551f743526d0a3bb036e1d82c2b91a38fb829580ad1eb73009",
+      "manifest_file": "data/evaluation/results/eval_dev_step_10_3_B7_verity_ai.manifest.json",
+      "manifest_sha256": "b526f74c01d766787dfd58c1931fca8ec8c969200296161d92f014ebecc68bc2",
+      "record_count": 100,
+      "correct_count": 61,
+      "execution_failure_count": 0,
+      "cv_fits_executed": 0,
+      "full_dev_fits": 0,
+      "cache_path": "cache/ollama",
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6448626045400239,
+      "active_macro_f1": 0.5370566027970832,
+      "fixed_6class_macro_f1": 0.3580377351980555,
+      "weighted_f1": 0.6227712311375817,
+      "false_supported_count": 2,
+      "false_supported_on_contradicted": 1,
+      "false_conflicting_count": 0
+    }
+  },
+  "statistical_hypotheses": {
+    "primary_hypotheses": {
+      "P1_B7_vs_B5": {
+        "comparison": "B7 Proposed Verity AI vs B5 Standalone Qwen3",
+        "accuracy_B7": 0.61,
+        "accuracy_B5": 0.37,
+        "accuracy_diff_pp": 24.0,
+        "both_correct_n11": 28,
+        "both_incorrect_n00": 30,
+        "b7_only_correct_n10": 33,
+        "comparator_only_correct_n01": 9,
+        "total_discordant": 42,
+        "mcnemar_exact_two_sided_p": 0.0002715392342906853,
+        "newcombe_paired_95_ci": [
+          0.1185773922187686,
+          0.3504164946535172
+        ],
+        "clopper_pearson_discordance_95_ci": [
+          0.3219855393545738,
+          0.5228808042760379
+        ],
+        "is_significant_nominal_05": true
+      },
+      "P2_B7_vs_B6": {
+        "comparison": "B7 Proposed Verity AI vs B6 Standard RAG",
+        "accuracy_B7": 0.61,
+        "accuracy_B6": 0.09,
+        "accuracy_diff_pp": 52.0,
+        "both_correct_n11": 7,
+        "both_incorrect_n00": 37,
+        "b7_only_correct_n10": 54,
+        "comparator_only_correct_n01": 2,
+        "total_discordant": 56,
+        "mcnemar_exact_two_sided_p": 4.4325654258159375e-14,
+        "newcombe_paired_95_ci": [
+          0.40472548966673044,
+          0.6149351719332696
+        ],
+        "clopper_pearson_discordance_95_ci": [
+          0.4571874970632401,
+          0.6591639762765421
+        ],
+        "is_significant_nominal_05": true
+      }
+    },
+    "secondary_hypotheses": {
+      "H3_B6_vs_B5": {
+        "comparison": "B6 Standard RAG vs B5 Standalone Qwen3",
+        "accuracy_B6": 0.09,
+        "accuracy_B5": 0.37,
+        "accuracy_diff_pp": -28.000000000000004,
+        "mcnemar_p_raw": 4.0560361327379724e-05,
+        "bh_adjusted_p": 8.112072265475945e-05,
+        "bh_significant_05": true,
+        "hb_adjusted_p": 8.112072265475945e-05
+      },
+      "H4_B7_vs_Best_Traditional": {
+        "comparison": "B7 Proposed Verity AI vs Best Group A (B4 B4 Linear SVM)",
+        "accuracy_B7": 0.61,
+        "accuracy_best_group_a": 0.62,
+        "accuracy_diff_pp": -1.0000000000000009,
+        "mcnemar_p_raw": 1.0,
+        "bh_adjusted_p": 1.0,
+        "bh_significant_05": false,
+        "hb_adjusted_p": 1.0,
+        "qualification": "Tested on pooled out-of-fold predictions; subject to in-domain CV training dependence."
+      }
+    }
+  },
+  "historical_control_comparison": {
+    "fresh_b7_accuracy": 0.61,
+    "historical_a0_accuracy": 0.61,
+    "agreement_count": 100,
+    "agreement_rate": 1.0,
+    "prediction_drift_count": 0,
+    "status": "PERFECT_HISTORICAL_PARITY"
+  },
+  "generated_figures": [
+    {
+      "id": "fig_01",
+      "name": "Seven-System Accuracy Comparison",
+      "path": "research/figures/fig_10_3_01_accuracy_comparison.png",
+      "sha256": "ecd05b8df14cab5b3cbc685a4e82dc55641cab107ecfd3e1d5f526f4cb217b2a"
+    },
+    {
+      "id": "fig_02",
+      "name": "Active Macro F1 Comparison",
+      "path": "research/figures/fig_10_3_02_active_macro_f1.png",
+      "sha256": "e5f737599446bf7ff77041cdbaab4449ff74abf95b9228cadd56b8d2d2fce79e"
+    },
+    {
+      "id": "fig_03",
+      "name": "Fixed Six-Class Macro F1 Comparison",
+      "path": "research/figures/fig_10_3_03_fixed_macro_f1.png",
+      "sha256": "21bf962ef6aa0daa04494240fd6b436d7cfde14c06234ff10267d54645fbfae0"
+    },
+    {
+      "id": "fig_04",
+      "name": "Weighted F1 Score Comparison",
+      "path": "research/figures/fig_10_3_04_weighted_f1.png",
+      "sha256": "7ed8d826cac586e11c43e0ba26e8031d3cddb573e7da5c5372779cc61cd833e0"
+    },
+    {
+      "id": "fig_05",
+      "name": "Precision, Recall, and F1 Grouped Comparison",
+      "path": "research/figures/fig_10_3_05_prf_grouped.png",
+      "sha256": "4ae955fa19546c9ae6e387a0d39906da84856e5309269aaa6abffb1bf9289f53"
+    },
+    {
+      "id": "fig_06",
+      "name": "Six-Class Confusion Matrices",
+      "path": "research/figures/fig_10_3_06_confusion_matrices.png",
+      "sha256": "c59d579d07f92776b16467d9ca800305779fa94f687fd4e311fb4dd88d831080"
+    },
+    {
+      "id": "fig_07",
+      "name": "Scheme-Wise Accuracy Heatmap",
+      "path": "research/figures/fig_10_3_07_scheme_accuracy_heatmap.png",
+      "sha256": "4fab1cfecf7a6a569bdce6117f6c36dbe3270394679c7080a44298923fa18600"
+    },
+    {
+      "id": "fig_08",
+      "name": "Traditional Model Fold-Level Variability",
+      "path": "research/figures/fig_10_3_08_traditional_fold_variability.png",
+      "sha256": "bb1e74dbe6b3640b990cc0ed6a8cc05a4efcb0322cab4383c75069be2d89c11b"
+    },
+    {
+      "id": "fig_09",
+      "name": "False SUPPORTED Safety Comparison",
+      "path": "research/figures/fig_10_3_09_safety_false_supported.png",
+      "sha256": "69bd7d5a64e9d94ab28ff951a12a6284fef4746e6a2cf6213daa84008f850091"
+    },
+    {
+      "id": "fig_10",
+      "name": "Paired Accuracy Differences with Newcombe 95% CIs",
+      "path": "research/figures/fig_10_3_10_paired_accuracy_differences.png",
+      "sha256": "78f76c12595ee1b38e724dd71d00c3aef205452b636bf23b0ce2b48d2eec9120"
+    }
+  ],
+  "generated_reports": [
+    {
+      "path": "research/reports/step_10_3_authoritative_metrics.json",
+      "sha256": "fecadbafa081bfc9cfc5619dfb29dca9bc0e30ea961c0b7353d97ec60b8a4ae9"
+    },
+    {
+      "path": "research/reports/step_10_3_comparative_metrics.csv",
+      "sha256": "1f432bfdeff046626003a21f31b8c35790c9df66dd1201a504a68d103212231e"
+    },
+    {
+      "path": "research/reports/step_10_3_confusion_matrices.csv",
+      "sha256": "7a4fdf4379a5e4c9b4c8b1a1940ab6e68542defc94f77ab4648153de7c28ea21"
+    },
+    {
+      "path": "research/reports/step_10_3_fold_level_metrics.csv",
+      "sha256": "e0c738192816b387983c5c2975e56c288570d9a3f9e6e5f9f1a826d1f085d09f"
+    },
+    {
+      "path": "research/reports/step_10_3_case_prediction_matrix.csv",
+      "sha256": "fcfe0476f1608fcebbd42f160141478cd4c32abe9aab3f73ffe03119cd6e0616"
+    },
+    {
+      "path": "research/reports/step_10_3_statistical_comparisons.json",
+      "sha256": "e0c75b8a22950027b5d25d92295e4c784a444c2e76ff02214e7b4ab8fd2239df"
+    },
+    {
+      "path": "research/reports/step_10_3_error_analysis.csv",
+      "sha256": "2ee2f8e2b36b741b5920669f6d7a235f33be9752163b5da5d79d55969588586a"
+    },
+    {
+      "path": "research/reports/step_10_3_B7_historical_control_comparison.json",
+      "sha256": "ac4ea5dd7ab57ccd84d404bb1b4d1549d3912a33aaacf357ba573cf5ee86a989"
+    },
+    {
+      "path": "research/reports/step_10_3_figure_manifest.json",
+      "sha256": "ed26b29159c30312ac67621e17998effc81a532b0d90d792bcf9f5309d6202cb"
+    }
+  ],
+  "verdict": "EXECUTION COMPLETE \u2014 READY FOR INDEPENDENT COMPARATIVE AUDIT"
+}

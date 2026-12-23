@@ -1,0 +1,6 @@
+Model / Arm ID,Architecture Description,Accuracy,Balanced Accuracy,Active Macro F1,Active Macro P,Active Macro R,Weighted F1,MCC,Cohen Kappa,Total False SUP,False SUP on CON,Execution Status
+M0 (O0),Qwen3-4B C4 Baseline Reference,0.6100,0.6449,0.5371,0.5392,0.6449,0.6228,0.4814,0.4463,2,1,COMPLETED
+O1,Qwen3-4B C4 + OPT-2 (Gating & Aggregation),0.6400,0.6553,0.5647,0.5612,0.6553,0.6578,0.5072,0.4780,2,1,COMPLETED
+O2,Qwen3-4B C4 + OPT-3 (Hybrid BM25 Retrieval),0.4900,0.5781,0.4562,0.5277,0.5781,0.5411,0.3851,0.3282,1,0,COMPLETED (REGRESSED)
+O3,Qwen3-4B C4 + OPT-2 + OPT-3 (Combined),0.5200,0.5920,0.4898,0.5614,0.5920,0.5776,0.4166,0.3574,1,0,COMPLETED (DEGRADED)
+M1,Qwen2.5-7B C4 Stronger Model,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,BLOCKED_BY_PREFLIGHT_HARDWARE

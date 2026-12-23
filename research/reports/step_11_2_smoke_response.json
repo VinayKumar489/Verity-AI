@@ -1,0 +1,663 @@
+{
+  "request_id": "req-f88acc01d5af",
+  "answer_id": "smoke-11-2-pmk",
+  "query_scheme": "PM-KISAN",
+  "reference_date": null,
+  "claim_count": 1,
+  "claims": [
+    {
+      "claim_id": "smoke-11-2-pmk-c0-f427b1beb0af",
+      "claim_text": "Under PM-KISAN, eligible farmer families receive financial benefit support of Rs. 6,000 per year.",
+      "claim_index": 0,
+      "status": "COMPLETED",
+      "classification": {
+        "primary_category": "FINANCIAL",
+        "secondary_categories": [
+          "BENEFIT"
+        ],
+        "confidence": 0.99,
+        "rationale": ""
+      },
+      "evidence_count": 5,
+      "ranked_evidence": [
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "rank": 1,
+          "ranking_score": 0.9676,
+          "relationship": "SUPPORTS",
+          "similarity_score": 0.9218,
+          "confidence": 0.99,
+          "doc_title": "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1573024&lang=2&reg=48",
+          "published_date": "2019-05-31",
+          "effective_date": "2019-05-31",
+          "version_label": "2019 landholding eligibility expansion",
+          "authority_tier": 1,
+          "start_page": 1,
+          "end_page": 1,
+          "evidence_text": "the rate of Rs. 6,000 per year. This income support will be transferred directly into the bank accounts of beneficiary farmers, in three equal instalments of Rs. 2,000 each. This programme will be funded by Government of India. Around 12 crore small and marginal farmer families are expected to benefit from this. It will entail an annual expenditure of Rs. 75,000 crore. PM-KISAN would not only provide assured supplemental income to the most vulnerable farmer families, but would also meet their emergent needs especially before the harvest season. PM-KISAN would pave the way for the farmers to earn and live a respectable living.",
+          "is_external": false,
+          "ranking_reasons": [
+            "Directly supports the central claim with confidence 0.99.",
+            "Strong semantic retrieval similarity (0.92).",
+            "Contains 3 explicitly matching detail(s): Rs. 6,000 per year, three equal instalments of Rs. 2,000 each."
+          ]
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "chunk_id": "aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "rank": 2,
+          "ranking_score": 0.9517,
+          "relationship": "SUPPORTS",
+          "similarity_score": 0.8904,
+          "confidence": 0.98,
+          "doc_title": "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2292437&lang=1&reg=48",
+          "published_date": "2026-07-31",
+          "effective_date": "2026-04-01",
+          "version_label": "Continuation approval",
+          "authority_tier": 1,
+          "start_page": 1,
+          "end_page": 1,
+          "evidence_text": "en Farmer\nWelfare\nThe PM-KISAN Scheme was launched in February 2019. Under the Scheme, eligible\nlandholding farmer families receive financial assistance of Rs.6,000 per year,\ntransferred directly into their bank accounts in three equal instalments. Through\nAadhaar authentication, digital verification and a robust DBT system, the Scheme\nhas set an effective example of transparency, efficiency and accountability.\nKey Achievements of the PM-KISAN Scheme:\nMore than Rs.4.47 lakh crore has been transferred",
+          "is_external": false,
+          "ranking_reasons": [
+            "Directly supports the central claim with confidence 0.98.",
+            "Strong semantic retrieval similarity (0.89).",
+            "Contains 3 explicitly matching detail(s): Rs. 6,000 per year, landholding farmer families."
+          ]
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "chunk_id": "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "rank": 3,
+          "ranking_score": 0.8557,
+          "relationship": "SUPPORTS",
+          "similarity_score": 0.8736,
+          "confidence": 0.8,
+          "doc_title": "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "source_url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf",
+          "published_date": "2020-03-29",
+          "effective_date": "2020-03-29",
+          "version_label": "Revised 29-03-2020",
+          "authority_tier": 1,
+          "start_page": 2,
+          "end_page": 2,
+          "evidence_text": "the country, \nhaving cultivable land, the Central Government has implemented a Central Sector \nScheme, namely, \u201cPradhan Mantri Kisan Samman Nidhi (PM-KISAN)\u201d. \n \n2. \nObjective and Benefits \n \nThe scheme aims to supplement the financial needs of all landholding farmers\u2019 families \nin procuring various inputs to ensure proper crop health and appropriate yields, \ncommensurate with the anticipated farm income as well as for domestic needs. Under \nthe Scheme an amount of Rs.6000/- per year is released by the",
+          "is_external": false,
+          "ranking_reasons": [
+            "Directly supports the central claim with confidence 0.80.",
+            "Strong semantic retrieval similarity (0.87).",
+            "Contains 3 explicitly matching detail(s): Rs. 6,000 per year, PM-KISAN scheme."
+          ]
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "chunk_id": "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "rank": 4,
+          "ranking_score": 0.6938,
+          "relationship": "PARTIALLY_SUPPORTS",
+          "similarity_score": 0.9036,
+          "confidence": 0.95,
+          "doc_title": "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1573024&lang=2&reg=48",
+          "published_date": "2019-05-31",
+          "effective_date": "2019-05-31",
+          "version_label": "2019 landholding eligibility expansion",
+          "authority_tier": 1,
+          "start_page": 1,
+          "end_page": 1,
+          "evidence_text": "s, in three equal instalments of Rs. 2,000 each. This programme will be funded by Government of India. Around 12 crore small and marginal farmer families are expected to benefit from this. It will entail an annual expenditure of Rs. 75,000 crore. PM-KISAN would not only provide assured supplemental income to the most vulnerable farmer families, but would also meet their emergent needs especially before the harvest season. PM-KISAN would pave the way for the farmers to earn and live a respectable living. \n\nA",
+          "is_external": false,
+          "ranking_reasons": [
+            "Partially supports the claim (1 matched element(s)), but omits material details.",
+            "Strong semantic retrieval similarity (0.90).",
+            "Contains 1 explicitly matching detail(s): three equal instalments of Rs. 2,000 each.",
+            "Omits detail(s): explicit mention of Rs. 6,000 per year, beneficiary group specification."
+          ]
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "chunk_id": "3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "rank": 5,
+          "ranking_score": 0.3452,
+          "relationship": "NOT_RELEVANT",
+          "similarity_score": 0.8827,
+          "confidence": 0.85,
+          "doc_title": "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2292437&lang=1&reg=48",
+          "published_date": "2026-07-31",
+          "effective_date": "2026-04-01",
+          "version_label": "Continuation approval",
+          "authority_tier": 1,
+          "start_page": 1,
+          "end_page": 1,
+          "evidence_text": "d.\nThe approval reiterates the Government\u2019s commitment that the prosperity of farmers\nforms the foundation of the nation\u2019s prosperity. Through the PM-KISAN Scheme, timely\nand transparent income support is being provided to eligible farmer families through\nthe Direct Benefit Transfer (DBT) system, enabling farmers to increase agricultural\ninvestment and strengthen their livelihoods.\nPM-KISAN: A Successful Model of Transparent and Technology-driven Farmer\nWelfare\nThe PM-KISAN Scheme was launched in February",
+          "is_external": false,
+          "ranking_reasons": [
+            "Not relevant to the subject matter of the claim.",
+            "Strong semantic retrieval similarity (0.88)."
+          ]
+        }
+      ],
+      "nli_results": [
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "predicted_label": "ENTAILMENT",
+          "entailment_score": 0.9873,
+          "contradiction_score": 0.0003,
+          "neutral_score": 0.0124,
+          "model_name": "cross-encoder/nli-deberta-v3-small"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "predicted_label": "NEUTRAL",
+          "entailment_score": 0.0394,
+          "contradiction_score": 0.0003,
+          "neutral_score": 0.9603,
+          "model_name": "cross-encoder/nli-deberta-v3-small"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "predicted_label": "ENTAILMENT",
+          "entailment_score": 0.992,
+          "contradiction_score": 0.0006,
+          "neutral_score": 0.0074,
+          "model_name": "cross-encoder/nli-deberta-v3-small"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "predicted_label": "NEUTRAL",
+          "entailment_score": 0.0218,
+          "contradiction_score": 0.0866,
+          "neutral_score": 0.8917,
+          "model_name": "cross-encoder/nli-deberta-v3-small"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "predicted_label": "NEUTRAL",
+          "entailment_score": 0.0001,
+          "contradiction_score": 0.0002,
+          "neutral_score": 0.9996,
+          "model_name": "cross-encoder/nli-deberta-v3-small"
+        }
+      ],
+      "consistency_results": [
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "overall_status": "PARTIALLY_CONSISTENT",
+          "matched_count": 1,
+          "mismatched_count": 0,
+          "comparisons": [
+            {
+              "comparison_id": "comp-1",
+              "comparison_type": "POLARITY",
+              "status": "CLAIM_VALUE_NOT_FOUND",
+              "explanation": "Claim specifies POLARITY 'eligible', but no corresponding fact was found in the evidence."
+            },
+            {
+              "comparison_id": "comp-2",
+              "comparison_type": "CURRENCY",
+              "status": "MATCH",
+              "explanation": "Monetary amounts match: Rs. 6,000 agrees with Rs. 6,000 (6,000.00 INR)."
+            },
+            {
+              "comparison_id": "comp-3",
+              "comparison_type": "CURRENCY",
+              "status": "EVIDENCE_VALUE_NOT_FOUND",
+              "explanation": "Evidence specifies CURRENCY 'Rs. 2,000', which is not mentioned in the claim."
+            },
+            {
+              "comparison_id": "comp-4",
+              "comparison_type": "CURRENCY",
+              "status": "EVIDENCE_VALUE_NOT_FOUND",
+              "explanation": "Evidence specifies CURRENCY 'Rs. 75,000 crore', which is not mentioned in the claim."
+            }
+          ]
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "overall_status": "CONSISTENT",
+          "matched_count": 2,
+          "mismatched_count": 0,
+          "comparisons": [
+            {
+              "comparison_id": "comp-1",
+              "comparison_type": "POLARITY",
+              "status": "MATCH",
+              "explanation": "Polarity matches for 'eligible': both claim and evidence are affirmative ('eligible' vs 'eligible')."
+            },
+            {
+              "comparison_id": "comp-2",
+              "comparison_type": "CURRENCY",
+              "status": "MATCH",
+              "explanation": "Monetary amounts match: Rs. 6,000 agrees with Rs.6,000 (6,000.00 INR)."
+            },
+            {
+              "comparison_id": "comp-3",
+              "comparison_type": "YEAR",
+              "status": "EVIDENCE_VALUE_NOT_FOUND",
+              "explanation": "Evidence specifies YEAR '2019', which is not mentioned in the claim."
+            },
+            {
+              "comparison_id": "comp-4",
+              "comparison_type": "CURRENCY",
+              "status": "EVIDENCE_VALUE_NOT_FOUND",
+              "explanation": "Evidence specifies CURRENCY 'Rs.4.47 lakh', which is not mentioned in the claim."
+            }
+          ]
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "overall_status": "PARTIALLY_CONSISTENT",
+          "matched_count": 1,
+          "mismatched_count": 0,
+          "comparisons": [
+            {
+              "comparison_id": "comp-1",
+              "comparison_type": "POLARITY",
+              "status": "CLAIM_VALUE_NOT_FOUND",
+              "explanation": "Claim specifies POLARITY 'eligible', but no corresponding fact was found in the evidence."
+            },
+            {
+              "comparison_id": "comp-2",
+              "comparison_type": "CURRENCY",
+              "status": "MATCH",
+              "explanation": "Monetary amounts match: Rs. 6,000 agrees with Rs.6000 (6,000.00 INR)."
+            }
+          ]
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "overall_status": "INCONSISTENT",
+          "matched_count": 0,
+          "mismatched_count": 1,
+          "comparisons": [
+            {
+              "comparison_id": "comp-1",
+              "comparison_type": "POLARITY",
+              "status": "CLAIM_VALUE_NOT_FOUND",
+              "explanation": "Claim specifies POLARITY 'eligible', but no corresponding fact was found in the evidence."
+            },
+            {
+              "comparison_id": "comp-2",
+              "comparison_type": "CURRENCY",
+              "status": "MISMATCH",
+              "explanation": "Monetary amounts conflict: claim states Rs. 6,000 (6,000.00 INR), but evidence states Rs. 2,000 (2,000.00 INR)."
+            },
+            {
+              "comparison_id": "comp-3",
+              "comparison_type": "CURRENCY",
+              "status": "EVIDENCE_VALUE_NOT_FOUND",
+              "explanation": "Evidence specifies CURRENCY 'Rs. 75,000 crore', which is not mentioned in the claim."
+            }
+          ]
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "overall_status": "PARTIALLY_CONSISTENT",
+          "matched_count": 1,
+          "mismatched_count": 0,
+          "comparisons": [
+            {
+              "comparison_id": "comp-1",
+              "comparison_type": "POLARITY",
+              "status": "MATCH",
+              "explanation": "Polarity matches for 'eligible': both claim and evidence are affirmative ('eligible' vs 'eligible')."
+            },
+            {
+              "comparison_id": "comp-2",
+              "comparison_type": "CURRENCY",
+              "status": "CLAIM_VALUE_NOT_FOUND",
+              "explanation": "Claim specifies CURRENCY 'Rs. 6,000', but no corresponding fact was found in the evidence."
+            }
+          ]
+        }
+      ],
+      "temporal_results": [
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "temporal_status": "TEMPORAL_UNDETERMINED",
+          "explanation": "No reference date was provided and no temporal reference could be reliably extracted from the claim.",
+          "reference_date": null,
+          "effective_date": "2019-05-31",
+          "published_date": "2019-05-31",
+          "version_label": "2019 landholding eligibility expansion"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "temporal_status": "TEMPORAL_UNDETERMINED",
+          "explanation": "No reference date was provided and no temporal reference could be reliably extracted from the claim.",
+          "reference_date": null,
+          "effective_date": "2026-04-01",
+          "published_date": "2026-07-31",
+          "version_label": "Continuation approval"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "temporal_status": "TEMPORAL_UNDETERMINED",
+          "explanation": "No reference date was provided and no temporal reference could be reliably extracted from the claim.",
+          "reference_date": null,
+          "effective_date": "2020-03-29",
+          "published_date": "2020-03-29",
+          "version_label": "Revised 29-03-2020"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "temporal_status": "TEMPORAL_UNDETERMINED",
+          "explanation": "No reference date was provided and no temporal reference could be reliably extracted from the claim.",
+          "reference_date": null,
+          "effective_date": "2019-05-31",
+          "published_date": "2019-05-31",
+          "version_label": "2019 landholding eligibility expansion"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "temporal_status": "TEMPORAL_UNDETERMINED",
+          "explanation": "No reference date was provided and no temporal reference could be reliably extracted from the claim.",
+          "reference_date": null,
+          "effective_date": "2026-04-01",
+          "published_date": "2026-07-31",
+          "version_label": "Continuation approval"
+        }
+      ],
+      "contradiction_analysis": {
+        "analysis_status": "UNRESOLVED_DISCREPANCIES",
+        "conflict_count": 11,
+        "unresolved_count": 3,
+        "conflicts": [
+          {
+            "conflict_id": "conf-num-1",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+            "conflict_type": "POLICY_VERSION_CONFLICT",
+            "severity": "LOW",
+            "explanation": "Policy phase evolution between 'PMK_CABINET_2019' (Rs. 2,000) and 'PMK_CABINET_2026' (Rs.6,000). Discrepancy reflects chronological scheme expansion."
+          },
+          {
+            "conflict_id": "conf-num-2",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+            "conflict_type": "POLICY_VERSION_CONFLICT",
+            "severity": "LOW",
+            "explanation": "Policy phase evolution between 'PMK_CABINET_2019' (Rs. 2,000) and 'PMK_CABINET_2026' (Rs.4.47 lakh). Discrepancy reflects chronological scheme expansion."
+          },
+          {
+            "conflict_id": "conf-num-3",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+            "conflict_type": "POLICY_VERSION_CONFLICT",
+            "severity": "LOW",
+            "explanation": "Policy phase evolution between 'PMK_CABINET_2019' (Rs. 75,000 crore) and 'PMK_CABINET_2026' (Rs.4.47 lakh). Discrepancy reflects chronological scheme expansion."
+          },
+          {
+            "conflict_id": "conf-num-4",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+            "conflict_type": "POLICY_VERSION_CONFLICT",
+            "severity": "LOW",
+            "explanation": "Policy phase evolution between 'PMK_CABINET_2019' (Rs. 2,000) and 'PMK_2020_GUIDELINES' (Rs.6000). Discrepancy reflects chronological scheme expansion."
+          },
+          {
+            "conflict_id": "conf-num-5",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+            "conflict_type": "UNRESOLVED_CONFLICT",
+            "severity": "UNDETERMINED",
+            "explanation": "Numerical difference (Rs. 6,000 vs Rs. 2,000) detected, but temporal applicability of sources is undetermined."
+          },
+          {
+            "conflict_id": "conf-num-6",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+            "conflict_type": "UNRESOLVED_CONFLICT",
+            "severity": "UNDETERMINED",
+            "explanation": "Numerical difference (Rs. 2,000 vs Rs. 75,000 crore) detected, but temporal applicability of sources is undetermined."
+          },
+          {
+            "conflict_id": "conf-num-7",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+            "conflict_type": "UNRESOLVED_CONFLICT",
+            "severity": "UNDETERMINED",
+            "explanation": "Numerical difference (Rs. 75,000 crore vs Rs. 2,000) detected, but temporal applicability of sources is undetermined."
+          },
+          {
+            "conflict_id": "conf-num-8",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+            "conflict_type": "POLICY_VERSION_CONFLICT",
+            "severity": "LOW",
+            "explanation": "Policy phase evolution between 'PMK_CABINET_2026' (Rs.6,000) and 'PMK_CABINET_2019' (Rs. 2,000). Discrepancy reflects chronological scheme expansion."
+          },
+          {
+            "conflict_id": "conf-num-9",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+            "conflict_type": "POLICY_VERSION_CONFLICT",
+            "severity": "LOW",
+            "explanation": "Policy phase evolution between 'PMK_CABINET_2026' (Rs.4.47 lakh) and 'PMK_CABINET_2019' (Rs. 2,000). Discrepancy reflects chronological scheme expansion."
+          },
+          {
+            "conflict_id": "conf-num-10",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+            "conflict_type": "POLICY_VERSION_CONFLICT",
+            "severity": "LOW",
+            "explanation": "Policy phase evolution between 'PMK_CABINET_2026' (Rs.4.47 lakh) and 'PMK_CABINET_2019' (Rs. 75,000 crore). Discrepancy reflects chronological scheme expansion."
+          },
+          {
+            "conflict_id": "conf-num-11",
+            "evidence_id_a": "ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+            "evidence_id_b": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+            "conflict_type": "POLICY_VERSION_CONFLICT",
+            "severity": "LOW",
+            "explanation": "Policy phase evolution between 'PMK_2020_GUIDELINES' (Rs.6000) and 'PMK_CABINET_2019' (Rs. 2,000). Discrepancy reflects chronological scheme expansion."
+          }
+        ]
+      },
+      "source_reliability": [
+        {
+          "source_id": "PMK_CABINET_2019",
+          "authority_tier": 1,
+          "reliability_label": "HIGH",
+          "composite_score": 1.0,
+          "document_type": "pib_announcement",
+          "domain": null
+        },
+        {
+          "source_id": "PMK_CABINET_2026",
+          "authority_tier": 1,
+          "reliability_label": "HIGH",
+          "composite_score": 1.0,
+          "document_type": "pib_announcement",
+          "domain": null
+        },
+        {
+          "source_id": "PMK_2020_GUIDELINES",
+          "authority_tier": 1,
+          "reliability_label": "HIGH",
+          "composite_score": 1.0,
+          "document_type": "official_guideline",
+          "domain": null
+        }
+      ],
+      "provenance_validation": [
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "source_id": "PMK_CABINET_2019",
+          "source_identity_status": "verified",
+          "traceability_status": "complete",
+          "document_integrity_status": "fingerprint_missing",
+          "freshness_status": "unknown"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "source_id": "PMK_CABINET_2026",
+          "source_identity_status": "verified",
+          "traceability_status": "complete",
+          "document_integrity_status": "fingerprint_missing",
+          "freshness_status": "unknown"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "source_id": "PMK_2020_GUIDELINES",
+          "source_identity_status": "verified",
+          "traceability_status": "complete",
+          "document_integrity_status": "fingerprint_missing",
+          "freshness_status": "unknown"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "source_id": "PMK_CABINET_2019",
+          "source_identity_status": "verified",
+          "traceability_status": "complete",
+          "document_integrity_status": "fingerprint_missing",
+          "freshness_status": "unknown"
+        },
+        {
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "source_id": "PMK_CABINET_2026",
+          "source_identity_status": "verified",
+          "traceability_status": "complete",
+          "document_integrity_status": "fingerprint_missing",
+          "freshness_status": "unknown"
+        }
+      ],
+      "synthesis": {
+        "total_evidence_count": 5,
+        "supporting_count": 3,
+        "contradicting_count": 0,
+        "other_count": 2,
+        "disagreements_count": 0,
+        "disagreements": [],
+        "missing_signals": {},
+        "warnings": []
+      },
+      "final_decision": {
+        "category": "SUPPORTED",
+        "decision_strength": 0.75,
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current"
+        ],
+        "supporting_evidence_ids": [
+          "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae"
+        ],
+        "contradicting_evidence_ids": [
+          "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+        ],
+        "key_quotes": [
+          "\"the rate of Rs. 6,000 per year. This income support will be transferred directly into the bank accounts of beneficiary farmers, in three equal instalments of Rs. 2,000 each. This programme will be funded by Government of India. Around 12 crore small and marginal farmer familie...\" (from Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size)",
+          "\"en Farmer\nWelfare\nThe PM-KISAN Scheme was launched in February 2019. Under the Scheme, eligible\nlandholding farmer families receive financial assistance of Rs.6,000 per year,\ntransferred directly into their bank accounts in three equal instalments. Through\nAadhaar authenticati...\" (from Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31)",
+          "\"the country, \nhaving cultivable land, the Central Government has implemented a Central Sector \nScheme, namely, \u201cPradhan Mantri Kisan Samman Nidhi (PM-KISAN)\u201d. \n \n2. \nObjective and Benefits \n \nThe scheme aims to supplement the financial needs of all landholding farmers\u2019 familie...\" (from PM-KISAN Revised Operational Guidelines (revised 29 March 2020))"
+        ],
+        "temporal_considerations": [
+          "Evidence ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc (Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size): published=2019-05-31, effective=2019-05-31.",
+          "Evidence ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3 (Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31): published=2026-07-31, effective=2026-04-01.",
+          "Evidence ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae (PM-KISAN Revised Operational Guidelines (revised 29 March 2020)): published=2020-03-29, effective=2020-03-29.",
+          "Evidence ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001 (Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size): published=2019-05-31, effective=2019-05-31.",
+          "Evidence ev-smoke-11-2-pmk-c0-f427b1beb0af-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77 (Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31): published=2026-07-31, effective=2026-04-01."
+        ],
+        "source_reliability_notes": [
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size: Tier 1 (Official Ministry / Gazette), reliability=1.00",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31: Tier 1 (Official Ministry / Gazette), reliability=1.00",
+          "PM-KISAN Revised Operational Guidelines (revised 29 March 2020): Tier 1 (Official Ministry / Gazette), reliability=1.00",
+          "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size: Tier 1 (Official Ministry / Gazette), reliability=1.00",
+          "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31: Tier 1 (Official Ministry / Gazette), reliability=1.00"
+        ],
+        "unresolved_conflicts": [],
+        "limitations": [],
+        "explanation": "Verification Assessment: SUPPORTED (Decision Strength: 0.75). The claim 'Under PM-KISAN, eligible farmer families receive financial benefit support of Rs. 6,000 per year.' is corroborated by official government evidence. Supporting sources: 'Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size' (p. 1), 'Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31' (p. 1), 'PM-KISAN Revised Operational Guidelines (revised 29 March 2020)' (p. 2). Refuting sources: 'Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size' (p. 1). Official excerpt: \"the rate of Rs. 6,000 per year. This income support will be transferred directly into the bank accounts of beneficiary farmers, in three equal instalments of Rs. 2,000 each. This programme will be funded by Government of India. Around 12 crore small and marginal farmer familie...\" (from Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size) Temporal context: Evidence ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc (Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size): published=2019-05-31, effective=2019-05-31."
+      },
+      "provenance_trail": [
+        {
+          "claim_id": "smoke-11-2-pmk-c0-f427b1beb0af",
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "source": "PMK_CABINET_2019",
+          "document": "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "passage_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "page": 1,
+          "exact_quote": "the rate of Rs. 6,000 per year. This income support will be transferred directly into the bank accounts of beneficiary farmers, in three equal instalments of Rs. 2,000 each. This programme will be funded by Government of India. Around 12 crore small and marginal farmer families are expected to benef"
+        },
+        {
+          "claim_id": "smoke-11-2-pmk-c0-f427b1beb0af",
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "source": "PMK_CABINET_2026",
+          "document": "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "passage_id": "aa228ee73fd9d02ab6f560d8b10a221b5d1f7efda4303784c5937736fcacdbd3",
+          "page": 1,
+          "exact_quote": "en Farmer\nWelfare\nThe PM-KISAN Scheme was launched in February 2019. Under the Scheme, eligible\nlandholding farmer families receive financial assistance of Rs.6,000 per year,\ntransferred directly into their bank accounts in three equal instalments. Through\nAadhaar authentication, digital verificatio"
+        },
+        {
+          "claim_id": "smoke-11-2-pmk-c0-f427b1beb0af",
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "source": "PMK_2020_GUIDELINES",
+          "document": "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+          "passage_id": "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+          "page": 2,
+          "exact_quote": "the country, \nhaving cultivable land, the Central Government has implemented a Central Sector \nScheme, namely, \u201cPradhan Mantri Kisan Samman Nidhi (PM-KISAN)\u201d. \n \n2. \nObjective and Benefits \n \nThe scheme aims to supplement the financial needs of all landholding farmers\u2019 families \nin procuring various"
+        },
+        {
+          "claim_id": "smoke-11-2-pmk-c0-f427b1beb0af",
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "source": "PMK_CABINET_2019",
+          "document": "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "passage_id": "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "page": 1,
+          "exact_quote": "s, in three equal instalments of Rs. 2,000 each. This programme will be funded by Government of India. Around 12 crore small and marginal farmer families are expected to benefit from this. It will entail an annual expenditure of Rs. 75,000 crore. PM-KISAN would not only provide assured supplemental "
+        },
+        {
+          "claim_id": "smoke-11-2-pmk-c0-f427b1beb0af",
+          "evidence_id": "ev-smoke-11-2-pmk-c0-f427b1beb0af-3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "source": "PMK_CABINET_2026",
+          "document": "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+          "passage_id": "3a6525f59272933c6eacb4ba7ec1cd9983c204e58b5102d8736ea2e083bacc77",
+          "page": 1,
+          "exact_quote": "d.\nThe approval reiterates the Government\u2019s commitment that the prosperity of farmers\nforms the foundation of the nation\u2019s prosperity. Through the PM-KISAN Scheme, timely\nand transparent income support is being provided to eligible farmer families through\nthe Direct Benefit Transfer (DBT) system, en"
+        }
+      ],
+      "external_search": {
+        "attempted": false,
+        "status": "SKIPPED_LOCAL_SUFFICIENT",
+        "query_used": null,
+        "candidate_count": 0,
+        "validated_count": 0,
+        "acquired_count": 0,
+        "rejected_count": 0,
+        "candidates": [],
+        "warnings": []
+      },
+      "error_message": null
+    }
+  ],
+  "summary": "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Extracted 1 factual claims. Evaluated against local official document corpus with multi-stage verification.",
+  "status": "COMPLETED",
+  "processing_time_ms": 426973.86,
+  "external_search_attempted": false,
+  "limitations": [],
+  "created_at": "2026-12-11T15:50:47.392670+00:00",
+  "overall_decision": {
+    "category": "SUPPORTED",
+    "decision_strength": 0.75,
+    "claims_breakdown": {
+      "SUPPORTED": 1,
+      "CONTRADICTED": 0,
+      "PARTIALLY_SUPPORTED": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "CONFLICTING_EVIDENCE": 0,
+      "TEMPORALLY_UNDETERMINED": 0
+    },
+    "total_claims": 1,
+    "summary": "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.75.",
+    "unresolved_conflicts_count": 0,
+    "limitations": []
+  },
+  "verification_id": "e40c670f-c76e-4896-b137-7d90079e8d91",
+  "persistence_status": "PERSISTED",
+  "persistence_error": null
+}

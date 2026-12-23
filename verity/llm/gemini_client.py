@@ -80,6 +80,10 @@ class GeminiClient(BaseLLMClient):
 
     def __init__(
         self,
+        model: str | None = None,
+        temperature: float | None = None,
+        max_output_tokens: int | None = None,
+        timeout: float | None = None,
         cache_dir: str | Path | None = None,
         max_retries: int = _DEFAULT_MAX_RETRIES,
         backoff_base: float = _DEFAULT_BACKOFF_BASE,
@@ -93,12 +97,20 @@ class GeminiClient(BaseLLMClient):
                 "Add it to your .env file (see .env.example)."
             )
 
-        self._client = genai.Client(api_key=api_key)
-        self._model: str = settings.llm.model
-        self._temperature: float = settings.llm.temperature
-        self._max_output_tokens: int = settings.llm.max_output_tokens
+        if timeout is not None and timeout > 0:
+            self._client = genai.Client(
+                api_key=api_key,
+                http_options=genai_types.HttpOptions(timeout=int(timeout * 1000)),
+            )
+        else:
+            self._client = genai.Client(api_key=api_key)
+        self._model: str = model or "gemini-2.0-flash"
+        self._temperature: float = settings.llm.temperature if temperature is None else temperature
+        self._max_output_tokens: int = settings.llm.max_output_tokens if max_output_tokens is None else max_output_tokens
+        self._timeout: float | None = timeout
         self._max_retries = max_retries
         self._backoff_base = backoff_base
+        self.last_usage: dict[str, Any] = {}
 
         # Resolve cache directory relative to project root
         _root = Path(__file__).resolve().parent.parent.parent
@@ -141,7 +153,11 @@ class GeminiClient(BaseLLMClient):
         -------
         Parsed JSON (dict) when json_mode=True, otherwise the raw text string.
         """
-        extra_params = extra_params or {}
+        extra_params = dict(extra_params or {})
+        if "num_predict" in extra_params:
+            num_pred = extra_params.pop("num_predict")
+            extra_params.setdefault("max_output_tokens", num_pred)
+
         cache_key = self._make_cache_key(
             prompt=prompt,
             json_mode=json_mode,
@@ -152,6 +168,7 @@ class GeminiClient(BaseLLMClient):
         cached = self._read_cache(cache_key)
         if cached is not None:
             logger.debug("Cache hit for key=%s", cache_key[:12])
+            self.last_usage = {"cache_hit": True, "provider": "gemini", "model": self._model}
             return cached
 
         response_text = self._call_with_retry(
@@ -200,6 +217,7 @@ class GeminiClient(BaseLLMClient):
         config = genai_types.GenerateContentConfig(**config_kwargs)
 
         last_exc: Exception | None = None
+        last_status: int | None = None
         for attempt in range(self._max_retries + 1):
             try:
                 response = self._client.models.generate_content(
@@ -207,12 +225,41 @@ class GeminiClient(BaseLLMClient):
                     contents=prompt,
                     config=config,
                 )
+                um = getattr(response, "usage_metadata", None)
+                self.last_usage = {
+                    "cache_hit": False,
+                    "provider": "gemini",
+                    "model": self._model,
+                    "input_tokens": getattr(um, "prompt_token_count", None) if um else None,
+                    "output_tokens": getattr(um, "candidates_token_count", None) if um else None,
+                }
                 return response.text or ""
             except Exception as exc:  # noqa: BLE001
                 status_code = getattr(exc, "status_code", None) or getattr(
                     getattr(exc, "response", None), "status_code", None
                 )
+                if status_code is None:
+                    code_attr = getattr(exc, "code", None)
+                    if isinstance(code_attr, int):
+                        status_code = code_attr
+                last_status = status_code
                 err_msg = str(exc).lower()
+
+                # Never retry auth or permission errors (401 / 403)
+                if (
+                    status_code in (401, 403)
+                    or "401" in err_msg
+                    or "403" in err_msg
+                    or "unauthorized" in err_msg
+                    or "unauthenticated" in err_msg
+                    or "api_key_invalid" in err_msg
+                    or "permission_denied" in err_msg
+                ):
+                    raise LLMAuthenticationError(f"Gemini authentication/permission error ({status_code}): {exc}") from exc
+
+                # Timeout errors
+                if isinstance(exc, TimeoutError) or "timed out" in err_msg or "timeout" in err_msg:
+                    raise LLMTimeoutError(f"Gemini request timed out: {exc}") from exc
 
                 # Distinguish daily quota exhaustion from temporary rate limits
                 is_daily_quota = (
@@ -265,13 +312,13 @@ class GeminiClient(BaseLLMClient):
                 else:
                     break
 
-        if status_code == 429:
+        if last_status == 429:
             raise GeminiRateLimitError(
                 f"Gemini rate limit exceeded after {self._max_retries} retries."
             ) from last_exc
 
         raise GeminiClientError(
-            f"Gemini API call failed after {self._max_retries} retries."
+            f"Gemini API call failed (status={last_status}) after {self._max_retries} retries: {last_exc}"
         ) from last_exc
 
     # ── Cache helpers ─────────────────────────────────────────────────────────
@@ -279,11 +326,11 @@ class GeminiClient(BaseLLMClient):
     def _make_cache_key(self, **kwargs: Any) -> str:
         """Return a hex SHA-256 string keying this exact call."""
         payload = json.dumps(
-            {"model": self._model, **kwargs},
+            {"provider": self.provider, "model": self._model, "temperature": self._temperature, **kwargs},
             sort_keys=True,
             default=str,
         )
-        return hashlib.sha256(payload.encode()).hexdigest()
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
     def _cache_path(self, key: str) -> Path:
         return self._cache_dir / f"{key}.json"

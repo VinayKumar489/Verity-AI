@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-22T11:32:00+00:00",
+  "hardware": {
+    "cpu": "Intel Core i5-1235U (CPU-only)",
+    "total_phys_ram_gb": 15.679
+  },
+  "runs": [
+    { "qid": "Q_A", "provider": "gemini", "wall_seconds": 18.513, "ram_before_gb": 4.571, "ram_after_gb": 3.588, "mem_load_after_pct": 77 },
+    { "qid": "Q_A", "provider": "ollama", "wall_seconds": 96.358, "ram_before_gb": 3.588, "ram_after_gb": 1.799, "mem_load_after_pct": 88 },
+    { "qid": "Q_B", "provider": "gemini", "wall_seconds": 21.416, "ram_before_gb": 1.799, "ram_after_gb": 1.733, "mem_load_after_pct": 88 },
+    { "qid": "Q_B", "provider": "ollama", "wall_seconds": 80.966, "ram_before_gb": 1.733, "ram_after_gb": 2.404, "mem_load_after_pct": 84 }
+  ]
+}

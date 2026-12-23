@@ -1,0 +1,4 @@
+stage,ram_total_gb,ram_avail_gb,memory_load_pct,ollama_models_loaded,notes
+initial_preflight,15.679,1.536,90,1,qwen3:4b-instruct-2507-q4_K_M loaded + stale backend/frontend running
+post_regression_before_stop,15.679,4.498,71,0,286 pytest tests completed and released; qwen3 unloaded
+post_launcher_stop,15.679,4.718,69,0,Stale Verity launcher stopped; below 5.0 GB TEST_F screening threshold

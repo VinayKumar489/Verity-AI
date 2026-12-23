@@ -33,7 +33,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import pymupdf  # PyMuPDF ≥ 1.24; previously imported as fitz
-from bs4 import BeautifulSoup
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    BeautifulSoup = None  # type: ignore
 
 logger = logging.getLogger(__name__)
 
@@ -208,6 +211,9 @@ def load_html(file_path: str | Path) -> LoadedDocument:
 
     # UTF-8 with replacement so invalid bytes never crash the loader
     raw_html = path.read_text(encoding="utf-8", errors="replace")
+
+    if BeautifulSoup is None:
+        raise ImportError("beautifulsoup4 is required to load HTML files. Install with `pip install beautifulsoup4`.")
 
     soup = BeautifulSoup(raw_html, "html.parser")
 

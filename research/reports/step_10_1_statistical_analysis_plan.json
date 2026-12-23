@@ -1,0 +1,49 @@
+{
+  "primary_hypotheses": [
+    {
+      "id": "H1_RAG_vs_VerityAI",
+      "null_hypothesis": "The accuracy of Standard RAG (B6) and Verity AI (B7) is identical on the canonical DEV benchmark.",
+      "test": "Paired exact two-sided McNemar test on 100 DEV claims.",
+      "confidence_interval": "Newcombe paired difference 95% CI + Clopper-Pearson discordance bound.",
+      "alpha": 0.05
+    },
+    {
+      "id": "H2_LLM_vs_VerityAI",
+      "null_hypothesis": "The accuracy of Standalone LLM (B5) and Verity AI (B7) is identical on the canonical DEV benchmark.",
+      "test": "Paired exact two-sided McNemar test on 100 DEV claims.",
+      "confidence_interval": "Newcombe paired difference 95% CI + Clopper-Pearson discordance bound.",
+      "alpha": 0.05
+    }
+  ],
+  "secondary_hypotheses": [
+    {
+      "id": "H3_RAG_vs_LLM",
+      "description": "Evaluate benefit of standard external retrieval vs pure parametric LLM memory (B6 vs B5).",
+      "test": "Paired exact two-sided McNemar test."
+    },
+    {
+      "id": "H4_Traditional_ML_vs_VerityAI",
+      "description": "Exploratory comparison of best traditional ML classifier (B1-B4 pooled out-of-fold) vs Verity AI (B7).",
+      "test": "Paired exact McNemar test on pooled out-of-fold predictions with documented CV training dependence qualification."
+    }
+  ],
+  "multiplicity_correction": {
+    "procedure": "Benjamini-Hochberg False Discovery Rate (FDR) at q = 0.05 across secondary model comparisons.",
+    "primary_policy": "H1 and H2 are prespecified primary endpoints tested at nominal alpha = 0.05."
+  },
+  "evaluation_metrics_suite": [
+    "accuracy",
+    "balanced_accuracy",
+    "macro_precision",
+    "macro_recall",
+    "active_macro_f1",
+    "fixed_6class_macro_f1",
+    "weighted_f1",
+    "supported_precision",
+    "contradicted_recall",
+    "false_supported_count",
+    "false_conflicting_count",
+    "full_6x6_confusion_matrix",
+    "scheme_wise_accuracy"
+  ]
+}

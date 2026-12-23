@@ -1,0 +1,57 @@
+{
+  "step": "Step 9.2.11.14",
+  "title": "A4.2 Activation Coverage and Metadata Distribution Analysis",
+  "timestamp": "2026-11-25T08:40:57.839111Z",
+  "corpus_statistics": {
+    "total_chunks": 1114,
+    "total_unique_sources": 19,
+    "chunks_with_both_dates": {
+      "count": 968,
+      "percentage": 86.89
+    },
+    "chunks_with_publication_only": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "chunks_with_effective_only": {
+      "count": 59,
+      "percentage": 5.3
+    },
+    "chunks_with_neither_date": {
+      "count": 87,
+      "percentage": 7.81
+    }
+  },
+  "canonical_fallback_mechanistic_matrix": {
+    "natural_corpus": {
+      "simulate_temporal_metadata_loss": false,
+      "both_dates_present": "Fallback unnecessary; in-chunk dates identical to canonical registry dates (0 pp delta).",
+      "pub_only": "Effective date also absent in canonical registry; fallback produces no alteration (0 pp delta).",
+      "eff_only": "Publication date also absent in canonical registry; fallback produces no alteration (0 pp delta).",
+      "neither_date": "Both dates absent in canonical registry (FAQs/portals); fallback produces no alteration (0 pp delta).",
+      "total_natural_activations": 0
+    },
+    "perturbed_corpus": {
+      "simulate_temporal_metadata_loss": true,
+      "formerly_both_dates": "Fallback rescues both dates for 968 chunks (86.9%).",
+      "formerly_pub_only": "Fallback rescues publication date for 0 chunks (0.0%).",
+      "formerly_eff_only": "Fallback rescues effective date for 59 chunks (5.3%).",
+      "formerly_neither_date": "Remains undated for 87 chunks (7.8%).",
+      "total_rescuable_chunks": 1027
+    }
+  },
+  "dev_benchmark_breakdown": {
+    "total_cases": 100,
+    "cases_with_dated_evidence": 100,
+    "cases_with_undated_evidence_only": 0,
+    "total_evaluated_passages": 516,
+    "arm1_status_distribution": {
+      "VALID_AT_REFERENCE_DATE": 400,
+      "TEMPORAL_UNDETERMINED": 105,
+      "NOT_YET_EFFECTIVE": 11
+    },
+    "arm4_status_distribution": {
+      "TEMPORAL_UNDETERMINED": 516
+    }
+  }
+}

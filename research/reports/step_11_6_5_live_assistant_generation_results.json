@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-21T15:27:51.388800+00:00",
+  "frontend_http_status": 200,
+  "runtime_profile": {
+    "profile_id": "O0",
+    "reference_fingerprint": "ecc66bcea2705ef7",
+    "llm_provider": "ollama",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593",
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "timeout_s": 480.0,
+    "ollama_available": true,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_dimension": 384,
+    "top_n_evidence": 3,
+    "compact_schema": true,
+    "corpus_name": "Frozen C4",
+    "corpus_chunks": 1114,
+    "worker_mode": "single_worker_sequential_cpu",
+    "experimental_flags": {
+      "enable_period_aware_numerical_consistency": false,
+      "enable_evidence_grounded_numeric_precedence": false,
+      "enable_critical_claim_aggregation": false,
+      "enable_ultra_compact_evidence_matching": false,
+      "enable_deterministic_numeric_fast_path": false,
+      "enable_ultra_compact_reliability_recovery": false
+    },
+    "timestamp": "2026-12-21T15:27:50.287345+00:00"
+  },
+  "health": {
+    "status": "ok",
+    "service": "verity-api",
+    "api_version": "v1",
+    "version": "0.1.0",
+    "timestamp": "2026-12-21T15:27:50.291344+00:00"
+  },
+  "database_health": {
+    "database": "connected",
+    "status": "healthy"
+  },
+  "test_a": {
+    "response": {
+      "request_id": "asst-c96de4559f6c",
+      "question": "What is the annual financial assistance provided under PM-KISAN?",
+      "generated_answer": "The annual financial assistance provided under PM-KISAN is Rs. 6,000 per year, transferred in three equal instalments of Rs. 2,000 each.",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "citations": [
+        {
+          "index": 0,
+          "source_id": "PMK_CABINET_2019",
+          "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "title": "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1573024&lang=2&reg=48",
+          "excerpt": "the rate of Rs. 6,000 per year. This income support will be transferred directly into the bank accounts of beneficiary farmers, in three equal instalments of Rs. 2,000 each. This programme will be funded by Government of India. Around 12 crore small and marginal farmer families are expected to benefit from this. It will entail an annual expenditure of Rs. 75,000 crore. PM-KISAN would not only provide assured supplemental income to the most vulnerable farmer families, but would also meet their emergent needs especially before the harvest season. PM-KISAN would pave the way for the farmers to earn and live a respectable living.",
+          "published_date": "2019-05-31",
+          "effective_date": "2019-05-31",
+          "version_label": "2019 landholding eligibility expansion",
+          "similarity_score": 0.8903,
+          "temporal_status": "VALID_AT_REFERENCE_DATE",
+          "authority_tier": 1
+        }
+      ],
+      "generation_status": "COMPLETED",
+      "verification_status": "NOT_YET_VERIFIED",
+      "model_identifier": "qwen3:4b-instruct-2507-q4_K_M",
+      "runtime_profile": "O0",
+      "elapsed_seconds": 0.021,
+      "warnings": [
+        "One or more eligible passages have TEMPORAL_UNDETERMINED metadata; do not rely on them for time-sensitive eligibility or benefit amounts."
+      ]
+    },
+    "wall_clock_s": 0.026,
+    "observed_stages": [
+      {
+        "stage": "Idle",
+        "elapsed_s": 0.0
+      }
+    ],
+    "ram_before_gb": 1.03,
+    "ram_after_gb": 1.03
+  },
+  "test_b": {
+    "response": {
+      "generation_status": "GENERATION_FAILED",
+      "http_status": 502,
+      "error_detail": "{\"detail\":\"Assistant generated an answer without valid 'cited_indices'; abstaining from ungrounded output.\",\"error\":\"Assistant generated an answer without valid 'cited_indices'; abstaining from ungrounded output.\"}"
+    },
+    "wall_clock_s": null,
+    "observed_stages": [],
+    "ram_before_gb": 1.03,
+    "ram_after_gb": 1.03
+  }
+}

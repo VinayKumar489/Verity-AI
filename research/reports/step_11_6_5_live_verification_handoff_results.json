@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-21T15:36:20.424102+00:00",
+  "handoff_source_request_id": "asst-c96de4559f6c",
+  "submitted_answer": "The annual financial assistance provided under PM-KISAN is Rs. 6,000 per year, transferred in three equal instalments of Rs. 2,000 each.",
+  "scheme": "PM-KISAN",
+  "reference_date": "2024-06-01",
+  "overall_verdict": "SUPPORTED",
+  "claim_count": 3,
+  "claims": [
+    {
+      "claim_text": "The annual financial assistance provided under PM-KISAN is Rs. 6,000 per year.",
+      "verdict": "SUPPORTED",
+      "evidence_count": 3
+    },
+    {
+      "claim_text": "The annual financial assistance under PM-KISAN is transferred in three equal instalments.",
+      "verdict": "SUPPORTED",
+      "evidence_count": 3
+    },
+    {
+      "claim_text": "Each instalment of the PM-KISAN assistance is Rs. 2,000.",
+      "verdict": "SUPPORTED",
+      "evidence_count": 3
+    }
+  ],
+  "wall_clock_s": 506.371,
+  "processing_time_ms": 482437.28,
+  "observed_stages": [
+    {
+      "stage": "Idle",
+      "elapsed_s": 0.0
+    },
+    {
+      "stage": "Claim extraction",
+      "elapsed_s": 0.0
+    },
+    {
+      "stage": "Claim classification",
+      "elapsed_s": 50.02
+    },
+    {
+      "stage": "Evidence matching",
+      "elapsed_s": 102.21
+    },
+    {
+      "stage": "Database persistence",
+      "elapsed_s": 482.44
+    }
+  ],
+  "persistence_status": "PERSISTED",
+  "verification_id": "29271723-166b-41a2-9c9a-642c29e8ddc9",
+  "history_detail_verified": true,
+  "history_claims_count": 3,
+  "ram_before_gb": 1.03,
+  "ram_after_gb": 1.14
+}

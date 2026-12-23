@@ -1,0 +1,17 @@
+{
+  "phase": "11.8.5",
+  "command": "python3.10.exe -m pytest tests/test_step_11_8_5_tavily_reliability.py tests/test_step_11_8_2_tavily_backend.py -q",
+  "python_version": "3.10.11",
+  "pytest_version": "9.2.0",
+  "passed": 79,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 1,
+  "duration_seconds": 35.52,
+  "breakdown": {
+    "tests/test_step_11_8_5_tavily_reliability.py": 36,
+    "tests/test_step_11_8_2_tavily_backend.py": 43
+  },
+  "uses_real_frozen_evidence_result": true,
+  "note": "Ran targeted 11.8.5 + 11.8.2 suites cleanly (79 passed, 0 failed). Legacy unrelated numerical consistency test was not re-run in this bounded step."
+}

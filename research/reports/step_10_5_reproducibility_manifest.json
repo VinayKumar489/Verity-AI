@@ -1,0 +1,88 @@
+{
+  "step_id": "step_10_5",
+  "title": "Final Configuration Freeze and TEST Evaluation Readiness Reproducibility Manifest",
+  "timestamp": "2026-11-26T07:35:00+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "working_tree_status": {
+    "is_clean": false,
+    "notes": "Working tree contains uncommitted remediation files and audit scripts from Phases 9-10. All runtime and baseline scripts are hashed below for exact reproducibility."
+  },
+  "model_provenance": {
+    "llm": {
+      "provider": "ollama",
+      "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593",
+      "parameter_size": "4.0B",
+      "quantization": "Q4_K_M",
+      "architecture": "qwen3",
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "timeout_seconds": 240.0,
+      "max_retries": 0
+    },
+    "embedding": {
+      "model_name": "intfloat/multilingual-e5-small",
+      "dimension": 384,
+      "upstream_hub_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    }
+  },
+  "corpus_provenance": {
+    "vector_store_type": "FAISS IndexFlatIP",
+    "indexed_chunks": 1114,
+    "faiss_index_sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+    "chunk_metadata_sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+    "source_registry_sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34"
+  },
+  "frozen_reference_artifacts": {
+    "canonical_dev_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "VERIFIED"
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "status": "VERIFIED"
+    },
+    "historical_canonical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "VERIFIED"
+    },
+    "source_registry": {
+      "path": "data/sources.csv",
+      "sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "status": "VERIFIED"
+    },
+    "faiss_index": {
+      "path": "data/vector_store/faiss.index",
+      "sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "status": "VERIFIED"
+    },
+    "chunk_metadata": {
+      "path": "data/vector_store/chunks.json",
+      "sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "status": "VERIFIED"
+    }
+  },
+  "authoritative_dev_raw_results": {
+    "B1": "a860bd5ca7079c06123026531c2fc656533de4ad47baed02facb8829ead03b5d",
+    "B2": "cee5958a3ea5612ab71a281ab7f9c71656f530f043738593add17aeb3f201f72",
+    "B3": "d0d970437dd35145e90e5da2dd61006a871f9842581e3293912319014caef353",
+    "B4": "d653de230acd07f3489f7a5ed24b5c0ef792ec19f203dce31794718b8b733fd1",
+    "B5": "fe229a7f9e2965e514a08c66ac6d0fde46e4830a36cf5bfbb429e2ab4732910d",
+    "B6": "f587df9162b0fed089f32f8ebd40e6b7281e325d9dc7be554fb74232a99ce8da",
+    "B7": "80a8080f994acd551f743526d0a3bb036e1d82c2b91a38fb829580ad1eb73009"
+  },
+  "script_and_test_hashes": {
+    "scripts/run_standard_rag_baseline.py": "6f408af089f0a8e94d82916d09759ddb7d3f1fd63ca32ed0095afb69aabac165",
+    "scripts/run_traditional_baselines.py": "740e402576a1d196d938dc69deec4f3ea8d8bab032f34f43d63b2ae25d4e3be8",
+    "scripts/run_standalone_llm_baseline.py": "f237e968eaa39e9318b7fa6cfb6e4c2e841645fcdac0ff3a4c2473dca4a58d9f",
+    "scripts/comparative_utils.py": "a453700171f3925ddbce9532c5792fa967f0c923e99c248056f8801cf7ef8f0e",
+    "scripts/evaluate_step_10_4_1_reconciled.py": "ab17a1e02c5a16da68a2018b67af84da419fd8e44c2e056caffa5eba69a1a760",
+    "scripts/run_comparative_test_evaluation.py": "9109bf7837f2763f33ded8129043f047c84be36c473ab04f8cb52ec9c522394a",
+    "tests/test_b6_standard_rag_remediation.py": "c85afb92a56296097058c0efd089a72c5b86422be7e78cd46f0c50bb4cc05290",
+    "tests/test_comparative_baselines.py": "8a24361d2ed1f46dd7b0c8b98c9a7426d1b32ab284df63c94a707a81a21bd12c"
+  },
+  "zero_test_access_confirmed": true
+}

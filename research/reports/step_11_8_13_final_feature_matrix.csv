@@ -1,0 +1,9 @@
+feature_id,feature,status,evidence_basis
+1,Local C4 verification,VALIDATED,Phase 10.5-11.5.6 + 367-test regression (O0 ecc66bcea2705ef7)
+2,External official verification,VALIDATED,Live job-57d51ac71bf8 + deterministic replay + 367-test regression
+3,Source independence (EXT-OFFICIAL-V1),VALIDATED,Authority-aware mirror/hash deduplication + 11 new tests + replay (0.85 -> 0.70)
+4,Temporal reasoning (EXT-OFFICIAL-V1),VALIDATED,No TEMPORALLY_CURRENT on undated evidence + mixed/superseded/future tests
+5,PostgreSQL persistence metadata,VALIDATED,content_sha256 + query_used + failure_category wired & unit-tested
+6,SSL / TLS safety,VALIDATED,Strict TLS preserved; user-friendly certificate failure message tested
+7,Background jobs & recovery,VALIDATED,HTTP 202 polling + durable cache/verify_jobs + 367-test regression
+8,Privacy & consent gates,VALIDATED,403 missing consent + 400 PII blocking + minimized queries

@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-11T16:03:50.784313+00:00",
+  "previous_next_version": "16.4.1",
+  "patched_next_version": "16.4.6",
+  "react_version": "^19",
+  "react_dom_version": "^19",
+  "advisories_investigated": {
+    "fixed_in_16_4_1": [
+      "GHSA-673q-mjm6-r5xr",
+      "CVE-2026-96889 / GHSA-2464-fhr4-w9xw",
+      "GHSA-p3m5-59mp-jv5r"
+    ],
+    "affecting_16_4_1_fixed_by_16_4_5_plus": [
+      "CVE-2026-119350",
+      "CVE-2026-119349",
+      "CVE-2026-119351",
+      "GHSA-mfr8-8qww-v76h",
+      "CVE-2026-119346",
+      "CVE-2026-119347"
+    ]
+  },
+  "remediation_applied": "Upgraded next from 16.4.1 to 16.4.6 via pnpm add next@16.4.6 preserving nodeLinker: hoisted.",
+  "post_patch_build_warning": "None (zero SecurityFatalError warnings on pnpm build).",
+  "remaining_transitive_cli_advisories": [
+    {
+      "package": "proxy-addr",
+      "advisory": "GHSA-jqcg-44mw-7w3h",
+      "path": "shadcn>@modelcontextprotocol/sdk>express>proxy-addr",
+      "runtime_exposure": "CLI-only dev scaffolding tool; not imported by Next.js app"
+    },
+    {
+      "package": "cross-spawn",
+      "advisory": "GHSA-ghv9-86vm-4v8m",
+      "path": "shadcn>execa>cross-spawn",
+      "runtime_exposure": "CLI-only dev scaffolding tool; not imported by Next.js app"
+    },
+    {
+      "package": "brace-expansion",
+      "advisory": "GHSA-3jxr-9vmj-r5cp",
+      "path": "shadcn>ts-morph>minimatch>brace-expansion",
+      "runtime_exposure": "CLI-only dev scaffolding tool; not imported by Next.js app"
+    }
+  ],
+  "deployment_scope": "Loopback-only local demonstration (127.0.0.1:8000 / localhost:3000); not exposed publicly."
+}

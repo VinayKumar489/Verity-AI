@@ -1,0 +1,534 @@
+{
+  "step": "9.2.10.4.1",
+  "total_audited_cases": 11,
+  "transitions": [
+    {
+      "case_id": "BENCH-CSS-010",
+      "scheme": "National Scholarship Portal - CSSS",
+      "claim_text": "Within each State Education Board, the CSSS scholarship quota is distributed between Science, Commerce, and Humanities streams in the ratio of 3:2:1.",
+      "reference_date": "2025-06-01",
+      "gold_category": "SUPPORTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "CONFLICTING_EVIDENCE",
+      "was_correct_baseline": false,
+      "is_correct_remediated": false,
+      "transition_classification": "Unchanged",
+      "subclaim_count": 3,
+      "retrieved_sources": [
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "retrieved_pages": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 3 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 2 conflicting, 0 temporally undetermined. Average decision strength: 0.81. Identified 2 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 3 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 2 conflicting, 0 temporally undetermined. Average decision strength: 0.81. Identified 2 unresolved evidence conflict(s)."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "The CSSS scholarship quota is distributed within each State Education Board.",
+          "predicted": "SUPPORTED",
+          "reasons": [
+            "corroborated_by_official_source",
+            "temporally_current",
+            "multi_source_corroboration"
+          ]
+        },
+        {
+          "claim_text": "The distribution of the CSSS scholarship quota is between Science, Commerce, and Humanities streams.",
+          "predicted": "CONFLICTING_EVIDENCE",
+          "reasons": [
+            "source_conflict_unresolved"
+          ]
+        },
+        {
+          "claim_text": "The ratio of distribution of the CSSS scholarship quota among Science, Commerce, and Humanities streams is 3:2:1.",
+          "predicted": "CONFLICTING_EVIDENCE",
+          "reasons": [
+            "source_conflict_unresolved"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2: Opposing official sources standoff (CONFLICTING_EVIDENCE)",
+      "underlying_root_cause": "Metadata dates missing or unparsed in sources.csv, preventing D4 phase-aware demotion"
+    },
+    {
+      "case_id": "BENCH-CSS-019",
+      "scheme": "National Scholarship Portal - CSSS",
+      "claim_text": "Under CSSS, diploma students who completed a 3-year polytechnic course without Class XII are eligible for fresh scholarship entry.",
+      "reference_date": "2025-06-01",
+      "gold_category": "CONTRADICTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "CONTRADICTED",
+      "was_correct_baseline": false,
+      "is_correct_remediated": true,
+      "transition_classification": "Corrected to exact gold",
+      "subclaim_count": 1,
+      "retrieved_sources": [
+        "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "retrieved_pages": [
+        3,
+        4,
+        1
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.80."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "Under CSSS, diploma students who completed a 3-year polytechnic course without Class XII are eligible for fresh scholarship entry.",
+          "predicted": "CONTRADICTED",
+          "reasons": [
+            "direct_nli_contradiction"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2a / Rule 3: Refutation dominance via direct NLI contradiction",
+      "underlying_root_cause": "Premise refutation correctly prioritized over generic background"
+    },
+    {
+      "case_id": "BENCH-JAY-004",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "claim_text": "Senior citizens aged 70 and above must share their Rs. 5 lakh additional top-up cover with all family members under 70 years of age.",
+      "reference_date": "2024-10-01",
+      "gold_category": "CONTRADICTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "CONTRADICTED",
+      "was_correct_baseline": false,
+      "is_correct_remediated": true,
+      "transition_classification": "Corrected to exact gold",
+      "subclaim_count": 1,
+      "retrieved_sources": [
+        "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+      ],
+      "retrieved_pages": [
+        1,
+        1,
+        1
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.80."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "Senior citizens aged 70 and above must share their Rs. 5 lakh additional top-up cover with all family members under 70 years of age.",
+          "predicted": "CONTRADICTED",
+          "reasons": [
+            "direct_nli_contradiction"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2a / Rule 3: Refutation dominance via direct NLI contradiction",
+      "underlying_root_cause": "Premise refutation correctly prioritized over generic background"
+    },
+    {
+      "case_id": "BENCH-JAY-020",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "claim_text": "Ayushman Bharat PM-JAY initially covered 10.74 crore poor and vulnerable families, and the Government expanded the beneficiary base to 12.34 crore families.",
+      "reference_date": "2024-10-01",
+      "gold_category": "SUPPORTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "PARTIALLY_SUPPORTED",
+      "was_correct_baseline": false,
+      "is_correct_remediated": false,
+      "transition_classification": "Improved but still incorrect",
+      "subclaim_count": 2,
+      "retrieved_sources": [
+        "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+      ],
+      "retrieved_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.53. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.53."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "Ayushman Bharat PM-JAY initially covered 10.74 crore poor and vulnerable families",
+          "predicted": "INSUFFICIENT_EVIDENCE",
+          "reasons": [
+            "no_relevant_evidence"
+          ]
+        },
+        {
+          "claim_text": "The Government expanded the beneficiary base to 12.34 crore families",
+          "predicted": "SUPPORTED",
+          "reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Synthesis Decider: Asymmetric compound claim aggregation (Supported + Insufficient -> PARTIALLY_SUPPORTED)",
+      "underlying_root_cause": "Same-source clause variance or compound subclaim unmasked from false conflict"
+    },
+    {
+      "case_id": "BENCH-PMA-009",
+      "scheme": "PM Awas Yojana Urban",
+      "claim_text": "Under the Affordable Housing in Partnership (AHP) vertical of PMAY-U 2021, Central Assistance of Rs. 1.5 lakh per EWS house is provided.",
+      "reference_date": "2022-01-01",
+      "gold_category": "SUPPORTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "PARTIALLY_SUPPORTED",
+      "was_correct_baseline": false,
+      "is_correct_remediated": false,
+      "transition_classification": "Improved but still incorrect",
+      "subclaim_count": 1,
+      "retrieved_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "retrieved_pages": [
+        71,
+        17,
+        25
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 1 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.65."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "Under the Affordable Housing in Partnership (AHP) vertical of PMAY-U 2021, Central Assistance of Rs. 1.5 lakh per EWS house is provided.",
+          "predicted": "PARTIALLY_SUPPORTED",
+          "reasons": [
+            "partial_predicate_match"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2b: Same-source differing clauses fallback (PARTIALLY_SUPPORTED)",
+      "underlying_root_cause": "Same-source clause variance or compound subclaim unmasked from false conflict"
+    },
+    {
+      "case_id": "BENCH-PMK-015",
+      "scheme": "PM-KISAN",
+      "claim_text": "PM-KISAN pays Rs. 6,000 per year directly to bank accounts, but requires state governments to fund 50 percent of each installment.",
+      "reference_date": "2024-01-01",
+      "gold_category": "PARTIALLY_SUPPORTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "CONTRADICTED",
+      "was_correct_baseline": false,
+      "is_correct_remediated": false,
+      "transition_classification": "Changed to another incorrect category",
+      "subclaim_count": 2,
+      "retrieved_sources": [
+        "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+        "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+        "PM-KISAN official scheme portal"
+      ],
+      "retrieved_pages": [
+        1,
+        10,
+        1,
+        1,
+        1,
+        5
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.79. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "PM-KISAN pays Rs. 6,000 per year directly to bank accounts",
+          "predicted": "CONTRADICTED",
+          "reasons": [
+            "direct_nli_contradiction"
+          ]
+        },
+        {
+          "claim_text": "PM-KISAN requires state governments to fund 50 percent of each installment",
+          "predicted": "CONTRADICTED",
+          "reasons": [
+            "direct_nli_contradiction",
+            "numerical_or_factual_mismatch"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2a / Rule 3: Refutation dominance via direct NLI contradiction",
+      "underlying_root_cause": "NLI false contradiction on truncated passage or consistency unit mismatch exposed when D4 conflict mask was removed"
+    },
+    {
+      "case_id": "BENCH-PMK-016",
+      "scheme": "PM-KISAN",
+      "claim_text": "Under PM-KISAN, the cutoff date for determination of ownership of landholding for scheme eligibility was initially fixed as 01.02.2019.",
+      "reference_date": "2024-01-01",
+      "gold_category": "SUPPORTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "CONTRADICTED",
+      "was_correct_baseline": false,
+      "is_correct_remediated": false,
+      "transition_classification": "Changed to another incorrect category",
+      "subclaim_count": 1,
+      "retrieved_sources": [
+        "PM-KISAN official scheme portal",
+        "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+        "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+      ],
+      "retrieved_pages": [
+        1,
+        1,
+        4
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.80."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "The cutoff date for determination of ownership of landholding for scheme eligibility under PM-KISAN was initially fixed as 01.02.2019.",
+          "predicted": "CONTRADICTED",
+          "reasons": [
+            "direct_nli_contradiction"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2a / Rule 3: Refutation dominance via direct NLI contradiction",
+      "underlying_root_cause": "NLI false contradiction on truncated passage or consistency unit mismatch exposed when D4 conflict mask was removed"
+    },
+    {
+      "case_id": "BENCH-PMU-003",
+      "scheme": "PM Ujjwala Yojana",
+      "claim_text": "Under PM Ujjwala Yojana, the Central Government provides financial assistance of Rs. 1,600 per connection for a 14.2 kg cylinder.",
+      "reference_date": "2024-01-01",
+      "gold_category": "SUPPORTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "CONTRADICTED",
+      "was_correct_baseline": false,
+      "is_correct_remediated": false,
+      "transition_classification": "Changed to another incorrect category",
+      "subclaim_count": 1,
+      "retrieved_sources": [
+        "PMUY official Frequently Asked Questions",
+        "PMUY 2.0 new connection eligibility and required documents",
+        "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+      ],
+      "retrieved_pages": [
+        1,
+        1,
+        1
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.80. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.82."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "Under PM Ujjwala Yojana, the Central Government provides financial assistance of Rs. 1,600 per connection for a 14.2 kg cylinder.",
+          "predicted": "CONTRADICTED",
+          "reasons": [
+            "direct_nli_contradiction"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2a / Rule 3: Refutation dominance via direct NLI contradiction",
+      "underlying_root_cause": "NLI false contradiction on truncated passage or consistency unit mismatch exposed when D4 conflict mask was removed"
+    },
+    {
+      "case_id": "BENCH-PMU-005",
+      "scheme": "PM Ujjwala Yojana",
+      "claim_text": "The Rs. 1,600 financial assistance under PMUY covers cylinder security deposit, pressure regulator, LPG hose, Domestic Gas Consumer Card, and installation charges.",
+      "reference_date": "2024-01-01",
+      "gold_category": "SUPPORTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "CONFLICTING_EVIDENCE",
+      "was_correct_baseline": false,
+      "is_correct_remediated": false,
+      "transition_classification": "Unchanged",
+      "subclaim_count": 5,
+      "retrieved_sources": [
+        "PMUY 2.0 new connection eligibility and required documents",
+        "PMUY official Frequently Asked Questions",
+        "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+      ],
+      "retrieved_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 5 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 5 conflicting, 0 temporally undetermined. Average decision strength: 0.76. Identified 5 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 5 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 4 conflicting, 0 temporally undetermined. Average decision strength: 0.76. Identified 4 unresolved evidence conflict(s)."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "The Rs. 1,600 financial assistance under PMUY covers cylinder security deposit",
+          "predicted": "CONTRADICTED",
+          "reasons": [
+            "direct_nli_contradiction",
+            "numerical_or_factual_mismatch"
+          ]
+        },
+        {
+          "claim_text": "The Rs. 1,600 financial assistance under PMUY covers pressure regulator",
+          "predicted": "CONFLICTING_EVIDENCE",
+          "reasons": [
+            "source_conflict_unresolved"
+          ]
+        },
+        {
+          "claim_text": "The Rs. 1,600 financial assistance under PMUY covers LPG hose",
+          "predicted": "CONFLICTING_EVIDENCE",
+          "reasons": [
+            "source_conflict_unresolved"
+          ]
+        },
+        {
+          "claim_text": "The Rs. 1,600 financial assistance under PMUY covers Domestic Gas Consumer Card",
+          "predicted": "CONFLICTING_EVIDENCE",
+          "reasons": [
+            "source_conflict_unresolved"
+          ]
+        },
+        {
+          "claim_text": "The Rs. 1,600 financial assistance under PMUY covers installation charges",
+          "predicted": "CONFLICTING_EVIDENCE",
+          "reasons": [
+            "source_conflict_unresolved"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2a / Rule 3: Refutation dominance via direct NLI contradiction",
+      "underlying_root_cause": "Metadata dates missing or unparsed in sources.csv, preventing D4 phase-aware demotion"
+    },
+    {
+      "case_id": "BENCH-PMU-013",
+      "scheme": "PM Ujjwala Yojana",
+      "claim_text": "PMUY was formulated and launched by the Ministry of Petroleum and Natural Gas.",
+      "reference_date": "2024-01-01",
+      "gold_category": "SUPPORTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "CONTRADICTED",
+      "was_correct_baseline": false,
+      "is_correct_remediated": false,
+      "transition_classification": "Changed to another incorrect category",
+      "subclaim_count": 1,
+      "retrieved_sources": [
+        "PMUY 2.0 new connection eligibility and required documents",
+        "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+      ],
+      "retrieved_pages": [
+        1,
+        1,
+        1
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.80. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "PMUY was formulated and launched by the Ministry of Petroleum and Natural Gas.",
+          "predicted": "CONTRADICTED",
+          "reasons": [
+            "direct_nli_contradiction"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2a / Rule 3: Refutation dominance via direct NLI contradiction",
+      "underlying_root_cause": "NLI false contradiction on truncated passage or consistency unit mismatch exposed when D4 conflict mask was removed"
+    },
+    {
+      "case_id": "BENCH-PMU-015",
+      "scheme": "PM Ujjwala Yojana",
+      "claim_text": "PMUY provides Rs. 1,600 assistance for a deposit-free LPG connection, and also provides a lifetime supply of 500 free refills.",
+      "reference_date": "2024-01-01",
+      "gold_category": "PARTIALLY_SUPPORTED",
+      "baseline_prediction": "CONFLICTING_EVIDENCE",
+      "remediated_prediction": "CONFLICTING_EVIDENCE",
+      "was_correct_baseline": false,
+      "is_correct_remediated": false,
+      "transition_classification": "Unchanged",
+      "subclaim_count": 2,
+      "retrieved_sources": [
+        "PMUY 2.0 new connection eligibility and required documents",
+        "PMUY official Frequently Asked Questions",
+        "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+      ],
+      "retrieved_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.53. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "remediated_reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.53. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "subclaims_remediated": [
+        {
+          "claim_text": "PMUY provides Rs. 1,600 assistance for a deposit-free LPG connection",
+          "predicted": "CONFLICTING_EVIDENCE",
+          "reasons": [
+            "source_conflict_unresolved"
+          ]
+        },
+        {
+          "claim_text": "PMUY provides a lifetime supply of 50-0 free refills",
+          "predicted": "INSUFFICIENT_EVIDENCE",
+          "reasons": [
+            "no_relevant_evidence"
+          ]
+        }
+      ],
+      "d8_rule_applied": "Rule 2: Opposing official sources standoff (CONFLICTING_EVIDENCE)",
+      "underlying_root_cause": "Metadata dates missing or unparsed in sources.csv, preventing D4 phase-aware demotion"
+    }
+  ]
+}

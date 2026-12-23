@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-20T07:23:57.123198+00:00",
+  "modified_files": [
+    "verity/config.py",
+    "configs/default.yaml",
+    "scripts/start_verity_ai.ps1",
+    "verity/api/routes/health.py",
+    "verity/services/schemas.py",
+    "verity/services/verification_service.py",
+    "verity/api/routes/verification.py",
+    "Frontend/lib/api.ts",
+    "Frontend/components/live-verification.tsx",
+    "Frontend/app/page.tsx"
+  ],
+  "added_files": [
+    "tests/test_step_11_5_6_runtime_and_progress.py",
+    "scripts/run_step_11_5_6_live_app_test.py",
+    "scripts/generate_step_11_5_6_deliverables.py"
+  ],
+  "frozen_artifacts_modified": false
+}

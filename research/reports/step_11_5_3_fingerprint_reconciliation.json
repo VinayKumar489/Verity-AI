@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-18T16:06:32.344398+00:00",
+  "historical_o0_fingerprint": "ecc66bcea2705ef7",
+  "current_l1_ollama_fingerprint": "ecc66bcea2705ef7",
+  "match_l1_to_historical_o0": true,
+  "phase_11_5_2_reported_hash": "ffc12d38dd85e341",
+  "explanation": "Phase 11.5.2 computed the hash without LLM_PROVIDER=ollama set, so configs/default.yaml defaulted to provider=groq (openai/gpt-oss-20b), yielding ffc12d38dd85e341. With LLM_PROVIDER=ollama, L1 matches ecc66bcea2705ef7 byte-for-byte.",
+  "c4_revised_l2_ollama_fingerprint": "fe1846f3cbd5bd28"
+}

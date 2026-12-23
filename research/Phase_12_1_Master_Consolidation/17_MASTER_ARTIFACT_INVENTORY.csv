@@ -1,0 +1,19 @@
+artifact_name,relative_path,phase,purpose,category,status,authoritative,paper,report,presentation,viva
+AUTHORITATIVE_DEV_METRICS.csv,research/Verity_AI_Research_Evaluation/AUTHORITATIVE_DEV_METRICS.csv,10.7,Authoritative DEV B1-B7 metrics,Evaluation,Current,YES,YES,YES,YES,YES
+AUTHORITATIVE_TEST_METRICS.csv,research/Verity_AI_Research_Evaluation/AUTHORITATIVE_TEST_METRICS.csv,10.7,Authoritative TEST B1-B7 metrics,Evaluation,Current,YES,YES,YES,YES,YES
+STATISTICAL_RECONCILIATION_REPORT.md,research/Verity_AI_Research_Evaluation/STATISTICAL_RECONCILIATION_REPORT.md,10.7,Newcombe vs Wald CI reconciliation,Statistics,Current,YES,YES,YES,YES,YES
+step_10_6_statistical_comparisons.json,research/reports/step_10_6_statistical_comparisons.json,10.6,McNemar & BH-FDR paired stats,Statistics,Current,YES,YES,YES,YES,YES
+step_10_5_5_authoritative_optimization_metrics.json,research/reports/step_10_5_5_authoritative_optimization_metrics.json,10.5.5,O0-O3 & K1 DEV metrics,Optimization,Current,YES,YES,YES,NO,YES
+FIGURE_CATALOG.csv,research/Verity_AI_Research_Evaluation/FIGURE_CATALOG.csv,10.7,Master index of 13 figures & CMs,Figures,Current,YES,YES,YES,YES,YES
+FINAL_INTEGRITY_MANIFEST.json,research/Verity_AI_Research_Evaluation/FINAL_INTEGRITY_MANIFEST.json,10.7,Frozen reference SHA-256 hashes,Integrity,Current,YES,NO,YES,NO,YES
+step_11_7_2_live_smoke_test_results.json,research/reports/step_11_7_2_live_smoke_test_results.json,11.7.2,Gemini backend live smoke results,Application,Current,YES,NO,YES,NO,YES
+step_11_7_3_live_answer_examples.json,research/reports/step_11_7_3_live_answer_examples.json,11.7.3,Structured answer live validation,Application,Current,YES,NO,YES,YES,YES
+step_11_7_4_frontend_integration_report.md,research/reports/step_11_7_4_frontend_integration_report.md,11.7.4,Hybrid frontend integration summary,Application,Current,YES,NO,YES,YES,YES
+step_11_7_5_live_application_validation.md,research/reports/step_11_7_5_live_application_validation.md,11.7.5,Manual test & latency reconciliation,Audit,Current,YES,NO,YES,YES,YES
+step_11_7_6_final_application_closure.md,research/reports/step_11_7_6_final_application_closure.md,11.7.6,Final reliability fixes & closure,Closure,Current,YES,NO,YES,YES,YES
+README.md,deliverables/Verity_AI_Final_Project/README.md,11.7.6,Final project README,Packaging,Current,YES,NO,YES,YES,YES
+FINAL_SUBMISSION_CHECKLIST.md,deliverables/Verity_AI_Final_Project/FINAL_SUBMISSION_CHECKLIST.md,11.7.6,Submission checklist,Packaging,Current,YES,NO,YES,NO,YES
+sources.csv,data/sources.csv,C4,Official 19-source corpus registry,Corpus,Frozen,YES,YES,YES,YES,YES
+verity_config,verity/config.py,11.7.6,Pydantic settings & AssistantConfig,Code,Current,YES,NO,YES,NO,YES
+assistant_service,verity/services/assistant_service.py,11.7.6,Hybrid assistant & overlay v11.7.6,Code,Current,YES,NO,YES,NO,YES
+verify_jobs,verity/api/verify_jobs.py,11.7.6,Durable HTTP 202 background job manager,Code,Current,YES,NO,YES,NO,YES

@@ -1,0 +1,50 @@
+{
+  "phase": "10.2",
+  "manifest_name": "Comparative Baseline Prompt Architecture and Isolation Manifest",
+  "generated_at": "2026-11-25T15:37:00+05:30",
+  "prompts": {
+    "B5_standalone_llm": {
+      "baseline_id": "B5",
+      "baseline_name": "Standalone Qwen3-4B",
+      "template_sha256": "6a673901fab5542d591aca8bced0c3fd9b2266efe63828b82816c07bdc683d59",
+      "input_variables": [
+        "scheme",
+        "reference_date",
+        "claim_text"
+      ],
+      "candidate_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ],
+      "template_text": "You are an expert fact-checker evaluating Indian Government Welfare Scheme claims.\nEvaluate the following claim based strictly on verified policy knowledge as of the reference date.\n\nScheme: {scheme}\nReference Date: {reference_date}\nClaim: {claim_text}\n\nSelect exactly one verdict from:\n- SUPPORTED: The claim is completely confirmed by official policy.\n- CONTRADICTED: The claim is directly contradicted by official policy.\n- PARTIALLY_SUPPORTED: Part of the claim is true, but part is inaccurate.\n- INSUFFICIENT_EVIDENCE: There is insufficient policy evidence to verify.\n- CONFLICTING_EVIDENCE: Authoritative sources directly conflict on this claim.\n- TEMPORALLY_UNDETERMINED: The claim validity cannot be determined for the reference date.\n\nRespond in valid JSON format:\n{\"verdict\": \"<VERDICT>\", \"rationale\": \"<EXPLANATION>\"}",
+      "information_isolation_guarantee": "Zero external retrieved evidence, zero few-shot examples, zero gold annotations provided."
+    },
+    "B6_standard_rag": {
+      "baseline_id": "B6",
+      "baseline_name": "Standard RAG",
+      "template_sha256": "ca11bd886ccd68b97c88ccd2bb3e902edae8b3048416c8b0fd21fb38f9af7e81",
+      "input_variables": [
+        "retrieved_excerpts",
+        "claim_text",
+        "scheme",
+        "reference_date"
+      ],
+      "candidate_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ],
+      "template_text": "You are an AI assistant verifying claims about Indian Government Welfare Schemes.\nRead the retrieved document excerpts below and determine whether the claim is supported.\n\n{retrieved_excerpts}\n\nClaim: {claim_text}\nScheme: {scheme}\nReference Date: {reference_date}\n\nSelect exactly one verdict from: [SUPPORTED, CONTRADICTED, PARTIALLY_SUPPORTED, INSUFFICIENT_EVIDENCE, CONFLICTING_EVIDENCE, TEMPORALLY_UNDETERMINED].\nRespond in valid JSON format:\n{\"verdict\": \"<VERDICT>\", \"rationale\": \"<EXPLANATION>\"}",
+      "excerpt_format": "[Retrieved Excerpt {idx}] (Source: {source_id})\n{chunk_text}",
+      "information_isolation_guarantee": "Unconstrained top-3 dense cosine retrieval; no scheme isolation (A2), no temporal filter (A1), no alias normalization (A4.1), no metadata fallback (A4.2)."
+    }
+  }
+}
+

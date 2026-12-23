@@ -1,0 +1,8 @@
+ref_id,category,topic,status_in_12_1_1,notes
+REF-01,NLP / Fact Verification,FEVER & Automated Fact Verification Baselines,REQUIRED_FOR_12_2,Verify exact citations in Phase 12.2 (do not fabricate)
+REF-02,RAG,Retrieval-Augmented Generation (Lewis et al.),REQUIRED_FOR_12_2,Verify exact bibliographic metadata in Phase 12.2
+REF-03,Embeddings,Multilingual E5 Text Embeddings,REQUIRED_FOR_12_2,Verify exact citation for intfloat/multilingual-e5-small
+REF-04,NLI,DeBERTa-v3 Cross-Encoder NLI,REQUIRED_FOR_12_2,Verify exact citation for DeBERTa-v3
+REF-05,Vector Search,FAISS Similarity Search,REQUIRED_FOR_12_2,Verify exact citation for FAISS
+REF-06,Statistics,McNemar Exact Test & Newcombe Method 10 CI,REQUIRED_FOR_12_2,Verify exact statistical references
+REF-07,Policy Corpus,Official Indian Government Welfare Portals (PM-KISAN PM-JAY PMAY-U PMUY CSSS PMMY),VERIFIED_IN_SOURCES_CSV,19 registered C4 sources + live .gov.in URLs

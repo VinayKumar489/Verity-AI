@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-22T10:43:00+00:00",
+  "all_frozen_ok": true,
+  "frozen_references": {
+    "canonical_dev_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "expected": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "actual": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "match": true
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "expected": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "actual": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "match": true
+    },
+    "historical_canonical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "expected": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "actual": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "match": true
+    },
+    "source_registry": {
+      "path": "data/sources.csv",
+      "expected": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "actual": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "match": true
+    },
+    "faiss_index": {
+      "path": "data/vector_store/faiss.index",
+      "expected": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "actual": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "match": true
+    },
+    "chunk_metadata": {
+      "path": "data/vector_store/chunks.json",
+      "expected": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "actual": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "match": true
+    }
+  },
+  "o0_reference_fingerprint": "ecc66bcea2705ef7",
+  "test_records_accessed": 0
+}

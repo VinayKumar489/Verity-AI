@@ -1,0 +1,14 @@
+{
+  "phase": "11.8.7",
+  "verification_id": "cfccc879-862c-49f2-b53a-6da317be8b35",
+  "job_id": "job-5e2c58e40e18",
+  "tavily_execution_classification": "CONFIRMED_NOT_CALLED",
+  "logical_tavily_searches": 0,
+  "physical_http_attempts": 0,
+  "external_search_logs_rows": 0,
+  "per_claim_external_search_field": [
+    { "claim_index": 0, "attempted": false, "status": "SKIPPED_LOCAL_SUFFICIENT" },
+    { "claim_index": 1, "attempted": false, "status": "SKIPPED_LOCAL_SUFFICIENT" }
+  ],
+  "reason": "Local C4 secondary_pool returned unrelated PMAY-U/PM-JAY/PMUY chunks with cosine similarity 0.8439-0.8575 (>= 0.65), causing _is_local_evidence_adequate() to return True and skip Tavily completely."
+}

@@ -1,0 +1,68 @@
+{
+  "manifest_version": "1.0",
+  "phase": "10.5.2",
+  "title": "Controlled Performance Optimization Evaluation Manifest",
+  "generated_at": "2026-11-27T10:09:06.768661+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "evaluation_partition": "DEV",
+  "n_cases_per_arm": 100,
+  "configurations": {
+    "O0": {
+      "arm_id": "O0",
+      "name": "Frozen C4 Reference Architecture",
+      "source": "Historical Canonical B7 (Step 10.3)",
+      "result_file": "data/evaluation/results/eval_dev_step_10_5_2_O0_c4_reference.jsonl",
+      "result_file_sha256": "80a8080f994acd551f743526d0a3bb036e1d82c2b91a38fb829580ad1eb73009",
+      "flags": {
+        "enable_bm25_hybrid_retrieval": false,
+        "enable_evidence_grounded_contradiction_gating": false,
+        "enable_calibrated_multiclause_aggregation": false
+      },
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "active_macro_f1": 0.5371
+    },
+    "O1": {
+      "arm_id": "O1",
+      "name": "C4 + OPT-2 (Contradiction Gating & Calibrated Aggregation)",
+      "result_file": "data/evaluation/results/eval_dev_step_10_5_2_O1_opt2.jsonl",
+      "result_file_sha256": "ab8aafa31fd625b44e965d4cf4f0b5f555d1493d5815255be38b6c881afaf271",
+      "flags": {
+        "enable_bm25_hybrid_retrieval": false,
+        "enable_evidence_grounded_contradiction_gating": true,
+        "enable_calibrated_multiclause_aggregation": true
+      },
+      "accuracy": 0.64,
+      "balanced_accuracy": 0.6553,
+      "active_macro_f1": 0.5647
+    },
+    "O2": {
+      "arm_id": "O2",
+      "name": "C4 + OPT-3 (Hybrid BM25 + Dense RRF Retrieval)",
+      "result_file": "data/evaluation/results/eval_dev_step_10_5_2_O2_opt3.jsonl",
+      "result_file_sha256": "2655a5ab59cc01c73cf137e2f323c73e3bb2ba7385700589295cbaf93a4b11ea",
+      "flags": {
+        "enable_bm25_hybrid_retrieval": true,
+        "enable_evidence_grounded_contradiction_gating": false,
+        "enable_calibrated_multiclause_aggregation": false
+      },
+      "accuracy": 0.49,
+      "balanced_accuracy": 0.5781,
+      "active_macro_f1": 0.4562
+    },
+    "O3": {
+      "arm_id": "O3",
+      "name": "C4 + OPT-2 + OPT-3 (Combined Optimization)",
+      "result_file": "data/evaluation/results/eval_dev_step_10_5_2_O3_combined.jsonl",
+      "result_file_sha256": "310bcc335711c56649f327659983aca5a9a1eb9aa2d0d4032f7695d45bd1d4af",
+      "flags": {
+        "enable_bm25_hybrid_retrieval": true,
+        "enable_evidence_grounded_contradiction_gating": true,
+        "enable_calibrated_multiclause_aggregation": true
+      },
+      "accuracy": 0.52,
+      "balanced_accuracy": 0.592,
+      "active_macro_f1": 0.4898
+    }
+  }
+}

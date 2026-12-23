@@ -1,0 +1,9 @@
+Section,Status,Backend Endpoint(s),Notes
+Overview,Live API Connected,"GET /api/v1/health, /api/v1/health/database, /api/v1/verifications","Displays genuine API/DB health, persisted run count, C4 corpus size, and recent runs"
+Verify Answer,Live API Connected & Smoke-Tested,POST /api/v1/verify,"6-class verdict taxonomy, canonical schemes, ISO date validation, configurable long timeout, duplicate guard"
+AI Assistant,Deferred / Unavailable (Honest Notice),None,Explicitly marked unavailable; no simulated LLM responses
+Verification History,Live API Connected,"GET /api/v1/verifications, /verifications/{id}, /claims",Loads persisted PostgreSQL runs and claim details
+Evidence Explorer,Live API Connected (Run-Scoped),"GET /api/v1/verifications, /claims, /claims/{id}/evidence",Inspects official evidence passages retrieved in completed persisted runs
+Government Sources,Read-Only C4 Inventory,Static C4 registry summary,"Displays 5 schemes, 19 registered sources, 14 indexed docs, and official portal URLs"
+Analytics,Audited Research Metrics + Live Count,GET /api/v1/verifications,Displays Phase 10.7 DEV/TEST benchmarks separately from live persisted run count
+Settings,Client Preferences + Read-Only Config,Client state,Configurable timeout and persist toggle; read-only active C4 Ollama summary

@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-22T11:32:00+00:00",
+  "displayed_run": {
+    "id": "9d909c52-c52b-4165-b9f7-04431ae90d59",
+    "request_id": "req-a74009ec5f54",
+    "source_answer_id": "asst-asst-5c19f549b8e7",
+    "query_scheme": "PM-KISAN",
+    "reference_date": "2026-12-22",
+    "status": "COMPLETED",
+    "claims_count": 10,
+    "processing_time_ms": 2926.33,
+    "created_at": "2026-12-22 11:11:56.125499+00:00",
+    "overall_verdict": "PARTIALLY_SUPPORTED",
+    "average_decision_strength": 0.77,
+    "breakdown": {
+      "SUPPORTED": 5,
+      "CONTRADICTED": 2,
+      "PARTIALLY_SUPPORTED": 0,
+      "INSUFFICIENT_EVIDENCE": 1,
+      "CONFLICTING_EVIDENCE": 2,
+      "TEMPORALLY_UNDETERMINED": 0
+    }
+  },
+  "original_uncached_run": {
+    "id": "0d22b86d-9af4-49de-9e8c-73db903d5867",
+    "request_id": "req-5e851ab31618",
+    "source_answer_id": "asst-asst-5c19f549b8e7",
+    "processing_time_ms": 1353365.37,
+    "user_observed_backend_wall_s": 1424.72,
+    "created_at": "2026-12-22 11:09:36.027853+00:00"
+  }
+}

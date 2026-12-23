@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-11T14:53:44.151633+00:00",
+  "frontend_root": "Frontend",
+  "package_json": {
+    "name": "my-project",
+    "packageManager": "pnpm@12.3.4",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start"
+    },
+    "dependencies": {
+      "@base-ui/react": "^1.5.0",
+      "@vercel/analytics": "1.6.1",
+      "class-variance-authority": "^0.7.1",
+      "clsx": "^2.1.1",
+      "lucide-react": "^1.16.0",
+      "next": "16.4.1",
+      "react": "^19",
+      "react-dom": "^19",
+      "shadcn": "^4.11.0",
+      "tailwind-merge": "^3.5.0",
+      "tw-animate-css": "^1.4.0"
+    },
+    "devDependencies": {
+      "@tailwindcss/postcss": "^4.3.3",
+      "@types/node": "^22",
+      "@types/react": "^19",
+      "@types/react-dom": "^19",
+      "tailwindcss": "^4.3.3",
+      "typescript": "5.7.3"
+    }
+  },
+  "environment_checks": {
+    "node_version": "v22.13.1",
+    "pnpm_version": "12.3.4",
+    "direct_tsc_noEmit": {
+      "command": "node Frontend/node_modules/.pnpm/typescript@5.7.3/node_modules/typescript/bin/tsc -p Frontend/tsconfig.json --noEmit",
+      "exit_code": 0,
+      "status": "PASSED"
+    },
+    "pnpm_exec_tsc_noEmit": {
+      "command": "cd Frontend; pnpm exec tsc --noEmit",
+      "exit_code": 1,
+      "status": "FAILED",
+      "error": "Access is denied (os error 5) creating symlink in node_modules/.pnpm; node_modules/.bin and next binary missing in current workspace"
+    },
+    "next_build_status": "BLOCKED_BY_NODE_MODULES_SYMLINK_PERMISSIONS (.next cache exists from 2026-10-25)"
+  },
+  "next_config": {
+    "typescript_ignoreBuildErrors": true,
+    "images_unoptimized": true
+  },
+  "env_example": {
+    "NEXT_PUBLIC_API_BASE_URL": "http://127.0.0.1:8000"
+  },
+  "navigation_sections": [
+    {
+      "name": "Overview",
+      "status": "MOCK_DATA_DRIVEN",
+      "demo_required": true,
+      "notes": "Hardcoded metrics, trend chart, pipeline stages, recent runs"
+    },
+    {
+      "name": "Verify Answer",
+      "status": "LIVE_API_CONNECTED_BUT_INCOMPATIBLE",
+      "demo_required": true,
+      "notes": "Uses Frontend/components/live-verification.tsx -> POST /api/v1/verifications (404 on backend)"
+    },
+    {
+      "name": "AI Assistant",
+      "status": "UI_ONLY",
+      "demo_required": false,
+      "notes": "Shows placeholder warning that AI generation route/provider contract are not present"
+    },
+    {
+      "name": "Verification History",
+      "status": "MOCK_DATA_DRIVEN",
+      "demo_required": true,
+      "notes": "Hardcoded runs array; backend GET /api/v1/verifications exists"
+    },
+    {
+      "name": "Evidence Explorer",
+      "status": "MOCK_DATA_DRIVEN",
+      "demo_required": false,
+      "notes": "Hardcoded evidence array; no dedicated backend evidence search route"
+    },
+    {
+      "name": "Government Sources",
+      "status": "MOCK_DATA_DRIVEN",
+      "demo_required": false,
+      "notes": "No source registry list endpoint on backend; Add source button routes to Verify Answer"
+    },
+    {
+      "name": "Analytics",
+      "status": "MOCK_DATA_DRIVEN",
+      "demo_required": false,
+      "notes": "Explicitly labelled Demo data; separated from FastAPI metrics"
+    },
+    {
+      "name": "Settings",
+      "status": "UI_ONLY",
+      "demo_required": false,
+      "notes": "Local state only; Retrieval strategy includes Hybrid semantic + keyword retrieval checkbox"
+    }
+  ],
+  "api_client": {
+    "file": "Frontend/lib/api.ts",
+    "target_endpoint": "POST /api/v1/verifications",
+    "timeout_ms": 120000,
+    "request_fields": [
+      "title",
+      "question",
+      "answer",
+      "generate_answer",
+      "include_live_search"
+    ],
+    "expected_response_fields": [
+      "report",
+      "extracted_claims",
+      "answer_origin",
+      "persisted",
+      "persistence_warning"
+    ],
+    "claim_assessment_enum": [
+      "supported",
+      "contradicted",
+      "mixed",
+      "insufficient_evidence",
+      "assessment_incomplete"
+    ]
+  }
+}

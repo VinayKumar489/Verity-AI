@@ -1,0 +1,9 @@
+Section,Technical Status,Manual Browser Status,Notes
+Overview,LIVE_API_CONNECTED,PENDING,"API/DB health, persisted count, 1,114-chunk C4 corpus, recent runs"
+Verify Answer,LIVE_API_CONNECTED_AND_HTTP_TESTED,PENDING,"POST /api/v1/verify, 6-class taxonomy, 1200s timeout, 429 lock, responsible-use notice"
+AI Assistant,DEFERRED_UNAVAILABLE,PENDING,Explicitly marked Deferred Feature; no simulated responses
+Verification History,LIVE_API_CONNECTED,PENDING,Verified persisted record e40c670f-c76e-4896-b137-7d90079e8d91
+Evidence Explorer,LIVE_API_CONNECTED,PENDING,Run-scoped official evidence passages and URLs
+Government Sources,READ_ONLY_C4_INVENTORY,PENDING,"5 schemes, 19 registered sources, 14 indexed docs"
+Analytics,AUDITED_RESEARCH_METRICS,PENDING,Phase 10.7 DEV vs TEST metrics separated from live run count
+Settings,CLIENT_PREFERENCES_AND_READONLY_CONFIG,PENDING,Timeout & persist toggles + read-only C4 Ollama summary

@@ -1,0 +1,7 @@
+# Phase 11.8.12 — Persistence & Frontend Consistency Audit
+
+- **PostgreSQL `verification_runs`:** Persisted `id = 696cf2e7-d17e-4772-bb45-d95300dcc27f`, `request_id = req-6c0204eb2ec5`, `source_answer_id = external-final-004`, `query_scheme = Pradhan Mantri MUDRA Yojana`, `status = COMPLETED`, `claims_count = 2`, `processing_time_ms = 32940.48`.
+- **PostgreSQL `claims` & `evidence_records`:** Persisted `2` claims and `10` evidence records (`is_external = True`, official `source_url` preserved). Minor gap: `evidence_records.content_sha256` was `null` in the DB rows (even though `document_content_hash` is computed at acquisition).
+- **PostgreSQL `external_search_logs`:** `4` rows present; summary columns (`claim_id`, `status`, `candidate_count`) were `null` on inspected rows.
+- **Background Job JSON (`cache/verify_jobs/job-57d51ac71bf8_result.json`):** Preserved `retrieval_mode = EXTERNAL_OFFICIAL`, `runtime_profile = EXT-OFFICIAL-V1`, `custom_scheme_name = Pradhan Mantri MUDRA Yojana`, `overall_decision = SUPPORTED (0.85)`, and full `external_search_metadata`.
+- **Frontend:** `LiveReport` rendered `SUPPORTED (0.85)`, `EXT-OFFICIAL-V1`, `Pradhan Mantri MUDRA Yojana`, and official citations cleanly. `Verification History` and `Evidence Explorer` support `is_external` and `source_url` by code inspection (`Frontend/app/page.tsx`); direct live browser E2E inspection of those secondary tabs was not separately recorded.

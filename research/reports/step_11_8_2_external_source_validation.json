@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-22T12:56:00+00:00",
+  "validator_module": "verity/search/source_validator.py",
+  "allowlist_behavior": "gov.in / nic.in + 13 Tier-1 domains with strict hostname boundaries",
+  "blocked_categories": [
+    "Private, loopback, link-local, reserved, and non-global IPv4/IPv6 addresses",
+    "Misleading subdomains (e.g. pmkisan.gov.in.evil.com)",
+    "Blogs, forums, commercial/wp-content paths",
+    "Disallowed executable/archive extensions (.exe, .sh, .zip, .js, etc.)",
+    "Snippet-only Tavily results without acquired official documents"
+  ],
+  "verified_by_tests": ["test_18_private_and_loopback_ips_blocked", "test_19_validator_accepts_official_central_and_state_domains", "test_20_validator_rejects_unofficial_and_misleading_hosts"]
+}

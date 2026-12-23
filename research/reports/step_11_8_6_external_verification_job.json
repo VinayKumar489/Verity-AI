@@ -1,0 +1,15 @@
+{
+  "phase": "11.8.6",
+  "test_id": "TEST_F",
+  "status": "SKIPPED",
+  "blocker": "Available physical RAM after stopping Verity launcher and unloading Ollama was 4.718 GB (69% load), below the conservative 5.0 GB initial screening threshold in Section 3.",
+  "claim_prepared": "The Tarun category covers loans above ₹5 lakh and up to ₹10 lakh under Pradhan Mantri MUDRA Yojana.",
+  "target_endpoint": "POST /api/v1/verify/jobs",
+  "job_submissions": 0,
+  "recovery_instructions": [
+    "1. Close background desktop applications until available physical RAM exceeds 5.0 GB (check with scripts/check_verity_ai.ps1).",
+    "2. Set session-scoped overrides: $env:SEARCH__ENABLED='true'; $env:SEARCH__ASSISTANT_ENABLED='true'; $env:SEARCH__VERIFICATION_ENABLED='true'",
+    "3. Start Verity AI: .\\scripts\\start_verity_ai.ps1",
+    "4. Submit the 18-word PMMY Tarun claim via POST /api/v1/verify/jobs with retrieval_mode='EXTERNAL_OFFICIAL', enable_external_search=true, external_search_consent=true."
+  ]
+}

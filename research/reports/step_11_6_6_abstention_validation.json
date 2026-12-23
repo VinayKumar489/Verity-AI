@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-21T16:24:08.936582+00:00",
+  "deterministic_tests": {
+    "graceful_200_insufficient_evidence": "PASS (test_graceful_insufficient_evidence_abstention_returns_200)",
+    "uncited_substantive_502": "PASS (test_uncited_substantive_answered_still_raises_502)"
+  },
+  "live_test_b_pmjay_2024_06_01": {
+    "generation_status": "INSUFFICIENT_EVIDENCE",
+    "llm_calls": 0,
+    "wall_s": 0.64
+  },
+  "live_test_c_pmk_bank_accounts": {
+    "http_status": 200,
+    "generation_status": "COMPLETED",
+    "fabricated_data": false,
+    "citation": "PMK_2020_GUIDELINES",
+    "wall_s": 78.435
+  }
+}

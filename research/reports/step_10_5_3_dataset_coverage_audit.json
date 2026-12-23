@@ -1,0 +1,84 @@
+{
+  "audit_version": "1.0",
+  "phase": "10.5.3",
+  "audit_type": "Official Policy Knowledge Coverage & Evidence Gap Analysis",
+  "timestamp": "2026-11-27T10:24:03.337834+00:00",
+  "corpus_inventory": {
+    "total_registered_sources": 19,
+    "total_indexed_chunks": 1114,
+    "total_dev_claims": 100,
+    "total_test_claims_reserved": 100
+  },
+  "scheme_coverage_breakdown": {
+    "PM-KISAN": {
+      "registered_sources": 4,
+      "indexed_chunks": 106,
+      "chunk_share_percent": 9.52,
+      "dev_claims": 20,
+      "dev_accuracy_o0": "14/20 (70.0%)",
+      "dev_accuracy_o1": "14/20 (70.0%)",
+      "evidence_gap_status": "LOW",
+      "key_gap_description": "Exclusion criteria for retired pensioners/taxpayers well-covered; operational DBT procedures verified; solar pump claim (PMK-019) belongs to PM-KUSUM."
+    },
+    "Ayushman Bharat PM-JAY": {
+      "registered_sources": 3,
+      "indexed_chunks": 9,
+      "chunk_share_percent": 0.81,
+      "dev_claims": 20,
+      "dev_accuracy_o0": "14/20 (70.0%)",
+      "dev_accuracy_o1": "15/20 (75.0%)",
+      "evidence_gap_status": "CRITICAL_DEFICIT",
+      "key_gap_description": "Severe structural imbalance: only 9 chunks indexed from a single 2024 press release (PMJAY_CABINET_2024.pdf). PMJAY_OPERATION_MANUAL_2022 and PMJAY_PORTAL registered in sources.csv were never chunked or indexed into the vector store, omitting foundational benefits/hospitalization packages."
+    },
+    "PM Awas Yojana Urban": {
+      "registered_sources": 4,
+      "indexed_chunks": 833,
+      "chunk_share_percent": 74.78,
+      "dev_claims": 20,
+      "dev_accuracy_o0": "11/20 (55.0%)",
+      "dev_accuracy_o1": "11/20 (55.0%)",
+      "evidence_gap_status": "OVERSATURATED",
+      "key_gap_description": "Disproportionate representation (74.8% of corpus). High chunk volume leads to retriever dilution across 4 verticals (ISSR, AHP, BLC, CLSS). Residual errors stem from LLM clause decomposition rather than missing documents."
+    },
+    "PM Ujjwala Yojana": {
+      "registered_sources": 4,
+      "indexed_chunks": 70,
+      "chunk_share_percent": 6.28,
+      "dev_claims": 20,
+      "dev_accuracy_o0": "9/20 (45.0%)",
+      "dev_accuracy_o1": "11/20 (55.0%)",
+      "evidence_gap_status": "MODERATE",
+      "key_gap_description": "FAQ Q&A chunks provide high-density facts, but complex multi-clause compound entitlement rules (e.g. 7 priority categories, 14-point declaration) require calibrated aggregation."
+    },
+    "National Scholarship Portal - CSSS": {
+      "registered_sources": 4,
+      "indexed_chunks": 96,
+      "chunk_share_percent": 8.62,
+      "dev_claims": 20,
+      "dev_accuracy_o0": "13/20 (65.0%)",
+      "dev_accuracy_o1": "13/20 (65.0%)",
+      "evidence_gap_status": "MODERATE",
+      "key_gap_description": "FAQ and 2019 guidelines present; renewal cutoff rules and concurrent scholarship prohibitions well represented."
+    }
+  },
+  "error_attribution_synthesis": {
+    "category_A_corpus_omission_percent": 8.3,
+    "category_B_retrieval_ranking_percent": 13.9,
+    "category_C_llm_reasoning_nli_percent": 69.4,
+    "category_D_pipeline_aggregation_percent": 8.4
+  },
+  "document_expansion_candidates": [
+    {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "priority": "HIGH",
+      "document_title": "Ayushman Bharat PM-JAY Guidelines and Benefit Package 2022/2024",
+      "rationale": "Resolve the 9-chunk anomaly by indexing the operational guidelines already listed in sources.csv."
+    },
+    {
+      "scheme": "PM-KISAN",
+      "priority": "MEDIUM",
+      "document_title": "PM-KISAN Operational Guidelines Revised Compendium 2023-24",
+      "rationale": "Provide explicit exclusions regarding Aadhaar-seeding and land-record verification updates."
+    }
+  ]
+}

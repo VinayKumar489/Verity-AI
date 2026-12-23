@@ -1,0 +1,3 @@
+claim_index,claim_text,verdict,decision_strength,lower_bound_established,upper_bound_established,tarun_plus_distinguished,unrelated_schemes_present,factually_correct
+0,"The Tarun category covers loans above ₹5 lakh under Pradhan Mantri MUDRA Yojana.",SUPPORTED,0.85,true (above INR 5 lakh),true (up to INR 10 lakh),true,false (0 PMAY-U/PM-JAY/PM-KISAN/PMUY/CSSS),true
+1,"The Tarun category covers loans up to ₹10 lakh under Pradhan Mantri MUD-RA Yojana.",SUPPORTED,0.85,true (above ₹5 lakh),true (up to ₹10 lakh),true,false (0 PMAY-U/PM-JAY/PM-KISAN/PMUY/CSSS),true

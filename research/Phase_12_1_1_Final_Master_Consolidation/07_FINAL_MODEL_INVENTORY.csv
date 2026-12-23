@@ -1,0 +1,6 @@
+model_name,model_type,identifier_or_digest,dimension_or_params,execution,usage_phase,purpose
+Qwen3-4B Instruct,Local Causal LLM,qwen3:4b-instruct-2507-q4_K_M (digest 0edcdef34593),4.0B Q4_K_M,Local CPU (Ollama),Both,C1 extraction C2 classification C4 matching and local AI Assistant
+multilingual-e5-small,Dense Embedding,intfloat/multilingual-e5-small,384-dim,Local CPU,Both,Query and passage vectorization for C4 FAISS and external temp store
+DeBERTa-v3-small NLI,Cross-Encoder NLI,cross-encoder/nli-deberta-v3-small,max_length 512,Local CPU,Both,D1 entailment/contradiction/neutral scoring
+Gemini 2.5 Flash,Cloud LLM,gemini-2.5-flash,Cloud API,Cloud (opt-in),Post-benchmark,AI Assistant structured JSON answer generation only (never used in O0)
+TF-IDF + LogReg/DT/RF/SVM,Traditional ML,scikit-learn baselines (B1-B4),TF-IDF features,Local CPU,Benchmark only,Supervised comparative baselines on DEV/TEST

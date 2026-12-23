@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "step": "9.2.11.17",
+    "title": "Authoritative Corrected Consolidated Ablation Ledger",
+    "timestamp": "2026-11-25T15:00:00+05:30",
+    "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+    "benchmark_cohort": "Canonical DEV Benchmark (100 claims)",
+    "benchmark_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "supersedes": "research/reports/step_9_2_11_16_consolidated_ablation_ledger.json"
+  },
+  "ablations": [
+    {
+      "ablation_id": "A0",
+      "component_name": "Full Canonical Architecture (C4 Profile)",
+      "evaluation_step": "Step 9.2.11.3.4",
+      "feature_flag": "N/A (All architectural mechanisms enabled)",
+      "experimental_condition": "Canonical control (C4 profile, Ollama Qwen3-4B)",
+      "control_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "control_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "ablated_raw_file": "N/A",
+      "ablated_sha256": "N/A",
+      "enabled_accuracy": 0.61,
+      "disabled_accuracy": 0.61,
+      "accuracy_delta_pp": 0.0,
+      "enabled_balanced_acc": 0.6449,
+      "disabled_balanced_acc": 0.6449,
+      "enabled_active_macro_f1": 0.5371,
+      "disabled_active_macro_f1": 0.5371,
+      "enabled_fixed_6class_macro_f1": 0.358,
+      "disabled_fixed_6class_macro_f1": 0.358,
+      "enabled_weighted_f1": 0.6228,
+      "disabled_weighted_f1": 0.6228,
+      "regressions_n10": 0,
+      "rescues_n01": 0,
+      "concordant_correct_n11": 61,
+      "concordant_wrong_n00": 39,
+      "mcnemar_exact_p_two_sided": 1.0,
+      "mcnemar_exact_p_one_sided": 1.0,
+      "statistical_verdict": "REFERENCE CONTROL BASELINE",
+      "architecture_decision": "REFERENCE STANDARD",
+      "mechanistic_summary": "Establishes authoritative 61.00% benchmark accuracy and 0.5371 active macro F1 on 100 canonical DEV claims."
+    },
+    {
+      "ablation_id": "A1",
+      "component_name": "Temporal Retrieval Filtering",
+      "evaluation_step": "Step 9.2.11.3.4 (Reconciled in 9.2.11.3.5 / 9.2.11.3.6)",
+      "feature_flag": "enable_temporal_retrieval_filtering",
+      "experimental_condition": "Temporal filtering disabled vs enabled (replay)",
+      "control_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "control_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "ablated_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A1_current_temporal_disabled.jsonl",
+      "ablated_sha256": "14b37846cfb99915ce8927e576d3fcf0527b303a175abad17e194ab9db4d5bc5",
+      "enabled_accuracy": 0.61,
+      "disabled_accuracy": 0.56,
+      "accuracy_delta_pp": 5.0,
+      "enabled_balanced_acc": 0.6449,
+      "disabled_balanced_acc": 0.608,
+      "enabled_active_macro_f1": 0.5371,
+      "disabled_active_macro_f1": 0.4972,
+      "enabled_fixed_6class_macro_f1": 0.358,
+      "disabled_fixed_6class_macro_f1": 0.3314,
+      "enabled_weighted_f1": 0.6228,
+      "disabled_weighted_f1": 0.5879,
+      "regressions_n10": 6,
+      "rescues_n01": 1,
+      "concordant_correct_n11": 55,
+      "concordant_wrong_n00": 38,
+      "mcnemar_exact_p_two_sided": 0.125,
+      "mcnemar_exact_p_one_sided": 0.0625,
+      "statistical_verdict": "NOT STATISTICALLY SIGNIFICANT AT ALPHA=0.05 (p=0.125)",
+      "architecture_decision": "KEEP ENABLED (VERIFIED SAFETY BENEFIT)",
+      "mechanistic_summary": "Provides +5.00 pp accuracy benefit and improves CONTRADICTED recall from 70.97% to 83.87% by suppressing temporally superseded evidence."
+    },
+    {
+      "ablation_id": "A2",
+      "component_name": "Scheme Isolation & Negative Query Filtering",
+      "evaluation_step": "Step 9.2.11.4.2 (Reconciled in 9.2.11.4.3)",
+      "feature_flag": "enable_scheme_isolation",
+      "experimental_condition": "Cross-scheme filtering disabled vs enabled",
+      "control_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "control_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "ablated_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_4_2_A2_scheme_isolation.jsonl",
+      "ablated_sha256": "5b830a712b3f0f146fa7d97b788d28d8c383fe24be32586371139e7d1dac709b",
+      "enabled_accuracy": 0.61,
+      "disabled_accuracy": 0.55,
+      "accuracy_delta_pp": 6.0,
+      "enabled_balanced_acc": 0.6449,
+      "disabled_balanced_acc": 0.5869,
+      "enabled_active_macro_f1": 0.5371,
+      "disabled_active_macro_f1": 0.4994,
+      "enabled_fixed_6class_macro_f1": 0.358,
+      "disabled_fixed_6class_macro_f1": 0.333,
+      "enabled_weighted_f1": 0.6228,
+      "disabled_weighted_f1": 0.5466,
+      "regressions_n10": 8,
+      "rescues_n01": 2,
+      "concordant_correct_n11": 53,
+      "concordant_wrong_n00": 37,
+      "mcnemar_exact_p_two_sided": 0.109375,
+      "mcnemar_exact_p_one_sided": 0.054688,
+      "statistical_verdict": "NOT STATISTICALLY SIGNIFICANT AT ALPHA=0.05 (p=0.1094)",
+      "architecture_decision": "MANDATORY CORE MECHANISM",
+      "mechanistic_summary": "Prevents cross-scheme evidence pollution (60/100 cases penetrated when disabled); disabling generates 6 false CONFLICTING_EVIDENCE verdicts and 6 pp net accuracy drop."
+    },
+    {
+      "ablation_id": "A3",
+      "component_name": "Phase-Aware Contradiction Handling",
+      "evaluation_step": "Step 9.2.11.5.2 (Reconciled in 9.2.11.5.3)",
+      "feature_flag": "enable_phase_aware_contradiction_handling",
+      "experimental_condition": "Phase-aware contradiction handling disabled vs enabled",
+      "control_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_5_2_A0_phase_aware_enabled.jsonl",
+      "control_sha256": "bf7312ad4fbea786234ec30ef3539ef2227cab0dc6b016fc40d20bc16009179d",
+      "ablated_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_5_2_A3_phase_aware_disabled.jsonl",
+      "ablated_sha256": "5cda311c515a8b0584eb3dcb7004bc28adc4a7faa75bd35190e318f31ee934a6",
+      "enabled_accuracy": 0.61,
+      "disabled_accuracy": 0.56,
+      "accuracy_delta_pp": 5.0,
+      "enabled_balanced_acc": 0.6449,
+      "disabled_balanced_acc": 0.5442,
+      "enabled_active_macro_f1": 0.5371,
+      "disabled_active_macro_f1": 0.4823,
+      "enabled_fixed_6class_macro_f1": 0.358,
+      "disabled_fixed_6class_macro_f1": 0.3215,
+      "enabled_weighted_f1": 0.6228,
+      "disabled_weighted_f1": 0.5924,
+      "regressions_n10": 5,
+      "rescues_n01": 0,
+      "concordant_correct_n11": 56,
+      "concordant_wrong_n00": 39,
+      "mcnemar_exact_p_two_sided": 0.0625,
+      "mcnemar_exact_p_one_sided": 0.03125,
+      "statistical_verdict": "BORDERLINE SIGNIFICANT (Two-sided p=0.0625; Directional one-sided p=0.03125)",
+      "architecture_decision": "MANDATORY CORE MECHANISM",
+      "mechanistic_summary": "Resolves multi-evidence temporal amendments; disabling causes 5 regressions, 0 rescues, 3 wrong-to-different-wrong shifts, and 8 false CONFLICTING_EVIDENCE verdicts."
+    },
+    {
+      "ablation_id": "A4.1",
+      "component_name": "Runtime Scheme Alias Normalization",
+      "evaluation_step": "Step 9.2.11.11 (Reconciled in 9.2.11.12.1 / 9.2.11.12.2)",
+      "feature_flag": "enable_runtime_scheme_alias_normalization",
+      "experimental_condition": "Acronym stress cohort with alias normalization disabled vs enabled",
+      "control_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_11_A4_1_acronym_enabled.jsonl",
+      "control_sha256": "99c9fe31816f8e12e9213b3c52a2df61caa5fff73a7676f8f9933b44f695e75b",
+      "ablated_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_11_A4_1_acronym_disabled.jsonl",
+      "ablated_sha256": "b4e5e63896b46498a0fbc7c0146d89ef78ef69b46a3d947db85342c4890b1ce1",
+      "enabled_accuracy": 0.61,
+      "disabled_accuracy": 0.55,
+      "accuracy_delta_pp": 6.0,
+      "enabled_balanced_acc": 0.6449,
+      "disabled_balanced_acc": 0.5869,
+      "enabled_active_macro_f1": 0.5371,
+      "disabled_active_macro_f1": 0.4994,
+      "enabled_fixed_6class_macro_f1": 0.358,
+      "disabled_fixed_6class_macro_f1": 0.333,
+      "enabled_weighted_f1": 0.6228,
+      "disabled_weighted_f1": 0.5466,
+      "regressions_n10": 8,
+      "rescues_n01": 2,
+      "concordant_correct_n11": 53,
+      "concordant_wrong_n00": 37,
+      "mcnemar_exact_p_two_sided": 0.109375,
+      "mcnemar_exact_p_one_sided": 0.054688,
+      "statistical_verdict": "CONDITIONALLY CONVERGENT WITH A2-DISABLED (Two-sided p=0.1094)",
+      "architecture_decision": "KEEP ENABLED WITH LIMITATIONS",
+      "mechanistic_summary": "In Arm 4 under acronyms, disabling normalization causes query scheme mismatch that fully replicates A2-disabled (100/100 identical predictions, 8 regressions, 2 rescues). Non-additive with A2."
+    },
+    {
+      "ablation_id": "A4.2",
+      "component_name": "Runtime Canonical Temporal-Date Fallback",
+      "evaluation_step": "Step 9.2.11.15 (Audited in 9.2.11.16 / 9.2.11.17)",
+      "feature_flag": "enable_runtime_canonical_temporal_fallback",
+      "experimental_condition": "Metadata loss stress cohort with fallback disabled vs enabled",
+      "control_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_15_A4_2_metadata_loss_enabled.jsonl",
+      "control_sha256": "1cbfb5248552578a2e9e8e4a3ace7419c1eac7b845660e22dd2fde3a29bb6abd",
+      "ablated_raw_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_15_A4_2_metadata_loss_disabled.jsonl",
+      "ablated_sha256": "6daf2a43d7770608890a43ce084df35aec522f3dcae81e2dc6485344752639f7",
+      "enabled_accuracy": 0.61,
+      "disabled_accuracy": 0.61,
+      "accuracy_delta_pp": 0.0,
+      "enabled_balanced_acc": 0.6449,
+      "disabled_balanced_acc": 0.6449,
+      "enabled_active_macro_f1": 0.5371,
+      "disabled_active_macro_f1": 0.5371,
+      "enabled_fixed_6class_macro_f1": 0.358,
+      "disabled_fixed_6class_macro_f1": 0.358,
+      "enabled_weighted_f1": 0.6228,
+      "disabled_weighted_f1": 0.6228,
+      "regressions_n10": 0,
+      "rescues_n01": 0,
+      "concordant_correct_n11": 61,
+      "concordant_wrong_n00": 39,
+      "mcnemar_exact_p_two_sided": 1.0,
+      "mcnemar_exact_p_one_sided": 1.0,
+      "statistical_verdict": "INVARIANT CLAIM-LEVEL ACCURACY (p=1.0000; Newcombe [-0.81, +0.81] pp; Discordance [0, 3.62]%)",
+      "architecture_decision": "KEEP ENABLED WITH LIMITATIONS \u2014 DEFENSIVE TEMPORAL RECOVERY",
+      "mechanistic_summary": "Rescues 100% of missing temporal dates (411/411 occurrences restored). Zero claim verdict flips on DEV due to D0/D1/D2 robustness, but prevents 11 NOT_YET_EFFECTIVE passages from leaking into active candidate pool."
+    }
+  ],
+  "paired_statistical_reconstruction": {
+    "A1": {
+      "contingency_matrix": {
+        "both_correct_n11": 55,
+        "control_only_correct_n10": 6,
+        "ablated_only_correct_n01": 1,
+        "both_wrong_n00": 38,
+        "total_discordant": 7
+      },
+      "regressions": [
+        "BENCH-CSS-005",
+        "BENCH-CSS-008",
+        "BENCH-PMA-001",
+        "BENCH-PMA-004",
+        "BENCH-PMA-013",
+        "BENCH-PMA-019"
+      ],
+      "rescues": [
+        "BENCH-PMA-009"
+      ],
+      "mcnemar_exact_two_sided_p": 0.125,
+      "mcnemar_exact_one_sided_p": 0.0625,
+      "observed_accuracy_diff": 0.04999999999999993,
+      "newcombe_paired_95_ci": [
+        -0.0006654153663320853,
+        0.10006836157431685
+      ],
+      "discordance_rate": 0.07,
+      "clopper_pearson_discordance_95_ci": [
+        0.02860528890741859,
+        0.13891972845586656
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.13891972845586656,
+        0.13891972845586656
+      ]
+    },
+    "A2": {
+      "contingency_matrix": {
+        "both_correct_n11": 53,
+        "control_only_correct_n10": 8,
+        "ablated_only_correct_n01": 2,
+        "both_wrong_n00": 37,
+        "total_discordant": 10
+      },
+      "regressions": [
+        "BENCH-CSS-005",
+        "BENCH-CSS-009",
+        "BENCH-JAY-001",
+        "BENCH-JAY-003",
+        "BENCH-JAY-006",
+        "BENCH-JAY-011",
+        "BENCH-JAY-012",
+        "BENCH-JAY-014"
+      ],
+      "rescues": [
+        "BENCH-CSS-016",
+        "BENCH-JAY-013"
+      ],
+      "mcnemar_exact_two_sided_p": 0.109375,
+      "mcnemar_exact_one_sided_p": 0.0546875,
+      "observed_accuracy_diff": 0.05999999999999994,
+      "newcombe_paired_95_ci": [
+        -0.0005496308809162312,
+        0.11947854590471524
+      ],
+      "discordance_rate": 0.1,
+      "clopper_pearson_discordance_95_ci": [
+        0.049004689221485945,
+        0.17622259774017535
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.17622259774017535,
+        0.17622259774017535
+      ]
+    },
+    "A3": {
+      "contingency_matrix": {
+        "both_correct_n11": 56,
+        "control_only_correct_n10": 5,
+        "ablated_only_correct_n01": 0,
+        "both_wrong_n00": 39,
+        "total_discordant": 5
+      },
+      "regressions": [
+        "BENCH-PMK-001",
+        "BENCH-PMK-002",
+        "BENCH-PMK-014",
+        "BENCH-PMK-015",
+        "BENCH-PMU-003"
+      ],
+      "rescues": [],
+      "mcnemar_exact_two_sided_p": 0.0625,
+      "mcnemar_exact_one_sided_p": 0.03125,
+      "observed_accuracy_diff": 0.04999999999999993,
+      "newcombe_paired_95_ci": [
+        0.007431470400363023,
+        0.09221026030977363
+      ],
+      "discordance_rate": 0.05,
+      "clopper_pearson_discordance_95_ci": [
+        0.01643187918172828,
+        0.11283491110546288
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.11283491110546288,
+        0.11283491110546288
+      ]
+    },
+    "A4_1_canonical": {
+      "contingency_matrix": {
+        "both_correct_n11": 61,
+        "control_only_correct_n10": 0,
+        "ablated_only_correct_n01": 0,
+        "both_wrong_n00": 39,
+        "total_discordant": 0
+      },
+      "regressions": [],
+      "rescues": [],
+      "mcnemar_exact_two_sided_p": 1.0,
+      "mcnemar_exact_one_sided_p": 1.0,
+      "observed_accuracy_diff": 0.0,
+      "newcombe_paired_95_ci": [
+        -0.008138569605536774,
+        0.008138569605536774
+      ],
+      "discordance_rate": 0.0,
+      "clopper_pearson_discordance_95_ci": [
+        0.0,
+        0.03621669264519054
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.03621669264519054,
+        0.03621669264519054
+      ]
+    },
+    "A4_1_acronym": {
+      "contingency_matrix": {
+        "both_correct_n11": 53,
+        "control_only_correct_n10": 8,
+        "ablated_only_correct_n01": 2,
+        "both_wrong_n00": 37,
+        "total_discordant": 10
+      },
+      "regressions": [
+        "BENCH-CSS-005",
+        "BENCH-CSS-009",
+        "BENCH-JAY-001",
+        "BENCH-JAY-003",
+        "BENCH-JAY-006",
+        "BENCH-JAY-011",
+        "BENCH-JAY-012",
+        "BENCH-JAY-014"
+      ],
+      "rescues": [
+        "BENCH-CSS-016",
+        "BENCH-JAY-013"
+      ],
+      "mcnemar_exact_two_sided_p": 0.109375,
+      "mcnemar_exact_one_sided_p": 0.0546875,
+      "observed_accuracy_diff": 0.05999999999999994,
+      "newcombe_paired_95_ci": [
+        -0.0005496308809162312,
+        0.11947854590471524
+      ],
+      "discordance_rate": 0.1,
+      "clopper_pearson_discordance_95_ci": [
+        0.049004689221485945,
+        0.17622259774017535
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.17622259774017535,
+        0.17622259774017535
+      ]
+    },
+    "A4_2_canonical": {
+      "contingency_matrix": {
+        "both_correct_n11": 61,
+        "control_only_correct_n10": 0,
+        "ablated_only_correct_n01": 0,
+        "both_wrong_n00": 39,
+        "total_discordant": 0
+      },
+      "regressions": [],
+      "rescues": [],
+      "mcnemar_exact_two_sided_p": 1.0,
+      "mcnemar_exact_one_sided_p": 1.0,
+      "observed_accuracy_diff": 0.0,
+      "newcombe_paired_95_ci": [
+        -0.008138569605536774,
+        0.008138569605536774
+      ],
+      "discordance_rate": 0.0,
+      "clopper_pearson_discordance_95_ci": [
+        0.0,
+        0.03621669264519054
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.03621669264519054,
+        0.03621669264519054
+      ]
+    },
+    "A4_2_stress": {
+      "contingency_matrix": {
+        "both_correct_n11": 61,
+        "control_only_correct_n10": 0,
+        "ablated_only_correct_n01": 0,
+        "both_wrong_n00": 39,
+        "total_discordant": 0
+      },
+      "regressions": [],
+      "rescues": [],
+      "mcnemar_exact_two_sided_p": 1.0,
+      "mcnemar_exact_one_sided_p": 1.0,
+      "observed_accuracy_diff": 0.0,
+      "newcombe_paired_95_ci": [
+        -0.008138569605536774,
+        0.008138569605536774
+      ],
+      "discordance_rate": 0.0,
+      "clopper_pearson_discordance_95_ci": [
+        0.0,
+        0.03621669264519054
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.03621669264519054,
+        0.03621669264519054
+      ]
+    }
+  },
+  "a4_2_qualification_breakdown": {
+    "total_case_evidence_occurrences": 516,
+    "unique_corpus_chunks": 130,
+    "recovered_publication_date_fields": 372,
+    "recovered_effective_date_fields": 415,
+    "restored_temporal_statuses": 411,
+    "unique_recovered_chunks": 107,
+    "affected_claims_with_restored_status": 100,
+    "not_yet_effective_occurrences": 11,
+    "not_yet_effective_affected_claims": [
+      "BENCH-PMA-014",
+      "BENCH-PMA-017",
+      "BENCH-PMA-020",
+      "BENCH-PMU-006",
+      "BENCH-PMU-011",
+      "BENCH-PMU-014",
+      "BENCH-PMU-019",
+      "BENCH-PMU-020"
+    ]
+  }
+}

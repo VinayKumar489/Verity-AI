@@ -1,0 +1,127 @@
+{
+  "phase": "10.2",
+  "manifest_name": "Comparative Baseline Model and Feature Configurations",
+  "generated_at": "2026-11-25T15:37:00+05:30",
+  "scikit_learn_version": "1.7.2",
+  "feature_configurations": {
+    "Group_A_TFIDF": {
+      "vectorizer": "sklearn.feature_extraction.text.TfidfVectorizer",
+      "lowercase": true,
+      "strip_accents": "unicode",
+      "ngram_range": [1, 2],
+      "min_df": 2,
+      "max_features": 500,
+      "sublinear_tf": true,
+      "norm": "l2",
+      "fit_policy": "Strictly fit on training fold (80 claims); transform validation fold (20 claims)",
+      "feature_isolation": "Model receives strictly claim_text; case_id, scheme, reference_date, and gold labels are excluded",
+      "fingerprint": "8db30f3c5b967a14"
+    }
+  },
+  "model_configurations": {
+    "B1": {
+      "name": "TF-IDF + Logistic Regression",
+      "class": "sklearn.linear_model.LogisticRegression",
+      "params": {
+        "C": 1.0,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "fingerprint": "e30e167664879fe6"
+    },
+    "B2": {
+      "name": "TF-IDF + Decision Tree",
+      "class": "sklearn.tree.DecisionTreeClassifier",
+      "params": {
+        "max_depth": 5,
+        "min_samples_split": 4,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "fingerprint": "efcb710b80614a51"
+    },
+    "B3": {
+      "name": "TF-IDF + Random Forest",
+      "class": "sklearn.ensemble.RandomForestClassifier",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "min_samples_split": 3,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "fingerprint": "00c732c52402ff71"
+    },
+    "B4": {
+      "name": "TF-IDF + Linear Support Vector Machine",
+      "class": "sklearn.svm.LinearSVC",
+      "params": {
+        "C": 1.0,
+        "penalty": "l2",
+        "loss": "squared_hinge",
+        "class_weight": "balanced",
+        "max_iter": 2000,
+        "random_state": 42
+      },
+      "fingerprint": "1fbdafc96d5b94f6"
+    },
+    "B5": {
+      "name": "Standalone Qwen3-4B",
+      "engine": "Ollama local LLM",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593",
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "timeout": 240.0,
+      "max_retries": 0,
+      "cache_directory": "cache/comparative_b5",
+      "retrieved_evidence": "None (strictly zero external chunks)"
+    },
+    "B6": {
+      "name": "Standard RAG",
+      "engine": "Ollama local LLM + FAISS IndexFlatIP",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593",
+      "embedding_model": "intfloat/multilingual-e5-small (384 dim)",
+      "retrieval_capacity": 3,
+      "retrieval_filtering": "None (unconstrained dense cosine similarity)",
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "timeout": 240.0,
+      "max_retries": 0,
+      "cache_directory": "cache/comparative_b6"
+    },
+    "B7": {
+      "name": "Proposed Verity AI C4 Profile",
+      "engine": "Full Verity AI Architecture",
+      "profile": "C4 Research Profile",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "top_n_evidence": 3,
+      "compact_schema": true,
+      "active_components": [
+        "A1",
+        "A2",
+        "A3",
+        "A4.1",
+        "A4.2",
+        "A4.3",
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "historical_canonical_dev_accuracy": 0.61,
+      "historical_canonical_active_macro_f1": 0.5371
+    }
+  }
+}
+

@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-22T10:43:00+00:00",
+  "handled_error_states": [
+    { "state": "Gemini credentials missing/invalid (401/403)", "silent_fallback": false, "manual_switch_offered": true },
+    { "state": "Gemini quota/rate limit exceeded (429)", "silent_fallback": false, "manual_switch_offered": true },
+    { "state": "Shared worker busy (429)", "silent_fallback": false, "manual_switch_offered": true },
+    { "state": "Gemini or Ollama unavailable (503)", "silent_fallback": false, "manual_switch_offered": true },
+    { "state": "Generation timeout (504 / AbortError)", "silent_fallback": false, "manual_switch_offered": true },
+    { "state": "Backend unreachable (network TypeError)", "silent_fallback": false, "manual_switch_offered": true },
+    { "state": "Insufficient official evidence (200 INSUFFICIENT_EVIDENCE)", "converted_to_error": false, "manual_switch_offered": false }
+  ]
+}

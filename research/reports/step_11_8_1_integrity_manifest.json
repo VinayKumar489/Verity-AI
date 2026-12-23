@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-22T12:41:00+00:00",
+  "phase": "11.8.1",
+  "read_only_audit": true,
+  "source_code_modified": false,
+  "live_tavily_calls_executed": 0,
+  "tavily_api_key_configured": true,
+  "tavily_sdk_installed": false,
+  "search_enabled_in_config": false,
+  "o0_reference_fingerprint": "ecc66bcea2705ef7",
+  "all_frozen_ok": true,
+  "restricted_test_records_accessed": 0
+}

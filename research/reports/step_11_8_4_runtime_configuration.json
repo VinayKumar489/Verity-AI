@@ -1,0 +1,51 @@
+{
+  "profile_id": "O0",
+  "reference_fingerprint": "ecc66bcea2705ef7",
+  "llm_provider": "ollama",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593",
+  "temperature": 0.0,
+  "max_output_tokens": 4096,
+  "timeout_s": 480.0,
+  "ollama_available": true,
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_dimension": 384,
+  "top_n_evidence": 3,
+  "compact_schema": true,
+  "corpus_name": "Frozen C4",
+  "corpus_chunks": 1114,
+  "worker_mode": "single_worker_sequential_cpu",
+  "experimental_flags": {
+    "enable_period_aware_numerical_consistency": false,
+    "enable_evidence_grounded_numeric_precedence": false,
+    "enable_critical_claim_aggregation": false,
+    "enable_ultra_compact_evidence_matching": false,
+    "enable_deterministic_numeric_fast_path": false,
+    "enable_ultra_compact_reliability_recovery": false
+  },
+  "assistant_runtime": {
+    "default_provider": "ollama",
+    "gemini_configured": true,
+    "gemini_model": "gemini-2.5-flash",
+    "allowed_gemini_models": [
+      "gemini-2.5-flash",
+      "gemini-3.6-flash",
+      "gemini-3.8-flash"
+    ],
+    "ollama_model": "qwen3:4b-instruct-2507-q4_K_M"
+  },
+  "external_search_available": true,
+  "external_search_enabled": true,
+  "external_search_assistant_enabled": true,
+  "external_search_verification_enabled": true,
+  "tavily_configured": true,
+  "supported_retrieval_modes": [
+    "LOCAL_C4",
+    "EXTERNAL_OFFICIAL"
+  ],
+  "external_search_consent_required": true,
+  "external_search_max_results": 5,
+  "external_search_max_documents": 2,
+  "timestamp": "2026-12-22T13:44:11.864608+00:00",
+  "note": "Observed via GET /api/v1/health/runtime under process-scoped overrides only; configs/default.yaml retains search.enabled=false."
+}

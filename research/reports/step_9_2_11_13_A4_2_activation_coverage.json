@@ -1,0 +1,46 @@
+{
+  "step": "9.2.11.13",
+  "title": "A4.2 Runtime Canonical Metadata Fallback Natural Activation Coverage",
+  "corpus_statistics": {
+    "total_indexed_chunks": 1114,
+    "dimension": 384,
+    "unique_source_documents_indexed": 14,
+    "total_registered_sources_in_catalog": 19,
+    "chunks_missing_published_date": 146,
+    "chunks_missing_effective_date": 87,
+    "chunks_where_sources_csv_contains_dates_missing_in_chunk": 0,
+    "chunks_with_valid_source_id_in_catalog": 1114
+  },
+  "canonical_dev_benchmark_coverage": {
+    "total_dev_cases": 100,
+    "total_retrieved_chunk_evaluations": 516,
+    "observed_runtime_fallback_modifications": 0,
+    "dev_cases_exposed_to_fallback_difference": 0,
+    "natural_activation_percentage": 0.0,
+    "retrieval_eligibility_changed": false,
+    "downstream_signals_changed": false
+  },
+  "scheme_wise_activation_coverage": {
+    "PM-KISAN": {
+      "dev_cases": 20,
+      "natural_fallback_modifications": 0
+    },
+    "Ayushman Bharat PM-JAY": {
+      "dev_cases": 20,
+      "natural_fallback_modifications": 0
+    },
+    "PM Awas Yojana Urban": {
+      "dev_cases": 20,
+      "natural_fallback_modifications": 0
+    },
+    "PM Ujjwala Yojana": {
+      "dev_cases": 20,
+      "natural_fallback_modifications": 0
+    },
+    "National Scholarship Portal - CSSS": {
+      "dev_cases": 20,
+      "natural_fallback_modifications": 0
+    }
+  },
+  "conclusion": "Because chunks.json was pre-enriched from sources.csv at ingestion time, every chunk already possesses identical metadata to sources.csv. Runtime fallback in TemporalValidator is an idempotent no-op (0 changes). Therefore, the canonical DEV benchmark has 0.0% natural activation."
+}

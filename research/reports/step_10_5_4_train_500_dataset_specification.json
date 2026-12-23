@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-11-28T16:03:47.553311+00:00",
+  "specification_version": "1.0",
+  "total_proposed_train_claims": 500,
+  "overall_dataset_structure": {
+    "TRAIN": 500,
+    "DEV": 100,
+    "TEST": 100,
+    "TOTAL": 700
+  },
+  "scheme_distribution": {
+    "PM-KISAN": 100,
+    "Ayushman Bharat PM-JAY": 100,
+    "PM Awas Yojana Urban": 100,
+    "PM Ujjwala Yojana": 100,
+    "National Scholarship Portal - CSSS": 100
+  },
+  "claim_types": [
+    "eligibility",
+    "benefit_amount",
+    "numerical_reasoning",
+    "temporal",
+    "historical_policy",
+    "compound"
+  ],
+  "verdict_categories_supported": [
+    "SUPPORTED",
+    "CONTRADICTED",
+    "PARTIALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "CONFLICTING_EVIDENCE",
+    "TEMPORALLY_UNDETERMINED"
+  ],
+  "quota_policy": "No forced unsupported class quotas; conflicting and temporally undetermined claims included only where defensible from official sources.",
+  "annotation_schema": [
+    "claim_id",
+    "scheme",
+    "claim_text",
+    "reference_date",
+    "gold_verdict",
+    "official_evidence_references",
+    "evidence_excerpts",
+    "annotation_rationale",
+    "policy_family_id",
+    "annotation_verification_status",
+    "source_version_info",
+    "duplicate_screening_status"
+  ],
+  "leakage_prevention": {
+    "unique_id_namespace": "TRAIN_001..TRAIN_500 (necessary but not sufficient for independence)",
+    "paraphrase_prohibition": "Strictly prohibit generating TRAIN claims by paraphrasing DEV claims; TEST remains unaccessed.",
+    "deduplication": [
+      "exact_string_match",
+      "near_duplicate_cosine_threshold_0.85",
+      "policy_family_overlap_audit"
+    ],
+    "prospective_leakage_audit": "Mandatory post-freeze, pre-TEST audit verifying zero textual or policy-family overlap across TRAIN/DEV/TEST."
+  },
+  "differential_utility": "Improves traditional supervised ML baselines (B1-B4) suffering from sample starvation; does not directly alter frozen pretrained Qwen3-4B weights unless used for supervised fine-tuning or exemplar retrieval."
+}

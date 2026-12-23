@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "step": "Phase 10.1",
+    "title": "Comparative Baseline System Inventory",
+    "evaluation_cohort": "Canonical DEV (100 claims)"
+  },
+  "baselines": [
+    {
+      "baseline_id": "B1",
+      "name": "TF-IDF + Logistic Regression",
+      "group": "Group A (Traditional Claim-Only)",
+      "task_type": "Supervised 4-Class Text Classification",
+      "input_representation": "Raw claim text (unigrams + bigrams TF-IDF, max_features=500)",
+      "model_engine": "sklearn.linear_model.LogisticRegression",
+      "model_status": "APPROVED WITH DOCUMENTED LIMITATIONS",
+      "limitations": "Evaluated on 4 active DEV classes; cannot predict absent classes (CONFLICTING, TEMPORAL)."
+    },
+    {
+      "baseline_id": "B2",
+      "name": "TF-IDF + Decision Tree",
+      "group": "Group A (Traditional Claim-Only)",
+      "task_type": "Supervised 4-Class Text Classification",
+      "input_representation": "Raw claim text (unigrams + bigrams TF-IDF, max_features=500)",
+      "model_engine": "sklearn.tree.DecisionTreeClassifier",
+      "model_status": "APPROVED WITH DOCUMENTED LIMITATIONS",
+      "limitations": "High variance on small sample size (80 train samples per fold); tree depth restricted to 5."
+    },
+    {
+      "baseline_id": "B3",
+      "name": "TF-IDF + Random Forest",
+      "group": "Group A (Traditional Claim-Only)",
+      "task_type": "Supervised 4-Class Text Classification",
+      "input_representation": "Raw claim text (unigrams + bigrams TF-IDF, max_features=500)",
+      "model_engine": "sklearn.ensemble.RandomForestClassifier",
+      "model_status": "APPROVED WITH DOCUMENTED LIMITATIONS",
+      "limitations": "Ensemble smoothing over small vocabulary; cannot predict absent classes."
+    },
+    {
+      "baseline_id": "B4",
+      "name": "TF-IDF + Linear Support Vector Machine",
+      "group": "Group A (Traditional Claim-Only)",
+      "task_type": "Supervised 4-Class Text Classification",
+      "input_representation": "Raw claim text (unigrams + bigrams TF-IDF, max_features=500)",
+      "model_engine": "sklearn.svm.LinearSVC",
+      "model_status": "APPROVED WITH DOCUMENTED LIMITATIONS",
+      "limitations": "Linear boundary in sparse text space; sensitive to class imbalance without balanced weights."
+    },
+    {
+      "baseline_id": "B5",
+      "name": "Standalone Qwen3-4B",
+      "group": "Group B (LLM Verification)",
+      "task_type": "Zero-Shot 6-Class Claim Verification",
+      "input_representation": "Claim text + Scheme name + Reference date (zero external evidence)",
+      "model_engine": "Ollama local qwen3:4b-instruct-2507-q4_K_M",
+      "model_status": "APPROVED FOR IMPLEMENTATION",
+      "limitations": "Relies entirely on parametric pre-trained memory; prone to temporal cutoff errors."
+    },
+    {
+      "baseline_id": "B6",
+      "name": "Standard RAG (Dense FAISS Top-3 + Qwen3-4B)",
+      "group": "Group B (Evidence-Grounded RAG)",
+      "task_type": "Dense Retrieval-Augmented 6-Class Verification",
+      "input_representation": "Claim text + Top-3 dense FAISS retrieved chunks (without D1-D8 pipeline)",
+      "model_engine": "FAISS (multilingual-e5-small) + Ollama Qwen3-4B",
+      "model_status": "APPROVED FOR IMPLEMENTATION",
+      "limitations": "No scheme isolation, no temporal date filtering, no contradiction synthesis logic."
+    },
+    {
+      "baseline_id": "B7",
+      "name": "Proposed Verity AI (Full C4 Architecture)",
+      "group": "Group B (Multi-Stage Evidence Verification)",
+      "task_type": "Complete Evidence-Aware Verification Architecture",
+      "input_representation": "Full multi-stage pipeline: A1, A2, A3, A4.1, A4.2, A4.3, D0-D8",
+      "model_engine": "Verity AI C4 Profile + Ollama Qwen3-4B",
+      "model_status": "APPROVED FOR IMPLEMENTATION (Fresh execution required)",
+      "limitations": "Historical baseline 61.00% established; fresh controlled run required for paired statistical comparison."
+    }
+  ]
+}

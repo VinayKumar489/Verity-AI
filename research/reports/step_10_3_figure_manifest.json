@@ -1,0 +1,52 @@
+[
+  {
+    "id": "fig_01",
+    "name": "Seven-System Accuracy Comparison",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_01_accuracy_comparison.png"
+  },
+  {
+    "id": "fig_02",
+    "name": "Active Macro F1 Comparison",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_02_active_macro_f1.png"
+  },
+  {
+    "id": "fig_03",
+    "name": "Fixed Six-Class Macro F1 Comparison",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_03_fixed_macro_f1.png"
+  },
+  {
+    "id": "fig_04",
+    "name": "Weighted F1 Score Comparison",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_04_weighted_f1.png"
+  },
+  {
+    "id": "fig_05",
+    "name": "Precision, Recall, and F1 Grouped Comparison",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_05_prf_grouped.png"
+  },
+  {
+    "id": "fig_06",
+    "name": "Six-Class Confusion Matrices",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_06_confusion_matrices.png"
+  },
+  {
+    "id": "fig_07",
+    "name": "Scheme-Wise Accuracy Heatmap",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_07_scheme_accuracy_heatmap.png"
+  },
+  {
+    "id": "fig_08",
+    "name": "Traditional Model Fold-Level Variability",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_08_traditional_fold_variability.png"
+  },
+  {
+    "id": "fig_09",
+    "name": "False SUPPORTED Safety Comparison",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_09_safety_false_supported.png"
+  },
+  {
+    "id": "fig_10",
+    "name": "Paired Accuracy Differences with Newcombe 95% CIs",
+    "path": "d:\\Verity AI\\research\\figures\\fig_10_3_10_paired_accuracy_differences.png"
+  }
+]

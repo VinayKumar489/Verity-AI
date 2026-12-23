@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Held-Out TEST Seven-System Performance (N=100)}
+\label{tab:test_perf}
+\begin{tabular}{lrrrrrrrr}
+\hline
+system & name & accuracy & error\_rate & balanced\_accuracy & active\_macro\_precision & active\_macro\_recall & active\_macro\_f1 & fixed6\_macro\_f1 \\
+\hline
+B1 & Logistic Regression & 0.55 & 0.45 & 0.333 & 0.3335 & 0.333 & 0.3307 & 0.3307 \\
+B2 & Decision Tree & 0.51 & 0.49 & 0.3095 & 0.3386 & 0.3095 & 0.2888 & 0.2888 \\
+B3 & Random Forest & 0.56 & 0.44 & 0.3529 & 0.3534 & 0.3529 & 0.3496 & 0.3496 \\
+B4 & Linear SVM & 0.54 & 0.46 & 0.328 & 0.3457 & 0.328 & 0.3295 & 0.3295 \\
+B5 & Standalone Qwen3-4B & 0.27 & 0.73 & 0.1614 & 0.2194 & 0.1614 & 0.0922 & 0.0922 \\
+B6 & Standard Dense RAG (C4) & 0.4 & 0.6 & 0.2888 & 0.2774 & 0.2888 & 0.2493 & 0.2493 \\
+B7 & Verity AI C4 (O0) & 0.33 & 0.67 & 0.3137 & 0.3168 & 0.3137 & 0.2622 & 0.2622 \\
+\hline
+\end{tabular}
+\end{table}

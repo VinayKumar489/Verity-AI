@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-18T15:46:59.339996+00:00",
+  "command": "python -m pytest tests/test_step_11_5_2_corrective_c4_revised.py tests/test_consistency.py tests/test_contradiction.py tests/test_temporal.py tests/test_retriever.py tests/test_final_decision.py tests/test_evaluation_runner.py tests/test_api_integration_step_11_2.py tests/test_api_functional_step_11_3.py -q",
+  "total_collected": 216,
+  "passed": 216,
+  "failed": 0,
+  "skipped": 0,
+  "duration_seconds": 150.35,
+  "new_corrective_suite": "tests/test_step_11_5_2_corrective_c4_revised.py (18/18 passed)",
+  "live_inference_calls": 0,
+  "test_records_accessed": 0
+}

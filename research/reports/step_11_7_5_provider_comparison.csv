@@ -1,0 +1,5 @@
+qid,scheme,reference_date,provider,model,status,wall_seconds,retrieval_seconds,input_tokens,output_tokens,citations_count,cache_hit,error_type
+Q_A,Ayushman Bharat PM-JAY,2024-12-01,gemini,gemini-2.5-flash,PASSED,18.513,15.665,2078,734,5,false,
+Q_A,Ayushman Bharat PM-JAY,2024-12-01,ollama,qwen3:4b-instruct-2507-q4_K_M,PASSED,96.358,0.169,1521,153,5,false,
+Q_B,PM Ujjwala Yojana,2024-06-01,gemini,gemini-2.5-flash,FAILED,21.416,,,,0,false,AssistantUnavailableError (503)
+Q_B,PM Ujjwala Yojana,2024-06-01,ollama,qwen3:4b-instruct-2507-q4_K_M,PASSED,80.966,0.164,1516,117,1,false,

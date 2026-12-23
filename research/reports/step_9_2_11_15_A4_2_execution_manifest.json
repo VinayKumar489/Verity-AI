@@ -1,0 +1,60 @@
+{
+  "step": "Step 9.2.11.15",
+  "title": "A4.2 Four-Arm Controlled Ablation Execution Manifest",
+  "timestamp": "2026-11-25T08:59:49.713889+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "model_digest": "0edcdef34593",
+  "total_planned_records": 400,
+  "total_completed_records": 400,
+  "arms": {
+    "Arm 1": {
+      "name": "Canonical Enabled (Control / A0)",
+      "output_file": "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_canonical_enabled.jsonl",
+      "sha256": "2c1d03ae47b54bdffc88540bb844f5b67072184125d2bb9e4b825e4e66a69a0c",
+      "cases_executed": 100,
+      "successful_cases": 100,
+      "failed_cases": 0,
+      "elapsed_seconds": 107.84347179997712,
+      "fingerprint_hash": "ecc66bcea2705ef7"
+    },
+    "Arm 2": {
+      "name": "Canonical Disabled (Natural Fallback Ablation)",
+      "output_file": "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_canonical_disabled.jsonl",
+      "sha256": "fabb5ad0cab704726206681f2ac4b76b3ae586c8d5b58a9288fb3662918b5e77",
+      "cases_executed": 100,
+      "successful_cases": 100,
+      "failed_cases": 0,
+      "elapsed_seconds": 101.18363060004776,
+      "fingerprint_hash": "18d89cb083a7deb5"
+    },
+    "Arm 3": {
+      "name": "Metadata Loss Enabled (Stress Mitigation)",
+      "output_file": "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_metadata_loss_enabled.jsonl",
+      "sha256": "1cbfb5248552578a2e9e8e4a3ace7419c1eac7b845660e22dd2fde3a29bb6abd",
+      "cases_executed": 100,
+      "successful_cases": 100,
+      "failed_cases": 0,
+      "elapsed_seconds": 102.16729780001333,
+      "fingerprint_hash": "dbdd0a9b98569693"
+    },
+    "Arm 4": {
+      "name": "Metadata Loss Disabled (Stress Failure)",
+      "output_file": "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_metadata_loss_disabled.jsonl",
+      "sha256": "6daf2a43d7770608890a43ce084df35aec522f3dcae81e2dc6485344752639f7",
+      "cases_executed": 100,
+      "successful_cases": 100,
+      "failed_cases": 0,
+      "elapsed_seconds": 118.26966459996765,
+      "fingerprint_hash": "52110a5c18ce976f"
+    }
+  },
+  "frozen_artifacts": {
+    "D:\\Verity AI\\data\\evaluation\\benchmark_dataset.jsonl": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "D:\\Verity AI\\data\\evaluation\\benchmark_dataset_cohort_b_acronym.jsonl": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+    "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+    "D:\\Verity AI\\data\\sources.csv": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+    "D:\\Verity AI\\data\\vector_store\\faiss.index": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+    "D:\\Verity AI\\data\\vector_store\\chunks.json": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd"
+  },
+  "verdict": "EXECUTION COMPLETE \u2014 READY FOR INDEPENDENT AUDIT"
+}

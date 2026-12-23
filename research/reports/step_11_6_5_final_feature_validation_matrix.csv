@@ -1,0 +1,9 @@
+module_or_feature,http_or_build_status,browser_ui_status,notes
+1. Overview,VALIDATED (HTTP 200),PENDING MANUAL VALIDATION,"API, DB, and O0 runtime endpoint verified"
+2. Verify Answer,"VALIDATED (Test C: SUPPORTED, 3 claims)",PENDING MANUAL VALIDATION,Real stage polling & persistence verified
+3. AI Assistant,PARTIAL (Test A PASS 71.7s; Test B HTTP 502 abstention),PENDING MANUAL VALIDATION,Citation grounding verified; empty cited_indices abstention returns 502
+4. Verification History,"VALIDATED (HTTP 200, run 29271723 verified)",PENDING MANUAL VALIDATION,Persisted Test C run retrieved via API
+5. Evidence Explorer,"VALIDATED (HTTP 200, 3 claims retrieved)",PENDING MANUAL VALIDATION,Claim evidence records verified via API
+6. Government Sources,VALIDATED (Next.js build PASS),PENDING MANUAL VALIDATION,Static sources metadata intact
+7. Analytics,VALIDATED (Next.js build PASS),PENDING MANUAL VALIDATION,Phase 10.7 O0 DEV/TEST metrics preserved
+8. Settings,VALIDATED (Next.js build PASS),PENDING MANUAL VALIDATION,Read-only O0 config preserved

@@ -1,0 +1,5 @@
+Arm ID,Configuration Name,Accuracy,Balanced Accuracy,Active Macro F1,Active Macro Precision,Active Macro Recall,Fixed 6-Class F1,Weighted F1,Total False SUPPORTED,False SUP on CON,Observed Diff vs O0,McNemar p-value,Statistically Significant (p<0.05)
+O0,Frozen C4 Reference,0.6100,0.6449,0.5371,0.5392,0.6449,0.3580,0.6228,2,1,0.0000 (Ref),N/A (Ref),Ref
+O1,C4 + OPT-2 (Contradiction Gating & Calibrated Aggregation),0.6400,0.6553,0.5647,0.5612,0.6553,0.3764,0.6578,2,1,+0.0300,3.7500e-01,NO
+O2,C4 + OPT-3 (Hybrid BM25 + Dense RRF),0.4900,0.5781,0.4562,0.5277,0.5781,0.3041,0.5411,1,0,-0.1200,4.1809e-03,YES
+O3,C4 + OPT-2 + OPT-3 (Combined Optimization),0.5200,0.5920,0.4898,0.5614,0.5920,0.3265,0.5776,1,0,-0.0900,6.3568e-02,NO

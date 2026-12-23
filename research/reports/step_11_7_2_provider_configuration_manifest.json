@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-22T10:27:00+00:00",
+  "assistant_config": {
+    "default_provider": "ollama",
+    "gemini_model": "gemini-2.5-flash",
+    "allowed_gemini_models": [
+      "gemini-2.5-flash",
+      "gemini-3.6-flash",
+      "gemini-3.8-flash"
+    ],
+    "gemini_timeout": 60.0,
+    "gemini_max_retries": 1,
+    "gemini_cache_dir": "cache/gemini",
+    "max_output_tokens": 640,
+    "temperature": 0.0,
+    "top_k": 5,
+    "candidate_pool_k": 12
+  },
+  "o0_verification_config_preserved": {
+    "llm_provider": "ollama",
+    "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "temperature": 0.0,
+    "o0_reference_fingerprint": "ecc66bcea2705ef7"
+  },
+  "silent_fallback_enabled": false
+}

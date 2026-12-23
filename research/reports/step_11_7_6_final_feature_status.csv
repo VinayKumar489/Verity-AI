@@ -1,0 +1,9 @@
+feature,status,notes
+AI Assistant (Gemini Cloud + Qwen Local),READY,Selectable providers; Ollama backend default; Gemini experimental cloud option
+Structured Answer & Citations UI,READY,Direct answer key facts sections inline badges and expandable Tier-1/2 citations
+Assistant Policy Version Overlay,READY,Prompt v11.7.6 + overlay distinguishes Feb 2019 2-ha cap from May 2019 extension
+Conservative Handoff Deduplication,READY,Removes exact/safe repetitions while preserving numbers dates and qualifiers
+Background Verification Jobs (HTTP 202),READY,Durable disk metadata duplicate protection and auto-recovery across refresh
+Synchronous Verification API (O0),READY,Preserved for backward compatibility (ecc66bcea2705ef7)
+Verification History & PostgreSQL,READY,Persists runs claims evidence and signals
+Overview & Settings Separation,READY,Separates O0 Verification from Hybrid Assistant Providers

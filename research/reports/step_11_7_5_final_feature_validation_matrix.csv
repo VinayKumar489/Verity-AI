@@ -1,0 +1,9 @@
+feature,status,evidence
+Gemini Cloud Generation & Citations,VALIDATED,26.4s browser test + 18.5s Q_A PM-JAY
+Qwen Local Offline Generation,VALIDATED,96.4s Q_A PM-JAY + 81.0s Q_B PMUY
+Verification Handoff & Persistence,VALIDATED,Run 9d909c52 persisted 10/10 claims in PostgreSQL
+Worker Lock Release After Timeout,VALIDATED,worker_busy=false after 1424.72s Run 1
+Gemini 503 Availability Resilience,NEEDS_IMPROVEMENT,503 UNAVAILABLE on Q_B (2/5 live runs failed)
+Duplicate Claim Handoff Suppression,NEEDS_IMPROVEMENT,2/10 semantic duplicates (20% extra verification time)
+Long-Running Verify Browser Timeout UX,NEEDS_IMPROVEMENT,1424.72s exceeded 1200s browser timeout; async job polling recommended
+PM-KISAN 2-ha Historical Chunk Separation,NEEDS_IMPROVEMENT,PMK_CABINET_2019 Chunk 3 mixes Feb 2019 2-ha cap under 2019-05-31 metadata

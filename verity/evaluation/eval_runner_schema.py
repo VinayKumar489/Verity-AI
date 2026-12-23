@@ -41,6 +41,9 @@ class ExecutionStatus(str, Enum):
     API_FAILURE = "API_FAILURE"                    # Alias for backwards compatibility
     QUOTA_EXHAUSTED = "QUOTA_EXHAUSTED"            # Daily LLM provider quota exhausted (pause batch)
     RATE_LIMITED = "RATE_LIMITED"                  # Transient per-minute rate limit encountered
+    TIMEOUT = "TIMEOUT"                            # LLM or HTTP request timed out
+    STAGE_FAILED = "STAGE_FAILED"                  # Intermediate verification stage failed
+    PERSISTENCE_FAILED = "PERSISTENCE_FAILED"      # Database persistence failed
     SKIPPED = "SKIPPED"                            # Skipped due to resume or filter criteria
 
 
@@ -115,6 +118,10 @@ class EvaluationResultRecord(BaseModel):
     scheme: str = Field(
         ...,
         description="Canonical government scheme under evaluation.",
+    )
+    retrieval_scheme: Optional[str] = Field(
+        default=None,
+        description="Runtime retrieval target scheme override used for candidate partitioning, if specified.",
     )
     input_claim: str = Field(
         ...,
@@ -205,6 +212,21 @@ class EvaluationResultRecord(BaseModel):
         default_factory=list,
         description="D8 evidence-backed reasoning rationales.",
     )
+    input_tokens: Optional[int] = Field(
+        default=None,
+        ge=0,
+        description="Actual prompt/input token count from LLM provider telemetry.",
+    )
+    output_tokens: Optional[int] = Field(
+        default=None,
+        ge=0,
+        description="Actual completion/output token count from LLM provider telemetry.",
+    )
+    total_tokens: Optional[int] = Field(
+        default=None,
+        ge=0,
+        description="Total token count (input + output) from LLM provider telemetry.",
+    )
 
 
 # ── Run Configuration & Manifest Models ───────────────────────────────────────
@@ -264,6 +286,80 @@ class EvaluationRunConfig(BaseModel):
     persist: bool = Field(
         default=False,
         description="Whether to persist verification records to PostgreSQL (strictly False for evaluation).",
+    )
+    top_n_evidence: int = Field(
+        default=5,
+        ge=1,
+        le=20,
+        description="Number of evidence passages retrieved and passed to C4 matching. Defaults to 5.",
+    )
+    compact_schema: bool = Field(
+        default=False,
+        description="Whether to use the compact C4 response schema for local LLM inference.",
+    )
+    enable_exclusion_precedence: bool = Field(
+        default=True,
+        description="Whether to enable condition-specific statutory exclusion precedence in D8 (Step D.0). Defaults to True for reference A0.",
+    )
+    enable_temporal_retrieval_filtering: bool = Field(
+        default=True,
+        description="Whether to enable reference-date-aware temporal candidate partitioning during retrieval. Defaults to True for reference A0.",
+    )
+    enable_scheme_isolation: bool = Field(
+        default=True,
+        description="Whether to prioritize same-scheme candidate passages over cross-scheme candidates during retrieval. Defaults to True for reference A0.",
+    )
+    enable_phase_aware_contradiction_handling: bool = Field(
+        default=True,
+        description="Whether to classify cross-phase policy discrepancies as low-severity policy version conflicts in D4. Defaults to True for reference A0.",
+    )
+    enable_runtime_scheme_alias_normalization: bool = Field(
+        default=True,
+        description="Whether to enable runtime scheme alias normalization during retrieval candidate filtering. Defaults to True for reference A0.",
+    )
+    enable_runtime_canonical_metadata_fallback: bool = Field(
+        default=True,
+        description="Whether to fall back to canonical registry dates (published_date, effective_date) when chunk dates are missing. Defaults to True for reference A0.",
+    )
+    simulate_temporal_metadata_loss: bool = Field(
+        default=False,
+        description="Whether to simulate temporal metadata loss by clearing in-chunk dates at the temporal validator input boundary for stress evaluation. Defaults to False.",
+    )
+    enable_bm25_hybrid_retrieval: bool = Field(
+        default=False,
+        description="Whether to enable hybrid BM25 lexical + FAISS dense retrieval with Reciprocal Rank Fusion (OPT-3). Defaults to False.",
+    )
+    enable_evidence_grounded_contradiction_gating: bool = Field(
+        default=False,
+        description="Whether to require grounded contradiction evidence before asserting refutation in D8 (OPT-2). Defaults to False.",
+    )
+    enable_calibrated_multiclause_aggregation: bool = Field(
+        default=False,
+        description="Whether to calibrate multi-clause sub-claim aggregation in D8 so >=60% supported without contradictions synthesizes to SUPPORTED (OPT-2). Defaults to False.",
+    )
+    enable_period_aware_numerical_consistency: bool = Field(
+        default=False,
+        description="Whether to enforce period-aware monetary alignment in D2 (C4-Revised). Defaults to False.",
+    )
+    enable_evidence_grounded_numeric_precedence: bool = Field(
+        default=False,
+        description="Whether to enforce evidence-grounded numerical contradiction precedence over irrelevant/inconsistent NLI entailment in D8 (C4-Revised). Defaults to False.",
+    )
+    enable_critical_claim_aggregation: bool = Field(
+        default=False,
+        description="Whether to prevent secondary supported clauses from masking contradicted core quantitative/exclusion claims in D8 overall aggregation (C4-Revised). Defaults to False.",
+    )
+    enable_ultra_compact_evidence_matching: bool = Field(
+        default=False,
+        description="Whether to use the ultra-compact C4 matcher schema omitting prose rationales during inference (L4/L5). Defaults to False.",
+    )
+    enable_deterministic_numeric_fast_path: bool = Field(
+        default=False,
+        description="Whether to use the 10-gate deterministic numerical fast path for eligible simple monetary claims (L5). Defaults to False.",
+    )
+    enable_ultra_compact_reliability_recovery: bool = Field(
+        default=False,
+        description="Whether to enable bounded schema repair and canonical compact fallback for ultra-compact C4 validation failures (L6/L7). Defaults to False.",
     )
 
 

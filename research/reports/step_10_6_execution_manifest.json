@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-11-30T10:27:44.605439+00:00",
+  "phase": "10.6",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "total_test_records": 700,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_id": "0edcdef34593",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "corpus_version": "C4 (1,114 chunks)",
+  "common_timeout_s": 480.0,
+  "max_retries": 0,
+  "temperature": 0.0,
+  "max_output_tokens": 4096,
+  "raw_files": {
+    "B1": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B1_logistic_regression.jsonl",
+      "sha256": "a54da0b839df6a3a13501da9844ae3cdbdd9f70f0b52b24c8b5a0ef30d4bf3d0",
+      "records": 100
+    },
+    "B2": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B2_decision_tree.jsonl",
+      "sha256": "c56174012aeca09e9803d52955901d3e19e4094c614b661f6a5ad265393520d4",
+      "records": 100
+    },
+    "B3": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B3_random_forest.jsonl",
+      "sha256": "65051ec7fdbfa1523855dc7a2747575dba9f8b6ccff03280f74ac2d7c13ac85c",
+      "records": 100
+    },
+    "B4": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B4_linear_svm.jsonl",
+      "sha256": "7da50007b8d14d27fec0b4e3e6ddb23130de9e2edc3e2aad5d923b01b0630aa4",
+      "records": 100
+    },
+    "B5": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B5_standalone_qwen3.jsonl",
+      "sha256": "e21a8e491c62a789480246b1368a2e014a98e7f60f53f3e4366d595c9dd187e0",
+      "records": 100
+    },
+    "B6": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B6_standard_rag.jsonl",
+      "sha256": "2eb0a768dfd96b15788d2b29a1607c242d0d5904a64e181de8a08bda4b888a7d",
+      "records": 100
+    },
+    "B7": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B7_verity_ai.jsonl",
+      "sha256": "efc3367e710dbf79818df8200225834f5fe77dd4b9a5c5d0769e25fd65f39765",
+      "records": 100
+    }
+  }
+}

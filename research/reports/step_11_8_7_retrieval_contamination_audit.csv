@@ -1,0 +1,7 @@
+claim_index,requested_scheme,actual_evidence_scheme,source_id,similarity_score,c4_relationship,nli_label,d2_numerical_status,temporal_status,d8_decision_impact
+0,Pradhan Mantri MUDRA Yojana (sent as OTHER),PM Awas Yojana Urban,PMAYU_2024_GUIDELINES,0.8575,NOT_RELEVANT,NEUTRAL,INCOMPLETE,TEMPORAL_UNDETERMINED,Other evidence
+0,Pradhan Mantri MUDRA Yojana (sent as OTHER),PM Awas Yojana Urban,PMAYU_2021_GUIDELINES,0.8492,NOT_RELEVANT,NEUTRAL,INCOMPLETE,TEMPORAL_UNDETERMINED,Other evidence
+0,Pradhan Mantri MUDRA Yojana (sent as OTHER),Ayushman Bharat PM-JAY,PMJAY_CABINET_2024,0.8439,NOT_RELEVANT,NEUTRAL,CONSISTENT (5 lakh == 5 Lakh rupees),TEMPORAL_UNDETERMINED,PROMOTED TO SUPPORTED (0.78)
+1,Pradhan Mantri MUDRA Yojana (sent as OTHER),PM Ujjwala Yojana,PMUY_SUBSIDY_2025,0.8463,CONTRADICTS (0.9),N/A,MISMATCH,TEMPORAL_UNDETERMINED,PROMOTED TO CONTRADICTED (0.83)
+1,Pradhan Mantri MUDRA Yojana (sent as OTHER),PM Awas Yojana Urban,PMAYU_2024_GUIDELINES,0.83,NOT_RELEVANT,NEUTRAL,INCOMPLETE,TEMPORAL_UNDETERMINED,Other evidence
+1,Pradhan Mantri MUDRA Yojana (sent as OTHER),PM Awas Yojana Urban,PMAYU_2021_GUIDELINES,0.82,NOT_RELEVANT,NEUTRAL,INCOMPLETE,TEMPORAL_UNDETERMINED,Other evidence

@@ -1,0 +1,28 @@
+{
+  "phase": "11.8.8",
+  "replayed_failure_reference": {
+    "job_id": "job-5e2c58e40e18",
+    "verification_id": "cfccc879-862c-49f2-b53a-6da317be8b35",
+    "source_answer_id": "external-final-001"
+  },
+  "corrected_replay_results": {
+    "test_09_exclusive_external_routing": {
+      "local_c4_calls": 0,
+      "external_discover_pool_calls": 1,
+      "retrieval_mode": "EXTERNAL_OFFICIAL",
+      "runtime_profile": "EXT-OFFICIAL-V1",
+      "custom_scheme_name": "Pradhan Mantri MUDRA Yojana"
+    },
+    "test_13_cross_scheme_rejection": {
+      "pmjay_pmayu_pmuy_rejected_before_c4": true,
+      "c4_matcher_calls": 0,
+      "claim_status": "NO_EVIDENCE_FOUND"
+    },
+    "test_21_pmjay_5_lakh_d8_guard": {
+      "ext_profile_verdict": "INSUFFICIENT_EVIDENCE",
+      "canonical_o0_verdict_preserved": "SUPPORTED"
+    },
+    "test_29_sync_verify_parity": "PASSED",
+    "test_30_async_verify_jobs_parity": "PASSED"
+  }
+}

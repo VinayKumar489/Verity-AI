@@ -1,0 +1,6 @@
+# 20 — Final Defensible Research Contributions
+
+1. **Multi-Stage Evidence-Grounded Verification Architecture (`C1–C4`, `D0–D8`):** Combines dense scheme-isolated retrieval, cross-encoder NLI, numerical consistency, temporal applicability, phase-aware contradiction handling, and provenance validation on consumer CPU hardware (`4B` quantized LLM).
+2. **Lowest False-`SUPPORTED` Rate Against Supervised Baselines on Held-Out TEST:** On `N=100` held-out TEST, `B7` (`2` false `SUPPORTED`, `2` on `CONTRADICTED`) drastically reduced high-harm false support compared to `B1–B4` (`21–30` total, `11–19` on `CONTRADICTED`), despite lower raw 6-class accuracy (`33%` vs `51–56%`).
+3. **Diagnostic Ablation Quantification on DEV:** Quantified accuracy drops when disabling temporal filtering (`A1`: `-5%`), scheme isolation (`A2`: `-6%`), phase-aware contradiction (`A3`: `-5%`), and alias normalization (`A4.1`: `-6%`), plus defensive metadata recovery (`A4.2`).
+4. **Reproducible End-to-End Application & `EXT-OFFICIAL-V1` Safeguards (Engineering Contribution):** Demonstrated exclusive `EXTERNAL_OFFICIAL` routing, `dataclasses.replace` provenance immutability, distinctive-token scheme relevance, authority-aware corroboration, and strict temporal reason-code discipline (`367/367` passing regression tests).

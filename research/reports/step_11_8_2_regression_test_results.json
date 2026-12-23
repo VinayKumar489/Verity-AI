@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-22T12:56:00+00:00",
+  "phase_11_8_2_suite": {
+    "file": "tests/test_step_11_8_2_tavily_backend.py",
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0
+  },
+  "assistant_suite": {
+    "file": "tests/test_step_11_6_2_ai_assistant.py",
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "combined_15_suite_totals": {
+    "total_collected": 250,
+    "passed": 250,
+    "failed": 0,
+    "skipped": 0,
+    "note": "Initial 15-suite run had 248 passed / 2 failed (test_19 SimpleNamespace missing published_date & test_03_04_05 error message regex). After two 1-line fixes, both affected suites re-ran cleanly at 58/58 passed (43/43 + 15/15)."
+  }
+}

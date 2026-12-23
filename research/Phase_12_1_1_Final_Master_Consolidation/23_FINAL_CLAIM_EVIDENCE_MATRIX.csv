@@ -1,0 +1,8 @@
+claim_id,statement,evidence_source,status
+CE-01,B7 achieves 61% accuracy and 64.49% balanced accuracy on DEV (N=100),AUTHORITATIVE_DEV_METRICS.csv,VERIFIED
+CE-02,B7 achieves 33% accuracy and 0.2622 Macro F1 on held-out TEST (N=100),AUTHORITATIVE_TEST_METRICS.csv,VERIFIED
+CE-03,B7 produced 2 false SUPPORTED errors on TEST vs 21-30 for B1-B4,AUTHORITATIVE_TEST_METRICS.csv,VERIFIED
+CE-04,P1 (B7 vs B5 p=0.3915) and P2 (B7 vs B6 p=0.3368) are not statistically significant,07_MASTER_EVALUATION_METRICS.json,VERIFIED
+CE-05,Disabling temporal filtering (A1) scheme isolation (A2) or contradiction handling (A3) lowers DEV accuracy by 5-6%,step_9_2_11_17 reconciliation,VERIFIED
+CE-06,All 367 backend tests across 19 suites pass after Phase 11.8.13,step_11_8_13_regression_test_results.json,VERIFIED
+CE-07,job-57d51ac71bf8 verified MUDRA Tarun claim live in 32.94s (warmed Ollama cache) and 0.70 in corrected deterministic replay,step_11_8_12 & step_11_8_13 reports,VERIFIED

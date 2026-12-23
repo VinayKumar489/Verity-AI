@@ -1,0 +1,27 @@
+{
+  "phase": "11.8.4",
+  "generated_at": "2026-12-22T13:44:09Z",
+  "hardware": {
+    "total_phys_gb": 15.679,
+    "avail_phys_gb_initial_preflight": 3.803,
+    "memory_load_pct_initial_preflight": 75,
+    "avail_phys_gb_script_start": 3.607,
+    "memory_load_pct_script_start": 76,
+    "avail_phys_gb_script_end": 2.624,
+    "memory_load_pct_script_end": 83,
+    "disk_c_free_gb": 15.61,
+    "disk_d_free_gb": 69.03
+  },
+  "services": {
+    "postgresql_ok": true,
+    "ollama_ok": true,
+    "tavily_configured": true,
+    "gemini_configured": true,
+    "default_search_enabled_in_yaml": false,
+    "all_frozen_reference_hashes_ok": true
+  },
+  "notes": [
+    "No API keys or .env secrets are printed or stored.",
+    "Process-scoped environment overrides were used only for the Phase 11.8.4 test run; configs/default.yaml and .env were not modified."
+  ]
+}

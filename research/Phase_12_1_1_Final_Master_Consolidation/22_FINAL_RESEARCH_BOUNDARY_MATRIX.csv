@@ -1,0 +1,11 @@
+capability,benchmark_o0_local_c4,post_benchmark_extension,included_in_dev_test_metrics,notes
+Frozen C4 FAISS corpus (1114 chunks),Yes,Yes,Yes,Unchanged across all phases
+Qwen3-4B (qwen3:4b-instruct-2507-q4_K_M),Yes,Yes,Yes,Default local verifier & offline assistant
+multilingual-e5-small (384-d),Yes,Yes,Yes,Shared embedding singleton
+DeBERTa-v3-small NLI,Yes,Yes,Yes,D1 NLI verifier
+Traditional ML baselines (B1-B4),Yes,No,Yes,Benchmark comparison only
+Gemini 2.5 Flash Assistant,No,Yes,No,Opt-in cloud AI Assistant only
+Tavily EXTERNAL_OFFICIAL Discovery,No,Yes,No,Opt-in external scheme search (EXT-OFFICIAL-V1)
+Authority-Aware Corroboration & Temporal Reason Guard,No,Yes,No,Isolated in EXT-OFFICIAL-V1 DecisionConfig flags
+HTTP 202 Background Verification Jobs,No,Yes,No,Application runtime feature
+PostgreSQL Verification Persistence,No,Yes,No,Application persistence layer

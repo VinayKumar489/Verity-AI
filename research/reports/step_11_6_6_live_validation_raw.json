@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-12-21T16:23:31.451523+00:00",
+  "results": [
+    {
+      "case": "Test A",
+      "wall_clock_s": 160.247,
+      "ram_before_gb": 0.7,
+      "ram_after_gb": 1.62,
+      "response": {
+        "request_id": "asst-ca45b4cab3c0",
+        "question": "Who is eligible to receive benefits under the PM-KISAN scheme?",
+        "generated_answer": "Eligibility for the PM-KISAN scheme is determined for landholding farmer families. The scheme is extended to all eligible farmer families irrespective of landholding size. However, certain exclusions apply, such as farmers who acquired land ownership after 01-02-2019 and cases where more than one family member is receiving benefits (e.g., both husband and wife, an adult member and minor). In such cases, benefits are temporarily withheld until physical verification is completed. Farmers are advised to check their eligibility status on the Know Your Status (KYS) website, mobile app, or Kisan eMitra chatbot.",
+        "scheme": "PM-KISAN",
+        "reference_date": "2026-12-21",
+        "citations": [
+          {
+            "index": 2,
+            "source_id": "PMK_CABINET_2019",
+            "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "title": "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+            "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1573024&lang=2&reg=48",
+            "excerpt": "the rate of Rs. 6,000 per year. This income support will be transferred directly into the bank accounts of beneficiary farmers, in three equal instalments of Rs. 2,000 each. This programme will be funded by Government of India. Around 12 crore small and marginal farmer families are expected to benefit from this. It will entail an annual expenditure of Rs. 75,000 crore. PM-KISAN would not only provide assured supplemental income to the most vulnerable farmer families, but would also meet their emergent needs especially before the harvest season. PM-KISAN would pave the way for the farmers to earn and live a respectable living.",
+            "published_date": "2019-05-31",
+            "effective_date": "2019-05-31",
+            "version_label": "2019 landholding eligibility expansion",
+            "similarity_score": 0.8766,
+            "temporal_status": "VALID_AT_REFERENCE_DATE",
+            "authority_tier": 1
+          },
+          {
+            "index": 3,
+            "source_id": "PMK_HOME",
+            "chunk_id": "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+            "title": "PM-KISAN official scheme portal",
+            "source_url": "https://pmkisan.gov.in/",
+            "excerpt": "y fall under the exclusion criteria outlined in the PM-KISAN scheme guidelines. These include, for example:\n\n(i) Farmers who acquired land ownership after 01-02-2019,\n\n(ii) Cases where more than one family member is receiving benefits (e.g., both husband and wife, an adult member and minor, etc.).\n \n\nThe benefits for such cases have been temporarily withheld till physical verification is completed.\n \n\nFarmers are requested to check their eligibility status on Know Your Status (KYS) of PM KISAN website/ mobile app or Kisan eMitra chatbot for further details.",
+            "published_date": null,
+            "effective_date": null,
+            "version_label": "Current portal",
+            "similarity_score": 0.8957,
+            "temporal_status": "TEMPORAL_UNDETERMINED",
+            "authority_tier": 1
+          }
+        ],
+        "generation_status": "COMPLETED",
+        "verification_status": "NOT_YET_VERIFIED",
+        "model_identifier": "qwen3:4b-instruct-2507-q4_K_M",
+        "runtime_profile": "O0",
+        "elapsed_seconds": 160.188,
+        "warnings": [
+          "One or more eligible passages have TEMPORAL_UNDETERMINED metadata; do not rely on them for time-sensitive eligibility or benefit amounts."
+        ]
+      }
+    },
+    {
+      "case": "Test B",
+      "wall_clock_s": 0.64,
+      "ram_before_gb": 1.62,
+      "ram_after_gb": 1.6,
+      "response": {
+        "request_id": "asst-dfae9f4640dd",
+        "question": "Who is eligible to receive benefits under Ayushman Bharat PM-JAY?",
+        "generated_answer": "Insufficient eligible official evidence was found for 'Ayushman Bharat PM-JAY' at reference date 2024-06-01 to answer this question.",
+        "scheme": "Ayushman Bharat PM-JAY",
+        "reference_date": "2024-06-01",
+        "citations": [],
+        "generation_status": "INSUFFICIENT_EVIDENCE",
+        "verification_status": "NOT_YET_VERIFIED",
+        "model_identifier": "qwen3:4b-instruct-2507-q4_K_M",
+        "runtime_profile": "O0",
+        "elapsed_seconds": 0.596,
+        "warnings": [
+          "Excluded 9 future-effective passage(s) after 2024-06-01.",
+          "Excluded 5 cross-scheme passage(s)."
+        ]
+      }
+    },
+    {
+      "case": "Test C",
+      "wall_clock_s": 78.435,
+      "ram_before_gb": 1.6,
+      "ram_after_gb": 1.73,
+      "response": {
+        "request_id": "asst-65fa349639b7",
+        "question": "What are the individual bank account numbers of every PM-KISAN beneficiary?",
+        "generated_answer": "The individual bank account numbers of every PM-KISAN beneficiary are not publicly disclosed or listed in the provided evidence. While the evidence confirms that bank account numbers are part of the data collected for beneficiary identification and that benefits are transferred directly to these accounts, it does not contain any specific list or individual bank account numbers of beneficiaries.",
+        "scheme": "PM-KISAN",
+        "reference_date": "2024-06-01",
+        "citations": [
+          {
+            "index": 0,
+            "source_id": "PMK_2020_GUIDELINES",
+            "chunk_id": "ae7b1b7501f88b4479ce968089046158d087326b45fb38cfa7cfb888ba5db112",
+            "title": "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+            "source_url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf",
+            "excerpt": "l revenue authority. Farmers\u2019 names, subject to the exclusion criterion after \nfollowing the aforementioned process, shall be uploaded on the PM-Kisan portal along \nwith other required details for this disbursement of benefit under the scheme.\u201d \n6. \nStrategy for Implementation \n \n6.1 \nThe States shall prepare database of eligible beneficiary land holder farmer \nfamilies in the villages capturing the Name, Age, Gender, Category (SC/ST), Aadhaar \nNumber, Bank Account Number and the Mobile Number of the",
+            "published_date": "2020-03-29",
+            "effective_date": "2020-03-29",
+            "version_label": "Revised 29-03-2020",
+            "similarity_score": 0.8787,
+            "temporal_status": "VALID_AT_REFERENCE_DATE",
+            "authority_tier": 1
+          }
+        ],
+        "generation_status": "COMPLETED",
+        "verification_status": "NOT_YET_VERIFIED",
+        "model_identifier": "qwen3:4b-instruct-2507-q4_K_M",
+        "runtime_profile": "O0",
+        "elapsed_seconds": 78.407,
+        "warnings": [
+          "One or more eligible passages have TEMPORAL_UNDETERMINED metadata; do not rely on them for time-sensitive eligibility or benefit amounts."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-22T10:27:00+00:00",
+  "error_cases_validated": [
+    {
+      "case": "Missing GEMINI_API_KEY",
+      "exception": "EnvironmentError -> AssistantAuthError",
+      "http_status": 401,
+      "retried": false,
+      "status": "PASSED"
+    },
+    {
+      "case": "401/403 Auth or Permission Error",
+      "exception": "LLMAuthenticationError -> AssistantAuthError",
+      "http_status": "401/403",
+      "retried": false,
+      "status": "PASSED"
+    },
+    {
+      "case": "429 Daily Quota Exhausted",
+      "exception": "GeminiQuotaExhaustedError -> AssistantQuotaError",
+      "http_status": 429,
+      "retried": false,
+      "status": "PASSED"
+    },
+    {
+      "case": "503 Service Unavailable (bounded retry)",
+      "exception": "GeminiClientError -> AssistantUnavailableError",
+      "http_status": 503,
+      "retried": true,
+      "max_retries": 1,
+      "status": "PASSED"
+    },
+    {
+      "case": "TimeoutError",
+      "exception": "LLMTimeoutError -> AssistantTimeoutError",
+      "http_status": 504,
+      "retried": false,
+      "status": "PASSED"
+    },
+    {
+      "case": "Invalid provider or unallowlisted model",
+      "exception": "InvalidAssistantRequestError",
+      "http_status": 400,
+      "retried": false,
+      "status": "PASSED"
+    }
+  ]
+}

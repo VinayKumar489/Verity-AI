@@ -1,0 +1,14 @@
+{
+  "run_id": "eval-step-10-5-2-O1",
+  "arm_id": "O1",
+  "arm_name": "C4 + OPT-2 (Contradiction Gating & Calibrated Aggregation)",
+  "enable_opt2": true,
+  "enable_opt3": false,
+  "total_cases_selected": 100,
+  "total_cases_executed": 100,
+  "successful_cases": 100,
+  "failed_cases": 0,
+  "skipped_cases": 0,
+  "output_file": "data\\evaluation\\results\\eval_dev_step_10_5_2_O1_opt2.jsonl",
+  "output_file_sha256": "ab8aafa31fd625b44e965d4cf4f0b5f555d1493d5815255be38b6c881afaf271"
+}

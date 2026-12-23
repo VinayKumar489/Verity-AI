@@ -1,0 +1,110 @@
+{
+  "scikit_learn_version": "1.7.2",
+  "feature_extraction": {
+    "vectorizer": "sklearn.feature_extraction.text.TfidfVectorizer",
+    "lowercase": true,
+    "strip_accents": "unicode",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 500,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "fit_scope": "Fit strictly on training fold (80 claims), transform validation fold (20 claims)."
+  },
+  "traditional_classifiers": {
+    "B1_logistic_regression": {
+      "class": "sklearn.linear_model.LogisticRegression",
+      "params": {
+        "C": 1.0,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      }
+    },
+    "B2_decision_tree": {
+      "class": "sklearn.tree.DecisionTreeClassifier",
+      "params": {
+        "max_depth": 5,
+        "min_samples_split": 4,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 42
+      }
+    },
+    "B3_random_forest": {
+      "class": "sklearn.ensemble.RandomForestClassifier",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "min_samples_split": 3,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "random_state": 42
+      }
+    },
+    "B4_linear_svm": {
+      "class": "sklearn.svm.LinearSVC",
+      "params": {
+        "C": 1.0,
+        "penalty": "l2",
+        "loss": "squared_hinge",
+        "class_weight": "balanced",
+        "max_iter": 2000,
+        "random_state": 42
+      }
+    }
+  },
+  "llm_and_rag_configurations": {
+    "B5_standalone_llm": {
+      "provider": "ollama",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "base_url": "http://localhost:11434",
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "timeout": 240.0,
+      "max_retries": 0,
+      "evidence_supplied": "None",
+      "prompt_schema": "Structured JSON zero-shot classification prompt with 6 verdict definitions."
+    },
+    "B6_standard_rag": {
+      "provider": "ollama",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "timeout": 240.0,
+      "max_retries": 0,
+      "retriever": "FAISS IndexFlatIP (384 dim, multilingual-e5-small)",
+      "top_k": 3,
+      "evidence_filtering": "None (unfiltered dense retrieval, no scheme or temporal pruning)",
+      "prompt_schema": "Conventional RAG prompt: Question + Top-3 Chunks -> 6-class verdict."
+    },
+    "B7_proposed_verity_ai": {
+      "profile": "C4 Research Profile",
+      "provider": "ollama",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "top_n_evidence": 3,
+      "compact_schema": true,
+      "active_components": [
+        "A1",
+        "A2",
+        "A3",
+        "A4.1",
+        "A4.2",
+        "A4.3",
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "step": "9.2.11.5.2",
+  "experiment_name": "A3 Phase-Aware Policy Contradiction Handling Ablation",
+  "generated_at": "2026-11-19T08:11:16.924148+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "canonical_benchmark_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+  "sources_csv_sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+  "faiss_index_sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+  "chunks_json_sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+  "arm_a0": {
+    "name": "Arm A0 (Phase-Aware Enabled)",
+    "result_file": "eval_dev_ollama_100case_step_9_2_11_5_2_A0_phase_aware_enabled.jsonl",
+    "sha256": "bf7312ad4fbea786234ec30ef3539ef2227cab0dc6b016fc40d20bc16009179d",
+    "fingerprint": "ecc66bcea2705ef7",
+    "execution_time_s": 393.1,
+    "total_cases": 100,
+    "accuracy": 0.61,
+    "macro_f1": 0.5371,
+    "weighted_f1": 0.6228
+  },
+  "arm_a3": {
+    "name": "Arm A3 (Phase-Aware Disabled)",
+    "result_file": "eval_dev_ollama_100case_step_9_2_11_5_2_A3_phase_aware_disabled.jsonl",
+    "sha256": "5cda311c515a8b0584eb3dcb7004bc28adc4a7faa75bd35190e318f31ee934a6",
+    "fingerprint": "35ddc025b81d3eb5",
+    "execution_time_s": 351.79,
+    "total_cases": 100,
+    "accuracy": 0.56,
+    "macro_f1": 0.4823,
+    "weighted_f1": 0.5924
+  },
+  "delta": {
+    "accuracy_pp": -5.0,
+    "ci_95": [
+      -15.11,
+      5.11
+    ],
+    "mcnemar_chi2": 3.2,
+    "mcnemar_p": 0.0625,
+    "is_significant": false
+  }
+}

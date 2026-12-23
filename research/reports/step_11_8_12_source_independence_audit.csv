@@ -1,0 +1,3 @@
+claim_index,total_passages,supporting_passages,contradicting_passages,unique_chunk_ids,unique_source_urls,unique_titles,unique_publishing_authorities,multi_source_corroboration_triggered,genuinely_independent_authorities,decision_strength,verdict_defensible
+0,5,4,0,5,2,2,1 (Commissionerate of MSME Maharashtra + S3WaaS mirror),true,false (same authority mirror),0.85,true (SUPPORTED at 0.70 base)
+1,5,4,0,5,2,2,1 (Commissionerate of MSME Maharashtra + S3WaaS mirror),true,false (same authority mirror),0.85,true (SUPPORTED at 0.70 base)

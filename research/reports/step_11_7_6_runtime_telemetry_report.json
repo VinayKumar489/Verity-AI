@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-22T11:46:00+00:00",
+  "preserved_historical_measurements": {
+    "manual_gemini_generation_s": 26.4,
+    "original_10_claim_verification_uncached_wall_s": 1424.72,
+    "original_10_claim_verification_run_id": "0d22b86d-9af4-49de-9e8c-73db903d5867",
+    "cached_10_claim_verification_replay_s": 2.926,
+    "cached_10_claim_verification_run_id": "9d909c52-c52b-4165-b9f7-04431ae90d59"
+  },
+  "phase_11_7_6_measurements": {
+    "part_a_gemini_uncached_wall_s": 21.784,
+    "part_b_single_claim_background_job_elapsed_s": 202.5,
+    "part_b_single_claim_background_job_wall_s": 203.207,
+    "part_b_job_id": "job-7e9664ed4f22",
+    "part_b_verification_id": "68ac05fa-d117-42bd-973c-d33999986b8d"
+  }
+}

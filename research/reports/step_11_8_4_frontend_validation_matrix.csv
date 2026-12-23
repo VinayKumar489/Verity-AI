@@ -1,0 +1,11 @@
+area,check,status,notes
+API_Contract,GET /api/v1/health/runtime exposes external_search flags and O0 fingerprint,PASSED,Verified via live process-scoped override
+Consent_Enforcement,POST /api/v1/assistant/generate without consent returns HTTP 403,PASSED,Negative Test A
+Validation,Missing custom scheme name returns HTTP 400,PASSED,Negative Test B
+Validation,Missing state for STATE scheme returns HTTP 400,PASSED,Negative Test C
+PII_Guard,Synthetic PII in external query blocked with HTTP 400,PASSED,Negative Test D
+Local_Isolation,PM-KISAN LOCAL_C4 retrieval returns zero external chunks,PASSED,Test A (3 local chunks)
+Frontend_Build,npx tsc --noEmit and pnpm build (Next.js 16.4.6 Turbopack),PASSED,Validated in Phase 11.8.3 (no frontend edits in 11.8.4)
+Browser_E2E_External_Assistant,Live browser test of AI Assistant EXTERNAL_OFFICIAL flow,PENDING MANUAL VALIDATION,Blocked on FrozenInstanceError and acquisition issues; see manual checklist
+Browser_E2E_External_Verify_Answer,Live browser test of Verify Answer handoff with EXTERNAL_OFFICIAL,PENDING MANUAL VALIDATION,Blocked on Test F skip
+Browser_E2E_History_And_Explorer,External badges in Verification History and Evidence Explorer,PENDING MANUAL VALIDATION,Requires completed live external verification job

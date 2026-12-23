@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-20T07:23:57.123198+00:00",
+  "backend_suites": {
+    "runtime_progress_reliability_matcher_service_eval_runner": {
+      "passed": 117,
+      "failed": 0,
+      "skipped": 0
+    },
+    "final_decision": {
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0
+    },
+    "api_health_history_verification_integration_consistency": {
+      "passed": 102,
+      "failed": 0,
+      "skipped": 0
+    },
+    "total_passed": 256,
+    "legacy_known_failure": "tests/test_evaluation_metrics.py::TestD2NumericalNormalization::test_consistency_checker_numerical_mismatch (pre-existing scope similarity=0.07 -> INCOMPLETE)"
+  },
+  "frontend": {
+    "typescript_check": "PASS (npx tsc --noEmit, exit 0)",
+    "production_build": "PASS (pnpm build, Next.js 16.4.6 Turbopack, exit 0)"
+  }
+}

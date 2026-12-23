@@ -1,0 +1,9 @@
+Section,HTTP/Unit Verified,Build/TS Verified,Interactive Browser Verified,Status / Notes
+Overview,"Yes (health, db, verifications)",Yes,Manual checklist required,"Live API/DB health, persisted count, C4 corpus size, recent runs"
+Verify Answer,"Yes (POST /api/v1/verify, 6 verdicts, 429 lock)",Yes,Manual checklist required,"6-class taxonomy, ISO date & length validation, 1200s timeout, responsible-use notice"
+AI Assistant,N/A (deferred),Yes,Manual checklist required,Explicitly marked Deferred / Unavailable; no simulated AI responses
+Verification History,"Yes (GET /verifications, /{id}, /claims)",Yes,Manual checklist required,Persisted record e40c670f-c76e-4896-b137-7d90079e8d91 verified in DB
+Evidence Explorer,Yes (GET /claims/{id}/evidence),Yes,Manual checklist required,Displays 5 persisted evidence records for smoke run claim
+Government Sources,Static C4 inventory verified,Yes,Manual checklist required,"5 schemes, 19 registered sources, 14 indexed docs"
+Analytics,Audited Phase 10.7 values verified,Yes,Manual checklist required,DEV vs TEST benchmarks separated from live persisted run count
+Settings,Client timeout & persist state verified,Yes,Manual checklist required,Read-only C4 Ollama config summary + client timeout/persist controls

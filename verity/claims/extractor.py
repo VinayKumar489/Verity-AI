@@ -39,6 +39,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Sequence
 
@@ -76,6 +77,8 @@ Rules:
    - "I hope this answers your question." -> SKIP
 6. If the input contains NO factual claims, return an empty list.
 7. Maintain the chronological order of claims as they appear in the answer.
+8. Strict modifier preservation:
+   Do NOT introduce exclusive or restrictive qualifiers (e.g., 'only', 'exclusively', 'solely', 'alone') unless that exact qualifier appears verbatim in the input text. Never convert a conditional or descriptive clause (e.g. 'whose families are covered...', 'if they qualify...') into an exclusive restriction (e.g. 'is only available if...').
 
 Respond ONLY with valid JSON matching this schema:
 {
@@ -198,6 +201,28 @@ class ClaimExtractor:
         content_hash = hashlib.sha256(f"{source_answer_id}:{claim_index}:{claim_text.strip()}".encode("utf-8")).hexdigest()[:12]
         return f"{source_answer_id}-c{claim_index}-{content_hash}"
 
+    @staticmethod
+    def _sanitize_exclusive_modifiers(claim_text: str, original_answer: str) -> str:
+        """
+        Strip hallucinated exclusive qualifiers ('only', 'exclusively', 'solely')
+        if they do not appear in the original source answer text.
+        """
+        orig_lower = original_answer.lower()
+        exclusive_words = ("only", "exclusively", "solely")
+        sanitized = claim_text
+        for word in exclusive_words:
+            # If word is in claim as a discrete token but NOT in original answer
+            if re.search(rf"\b{word}\b", sanitized, re.IGNORECASE) and not re.search(rf"\b{word}\b", orig_lower):
+                # Remove word and following whitespace cleanly
+                sanitized = re.sub(rf"\b{word}\s+", "", sanitized, flags=re.IGNORECASE)
+                # Also handle trailing or isolated cases
+                sanitized = re.sub(rf"\s+\b{word}\b", "", sanitized, flags=re.IGNORECASE)
+                logger.debug(
+                    "Sanitized hallucinated exclusive modifier '%s' from claim: '%s' -> '%s'",
+                    word, claim_text, sanitized,
+                )
+        return sanitized.strip()
+
     def extract(
         self,
         answer: str,
@@ -300,6 +325,11 @@ class ClaimExtractor:
                 )
 
             claim_text = (item.get("claim_text") or "").strip()
+            if not claim_text:
+                continue
+
+            # Strip spurious exclusive modifiers if not present in the original answer
+            claim_text = self._sanitize_exclusive_modifiers(claim_text, original_answer)
             if not claim_text:
                 continue
 

@@ -1,0 +1,92 @@
+{
+  "step_id": "step_10_4",
+  "title": "Independent Comparative Result Audit, Baseline Integrity Verification and Research Closure",
+  "timestamp": "2026-11-25T15:07:59.196702+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "final_verdict": "NOT VERIFIED \u2014 MATERIAL BASELINE INTEGRITY ISSUE",
+  "summary_of_findings": {
+    "total_records_audited": 700,
+    "canonical_dev_cases": 100,
+    "test_split_access_count": 0,
+    "supervised_cv_fits": 20,
+    "supervised_full_dev_fits": 0,
+    "live_llm_inference_calls_during_audit": 0,
+    "model_retraining_calls_during_audit": 0,
+    "frozen_reference_artifacts_preserved": true,
+    "b6_integrity_status": "DEFECT_CONFIRMED",
+    "b6_root_cause": "Uninitialized VectorStore in run_standard_rag_baseline.py; 0 chunks retrieved across 100 cases.",
+    "b7_historical_parity": "100/100 case agreement with canonical A0",
+    "safety_narrative_corrected": "90.00% reduction in False SUPPORTED (not 95% risk reduction)",
+    "primary_hypothesis_p1_status": "VALID_STATISTICALLY_SIGNIFICANT (p=0.00027, CI [+11.86 pp, +35.04 pp])",
+    "primary_hypothesis_p2_status": "COMPROMISED (B6 retrieval defect)",
+    "secondary_hypothesis_h3_status": "COMPROMISED (B6 retrieval defect)",
+    "secondary_hypothesis_h4_status": "VALID_EXPLORATORY_NOT_SIGNIFICANT (p=1.0)"
+  },
+  "raw_result_hashes": {
+    "B1": "a860bd5ca7079c06123026531c2fc656533de4ad47baed02facb8829ead03b5d",
+    "B2": "cee5958a3ea5612ab71a281ab7f9c71656f530f043738593add17aeb3f201f72",
+    "B3": "d0d970437dd35145e90e5da2dd61006a871f9842581e3293912319014caef353",
+    "B4": "d653de230acd07f3489f7a5ed24b5c0ef792ec19f203dce31794718b8b733fd1",
+    "B5": "fe229a7f9e2965e514a08c66ac6d0fde46e4830a36cf5bfbb429e2ab4732910d",
+    "B6": "fce442b09267111daf697050571c038807f2cd95b790cfa57395dbccfa6d4f6c",
+    "B7": "80a8080f994acd551f743526d0a3bb036e1d82c2b91a38fb829580ad1eb73009"
+  },
+  "manifest_hashes": {
+    "B1": "1b48ce0a634611e6a9d4460ff1220cce881e4f58faf332b6d4d0b62ecaaec1ad",
+    "B2": "2e0587cdb53309fccb5a5121c3e30c4c39439eea641686a67ff962f56640f87b",
+    "B3": "6051e25bf42c7f97e74fe0f14c1d0da59850c2f6116ff425826ff673e4b705ca",
+    "B4": "9f18ee823aaa172ec361043fd32261bc5d0c5dbc243cba124e8cfb19e654d3be",
+    "B5": "761e7f2a1ae5e0e3d6ca3f716f4a3847304d9044bcefbd9203ab9e0e6925b959",
+    "B6": "068147852655fd1bd5f20bc3254f0372212d40b562bfaf57e96556e6c50680fe",
+    "B7": "b526f74c01d766787dfd58c1931fca8ec8c969200296161d92f014ebecc68bc2"
+  },
+  "frozen_artifacts_verification": {
+    "canonical_dev_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "status": "VERIFIED",
+      "expected": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "actual": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2"
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "status": "VERIFIED",
+      "expected": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "actual": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb"
+    },
+    "historical_canonical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "status": "VERIFIED",
+      "expected": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "actual": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b"
+    },
+    "source_registry": {
+      "path": "data/sources.csv",
+      "status": "VERIFIED",
+      "expected": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "actual": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34"
+    },
+    "faiss_index": {
+      "path": "data/vector_store/faiss.index",
+      "status": "VERIFIED",
+      "expected": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "actual": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0"
+    },
+    "chunk_metadata": {
+      "path": "data/vector_store/chunks.json",
+      "status": "VERIFIED",
+      "expected": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "actual": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd"
+    }
+  },
+  "discrepancy_count": 4,
+  "deliverables": [
+    "scripts/audit_step_10_4_comparative_results.py",
+    "docs/research/step_10_4_independent_comparative_audit.md",
+    "research/reports/step_10_4_authoritative_metrics.json",
+    "research/reports/step_10_4_corrected_comparative_metrics.csv",
+    "research/reports/step_10_4_statistical_reconciliation.json",
+    "research/reports/step_10_4_B6_integrity_audit.json",
+    "research/reports/step_10_4_discrepancy_ledger.csv",
+    "research/reports/step_10_4_audit_manifest.json"
+  ]
+}

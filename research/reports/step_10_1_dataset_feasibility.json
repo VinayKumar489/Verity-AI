@@ -1,0 +1,30 @@
+{
+  "dataset_structure": {
+    "total_benchmark_records": 200,
+    "dev_claim_count": 100,
+    "test_claim_count_reserved": 100,
+    "train_claim_count_available": 0,
+    "test_reservation_status": "Strictly reserved; 0 TEST claims read or evaluated."
+  },
+  "dev_gold_label_distribution": {
+    "SUPPORTED": 54,
+    "CONTRADICTED": 31,
+    "PARTIALLY_SUPPORTED": 6,
+    "INSUFFICIENT_EVIDENCE": 9
+  },
+  "dev_scheme_distribution": {
+    "PM-KISAN": 20,
+    "Ayushman Bharat PM-JAY": 20,
+    "PM Awas Yojana Urban": 20,
+    "PM Ujjwala Yojana": 20,
+    "National Scholarship Portal - CSSS": 20
+  },
+  "leakage_risk_assessment": {
+    "exact_duplicate_claims": 0,
+    "near_duplicate_pairs_jaccard_gte_0_7": 0,
+    "maximum_pairwise_jaccard_similarity": 0.5526,
+    "template_analysis": "Claims follow natural varied syntax. Phrases such as 'Under [Scheme]' appear in 31/100 claims, representing realistic domain phrasing rather than synthetic templates.",
+    "scheme_label_correlation": "Each of the 5 schemes contains balanced positive (10-12 SUPPORTED) and negative (5-8 CONTRADICTED) claims, preventing simple scheme-name majority guessing.",
+    "leakage_prevention_verdict": "LOW RISK. No duplicate or near-duplicate claims detected on DEV."
+  }
+}

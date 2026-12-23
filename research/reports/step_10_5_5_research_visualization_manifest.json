@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-11-29T13:31:12.873692+00:00",
+  "phase": "10.5.5",
+  "master_directory": "research/Verity_AI_Research_Evaluation/",
+  "generation_timing": "DEFERRED_UNTIL_AFTER_AUTHORIZED_PHASE_10_6_TEST_EVALUATION",
+  "subdirectories": [
+    "01_Dataset_Analysis/",
+    "02_Performance_Metrics/",
+    "03_Confusion_Matrices/",
+    "04_Correlation_Matrices/",
+    "05_Model_Comparison/",
+    "06_Ablation_Studies/",
+    "07_Retrieval_Analysis/",
+    "08_Verification_Reliability/",
+    "09_Statistical_Analysis/",
+    "10_Computational_Efficiency/",
+    "11_DEV_TEST_Comparison/",
+    "12_ROC_PR_Curves/",
+    "13_Publication_Ready_Figures/",
+    "14_Research_Paper_Tables/",
+    "15_Raw_Results_and_Reports/",
+    "16_Reproducibility_Scripts/"
+  ],
+  "correlation_policy": "Model correctness correlation matrices MUST use binary case-level correctness indicators (1=correct, 0=incorrect), never arbitrary numeric encodings of verdict labels.",
+  "roc_pr_policy": "Generate ROC-AUC and PR curves ONLY where valid continuous probability/confidence scores exist; do not fabricate scores."
+}

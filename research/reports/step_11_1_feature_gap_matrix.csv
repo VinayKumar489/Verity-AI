@@ -1,0 +1,11 @@
+Feature / Section,Frontend Status,Backend Support,Demo Priority,Integration Action
+Overview Dashboard,Mock-data driven,Partial (GET /api/v1/verifications),Required (High),Keep static overview or hydrate recent runs from GET /api/v1/verifications
+Verify Answer (Live Verification),Live API connected but incompatible (POST /api/v1/verifications),POST /api/v1/verify (VerifyRequest -> VerifyResponse),Required (Critical),Update Frontend/lib/api.ts & live-verification.tsx to call POST /api/v1/verify and map VerifyResponse
+Request Timeout & Long-Running Execution,120000 ms AbortController,Synchronous asyncio.to_thread; CPU Ollama takes up to 480s/call,Required (Critical),Increase timeout / add async job or keep-alive + clear loading state
+Verdict Taxonomy Mapping,"5-class lowercase enum (supported, contradicted, mixed, insufficient_evidence, assessment_incomplete)","6-class uppercase (SUPPORTED, CONTRADICTED, PARTIALLY_SUPPORTED, INSUFFICIENT_EVIDENCE, CONFLICTING_EVIDENCE, TEMPORALLY_UNDETERMINED)",Required (High),Map backend 6-class taxonomy cleanly without losing CONFLICTING_EVIDENCE or TEMPORALLY_UNDETERMINED
+Verification History,Mock-data driven,"GET /api/v1/verifications, /verifications/{id}, /claims",Required (High),Connect to GET /api/v1/verifications with persist=true on verify
+AI Assistant,UI-only placeholder,No answer-generation endpoint,Optional (Low),Leave as honest UI-only notice or defer
+Evidence Explorer,Mock-data driven,GET /api/v1/claims/{claim_id}/evidence only,Optional (Low),Defer global corpus explorer; show evidence per claim
+Government Sources,Mock-data driven,No sources list endpoint (data/sources.csv only),Optional (Low),Defer or serve static read-only registry
+Analytics,Mock-data driven (Demo data badge),No analytics aggregation endpoint,Optional (Low),Keep clearly labelled Demo data or defer
+Settings (Hybrid Retrieval toggle),UI-only local state,No settings API; C4 uses dense retrieval (OPT-3 disabled),Optional (Low),Clarify UI label so it does not misrepresent C4 dense retrieval

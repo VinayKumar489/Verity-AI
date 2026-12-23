@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-12-20T07:23:26.813582+00:00",
+  "health": {
+    "status": "ok",
+    "service": "verity-api",
+    "api_version": "v1",
+    "version": "0.1.0",
+    "timestamp": "2026-12-20T07:12:23.946545+00:00"
+  },
+  "database_health": {
+    "database": "connected",
+    "status": "healthy"
+  },
+  "runtime_profile": {
+    "profile_id": "O0",
+    "reference_fingerprint": "ecc66bcea2705ef7",
+    "llm_provider": "ollama",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593",
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "timeout_s": 480.0,
+    "ollama_available": true,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_dimension": 384,
+    "top_n_evidence": 3,
+    "compact_schema": true,
+    "corpus_name": "Frozen C4",
+    "corpus_chunks": 1114,
+    "worker_mode": "single_worker_sequential_cpu",
+    "experimental_flags": {
+      "enable_period_aware_numerical_consistency": false,
+      "enable_evidence_grounded_numeric_precedence": false,
+      "enable_critical_claim_aggregation": false,
+      "enable_ultra_compact_evidence_matching": false,
+      "enable_deterministic_numeric_fast_path": false,
+      "enable_ultra_compact_reliability_recovery": false
+    },
+    "timestamp": "2026-12-20T07:12:23.923742+00:00"
+  },
+  "live_cases": [
+    {
+      "case": "Test Case A",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected": "SUPPORTED",
+      "actual_overall_verdict": "SUPPORTED",
+      "claim_count": 1,
+      "claims": [
+        {
+          "claim_text": "Under the PM-KISAN scheme, eligible farmer families receive financial assistance of Rs. 6,000 per year in three equal instalments.",
+          "verdict": "SUPPORTED",
+          "evidence_count": 3
+        }
+      ],
+      "wall_clock_s": 252.13,
+      "processing_time_ms": 241759.63,
+      "verification_id": "5496e2bf-c3a3-401d-9cd4-c507d86c70c8",
+      "persistence_status": "PERSISTED",
+      "history_retrieval_verified": true,
+      "observed_progress_stages": [
+        {
+          "stage": "Idle",
+          "elapsed_s": 0.0,
+          "total_claims": null
+        },
+        {
+          "stage": "Claim extraction",
+          "elapsed_s": 0.25,
+          "total_claims": null
+        },
+        {
+          "stage": "Claim classification",
+          "elapsed_s": 35.6,
+          "total_claims": 1
+        },
+        {
+          "stage": "Official evidence retrieval",
+          "elapsed_s": 65.92,
+          "total_claims": 1
+        },
+        {
+          "stage": "Evidence matching",
+          "elapsed_s": 80.6,
+          "total_claims": 1
+        },
+        {
+          "stage": "Database persistence",
+          "elapsed_s": 241.76,
+          "total_claims": 1
+        }
+      ]
+    },
+    {
+      "case": "Test Case B",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected": "CONTRADICTED (critical-attribute-sensitive expectation; O0 historical aggregation may yield PARTIALLY_SUPPORTED if decomposed into 2 claims)",
+      "actual_overall_verdict": "PARTIALLY_SUPPORTED",
+      "claim_count": 2,
+      "claims": [
+        {
+          "claim_text": "The PM-KISAN scheme provides financial assistance of Rs. 12,000 per year.",
+          "verdict": "CONTRADICTED",
+          "evidence_count": 3
+        },
+        {
+          "claim_text": "The financial assistance under the PM-KISAN scheme is provided in three equal instalments.",
+          "verdict": "SUPPORTED",
+          "evidence_count": 3
+        }
+      ],
+      "wall_clock_s": 243.08,
+      "processing_time_ms": 226976.6,
+      "verification_id": "bea74c06-9466-4634-82b3-a24def87074b",
+      "persistence_status": "PERSISTED",
+      "history_retrieval_verified": true,
+      "observed_progress_stages": [
+        {
+          "stage": "Idle",
+          "elapsed_s": 0.0,
+          "total_claims": null
+        },
+        {
+          "stage": "Evidence matching",
+          "elapsed_s": 0.13,
+          "total_claims": 2
+        },
+        {
+          "stage": "Database persistence",
+          "elapsed_s": 226.98,
+          "total_claims": 2
+        }
+      ]
+    },
+    {
+      "case": "Test Case C",
+      "scheme": "PM Ujjwala Yojana",
+      "reference_date": "2024-06-01",
+      "expected": "SUPPORTED (official PMUY guidelines)",
+      "actual_overall_verdict": "SUPPORTED",
+      "claim_count": 1,
+      "claims": [
+        {
+          "claim_text": "Under Pradhan Mantri Ujjwala Yojana (PMUY), eligible adult women from BPL households receive a deposit-free LPG connection.",
+          "verdict": "SUPPORTED",
+          "evidence_count": 3
+        }
+      ],
+      "wall_clock_s": 157.06,
+      "processing_time_ms": 144446.86,
+      "verification_id": "a6acfd72-08d5-446a-a96a-6d9d7108fdab",
+      "persistence_status": "PERSISTED",
+      "history_retrieval_verified": true,
+      "observed_progress_stages": [
+        {
+          "stage": "Idle",
+          "elapsed_s": 0.0,
+          "total_claims": null
+        },
+        {
+          "stage": "Claim extraction",
+          "elapsed_s": 0.0,
+          "total_claims": null
+        },
+        {
+          "stage": "Claim classification",
+          "elapsed_s": 8.84,
+          "total_claims": 1
+        },
+        {
+          "stage": "Evidence matching",
+          "elapsed_s": 22.86,
+          "total_claims": 1
+        },
+        {
+          "stage": "Database persistence",
+          "elapsed_s": 144.45,
+          "total_claims": 1
+        }
+      ]
+    }
+  ]
+}

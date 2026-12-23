@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-21T16:24:08.936582+00:00",
+  "backend_pytest": {
+    "total_passed": 178,
+    "failed": 0,
+    "skipped": 0,
+    "step_11_6_6_tests": 10
+  },
+  "frontend_tsc": {
+    "status": "PASS",
+    "returncode": 0
+  },
+  "frontend_build": {
+    "status": "PASS",
+    "returncode": 0,
+    "nextjs_version": "16.4.6"
+  },
+  "legacy_unrelated_note": "tests/test_evaluation_metrics.py::TestD2NumericalNormalization::test_consistency_checker_numerical_mismatch (pre-existing scope similarity=0.07 -> INCOMPLETE)"
+}

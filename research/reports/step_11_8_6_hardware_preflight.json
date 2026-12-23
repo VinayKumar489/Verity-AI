@@ -1,0 +1,27 @@
+{
+  "phase": "11.8.6",
+  "ram_total_phys_gb": 15.679,
+  "initial_preflight": {
+    "ram_avail_gb": 1.536,
+    "memory_load_pct": 90,
+    "ollama_loaded_models": ["qwen3:4b-instruct-2507-q4_K_M"],
+    "frontend_http_200": true,
+    "backend_o0_fingerprint": "ecc66bcea2705ef7"
+  },
+  "post_regression_before_launcher_stop": {
+    "ram_avail_gb": 4.498,
+    "memory_load_pct": 71,
+    "ollama_loaded_models": []
+  },
+  "post_launcher_stop": {
+    "ram_avail_gb": 4.718,
+    "memory_load_pct": 69,
+    "ollama_loaded_models": [],
+    "screening_threshold_gb": 5.0,
+    "threshold_met": false
+  },
+  "disk_free_gb": {
+    "C": 15.59,
+    "D": 69.03
+  }
+}

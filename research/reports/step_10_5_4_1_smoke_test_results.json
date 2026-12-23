@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-11-28T16:15:04.045817+00:00",
+  "stages": {
+    "stage_a_ollama": {
+      "status": "WARNING",
+      "response": "{}",
+      "duration_s": 0.04,
+      "mem_before": {
+        "ram_available_gb": 2.1,
+        "ram_used_gb": 13.58,
+        "ram_percent": 86.6,
+        "swap_used_gb": 1.51,
+        "cpu_percent": 50.9
+      },
+      "mem_after": {
+        "ram_available_gb": 2.1,
+        "ram_used_gb": 13.58,
+        "ram_percent": 86.6,
+        "swap_used_gb": 1.51,
+        "cpu_percent": 60.0
+      }
+    },
+    "stage_b_retrieval": {
+      "status": "PASSED",
+      "c5_chunks_loaded": 1274,
+      "retrieved_count": 3,
+      "retrieved_sources": [
+        "PMJAY_PIB_UHC_NOTE",
+        "PMJAY_CABINET_2024",
+        "PMJAY_CABINET_2024"
+      ],
+      "scheme_isolated": true,
+      "duration_s": 34.61,
+      "python_rss_mb": 1254.7,
+      "mem_before": {
+        "ram_available_gb": 2.08,
+        "ram_used_gb": 13.6,
+        "ram_percent": 86.7,
+        "swap_used_gb": 1.51,
+        "cpu_percent": 50.3
+      },
+      "mem_after": {
+        "ram_available_gb": 1.38,
+        "ram_used_gb": 14.29,
+        "ram_percent": 91.2,
+        "swap_used_gb": 1.72,
+        "cpu_percent": 90.8
+      }
+    },
+    "stage_c_claim_matching": {
+      "status": "FAILED",
+      "error": "Claim-evidence matching API call failed: Ollama API call timed out (240.0s timeout).",
+      "duration_s": 242.25,
+      "mem_before": {
+        "ram_available_gb": 1.39,
+        "ram_used_gb": 14.29,
+        "ram_percent": 91.1,
+        "swap_used_gb": 1.72,
+        "cpu_percent": 39.6
+      },
+      "mem_after": {
+        "ram_available_gb": 1.27,
+        "ram_used_gb": 14.41,
+        "ram_percent": 91.9,
+        "swap_used_gb": 1.7,
+        "cpu_percent": 99.4
+      }
+    },
+    "stage_d_full_pipeline": {
+      "status": "SKIPPED_DUE_TO_STAGE_C_FAILURE"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "step": "9.2.11.12.1",
+  "title": "A4.1 Deterministic Metric Reconstruction and Final Audit Reconciliation Manifest",
+  "auditor_role": "Senior Statistical Computing Engineer, Independent ML Research Auditor, and Research Reproducibility Specialist",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "audit_verdict": "RECONCILED WITH DOCUMENTED LIMITATIONS",
+  "architecture_recommendation": "KEEP ENABLED WITH LIMITATIONS",
+  "zero_inference_confirmed": true,
+  "closure_criteria_met": {
+    "all_frozen_checksums_pass": true,
+    "all_raw_records_validated": true,
+    "all_label_definitions_reconciled": true,
+    "all_cms_reconstructed_directly": true,
+    "all_mathematical_invariants_pass": true,
+    "matrix_and_sklearn_agree": true,
+    "identical_predictions_produce_identical_metrics": true,
+    "a2_convergence_verified_and_qualified": true,
+    "all_statistical_formulas_correct": true,
+    "all_remaining_limitations_documented": true
+  },
+  "authoritative_accuracies": {
+    "Arm 1 (Canonical Enabled)": 0.61,
+    "Arm 2 (Canonical Disabled)": 0.61,
+    "Arm 3 (Acronym Enabled)": 0.61,
+    "Arm 4 (Acronym Disabled)": 0.55,
+    "Historical Canonical A0": 0.61,
+    "Historical A2 Disabled": 0.55
+  },
+  "authoritative_balanced_accuracies": {
+    "Arm 1 (Canonical Enabled)": 0.6449,
+    "Arm 2 (Canonical Disabled)": 0.6449,
+    "Arm 3 (Acronym Enabled)": 0.6449,
+    "Arm 4 (Acronym Disabled)": 0.5869,
+    "Historical Canonical A0": 0.6449,
+    "Historical A2 Disabled": 0.5869
+  },
+  "authoritative_macro_f1_active": {
+    "Arm 1 (Canonical Enabled)": 0.5371,
+    "Arm 2 (Canonical Disabled)": 0.5371,
+    "Arm 3 (Acronym Enabled)": 0.5371,
+    "Arm 4 (Acronym Disabled)": 0.4995,
+    "Historical Canonical A0": 0.5371,
+    "Historical A2 Disabled": 0.4995
+  },
+  "authoritative_macro_f1_all6": {
+    "Arm 1 (Canonical Enabled)": 0.358,
+    "Arm 2 (Canonical Disabled)": 0.358,
+    "Arm 3 (Acronym Enabled)": 0.358,
+    "Arm 4 (Acronym Disabled)": 0.333,
+    "Historical Canonical A0": 0.358,
+    "Historical A2 Disabled": 0.333
+  },
+  "authoritative_weighted_f1": {
+    "Arm 1 (Canonical Enabled)": 0.6228,
+    "Arm 2 (Canonical Disabled)": 0.6228,
+    "Arm 3 (Acronym Enabled)": 0.6228,
+    "Arm 4 (Acronym Disabled)": 0.5466,
+    "Historical Canonical A0": 0.6228,
+    "Historical A2 Disabled": 0.5466
+  }
+}

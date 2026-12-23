@@ -1,0 +1,27 @@
+{
+  "phase": "11.8.5",
+  "root_cause_fixed": "source_validator.py previously fell back to [scheme.lower().split()[0]] for unknown schemes, which turned 'National Blue Mango Student Welfare Scheme XZQ847' into ['national']. external_policy_service.py used any(tok in combined) over generic words.",
+  "fix": "Added extract_distinctive_scheme_tokens and matches_scheme_relevance in verity/search/scheme_validation.py, stripping generic welfare words and requiring exact match of alphanumeric code tokens (e.g. xzq847) plus >=2 distinctive tokens.",
+  "live_test_e_fictional_scheme": {
+    "scheme": "National Blue Mango Student Welfare Scheme XZQ847",
+    "candidates_discovered": 5,
+    "candidates_validated": 0,
+    "candidates_rejected": 5,
+    "documents_acquired": 0,
+    "citations_count": 0,
+    "generation_status": "INSUFFICIENT_EVIDENCE",
+    "summary_status": "NO_VALID_GOV_SOURCES",
+    "wall_seconds": 0.483,
+    "llm_calls": 0,
+    "status": "PASSED"
+  },
+  "deterministic_tests": [
+    "test_07_fictional_scheme_rejected_even_with_generic_words",
+    "test_08_code_token_required_for_exact_match",
+    "test_09_source_validator_rejects_unrelated_gov_result_for_fictional_scheme",
+    "test_10_legitimate_central_scheme_matches",
+    "test_11_legitimate_known_alias_matches",
+    "test_12_cross_state_scheme_rejected",
+    "test_13_distinctive_tokens_strip_generic_terms"
+  ]
+}

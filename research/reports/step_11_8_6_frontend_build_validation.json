@@ -1,0 +1,16 @@
+{
+  "phase": "11.8.6",
+  "initial_run": {
+    "tsc_exit_code": 2,
+    "pnpm_build_exit_code": 1,
+    "issue_found": "5 duplicated stray External Government Search <section> blocks in Frontend/app/page.tsx referencing out-of-scope runtimeProfile"
+  },
+  "fix_applied": "Removed the 5 stray duplicate <section> blocks in Frontend/app/page.tsx while preserving the single clean SettingsView section.",
+  "final_run": {
+    "tsc_command": "npx tsc --noEmit",
+    "tsc_exit_code": 0,
+    "build_command": "pnpm build",
+    "build_exit_code": 0,
+    "next_version": "16.4.6 (Turbopack)"
+  }
+}

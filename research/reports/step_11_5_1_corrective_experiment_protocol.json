@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-18T15:35:29.209420+00:00",
+  "objective": "Validate numerical contradiction fixes and latency optimizations without contaminating held-out TEST or altering frozen C4 baselines.",
+  "targets": {
+    "immediate_latency_target_s": 120,
+    "long_term_simple_claim_target_s": 30,
+    "false_supported_on_contradicted_target": 0
+  },
+  "synthetic_unit_suites": [
+    "Positive & negative monetary claims (Rs., INR, \u20b9, commas)",
+    "Annual vs instalment amount separation (Rs. 6,000/yr vs Rs. 2,000/instalment)",
+    "Equivalent numerical expressions (Rs. 1,00,000 vs Rs. 1 lakh)",
+    "Multi-clause claims (contradicted core amount + supported secondary clause)",
+    "Policy phase changes & reference-date-sensitive cases",
+    "Unsupported claims & conflicting official evidence",
+    "Cache key isolation & cold vs warm latency measurement"
+  ],
+  "benchmark_evaluation_rules": {
+    "preserve_frozen_c4_baseline": true,
+    "dev_evaluation": "Run corrective candidate on canonical 100-case DEV set; report accuracy, balanced accuracy, precision, recall, macro F1, weighted F1, false SUPPORTED rate, and latency.",
+    "test_restriction": "Do NOT reuse exposed Phase 10.6 TEST split as an untouched final test set for an optimized system; construct a fresh independently annotated evaluation set for eventual confirmation."
+  }
+}

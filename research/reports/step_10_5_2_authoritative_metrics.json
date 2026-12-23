@@ -1,0 +1,551 @@
+{
+  "benchmark_partition": "DEV",
+  "n_cases": 100,
+  "arms": {
+    "O0": {
+      "arm_id": "O0",
+      "arm_name": "Frozen C4 Reference",
+      "n_evaluated": 100,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6448626045400239,
+      "active_macro_precision": 0.5391737891737892,
+      "active_macro_recall": 0.6448626045400239,
+      "active_macro_f1": 0.5370566027970832,
+      "fixed_six_class_macro_precision": 0.35944919278252613,
+      "fixed_six_class_macro_recall": 0.4299084030266826,
+      "fixed_six_class_macro_f1": 0.3580377351980555,
+      "weighted_f1": 0.6227712311375816,
+      "per_class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.6172839506172839,
+          "support": 54
+        },
+        "CONTRADICTED": {
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831,
+          "support": 31
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105,
+          "support": 6
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.4827586206896552,
+          "support": 9
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          25,
+          11,
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          26,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ],
+      "total_false_supported": 2,
+      "false_supported_on_contradicted": 1,
+      "false_supported_cases": [
+        "BENCH-CSS-013",
+        "BENCH-PMU-015"
+      ]
+    },
+    "O1": {
+      "arm_id": "O1",
+      "arm_name": "C4 + OPT-2 (Contradiction Gating & Calibrated Aggregation)",
+      "n_evaluated": 100,
+      "accuracy": 0.64,
+      "balanced_accuracy": 0.6553166069295102,
+      "active_macro_precision": 0.5612234398312497,
+      "active_macro_recall": 0.6553166069295101,
+      "active_macro_f1": 0.5646508813904243,
+      "fixed_six_class_macro_precision": 0.3741489598874998,
+      "fixed_six_class_macro_recall": 0.4368777379530067,
+      "fixed_six_class_macro_f1": 0.37643392092694955,
+      "weighted_f1": 0.657753430685037,
+      "per_class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9354838709677419,
+          "recall": 0.5370370370370371,
+          "f1": 0.6823529411764706,
+          "support": 54
+        },
+        "CONTRADICTED": {
+          "precision": 0.6578947368421053,
+          "recall": 0.8064516129032258,
+          "f1": 0.7246376811594203,
+          "support": 31
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "support": 6
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.3181818181818182,
+          "recall": 0.7777777777777778,
+          "f1": 0.45161290322580644,
+          "support": 9
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          29,
+          10,
+          4,
+          11,
+          0,
+          0
+        ],
+        [
+          1,
+          25,
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ],
+      "total_false_supported": 2,
+      "false_supported_on_contradicted": 1,
+      "false_supported_cases": [
+        "BENCH-CSS-013",
+        "BENCH-PMU-015"
+      ]
+    },
+    "O2": {
+      "arm_id": "O2",
+      "arm_name": "C4 + OPT-3 (Hybrid BM25 + Dense RRF)",
+      "n_evaluated": 100,
+      "accuracy": 0.49,
+      "balanced_accuracy": 0.5781063321385902,
+      "active_macro_precision": 0.5277369243496645,
+      "active_macro_recall": 0.5781063321385902,
+      "active_macro_f1": 0.456163662046015,
+      "fixed_six_class_macro_precision": 0.3518246162331096,
+      "fixed_six_class_macro_recall": 0.3854042214257268,
+      "fixed_six_class_macro_f1": 0.30410910803067664,
+      "weighted_f1": 0.5411439105556752,
+      "per_class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9565217391304348,
+          "recall": 0.4074074074074074,
+          "f1": 0.5714285714285714,
+          "support": 54
+        },
+        "CONTRADICTED": {
+          "precision": 0.6956521739130435,
+          "recall": 0.5161290322580645,
+          "f1": 0.5925925925925926,
+          "support": 31
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.2727272727272727,
+          "recall": 0.5,
+          "f1": 0.35294117647058826,
+          "support": 6
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.18604651162790697,
+          "recall": 0.8888888888888888,
+          "f1": 0.3076923076923077,
+          "support": 9
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          22,
+          6,
+          6,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          2,
+          13,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ],
+      "total_false_supported": 1,
+      "false_supported_on_contradicted": 0,
+      "false_supported_cases": [
+        "BENCH-PMU-015"
+      ]
+    },
+    "O3": {
+      "arm_id": "O3",
+      "arm_name": "C4 + OPT-2 + OPT-3 (Combined Optimization)",
+      "n_evaluated": 100,
+      "accuracy": 0.52,
+      "balanced_accuracy": 0.591995221027479,
+      "active_macro_precision": 0.5614073426573426,
+      "active_macro_recall": 0.591995221027479,
+      "active_macro_f1": 0.48980795148247974,
+      "fixed_six_class_macro_precision": 0.37427156177156173,
+      "fixed_six_class_macro_recall": 0.394663480684986,
+      "fixed_six_class_macro_f1": 0.32653863432165314,
+      "weighted_f1": 0.5775539083557952,
+      "per_class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9615384615384616,
+          "recall": 0.46296296296296297,
+          "f1": 0.625,
+          "support": 54
+        },
+        "CONTRADICTED": {
+          "precision": 0.7272727272727273,
+          "recall": 0.5161290322580645,
+          "f1": 0.6037735849056604,
+          "support": 31
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.375,
+          "recall": 0.5,
+          "f1": 0.42857142857142855,
+          "support": 6
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.18181818181818182,
+          "recall": 0.8888888888888888,
+          "f1": 0.3018867924528302,
+          "support": 9
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          25,
+          5,
+          3,
+          21,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          2,
+          13,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ],
+      "total_false_supported": 1,
+      "false_supported_on_contradicted": 0,
+      "false_supported_cases": [
+        "BENCH-PMU-015"
+      ]
+    }
+  },
+  "statistical_comparisons": {
+    "O1_vs_O0": {
+      "contingency_matrix": {
+        "both_correct_n11": 60,
+        "treatment_only_correct_n10": 4,
+        "control_only_correct_n01": 1,
+        "both_wrong_n00": 35,
+        "total_discordant": 5
+      },
+      "accuracy_treatment": 0.64,
+      "accuracy_control": 0.61,
+      "observed_accuracy_diff": 0.030000000000000027,
+      "mcnemar_exact_two_sided_p": 0.375,
+      "mcnemar_exact_one_sided_p": 0.1875,
+      "newcombe_paired_95_ci": [
+        -0.013570927453715555,
+        0.07365043553926878
+      ],
+      "discordance_rate": 0.05,
+      "clopper_pearson_discordance_95_ci": [
+        0.01643187918172828,
+        0.11283491110546288
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.11283491110546288,
+        0.11283491110546288
+      ]
+    },
+    "O2_vs_O0": {
+      "contingency_matrix": {
+        "both_correct_n11": 47,
+        "treatment_only_correct_n10": 2,
+        "control_only_correct_n01": 14,
+        "both_wrong_n00": 37,
+        "total_discordant": 16
+      },
+      "accuracy_treatment": 0.49,
+      "accuracy_control": 0.61,
+      "observed_accuracy_diff": -0.12,
+      "mcnemar_exact_two_sided_p": 0.004180908203125,
+      "mcnemar_exact_one_sided_p": 0.9997406005859375,
+      "newcombe_paired_95_ci": [
+        -0.19188916286748778,
+        -0.04487997650744251
+      ],
+      "discordance_rate": 0.16,
+      "clopper_pearson_discordance_95_ci": [
+        0.09431028997394622,
+        0.2467875974110319
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.2467875974110319,
+        0.2467875974110319
+      ]
+    },
+    "O3_vs_O0": {
+      "contingency_matrix": {
+        "both_correct_n11": 47,
+        "treatment_only_correct_n10": 5,
+        "control_only_correct_n01": 14,
+        "both_wrong_n00": 34,
+        "total_discordant": 19
+      },
+      "accuracy_treatment": 0.52,
+      "accuracy_control": 0.61,
+      "observed_accuracy_diff": -0.08999999999999997,
+      "mcnemar_exact_two_sided_p": 0.063568115234375,
+      "mcnemar_exact_one_sided_p": 0.9903945922851562,
+      "newcombe_paired_95_ci": [
+        -0.1708541268840898,
+        -0.006484192325522581
+      ],
+      "discordance_rate": 0.19,
+      "clopper_pearson_discordance_95_ci": [
+        0.11844319613242615,
+        0.2806979579736721
+      ],
+      "conservative_signed_diff_95_ci": [
+        -0.2806979579736721,
+        0.2806979579736721
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-22T13:40:00+00:00",
+  "local_corpus": { "name": "Frozen C4", "schemes": 5, "chunks": 1114 },
+  "external_search_defaults": {
+    "enabled": false,
+    "assistant_enabled": false,
+    "verification_enabled": false,
+    "consent_required": true,
+    "max_results": 5,
+    "max_documents": 2
+  },
+  "answer_generation_providers": ["ollama (default)", "gemini (experimental)"],
+  "verification_profiles": ["O0 (canonical, ecc66bcea2705ef7)", "EXT-OFFICIAL-V1 (experimental)"]
+}

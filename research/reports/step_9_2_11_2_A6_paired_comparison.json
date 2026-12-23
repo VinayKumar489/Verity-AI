@@ -1,0 +1,2127 @@
+{
+  "step": "9.2.11.2",
+  "experiment_id": "A6",
+  "experiment_name": "Condition-Specific Exclusion Precedence Ablation",
+  "timestamp": "2026-11-14T14:53:21Z",
+  "invariants": {
+    "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+    "benchmark_dataset_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "a0_result_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+    "a6_result_sha256": "037e4819dfdccbf469d7f7c0004c53b74654d95afe77f87741b8fdabf54987e4",
+    "a0_configuration_fingerprint": "ecc66bcea2705ef7",
+    "a6_configuration_fingerprint": "e95f92a71277653d",
+    "prompt_fingerprint": "7f17c123e742fd24"
+  },
+  "metrics_comparison": {
+    "a0": {
+      "total_cases": 100,
+      "correct_predictions": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "macro_precision_active": 0.5443,
+      "macro_recall_active": 0.6449,
+      "macro_f1_active": 0.5338,
+      "macro_f1_all": 0.3559,
+      "weighted_precision": 0.7684,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6274,
+      "supported_precision": 0.9615,
+      "supported_recall": 0.463,
+      "contradicted_precision": 0.6667,
+      "contradicted_recall": 0.8387,
+      "false_conflicts": 0,
+      "false_positive_supported_for_gold_contradicted": 0,
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 25,
+          "predicted_total": 26,
+          "gold_total": 54,
+          "precision": 0.9615,
+          "recall": 0.463,
+          "f1": 0.625
+        },
+        "CONTRADICTED": {
+          "true_positives": 26,
+          "predicted_total": 39,
+          "gold_total": 31,
+          "precision": 0.6667,
+          "recall": 0.8387,
+          "f1": 0.7429
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 13,
+          "gold_total": 6,
+          "precision": 0.2308,
+          "recall": 0.5,
+          "f1": 0.3158
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 22,
+          "gold_total": 9,
+          "precision": 0.3182,
+          "recall": 0.7778,
+          "f1": 0.4516
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 25,
+          "CONTRADICTED": 10,
+          "PARTIALLY_SUPPORTED": 7,
+          "INSUFFICIENT_EVIDENCE": 12,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 26,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "scheme_metrics": {
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        }
+      },
+      "token_usage": {
+        "total_tokens": 412923,
+        "input_tokens": 334200,
+        "output_tokens": 78723
+      },
+      "latency_ms": {
+        "mean": 47336.61,
+        "median": 1905.89
+      }
+    },
+    "a6": {
+      "total_cases": 100,
+      "correct_predictions": 60,
+      "accuracy": 0.6,
+      "balanced_accuracy": 0.6435,
+      "macro_precision_active": 0.5369,
+      "macro_recall_active": 0.6435,
+      "macro_f1_active": 0.5351,
+      "macro_f1_all": 0.3567,
+      "weighted_precision": 0.7376,
+      "weighted_recall": 0.6,
+      "weighted_f1": 0.6131,
+      "supported_precision": 0.9259,
+      "supported_recall": 0.463,
+      "contradicted_precision": 0.641,
+      "contradicted_recall": 0.8333,
+      "false_conflicts": 0,
+      "false_positive_supported_for_gold_contradicted": 1,
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 25,
+          "predicted_total": 27,
+          "gold_total": 54,
+          "precision": 0.9259,
+          "recall": 0.463,
+          "f1": 0.6173
+        },
+        "CONTRADICTED": {
+          "true_positives": 25,
+          "predicted_total": 39,
+          "gold_total": 30,
+          "precision": 0.641,
+          "recall": 0.8333,
+          "f1": 0.7246
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 13,
+          "gold_total": 6,
+          "precision": 0.2308,
+          "recall": 0.5,
+          "f1": 0.3158
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 20,
+          "gold_total": 9,
+          "precision": 0.35,
+          "recall": 0.7778,
+          "f1": 0.4828
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 25,
+          "CONTRADICTED": 11,
+          "PARTIALLY_SUPPORTED": 8,
+          "INSUFFICIENT_EVIDENCE": 10,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 25,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "scheme_metrics": {
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 12,
+          "accuracy": 0.6
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        }
+      },
+      "token_usage": {
+        "total_tokens": 411640,
+        "input_tokens": 332564,
+        "output_tokens": 79076
+      },
+      "latency_ms": {
+        "mean": 57727.71,
+        "median": 2180.6
+      }
+    }
+  },
+  "signal_equality_audit": {
+    "total_cases": 100,
+    "upstream_identical_cases": 69,
+    "upstream_discrepancies_count": 31,
+    "discrepancies": [
+      {
+        "case_id": "BENCH-CSS-002",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-004",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-005",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-006",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-007",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-009",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-010",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-011",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-013",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-014",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-015",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-017",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-CSS-018",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-JAY-006",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-JAY-007",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-JAY-012",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-JAY-013",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-JAY-014",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-JAY-015",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-JAY-016",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-JAY-017",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-JAY-019",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-PMA-015",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-PMA-017",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-PMK-008",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-PMU-001",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-PMU-006",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-PMU-007",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-PMU-008",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-PMU-010",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      },
+      {
+        "case_id": "BENCH-PMU-011",
+        "ret_match": false,
+        "sub_match": true,
+        "sig_match": true
+      }
+    ]
+  },
+  "transition_summary": {
+    "UNCHANGED_CORRECT": 58,
+    "REGRESSION": 3,
+    "UNCHANGED_INCORRECT": 36,
+    "RESCUE": 2,
+    "CHANGED_INCORRECT": 1
+  },
+  "case_transitions": [
+    {
+      "case_id": "BENCH-CSS-001",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-002",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": null,
+      "a0_correct": true,
+      "a6_correct": false,
+      "transition_type": "REGRESSION",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": []
+    },
+    {
+      "case_id": "BENCH-CSS-003",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-004",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.95."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.95."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-005",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-006",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.95."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-007",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-008",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.57."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-009",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-010",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": false,
+      "transition_type": "REGRESSION",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 3 atomic factual claim(s). Breakdown: 3 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 3 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.62."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-011",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-012",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.54."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.54."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-013",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": false,
+      "transition_type": "REGRESSION",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.95."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-014",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.86."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.86."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-015",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 1 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.74."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 1 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.74."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-016",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-017",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": true,
+      "transition_type": "RESCUE",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-018",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-019",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-CSS-020",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-001",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-002",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-003",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-004",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.85."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-005",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-006",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-007",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-008",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-009",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-010",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-011",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-012",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-013",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-014",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-015",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-016",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-017",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-018",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-019",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-JAY-020",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.53."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.53."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-001",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 5 atomic factual claim(s). Breakdown: 5 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 5 atomic factual claim(s). Breakdown: 5 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-002",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 3 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.65."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 3 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.65."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-003",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-004",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-005",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-006",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-007",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-008",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-009",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 1 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.65."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 1 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.65."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-010",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-011",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-012",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-013",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-014",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-015",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.54."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-016",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-017",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "CHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-018",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-019",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMA-020",
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 3 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 3 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 3 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 3 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-001",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 4 atomic factual claim(s). Breakdown: 4 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.85."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 4 atomic factual claim(s). Breakdown: 4 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.85."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-002",
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.89."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.89."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-003",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-004",
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-005",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-006",
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.89."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.89."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-007",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-008",
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-009",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 4 atomic factual claim(s). Breakdown: 0 supported, 3 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.73."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 4 atomic factual claim(s). Breakdown: 0 supported, 3 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.73."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-010",
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 4 atomic factual claim(s). Breakdown: 0 supported, 3 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.76."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 4 atomic factual claim(s). Breakdown: 0 supported, 3 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.76."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-011",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-012",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-013",
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": true,
+      "transition_type": "RESCUE",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.86."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.62."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-014",
+      "scheme": "PM-KISAN",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.54."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.54."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-015",
+      "scheme": "PM-KISAN",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-016",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-017",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-018",
+      "scheme": "PM-KISAN",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-019",
+      "scheme": "PM-KISAN",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMK-020",
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-001",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 2 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-002",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-003",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-004",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.95."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.95."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-005",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 5 atomic factual claim(s). Breakdown: 4 supported, 0 contradicted, 1 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 5 atomic factual claim(s). Breakdown: 4 supported, 0 contradicted, 1 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-006",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 3 atomic factual claim(s). Breakdown: 1 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.85."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 3 atomic factual claim(s). Breakdown: 1 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.85."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-007",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.89."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.89."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-008",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-009",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-010",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-011",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 7 atomic factual claim(s). Breakdown: 0 supported, 4 contradicted, 0 partially supported, 3 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.60."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 7 atomic factual claim(s). Breakdown: 0 supported, 4 contradicted, 0 partially supported, 3 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.60."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-012",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 3 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.61."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 3 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.61."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-013",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-014",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-015",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.61."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.61."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-016",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a6_prediction": "SUPPORTED",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.93."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.93."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-017",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-018",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-019",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": true,
+      "a6_correct": true,
+      "transition_type": "UNCHANGED_CORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    },
+    {
+      "case_id": "BENCH-PMU-020",
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_correct": false,
+      "a6_correct": false,
+      "transition_type": "UNCHANGED_INCORRECT",
+      "a0_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a6_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ]
+    }
+  ]
+}

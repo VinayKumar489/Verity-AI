@@ -1,0 +1,63 @@
+{
+  "A1_temporal_retrieval_filtering": {
+    "prerequisites": [
+      "A4.3 (Ingestion publication/effective date parsing)"
+    ],
+    "runtime_dependencies": [
+      "Retriever ranking & candidate filtering"
+    ],
+    "redundancy_relationship": "Relies on clean date fields from A4.3. Backed up defensibly by A4.2 at runtime if dates are lost.",
+    "independence": "Independent filtering mechanism operating on candidate evidence."
+  },
+  "A2_scheme_isolation": {
+    "prerequisites": [
+      "A4.3 (Ingestion canonical scheme assignment)"
+    ],
+    "runtime_dependencies": [
+      "Retriever scheme match filter"
+    ],
+    "redundancy_relationship": "Relies on chunk.metadata['scheme'] matching canonical query scheme. Interacts directly with A4.1.",
+    "independence": "Core mechanism; removing causes 6 pp accuracy drop."
+  },
+  "A3_phase_aware_contradiction": {
+    "prerequisites": [
+      "A4.3 (Ingestion date parsing & supersession)",
+      "A1 (Temporal validity status)"
+    ],
+    "runtime_dependencies": [
+      "Contradiction detector & final decision synthesis"
+    ],
+    "redundancy_relationship": "Consumes temporal statuses to resolve policy amendment conflicts without declaring false contradictions.",
+    "independence": "Core multi-evidence synthesis mechanism; removing causes 5 pp accuracy drop and 8 false conflicting verdicts."
+  },
+  "A4_1_scheme_alias_normalization": {
+    "prerequisites": [
+      "A4.3 (Ingestion canonical scheme assignment)"
+    ],
+    "runtime_dependencies": [
+      "Matcher._is_same_scheme runtime resolution"
+    ],
+    "redundancy_relationship": "Query-side normalization that bridges user acronyms to A4.3 canonical scheme metadata. Converges with A2 when ablated under acronyms.",
+    "independence": "Defensive bridge for non-canonical queries; non-additive with A2."
+  },
+  "A4_2_canonical_temporal_fallback": {
+    "prerequisites": [
+      "data/sources.csv canonical date registry"
+    ],
+    "runtime_dependencies": [
+      "TemporalEvaluator._evaluate_single fallback lookup"
+    ],
+    "redundancy_relationship": "Defensive runtime recovery for A4.3 ingestion/serialization metadata omissions. Inactive when A4.3 metadata is intact.",
+    "independence": "Defensive layer-in-depth; prevents future guideline leakage into active candidate pool."
+  },
+  "A4_3_ingestion_metadata_normalization": {
+    "prerequisites": [
+      "data/sources.csv source document catalogue"
+    ],
+    "runtime_dependencies": [
+      "Offline corpus ingestion pipeline (B4/B5/B6)"
+    ],
+    "redundancy_relationship": "Upstream canonicalization that populates chunks.json. When 100% clean, eliminates natural activation of A4.1 and A4.2 under canonical queries.",
+    "independence": "Foundational data architecture layer. All interventions are 100% metadata-only and vector-preserving."
+  }
+}

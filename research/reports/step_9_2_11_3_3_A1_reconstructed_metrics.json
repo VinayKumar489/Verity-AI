@@ -1,0 +1,881 @@
+{
+  "audit_verdict": "VERIFIED WITH LIMITATIONS \u2014 HISTORICAL CONTROL CONFOUNDING",
+  "verdict_rationale": "The reported performance degradation (-5.00 pp accuracy drop, -12.90 pp contradicted recall collapse) was mathematically verified with zero discrepancy from raw execution records. However, causal attribution to temporal retrieval filtering alone across all 100 cases is confounded because A0 is a composite historical artifact (14 cases from Step 9.2.10.6, 86 cases retained from Step 9.2.10.5). In 31 of those cases, query-builder acronym normalization introduced in Step 9.2.10.6 altered retrieval independent of the temporal filtering toggle. On the clean 69-case cohort where retrieval was unconfounded, the causal degradation is confirmed (-3 cases / -4.35 pp, with 5 severe regressions and 1 rescue), conclusively demonstrating that Component A is essential. A paired current-code replay across all 100 DEV cases is recommended to establish an unconfounded full-cohort estimate.",
+  "checksums": {
+    "benchmark_dataset_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "a0_result_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+    "a1_result_sha256": "14b37846cfb99915ce8927e576d3fcf0527b303a175abad17e194ab9db4d5bc5",
+    "a6_result_sha256": "037e4819dfdccbf469d7f7c0004c53b74654d95afe77f87741b8fdabf54987e4",
+    "paired_comparison_json_sha256": "84a102b68bb71a69afb028fb6a6cadf139a274c60f61bb0e78c8d604a40bcf7f",
+    "report_sha256": "63accfafd9f0e48ea827375895bec5159690bc575b1dfc6b1ba74fae96059a44"
+  },
+  "reconstructed_metrics": {
+    "a0": {
+      "total_cases": 100,
+      "correct_predictions": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "macro_precision_active": 0.5443,
+      "macro_recall_active": 0.6449,
+      "macro_f1_active": 0.5338,
+      "macro_f1_all": 0.3559,
+      "weighted_precision": 0.7684,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6274,
+      "supported_precision": 0.9615,
+      "supported_recall": 0.463,
+      "contradicted_precision": 0.6667,
+      "contradicted_recall": 0.8387,
+      "false_conflicts": 0,
+      "false_positive_supported_for_gold_contradicted": 0,
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 25,
+          "predicted_total": 26,
+          "gold_total": 54,
+          "precision": 0.9615,
+          "recall": 0.463,
+          "f1": 0.625
+        },
+        "CONTRADICTED": {
+          "true_positives": 26,
+          "predicted_total": 39,
+          "gold_total": 31,
+          "precision": 0.6667,
+          "recall": 0.8387,
+          "f1": 0.7429
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 13,
+          "gold_total": 6,
+          "precision": 0.2308,
+          "recall": 0.5,
+          "f1": 0.3158
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 22,
+          "gold_total": 9,
+          "precision": 0.3182,
+          "recall": 0.7778,
+          "f1": 0.4516
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 25,
+          "CONTRADICTED": 10,
+          "PARTIALLY_SUPPORTED": 7,
+          "INSUFFICIENT_EVIDENCE": 12,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 26,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "scheme_metrics": {
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        }
+      }
+    },
+    "a1": {
+      "total_cases": 100,
+      "correct_predictions": 56,
+      "accuracy": 0.56,
+      "balanced_accuracy": 0.608,
+      "macro_precision_active": 0.5175,
+      "macro_recall_active": 0.608,
+      "macro_f1_active": 0.4971,
+      "macro_f1_all": 0.3314,
+      "weighted_precision": 0.7366,
+      "weighted_recall": 0.56,
+      "weighted_f1": 0.5879,
+      "supported_precision": 0.9231,
+      "supported_recall": 0.4444,
+      "contradicted_precision": 0.6471,
+      "contradicted_recall": 0.7097,
+      "false_conflicts": 0,
+      "false_positive_supported_for_gold_contradicted": 1,
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 24,
+          "predicted_total": 26,
+          "gold_total": 54,
+          "precision": 0.9231,
+          "recall": 0.4444,
+          "f1": 0.6
+        },
+        "CONTRADICTED": {
+          "true_positives": 22,
+          "predicted_total": 34,
+          "gold_total": 31,
+          "precision": 0.6471,
+          "recall": 0.7097,
+          "f1": 0.6769
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 12,
+          "gold_total": 6,
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 28,
+          "gold_total": 9,
+          "precision": 0.25,
+          "recall": 0.7778,
+          "f1": 0.3784
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 24,
+          "CONTRADICTED": 9,
+          "PARTIALLY_SUPPORTED": 7,
+          "INSUFFICIENT_EVIDENCE": 14,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 22,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "scheme_metrics": {
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 8,
+          "accuracy": 0.4
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        }
+      }
+    }
+  },
+  "cohort_metrics": {
+    "clean_cohort_n": 69,
+    "clean_a0_correct": 43,
+    "clean_a0_accuracy": 0.6232,
+    "clean_a1_correct": 40,
+    "clean_a1_accuracy": 0.5797,
+    "clean_delta_cases": -3,
+    "clean_delta_pct": -0.0435,
+    "confounded_cohort_n": 31,
+    "confounded_a0_correct": 18,
+    "confounded_a0_accuracy": 0.5806,
+    "confounded_a1_correct": 16,
+    "confounded_a1_accuracy": 0.5161,
+    "confounded_delta_cases": -2,
+    "confounded_delta_pct": -0.0645
+  },
+  "source_recall_audit": {
+    "total_dev_cases": 100,
+    "annotated_cases": 91,
+    "total_gold_source_instances": 91,
+    "unique_gold_sources": 9,
+    "unique_gold_source_ids": [
+      "CSSS_FAQ_2025_26",
+      "PMAYU_2021_GUIDELINES",
+      "PMJAY_CABINET_2024",
+      "PMK_2020_GUIDELINES",
+      "PMK_CABINET_2019",
+      "PMK_HOME",
+      "PMUY_2_GUIDANCE",
+      "PMUY_CABINET_2016",
+      "PMUY_FAQ"
+    ],
+    "a0": {
+      "gold_instances": 91,
+      "retrieved_instances": 71,
+      "source_level_recall": 0.7802,
+      "case_level_hit_rate": 0.7802,
+      "cases_all_hit_rate": 0.7802,
+      "cases_any_count": 71,
+      "cases_all_count": 71,
+      "per_scheme": {
+        "PM-KISAN": {
+          "cases": 18,
+          "hits_any": 18,
+          "hits_all": 18,
+          "gold_inst": 18,
+          "ret_inst": 18
+        },
+        "Ayushman Bharat PM-JAY": {
+          "cases": 18,
+          "hits_any": 18,
+          "hits_all": 18,
+          "gold_inst": 18,
+          "ret_inst": 18
+        },
+        "PM Awas Yojana Urban": {
+          "cases": 18,
+          "hits_any": 18,
+          "hits_all": 18,
+          "gold_inst": 18,
+          "ret_inst": 18
+        },
+        "PM Ujjwala Yojana": {
+          "cases": 18,
+          "hits_any": 17,
+          "hits_all": 17,
+          "gold_inst": 18,
+          "ret_inst": 17
+        },
+        "National Scholarship Portal - CSSS": {
+          "cases": 19,
+          "hits_any": 0,
+          "hits_all": 0,
+          "gold_inst": 19,
+          "ret_inst": 0
+        }
+      }
+    },
+    "a1": {
+      "gold_instances": 91,
+      "retrieved_instances": 81,
+      "source_level_recall": 0.8901,
+      "case_level_hit_rate": 0.8901,
+      "cases_all_hit_rate": 0.8901,
+      "cases_any_count": 81,
+      "cases_all_count": 81,
+      "per_scheme": {
+        "PM-KISAN": {
+          "cases": 18,
+          "hits_any": 13,
+          "hits_all": 13,
+          "gold_inst": 18,
+          "ret_inst": 13
+        },
+        "Ayushman Bharat PM-JAY": {
+          "cases": 18,
+          "hits_any": 18,
+          "hits_all": 18,
+          "gold_inst": 18,
+          "ret_inst": 18
+        },
+        "PM Awas Yojana Urban": {
+          "cases": 18,
+          "hits_any": 18,
+          "hits_all": 18,
+          "gold_inst": 18,
+          "ret_inst": 18
+        },
+        "PM Ujjwala Yojana": {
+          "cases": 18,
+          "hits_any": 13,
+          "hits_all": 13,
+          "gold_inst": 18,
+          "ret_inst": 13
+        },
+        "National Scholarship Portal - CSSS": {
+          "cases": 19,
+          "hits_any": 19,
+          "hits_all": 19,
+          "gold_inst": 19,
+          "ret_inst": 19
+        }
+      }
+    }
+  },
+  "transitions": {
+    "unchanged_correct_count": 53,
+    "unchanged_incorrect_count": 32,
+    "regressions_count": 8,
+    "regressions": [
+      "BENCH-PMA-001",
+      "BENCH-PMA-004",
+      "BENCH-PMA-013",
+      "BENCH-PMA-019",
+      "BENCH-CSS-005",
+      "BENCH-CSS-008",
+      "BENCH-CSS-010",
+      "BENCH-CSS-013"
+    ],
+    "rescues_count": 3,
+    "rescues": [
+      "BENCH-PMK-013",
+      "BENCH-PMA-009",
+      "BENCH-CSS-017"
+    ],
+    "changed_incorrect_count": 4,
+    "changed_incorrect": [
+      "BENCH-PMK-005",
+      "BENCH-PMA-017",
+      "BENCH-PMU-013",
+      "BENCH-CSS-012"
+    ]
+  },
+  "comparability_audit": {
+    "retrieval_diff_a0_vs_a1": 82,
+    "retrieval_diff_a0_vs_a6": 31,
+    "retrieval_diff_a6_vs_a1": 71
+  },
+  "forensic_details": {
+    "BENCH-PMA-004": {
+      "case_id": "BENCH-PMA-004",
+      "scheme": "PM Awas Yojana Urban",
+      "reference_date": "2022-01-01",
+      "gold_category": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a1_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_a6_chunk_equality": true,
+      "a6_a1_chunk_equality": false,
+      "a0_a1_chunk_equality": false,
+      "a0_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "a6_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "a1_sources": [
+        "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a1_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a0_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 2,
+        "synthesis_disagreements_count": 0
+      },
+      "a1_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 2,
+        "synthesis_disagreements_count": 1
+      }
+    },
+    "BENCH-PMA-013": {
+      "case_id": "BENCH-PMA-013",
+      "scheme": "PM Awas Yojana Urban",
+      "reference_date": "2022-01-01",
+      "gold_category": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a1_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_a6_chunk_equality": true,
+      "a6_a1_chunk_equality": false,
+      "a0_a1_chunk_equality": false,
+      "a0_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "a6_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "a1_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)",
+        "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+      ],
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a1_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a0_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 3,
+        "synthesis_disagreements_count": 1
+      },
+      "a1_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 0,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    "BENCH-PMA-019": {
+      "case_id": "BENCH-PMA-019",
+      "scheme": "PM Awas Yojana Urban",
+      "reference_date": "2022-01-01",
+      "gold_category": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a1_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_a6_chunk_equality": true,
+      "a6_a1_chunk_equality": false,
+      "a0_a1_chunk_equality": false,
+      "a0_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "a6_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "a1_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)",
+        "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+      ],
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 2 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.83."
+      ],
+      "a1_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a0_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 4,
+        "synthesis_disagreements_count": 1
+      },
+      "a1_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 3,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    "BENCH-CSS-008": {
+      "case_id": "BENCH-CSS-008",
+      "scheme": "National Scholarship Portal - CSSS",
+      "reference_date": "2025-06-01",
+      "gold_category": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "CONTRADICTED",
+      "a1_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_a6_chunk_equality": true,
+      "a6_a1_chunk_equality": false,
+      "a0_a1_chunk_equality": false,
+      "a0_sources": [
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "a6_sources": [
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "a1_sources": [
+        "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.57."
+      ],
+      "a1_reasons": [
+        "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+      ],
+      "a0_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 1,
+        "synthesis_disagreements_count": 0
+      },
+      "a1_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 1,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    "BENCH-CSS-013": {
+      "case_id": "BENCH-CSS-013",
+      "scheme": "National Scholarship Portal - CSSS",
+      "reference_date": "2025-06-01",
+      "gold_category": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a6_prediction": "SUPPORTED",
+      "a1_prediction": "SUPPORTED",
+      "a0_a6_chunk_equality": false,
+      "a6_a1_chunk_equality": false,
+      "a0_a1_chunk_equality": false,
+      "a0_sources": [
+        "National Scholarship Portal - schemes listing",
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)"
+      ],
+      "a6_sources": [
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "a1_sources": [
+        "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.95."
+      ],
+      "a1_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a0_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 0,
+        "synthesis_disagreements_count": 0
+      },
+      "a1_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 0,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    "BENCH-PMK-013": {
+      "case_id": "BENCH-PMK-013",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-01-01",
+      "gold_category": "CONTRADICTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "CONTRADICTED",
+      "a1_prediction": "CONTRADICTED",
+      "a0_a6_chunk_equality": true,
+      "a6_a1_chunk_equality": false,
+      "a0_a1_chunk_equality": false,
+      "a0_sources": [
+        "PM-KISAN official scheme portal",
+        "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+        "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+      ],
+      "a6_sources": [
+        "PM-KISAN official scheme portal",
+        "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+        "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+      ],
+      "a1_sources": [
+        "PM-KISAN official scheme portal",
+        "Cabinet approves continuation of PM-KISAN from 2026-27 to 2030-31",
+        "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+        "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+      ],
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.86."
+      ],
+      "a1_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.62."
+      ],
+      "a0_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 1,
+        "synthesis_contradicting_count": 3,
+        "synthesis_disagreements_count": 0
+      },
+      "a1_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 1,
+        "synthesis_contradicting_count": 3,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    "BENCH-PMA-009": {
+      "case_id": "BENCH-PMA-009",
+      "scheme": "PM Awas Yojana Urban",
+      "reference_date": "2022-01-01",
+      "gold_category": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a1_prediction": "SUPPORTED",
+      "a0_a6_chunk_equality": true,
+      "a6_a1_chunk_equality": false,
+      "a0_a1_chunk_equality": false,
+      "a0_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "a6_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)"
+      ],
+      "a1_sources": [
+        "PMAY-U Scheme Guidelines (January 2021)",
+        "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+      ],
+      "a0_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 1 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.65."
+      ],
+      "a1_reasons": [
+        "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+      ],
+      "a0_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 1,
+        "synthesis_contradicting_count": 0,
+        "synthesis_disagreements_count": 2
+      },
+      "a1_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 0,
+        "synthesis_contradicting_count": 0,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    "BENCH-CSS-017": {
+      "case_id": "BENCH-CSS-017",
+      "scheme": "National Scholarship Portal - CSSS",
+      "reference_date": "2025-06-01",
+      "gold_category": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_prediction": "SUPPORTED",
+      "a1_prediction": "SUPPORTED",
+      "a0_a6_chunk_equality": false,
+      "a6_a1_chunk_equality": false,
+      "a0_a1_chunk_equality": false,
+      "a0_sources": [
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "a6_sources": [
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "a1_sources": [
+        "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+        "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+        "National Scholarship Portal - schemes listing"
+      ],
+      "a0_reasons": [
+        "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+      ],
+      "a1_reasons": [
+        "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+      ],
+      "a0_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 1,
+        "synthesis_contradicting_count": 0,
+        "synthesis_disagreements_count": 0
+      },
+      "a1_module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 3,
+        "synthesis_contradicting_count": 0,
+        "synthesis_disagreements_count": 0
+      }
+    }
+  }
+}

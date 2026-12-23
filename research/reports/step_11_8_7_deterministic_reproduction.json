@@ -1,0 +1,36 @@
+{
+  "case_a_local_c4": {
+    "effective_scheme": "PM-KISAN",
+    "is_external": false,
+    "selected_schemes": [
+      "PM-KISAN",
+      "PM Awas Yojana Urban",
+      "Ayushman Bharat PM-JAY"
+    ],
+    "note": "Primary pool matched PM-KISAN first, then secondary_pool filled remaining slots up to top_k=3."
+  },
+  "case_b_external_other_bug": {
+    "request_scheme": "OTHER",
+    "resolved_effective_scheme": "Pradhan Mantri MUDRA Yojana",
+    "is_external_mode": true,
+    "current_bug_selected_with_OTHER": [
+      "PM Awas Yojana Urban",
+      "Ayushman Bharat PM-JAY"
+    ],
+    "current_bug_selected_with_effective": [
+      "PM Awas Yojana Urban",
+      "Ayushman Bharat PM-JAY"
+    ],
+    "max_similarity_triggering_skip": 0.8575,
+    "tavily_skipped_because_similarity_ge_0_65": true
+  },
+  "case_c_external_acquisition_failure_invariant": {
+    "expected_behavior": "When retrieval_mode=EXTERNAL_OFFICIAL and acquisition fails, zero local C4 fallback must run."
+  },
+  "case_d_external_insufficient_evidence_invariant": {
+    "expected_behavior": "When retrieval_mode=EXTERNAL_OFFICIAL yields 0 eligible external chunks, return INSUFFICIENT_EVIDENCE."
+  },
+  "case_e_missing_consent": {
+    "consent_blocked": true
+  }
+}

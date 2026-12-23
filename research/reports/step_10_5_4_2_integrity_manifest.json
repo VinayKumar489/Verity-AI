@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-11-29T12:19:27.549693+00:00",
+  "phase": "10.5.4.2",
+  "all_frozen_references_preserved": true,
+  "c5_corpus_preserved": true,
+  "zero_test_split_access": true,
+  "k1_raw_predictions_path": "data\\evaluation\\results\\eval_dev_step_10_5_4_2_K1_c5_decoupled.jsonl",
+  "k1_raw_predictions_sha256": "d1c7f1032e12929f7838d63dab3a49561b70d7872dd45b3e8dc9fb65f7836f6a",
+  "k1_records_count": 100,
+  "frozen_reference_artifacts": {
+    "canonical_dev_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "expected_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "actual_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "VERIFIED_MATCH"
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "expected_sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "actual_sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "status": "VERIFIED_MATCH"
+    },
+    "historical_canonical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "expected_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "actual_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "VERIFIED_MATCH"
+    },
+    "source_registry": {
+      "path": "data/sources.csv",
+      "expected_sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "actual_sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "status": "VERIFIED_MATCH"
+    },
+    "faiss_index": {
+      "path": "data/vector_store/faiss.index",
+      "expected_sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "actual_sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "status": "VERIFIED_MATCH"
+    },
+    "chunk_metadata": {
+      "path": "data/vector_store/chunks.json",
+      "expected_sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "actual_sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "status": "VERIFIED_MATCH"
+    }
+  }
+}

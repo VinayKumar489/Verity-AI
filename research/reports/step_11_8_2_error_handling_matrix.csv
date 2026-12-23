@@ -1,0 +1,11 @@
+condition,exception,http_status,silent_fallback
+Invalid retrieval_mode / scheme / state / URL / search operator,ExternalSearchValidationError,400,false
+PII or credential detected before search,SensitiveInfoBlockedError,400,false
+Server flag disabled (enabled/assistant_enabled/verification_enabled=false),ExternalSearchDisabledError,403,false
+Missing explicit consent (external_search_consent=false),ExternalSearchConsentError,403,false
+Tavily auth failure (401),TavilyAuthError -> AssistantAuthError,401,false
+Tavily rate limit (429),TavilyRateLimitError -> AssistantQuotaError,429,false
+Shared worker busy,InferenceBusyError,429,false
+Missing TAVILY_API_KEY,ExternalSearchNotConfiguredError,503,false
+Tavily network timeout,TavilyConnectionError -> AssistantTimeoutError,504,false
+No eligible official external evidence,None (200 INSUFFICIENT_EVIDENCE),200,false

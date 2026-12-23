@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-11-28T16:34:35.916817+00:00",
+  "phase": "10.5.4.2",
+  "hardware": "HP 15s-fq5xxx, Intel Core i5-1235U, CPU-only inference",
+  "physical_ram_gb": 15.68,
+  "available_ram_gb": 6.34,
+  "ram_used_percent": 59.6,
+  "swap_used_gb": 1.01,
+  "c_free_gb": 28.7,
+  "d_free_gb": 69.47,
+  "ollama_models_env": "D:\\AI_Models\\Ollama",
+  "cpu_percent": 20.7
+}

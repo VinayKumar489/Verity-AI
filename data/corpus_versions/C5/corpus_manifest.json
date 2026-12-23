@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-11-28T15:54:13.903004+00:00",
+  "c4_registered_sources": 19,
+  "c5_registered_sources": 30,
+  "c4_indexed_documents": 14,
+  "c5_indexed_documents": 25,
+  "c4_total_chunks": 1114,
+  "c5_total_chunks": 1274,
+  "net_new_chunks": 160,
+  "chunks_by_scheme_c4": {
+    "PM-KISAN": 106,
+    "Ayushman Bharat PM-JAY": 9,
+    "PM Awas Yojana Urban": 833,
+    "PM Ujjwala Yojana": 70,
+    "National Scholarship Portal - CSSS": 96
+  },
+  "chunks_by_scheme_c5": {
+    "PM-KISAN": 106,
+    "Ayushman Bharat PM-JAY": 150,
+    "PM Awas Yojana Urban": 833,
+    "PM Ujjwala Yojana": 89,
+    "National Scholarship Portal - CSSS": 96
+  },
+  "validation": {
+    "corpus_version": "C5",
+    "generated_at": "2026-11-28T15:54:13.880925+00:00",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "faiss_index_type": "IndexFlatIP",
+    "dimension": 384,
+    "c4_preserved_vectors": 1114,
+    "new_c5_vectors": 160,
+    "total_vectors": 1274,
+    "total_chunks": 1274,
+    "vector_to_chunk_alignment": true,
+    "unique_chunk_ids": true,
+    "empty_chunks_count": 0,
+    "exact_duplicate_passages_with_c4": 0,
+    "faiss_index_sha256": "434fbb8a64179a0ddd66b45215f3c3b7e42161494583c4f505e2d5cab7a4717d",
+    "chunks_json_sha256": "68b34e7458f941c5986d206467601336c20768dc288d6f6837c25c5f1bf40246"
+  }
+}

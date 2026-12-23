@@ -1,0 +1,22 @@
+{
+  "phase": "11.8.4",
+  "generated_at": "2026-12-22T13:44:09Z",
+  "ram_total_phys_gb": 15.679,
+  "snapshots": [
+    { "stage": "initial_preflight", "avail_phys_gb": 3.803, "memory_load_pct": 75 },
+    { "stage": "script_start", "avail_phys_gb": 3.607, "memory_load_pct": 76 },
+    { "stage": "test_b_before", "avail_phys_gb": 2.512, "memory_load_pct": 83 },
+    { "stage": "test_b_after", "avail_phys_gb": 2.564, "memory_load_pct": 83 },
+    { "stage": "test_c_before", "avail_phys_gb": 2.564, "memory_load_pct": 83 },
+    { "stage": "test_c_after", "avail_phys_gb": 2.554, "memory_load_pct": 83 },
+    { "stage": "test_d_before", "avail_phys_gb": 2.554, "memory_load_pct": 83 },
+    { "stage": "test_d_after", "avail_phys_gb": 2.614, "memory_load_pct": 83 },
+    { "stage": "test_e_before", "avail_phys_gb": 2.614, "memory_load_pct": 83 },
+    { "stage": "test_e_after", "avail_phys_gb": 2.624, "memory_load_pct": 83 },
+    { "stage": "script_end", "avail_phys_gb": 2.624, "memory_load_pct": 83 }
+  ],
+  "disk_free_gb": {
+    "C": 15.61,
+    "D": 69.03
+  }
+}

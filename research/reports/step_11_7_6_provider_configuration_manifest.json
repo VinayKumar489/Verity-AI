@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-22T11:46:00+00:00",
+  "assistant_default_provider": "ollama",
+  "assistant_cloud_provider": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "prompt_version": "v11.7.6",
+    "max_output_tokens": 1024,
+    "timeout_s": 60.0,
+    "max_retries": 1,
+    "cache_dir": "cache/gemini"
+  },
+  "assistant_local_provider": {
+    "provider": "ollama",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "max_output_tokens": 640
+  },
+  "verification_o0_preserved": {
+    "provider": "ollama",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "fingerprint": "ecc66bcea2705ef7",
+    "dev_accuracy": 0.61,
+    "test_accuracy": 0.33
+  }
+}

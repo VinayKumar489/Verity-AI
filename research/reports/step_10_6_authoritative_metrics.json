@@ -1,0 +1,1356 @@
+{
+  "generated_at": "2026-11-30T10:27:44.605439+00:00",
+  "systems": {
+    "B1": {
+      "n_cases": 100,
+      "correct": 55,
+      "accuracy": 0.55,
+      "error_rate": 0.45,
+      "balanced_accuracy": 0.333,
+      "active_macro_precision": 0.3335,
+      "active_macro_recall": 0.333,
+      "active_macro_f1": 0.3307,
+      "fixed_six_class_macro_precision": 0.3335,
+      "fixed_six_class_macro_recall": 0.333,
+      "fixed_six_class_macro_f1": 0.3307,
+      "weighted_precision": 0.4937,
+      "weighted_recall": 0.55,
+      "weighted_f1": 0.5179,
+      "micro_precision": 0.55,
+      "micro_recall": 0.55,
+      "micro_f1": 0.55,
+      "matthews_corrcoef": 0.3025,
+      "cohens_kappa": 0.2979,
+      "roc_auc_macro_ovr": null,
+      "false_supported_total": 21,
+      "false_supported_on_contradicted": 11,
+      "false_conflicting_evidence": 0,
+      "abstention_insufficient_count": 9,
+      "execution_failures": 0,
+      "mean_latency_s": 0.0,
+      "median_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "total_duration_s": 0.01,
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 36,
+          "CONTRADICTED": 10,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 11,
+          "CONTRADICTED": 12,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 4,
+          "PARTIALLY_SUPPORTED": 1,
+          "INSUFFICIENT_EVIDENCE": 5,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 5,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        }
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "gold_support": 47,
+          "predicted_support": 57,
+          "tp": 36,
+          "fp": 21,
+          "fn": 11,
+          "tn": 32,
+          "precision": 0.6316,
+          "recall": 0.766,
+          "f1": 0.6923,
+          "specificity": 0.6038
+        },
+        "CONTRADICTED": {
+          "gold_support": 27,
+          "predicted_support": 29,
+          "tp": 12,
+          "fp": 17,
+          "fn": 15,
+          "tn": 56,
+          "precision": 0.4138,
+          "recall": 0.4444,
+          "f1": 0.4286,
+          "specificity": 0.7671
+        },
+        "PARTIALLY_SUPPORTED": {
+          "gold_support": 6,
+          "predicted_support": 5,
+          "tp": 2,
+          "fp": 3,
+          "fn": 4,
+          "tn": 91,
+          "precision": 0.4,
+          "recall": 0.3333,
+          "f1": 0.3636,
+          "specificity": 0.9681
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "gold_support": 11,
+          "predicted_support": 9,
+          "tp": 5,
+          "fp": 4,
+          "fn": 6,
+          "tn": 85,
+          "precision": 0.5556,
+          "recall": 0.4545,
+          "f1": 0.5,
+          "specificity": 0.9551
+        },
+        "CONFLICTING_EVIDENCE": {
+          "gold_support": 5,
+          "predicted_support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 95,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "gold_support": 4,
+          "predicted_support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 96,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0
+        }
+      },
+      "per_scheme": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45,
+          "false_supported": 3
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65,
+          "false_supported": 2
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65,
+          "false_supported": 7
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 12,
+          "accuracy": 0.6,
+          "false_supported": 5
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 8,
+          "accuracy": 0.4,
+          "false_supported": 4
+        }
+      }
+    },
+    "B2": {
+      "n_cases": 100,
+      "correct": 51,
+      "accuracy": 0.51,
+      "error_rate": 0.49,
+      "balanced_accuracy": 0.3095,
+      "active_macro_precision": 0.3386,
+      "active_macro_recall": 0.3095,
+      "active_macro_f1": 0.2888,
+      "fixed_six_class_macro_precision": 0.3386,
+      "fixed_six_class_macro_recall": 0.3095,
+      "fixed_six_class_macro_f1": 0.2888,
+      "weighted_precision": 0.4736,
+      "weighted_recall": 0.51,
+      "weighted_f1": 0.447,
+      "micro_precision": 0.51,
+      "micro_recall": 0.51,
+      "micro_f1": 0.51,
+      "matthews_corrcoef": 0.2453,
+      "cohens_kappa": 0.2226,
+      "roc_auc_macro_ovr": null,
+      "false_supported_total": 30,
+      "false_supported_on_contradicted": 19,
+      "false_conflicting_evidence": 0,
+      "abstention_insufficient_count": 20,
+      "execution_failures": 0,
+      "mean_latency_s": 0.0,
+      "median_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "total_duration_s": 0.01,
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 39,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 1,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 19,
+          "CONTRADICTED": 4,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 4,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 5,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 2,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        }
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "gold_support": 47,
+          "predicted_support": 69,
+          "tp": 39,
+          "fp": 30,
+          "fn": 8,
+          "tn": 23,
+          "precision": 0.5652,
+          "recall": 0.8298,
+          "f1": 0.6724,
+          "specificity": 0.434
+        },
+        "CONTRADICTED": {
+          "gold_support": 27,
+          "predicted_support": 8,
+          "tp": 4,
+          "fp": 4,
+          "fn": 23,
+          "tn": 69,
+          "precision": 0.5,
+          "recall": 0.1481,
+          "f1": 0.2286,
+          "specificity": 0.9452
+        },
+        "PARTIALLY_SUPPORTED": {
+          "gold_support": 6,
+          "predicted_support": 3,
+          "tp": 2,
+          "fp": 1,
+          "fn": 4,
+          "tn": 93,
+          "precision": 0.6667,
+          "recall": 0.3333,
+          "f1": 0.4444,
+          "specificity": 0.9894
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "gold_support": 11,
+          "predicted_support": 20,
+          "tp": 6,
+          "fp": 14,
+          "fn": 5,
+          "tn": 75,
+          "precision": 0.3,
+          "recall": 0.5455,
+          "f1": 0.3871,
+          "specificity": 0.8427
+        },
+        "CONFLICTING_EVIDENCE": {
+          "gold_support": 5,
+          "predicted_support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 95,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "gold_support": 4,
+          "predicted_support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 96,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0
+        }
+      },
+      "per_scheme": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45,
+          "false_supported": 9
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 12,
+          "accuracy": 0.6,
+          "false_supported": 6
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 10,
+          "accuracy": 0.5,
+          "false_supported": 6
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 10,
+          "accuracy": 0.5,
+          "false_supported": 4
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 10,
+          "accuracy": 0.5,
+          "false_supported": 5
+        }
+      }
+    },
+    "B3": {
+      "n_cases": 100,
+      "correct": 56,
+      "accuracy": 0.56,
+      "error_rate": 0.44,
+      "balanced_accuracy": 0.3529,
+      "active_macro_precision": 0.3534,
+      "active_macro_recall": 0.3529,
+      "active_macro_f1": 0.3496,
+      "fixed_six_class_macro_precision": 0.3534,
+      "fixed_six_class_macro_recall": 0.3529,
+      "fixed_six_class_macro_f1": 0.3496,
+      "weighted_precision": 0.4923,
+      "weighted_recall": 0.56,
+      "weighted_f1": 0.5186,
+      "micro_precision": 0.56,
+      "micro_recall": 0.56,
+      "micro_f1": 0.56,
+      "matthews_corrcoef": 0.3132,
+      "cohens_kappa": 0.3043,
+      "roc_auc_macro_ovr": null,
+      "false_supported_total": 23,
+      "false_supported_on_contradicted": 15,
+      "false_conflicting_evidence": 0,
+      "abstention_insufficient_count": 10,
+      "execution_failures": 0,
+      "mean_latency_s": 0.0,
+      "median_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "total_duration_s": 0.01,
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 39,
+          "CONTRADICTED": 7,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 15,
+          "CONTRADICTED": 9,
+          "PARTIALLY_SUPPORTED": 1,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 4,
+          "PARTIALLY_SUPPORTED": 1,
+          "INSUFFICIENT_EVIDENCE": 5,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 4,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        }
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "gold_support": 47,
+          "predicted_support": 62,
+          "tp": 39,
+          "fp": 23,
+          "fn": 8,
+          "tn": 30,
+          "precision": 0.629,
+          "recall": 0.8298,
+          "f1": 0.7156,
+          "specificity": 0.566
+        },
+        "CONTRADICTED": {
+          "gold_support": 27,
+          "predicted_support": 23,
+          "tp": 9,
+          "fp": 14,
+          "fn": 18,
+          "tn": 59,
+          "precision": 0.3913,
+          "recall": 0.3333,
+          "f1": 0.36,
+          "specificity": 0.8082
+        },
+        "PARTIALLY_SUPPORTED": {
+          "gold_support": 6,
+          "predicted_support": 5,
+          "tp": 3,
+          "fp": 2,
+          "fn": 3,
+          "tn": 92,
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5455,
+          "specificity": 0.9787
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "gold_support": 11,
+          "predicted_support": 10,
+          "tp": 5,
+          "fp": 5,
+          "fn": 6,
+          "tn": 84,
+          "precision": 0.5,
+          "recall": 0.4545,
+          "f1": 0.4762,
+          "specificity": 0.9438
+        },
+        "CONFLICTING_EVIDENCE": {
+          "gold_support": 5,
+          "predicted_support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 95,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "gold_support": 4,
+          "predicted_support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 96,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0
+        }
+      },
+      "per_scheme": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 6,
+          "accuracy": 0.3,
+          "false_supported": 4
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 17,
+          "accuracy": 0.85,
+          "false_supported": 2
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55,
+          "false_supported": 8
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55,
+          "false_supported": 5
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55,
+          "false_supported": 4
+        }
+      }
+    },
+    "B4": {
+      "n_cases": 100,
+      "correct": 54,
+      "accuracy": 0.54,
+      "error_rate": 0.46,
+      "balanced_accuracy": 0.328,
+      "active_macro_precision": 0.3457,
+      "active_macro_recall": 0.328,
+      "active_macro_f1": 0.3295,
+      "fixed_six_class_macro_precision": 0.3457,
+      "fixed_six_class_macro_recall": 0.328,
+      "fixed_six_class_macro_f1": 0.3295,
+      "weighted_precision": 0.4742,
+      "weighted_recall": 0.54,
+      "weighted_f1": 0.4945,
+      "micro_precision": 0.54,
+      "micro_recall": 0.54,
+      "micro_f1": 0.54,
+      "matthews_corrcoef": 0.2722,
+      "cohens_kappa": 0.2596,
+      "roc_auc_macro_ovr": null,
+      "false_supported_total": 27,
+      "false_supported_on_contradicted": 16,
+      "false_conflicting_evidence": 0,
+      "abstention_insufficient_count": 8,
+      "execution_failures": 0,
+      "mean_latency_s": 0.0,
+      "median_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "total_duration_s": 0.01,
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 39,
+          "CONTRADICTED": 7,
+          "PARTIALLY_SUPPORTED": 1,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 16,
+          "CONTRADICTED": 7,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 3,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 2,
+          "CONTRADICTED": 3,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 5,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        }
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "gold_support": 47,
+          "predicted_support": 66,
+          "tp": 39,
+          "fp": 27,
+          "fn": 8,
+          "tn": 26,
+          "precision": 0.5909,
+          "recall": 0.8298,
+          "f1": 0.6903,
+          "specificity": 0.4906
+        },
+        "CONTRADICTED": {
+          "gold_support": 27,
+          "predicted_support": 21,
+          "tp": 7,
+          "fp": 14,
+          "fn": 20,
+          "tn": 59,
+          "precision": 0.3333,
+          "recall": 0.2593,
+          "f1": 0.2917,
+          "specificity": 0.8082
+        },
+        "PARTIALLY_SUPPORTED": {
+          "gold_support": 6,
+          "predicted_support": 5,
+          "tp": 2,
+          "fp": 3,
+          "fn": 4,
+          "tn": 91,
+          "precision": 0.4,
+          "recall": 0.3333,
+          "f1": 0.3636,
+          "specificity": 0.9681
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "gold_support": 11,
+          "predicted_support": 8,
+          "tp": 6,
+          "fp": 2,
+          "fn": 5,
+          "tn": 87,
+          "precision": 0.75,
+          "recall": 0.5455,
+          "f1": 0.6316,
+          "specificity": 0.9775
+        },
+        "CONFLICTING_EVIDENCE": {
+          "gold_support": 5,
+          "predicted_support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 95,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "gold_support": 4,
+          "predicted_support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 96,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 1.0
+        }
+      },
+      "per_scheme": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 7,
+          "accuracy": 0.35,
+          "false_supported": 7
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7,
+          "false_supported": 3
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65,
+          "false_supported": 7
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 12,
+          "accuracy": 0.6,
+          "false_supported": 5
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 8,
+          "accuracy": 0.4,
+          "false_supported": 5
+        }
+      }
+    },
+    "B5": {
+      "n_cases": 100,
+      "correct": 27,
+      "accuracy": 0.27,
+      "error_rate": 0.73,
+      "balanced_accuracy": 0.1614,
+      "active_macro_precision": 0.2194,
+      "active_macro_recall": 0.1614,
+      "active_macro_f1": 0.0922,
+      "fixed_six_class_macro_precision": 0.2194,
+      "fixed_six_class_macro_recall": 0.1614,
+      "fixed_six_class_macro_f1": 0.0922,
+      "weighted_precision": 0.5555,
+      "weighted_recall": 0.27,
+      "weighted_f1": 0.1657,
+      "micro_precision": 0.27,
+      "micro_recall": 0.27,
+      "micro_f1": 0.27,
+      "matthews_corrcoef": 0.0721,
+      "cohens_kappa": 0.047,
+      "roc_auc_macro_ovr": null,
+      "false_supported_total": 0,
+      "false_supported_on_contradicted": 0,
+      "false_conflicting_evidence": 7,
+      "abstention_insufficient_count": 2,
+      "execution_failures": 0,
+      "mean_latency_s": 45.531,
+      "median_latency_s": 43.054,
+      "p95_latency_s": 60.425,
+      "total_duration_s": 4553.09,
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 2,
+          "CONTRADICTED": 30,
+          "PARTIALLY_SUPPORTED": 6,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 5,
+          "TEMPORALLY_UNDETERMINED": 2,
+          "EXECUTION_ERROR": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 25,
+          "PARTIALLY_SUPPORTED": 1,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 1,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 6,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 11,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 5,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 1,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 1,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        }
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "gold_support": 47,
+          "predicted_support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 45,
+          "tn": 53,
+          "precision": 1.0,
+          "recall": 0.0426,
+          "f1": 0.0816,
+          "specificity": 1.0
+        },
+        "CONTRADICTED": {
+          "gold_support": 27,
+          "predicted_support": 79,
+          "tp": 25,
+          "fp": 54,
+          "fn": 2,
+          "tn": 19,
+          "precision": 0.3165,
+          "recall": 0.9259,
+          "f1": 0.4717,
+          "specificity": 0.2603
+        },
+        "PARTIALLY_SUPPORTED": {
+          "gold_support": 6,
+          "predicted_support": 8,
+          "tp": 0,
+          "fp": 8,
+          "fn": 6,
+          "tn": 86,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 0.9149
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "gold_support": 11,
+          "predicted_support": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 11,
+          "tn": 87,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 0.9775
+        },
+        "CONFLICTING_EVIDENCE": {
+          "gold_support": 5,
+          "predicted_support": 7,
+          "tp": 0,
+          "fp": 7,
+          "fn": 5,
+          "tn": 88,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 0.9263
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "gold_support": 4,
+          "predicted_support": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 4,
+          "tn": 94,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 0.9792
+        }
+      },
+      "per_scheme": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 6,
+          "accuracy": 0.3,
+          "false_supported": 0
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 5,
+          "accuracy": 0.25,
+          "false_supported": 0
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 5,
+          "accuracy": 0.25,
+          "false_supported": 0
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 6,
+          "accuracy": 0.3,
+          "false_supported": 0
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 5,
+          "accuracy": 0.25,
+          "false_supported": 0
+        }
+      }
+    },
+    "B6": {
+      "n_cases": 100,
+      "correct": 40,
+      "accuracy": 0.4,
+      "error_rate": 0.6,
+      "balanced_accuracy": 0.2888,
+      "active_macro_precision": 0.2774,
+      "active_macro_recall": 0.2888,
+      "active_macro_f1": 0.2493,
+      "fixed_six_class_macro_precision": 0.2774,
+      "fixed_six_class_macro_recall": 0.2888,
+      "fixed_six_class_macro_f1": 0.2493,
+      "weighted_precision": 0.5499,
+      "weighted_recall": 0.4,
+      "weighted_f1": 0.4198,
+      "micro_precision": 0.4,
+      "micro_recall": 0.4,
+      "micro_f1": 0.4,
+      "matthews_corrcoef": 0.2504,
+      "cohens_kappa": 0.2323,
+      "roc_auc_macro_ovr": null,
+      "false_supported_total": 4,
+      "false_supported_on_contradicted": 0,
+      "false_conflicting_evidence": 17,
+      "abstention_insufficient_count": 14,
+      "execution_failures": 0,
+      "mean_latency_s": 52.693,
+      "median_latency_s": 52.353,
+      "p95_latency_s": 73.146,
+      "total_duration_s": 5269.3,
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 15,
+          "CONTRADICTED": 6,
+          "PARTIALLY_SUPPORTED": 11,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "CONFLICTING_EVIDENCE": 9,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 20,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 3,
+          "CONFLICTING_EVIDENCE": 3,
+          "TEMPORALLY_UNDETERMINED": 1,
+          "EXECUTION_ERROR": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 5,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 1,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 4,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 3,
+          "CONFLICTING_EVIDENCE": 4,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 2,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 3,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        }
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "gold_support": 47,
+          "predicted_support": 19,
+          "tp": 15,
+          "fp": 4,
+          "fn": 32,
+          "tn": 49,
+          "precision": 0.7895,
+          "recall": 0.3191,
+          "f1": 0.4545,
+          "specificity": 0.9245
+        },
+        "CONTRADICTED": {
+          "gold_support": 27,
+          "predicted_support": 36,
+          "tp": 20,
+          "fp": 16,
+          "fn": 7,
+          "tn": 57,
+          "precision": 0.5556,
+          "recall": 0.7407,
+          "f1": 0.6349,
+          "specificity": 0.7808
+        },
+        "PARTIALLY_SUPPORTED": {
+          "gold_support": 6,
+          "predicted_support": 11,
+          "tp": 0,
+          "fp": 11,
+          "fn": 6,
+          "tn": 83,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 0.883
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "gold_support": 11,
+          "predicted_support": 14,
+          "tp": 3,
+          "fp": 11,
+          "fn": 8,
+          "tn": 78,
+          "precision": 0.2143,
+          "recall": 0.2727,
+          "f1": 0.24,
+          "specificity": 0.8764
+        },
+        "CONFLICTING_EVIDENCE": {
+          "gold_support": 5,
+          "predicted_support": 19,
+          "tp": 2,
+          "fp": 17,
+          "fn": 3,
+          "tn": 78,
+          "precision": 0.1053,
+          "recall": 0.4,
+          "f1": 0.1667,
+          "specificity": 0.8211
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "gold_support": 4,
+          "predicted_support": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 4,
+          "tn": 95,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 0.9896
+        }
+      },
+      "per_scheme": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45,
+          "false_supported": 2
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55,
+          "false_supported": 0
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 6,
+          "accuracy": 0.3,
+          "false_supported": 0
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 7,
+          "accuracy": 0.35,
+          "false_supported": 1
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 7,
+          "accuracy": 0.35,
+          "false_supported": 1
+        }
+      }
+    },
+    "B7": {
+      "n_cases": 100,
+      "correct": 33,
+      "accuracy": 0.33,
+      "error_rate": 0.67,
+      "balanced_accuracy": 0.3137,
+      "active_macro_precision": 0.3168,
+      "active_macro_recall": 0.3137,
+      "active_macro_f1": 0.2622,
+      "fixed_six_class_macro_precision": 0.3168,
+      "fixed_six_class_macro_recall": 0.3137,
+      "fixed_six_class_macro_f1": 0.2622,
+      "weighted_precision": 0.5324,
+      "weighted_recall": 0.33,
+      "weighted_f1": 0.3307,
+      "micro_precision": 0.33,
+      "micro_recall": 0.33,
+      "micro_f1": 0.33,
+      "matthews_corrcoef": 0.1717,
+      "cohens_kappa": 0.153,
+      "roc_auc_macro_ovr": null,
+      "false_supported_total": 2,
+      "false_supported_on_contradicted": 2,
+      "false_conflicting_evidence": 5,
+      "abstention_insufficient_count": 17,
+      "execution_failures": 0,
+      "mean_latency_s": 187.793,
+      "median_latency_s": 154.251,
+      "p95_latency_s": 363.23,
+      "total_duration_s": 18779.28,
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 10,
+          "CONTRADICTED": 13,
+          "PARTIALLY_SUPPORTED": 11,
+          "INSUFFICIENT_EVIDENCE": 8,
+          "CONFLICTING_EVIDENCE": 5,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 2,
+          "CONTRADICTED": 15,
+          "PARTIALLY_SUPPORTED": 4,
+          "INSUFFICIENT_EVIDENCE": 4,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 2,
+          "EXECUTION_ERROR": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 3,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 6,
+          "PARTIALLY_SUPPORTED": 1,
+          "INSUFFICIENT_EVIDENCE": 4,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 4,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0,
+          "EXECUTION_ERROR": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 3,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 1,
+          "EXECUTION_ERROR": 0
+        }
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "gold_support": 47,
+          "predicted_support": 12,
+          "tp": 10,
+          "fp": 2,
+          "fn": 37,
+          "tn": 51,
+          "precision": 0.8333,
+          "recall": 0.2128,
+          "f1": 0.339,
+          "specificity": 0.9623
+        },
+        "CONTRADICTED": {
+          "gold_support": 27,
+          "predicted_support": 44,
+          "tp": 15,
+          "fp": 29,
+          "fn": 12,
+          "tn": 44,
+          "precision": 0.3409,
+          "recall": 0.5556,
+          "f1": 0.4225,
+          "specificity": 0.6027
+        },
+        "PARTIALLY_SUPPORTED": {
+          "gold_support": 6,
+          "predicted_support": 19,
+          "tp": 3,
+          "fp": 16,
+          "fn": 3,
+          "tn": 78,
+          "precision": 0.1579,
+          "recall": 0.5,
+          "f1": 0.24,
+          "specificity": 0.8298
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "gold_support": 11,
+          "predicted_support": 17,
+          "tp": 4,
+          "fp": 13,
+          "fn": 7,
+          "tn": 76,
+          "precision": 0.2353,
+          "recall": 0.3636,
+          "f1": 0.2857,
+          "specificity": 0.8539
+        },
+        "CONFLICTING_EVIDENCE": {
+          "gold_support": 5,
+          "predicted_support": 5,
+          "tp": 0,
+          "fp": 5,
+          "fn": 5,
+          "tn": 90,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "specificity": 0.9474
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "gold_support": 4,
+          "predicted_support": 3,
+          "tp": 1,
+          "fp": 2,
+          "fn": 3,
+          "tn": 94,
+          "precision": 0.3333,
+          "recall": 0.25,
+          "f1": 0.2857,
+          "specificity": 0.9792
+        }
+      },
+      "per_scheme": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45,
+          "false_supported": 0
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55,
+          "false_supported": 0
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 5,
+          "accuracy": 0.25,
+          "false_supported": 1
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 3,
+          "accuracy": 0.15,
+          "false_supported": 0
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 5,
+          "accuracy": 0.25,
+          "false_supported": 1
+        }
+      }
+    }
+  }
+}

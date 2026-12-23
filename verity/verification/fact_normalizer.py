@@ -116,14 +116,24 @@ _NOUN_SINGULAR_MAP: dict[str, str] = {
     "cylinders": "cylinder", "cylinder": "cylinder",
     "patients": "patient", "patient": "patient",
     "treatments": "treatment", "treatment": "treatment",
+    "verticals": "vertical", "vertical": "vertical",
+    "components": "component", "component": "component",
 }
+
+_WORD_TO_NUM: dict[str, float] = {
+    "zero": 0.0, "one": 1.0, "two": 2.0, "three": 3.0, "four": 4.0, "five": 5.0,
+    "six": 6.0, "seven": 7.0, "eight": 8.0, "nine": 9.0, "ten": 10.0,
+    "eleven": 11.0, "twelve": 12.0, "thirteen": 13.0, "fourteen": 14.0, "fifteen": 15.0,
+    "sixteen": 16.0, "seventeen": 17.0, "eighteen": 18.0, "nineteen": 19.0, "twenty": 20.0,
+}
+_NUM_OR_WORD = r'(?:\d+(?:,\d+)*(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)'
 
 
 # ── Parsing Helpers ───────────────────────────────────────────────────────────
 
 def parse_indian_number(num_str: str, scale_str: str | None = None) -> float:
     """
-    Parse an Indian number string (with optional commas and scale word) into a float.
+    Parse an Indian number string (with optional commas, word numbers, and scale word) into a float.
 
     Examples
     --------
@@ -135,12 +145,17 @@ def parse_indian_number(num_str: str, scale_str: str | None = None) -> float:
     150000.0
     >>> parse_indian_number("2", "crore")
     20000000.0
+    >>> parse_indian_number("six", "crore")
+    60000000.0
     """
-    cleaned = num_str.replace(",", "").strip()
-    try:
-        base_val = float(cleaned)
-    except ValueError as exc:
-        raise FactNormalizationError(f"Cannot parse numeric string: {num_str!r}") from exc
+    cleaned = num_str.replace(",", "").strip().lower()
+    if cleaned in _WORD_TO_NUM:
+        base_val = _WORD_TO_NUM[cleaned]
+    else:
+        try:
+            base_val = float(cleaned)
+        except ValueError as exc:
+            raise FactNormalizationError(f"Cannot parse numeric string: {num_str!r}") from exc
 
     if scale_str:
         norm_scale = scale_str.strip().lower()
@@ -168,6 +183,8 @@ class FactNormalizer:
             return self._normalize_currency(fact)
         elif fact.fact_type == FactType.PERCENTAGE:
             return self._normalize_percentage(fact)
+        elif fact.fact_type == FactType.PERCENTILE:
+            return self._normalize_percentile(fact)
         elif fact.fact_type == FactType.DATE:
             return self._normalize_date(fact)
         elif fact.fact_type == FactType.YEAR:
@@ -231,6 +248,79 @@ class FactNormalizer:
             context_text=fact.context_text,
             polarity=fact.polarity,
             metadata=fact.metadata,
+        )
+
+    def _normalize_percentile(self, fact: Fact) -> Fact:
+        raw_val = fact.metadata.get("raw_value")
+        if raw_val is None:
+            match = re.search(r'(\d+(?:\.\d+)?)', fact.original_text)
+            raw_val = float(match.group(1)) if match else 0.0
+        else:
+            raw_val = float(raw_val)
+
+        op = str(fact.metadata.get("boundary_operator", fact.metadata.get("direction", "EXACTLY"))).upper()
+        direction = str(fact.metadata.get("direction", "EXACT")).upper()
+
+        # Canonicalize complementary formulations and determine normalized operator and cutoff
+        if op in ("TOP_COHORT", "TOP"):
+            normalized_cutoff = round(100.0 - raw_val, 2)
+            normalized_direction = "ABOVE"
+            normalized_op = "TOP_COHORT"
+        elif op in ("BOTTOM_COHORT", "BOTTOM"):
+            normalized_cutoff = round(raw_val, 2)
+            normalized_direction = "BELOW"
+            normalized_op = "BOTTOM_COHORT"
+        elif op == "ABOVE":
+            normalized_cutoff = round(raw_val, 2)
+            normalized_direction = "ABOVE"
+            normalized_op = "ABOVE"
+        elif op == "AT_LEAST":
+            normalized_cutoff = round(raw_val, 2)
+            normalized_direction = "ABOVE"
+            normalized_op = "AT_LEAST"
+        elif op == "BELOW":
+            normalized_cutoff = round(raw_val, 2)
+            normalized_direction = "BELOW"
+            normalized_op = "BELOW"
+        elif op == "AT_MOST":
+            normalized_cutoff = round(raw_val, 2)
+            normalized_direction = "BELOW"
+            normalized_op = "AT_MOST"
+        elif op == "APPROXIMATELY":
+            normalized_cutoff = round(raw_val, 2)
+            normalized_direction = "APPROXIMATE"
+            normalized_op = "APPROXIMATELY"
+        else:
+            normalized_cutoff = round(raw_val, 2)
+            normalized_direction = "EXACT"
+            normalized_op = "EXACTLY"
+
+        meta = dict(fact.metadata)
+        meta.update(
+            {
+                "raw_value": raw_val,
+                "direction": direction,
+                "raw_direction": direction,
+                "boundary_operator": op,
+                "raw_boundary_operator": op,
+                "normalized_cutoff": normalized_cutoff,
+                "normalized_direction": normalized_direction,
+                "normalized_boundary_operator": normalized_op,
+            }
+        )
+
+        return Fact(
+            fact_id=fact.fact_id,
+            fact_type=FactType.PERCENTILE,
+            original_text=fact.original_text,
+            normalized_value=normalized_cutoff,
+            normalized_unit="percentile",
+            currency=None,
+            start_char=fact.start_char,
+            end_char=fact.end_char,
+            context_text=fact.context_text,
+            polarity=fact.polarity,
+            metadata=meta,
         )
 
     def _normalize_date(self, fact: Fact) -> Fact:
@@ -338,11 +428,19 @@ class FactNormalizer:
 
     def _normalize_duration(self, fact: Fact) -> Fact:
         text = fact.original_text
-        match = re.search(r'(\d+(?:\.\d+)?)\s*([a-zA-Z]+)', text)
+        match = re.search(r'(' + _NUM_OR_WORD + r')\s*[-\s]?\s*([a-zA-Z]+)', text, re.IGNORECASE)
         if not match:
             return fact
 
-        val = float(match.group(1))
+        num_token = match.group(1).lower()
+        if num_token in _WORD_TO_NUM:
+            val = _WORD_TO_NUM[num_token]
+        else:
+            try:
+                val = float(num_token)
+            except ValueError:
+                return fact
+
         raw_unit = match.group(2).lower()
         std_unit = _DURATION_UNIT_MAP.get(raw_unit, raw_unit)
 
@@ -363,7 +461,7 @@ class FactNormalizer:
     def _normalize_quantity(self, fact: Fact) -> Fact:
         text = fact.original_text
         match = re.search(
-            r'(\d+(?:,\d+)*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|millions?|billions?|thousand|k)?\s*(?:(?:fresh|new|eligible|annual|total|additional|free)\s+)?([a-zA-Z_]+)',
+            r'(' + _NUM_OR_WORD + r')\s*(?:\([0-9]+\)\s*)?(lakhs?|lacs?|crores?|millions?|billions?|thousand|k)?\s*(?:(?:fresh|new|eligible|annual|total|additional|free|equal|distinct|senior)\s+)*([a-zA-Z_]+)',
             text,
             re.IGNORECASE,
         )

@@ -1,0 +1,12 @@
+{
+  "phase": "11.8.5",
+  "ram_total_phys_gb": 15.679,
+  "snapshots": [
+    { "stage": "start_test_b", "avail_phys_gb": 3.772, "memory_load_pct": 75 },
+    { "stage": "end_test_b_start_test_c", "avail_phys_gb": 3.038, "memory_load_pct": 80 },
+    { "stage": "end_test_c_start_test_d", "avail_phys_gb": 3.119, "memory_load_pct": 80 },
+    { "stage": "end_test_d_start_test_e", "avail_phys_gb": 0.982, "memory_load_pct": 93 },
+    { "stage": "end_test_e", "avail_phys_gb": 0.973, "memory_load_pct": 93 }
+  ],
+  "note": "Loading Qwen3-4B during TEST_D reduced available RAM from 3.119 GB to 0.982 GB (93% load). TEST_F was responsibly skipped per Section 12 unsafe memory pressure rule."
+}

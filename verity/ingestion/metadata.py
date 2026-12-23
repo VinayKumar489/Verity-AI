@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import csv
 import logging
+import re
 from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -130,20 +131,41 @@ class SourceMetadata:
     file_path: str                      # always present (required column)
     authority_tier: Optional[int]
     notes: Optional[str]
+    academic_year: Optional[str] = None
 
 
 # ── Internal helpers ──────────────────────────────────────────────────────────
+
+def _is_academic_year(value: str) -> bool:
+    """Distinguish multi-year academic cycles (e.g. '2025-26') from YYYY-MM dates (e.g. '2021-01')."""
+    m = re.match(r"^20(\d{2})-(\d{2,4})$", value.strip())
+    if not m:
+        return False
+    part1 = int(m.group(1))
+    second = m.group(2)
+    if len(second) == 2:
+        part2 = int(second)
+        return part2 == (part1 + 1) % 100 or part2 > 12
+    elif len(second) == 4:
+        part2 = int(second)
+        return part2 == (2000 + part1 + 1)
+    return False
+
 
 def _parse_date(value: str, field_name: str, source_id: str) -> Optional[date]:
     """
     Try to parse *value* as an ISO date (YYYY-MM-DD, YYYY-MM, or YYYY).
 
     Returns ``None`` for blank strings or values that cannot be parsed.
+    Academic year strings (e.g. '2025-26') return None cleanly without warning,
+    as they denote multi-year educational cycles rather than exact publication timestamps.
     Logs a warning rather than raising so that partially-dated records are
     still usable.
     """
     value = value.strip()
     if not value:
+        return None
+    if _is_academic_year(value):
         return None
     for fmt in ("%Y-%m-%d", "%Y-%m", "%Y"):
         try:
@@ -282,6 +304,21 @@ def load_sources_csv(
             v = (row.get(col) or "").strip()
             return v if v else None
 
+        # Academic year detection (e.g. 2025-26, AY 2025-26)
+        academic_year: Optional[str] = None
+        for text_to_check in [
+            row.get("version_label", ""),
+            row.get("published_date", ""),
+            row.get("effective_date", ""),
+            row.get("title", ""),
+            row.get("notes", ""),
+        ]:
+            if text_to_check:
+                m = re.search(r"\b(20\d{2}-\d{2,4})\b", text_to_check)
+                if m:
+                    academic_year = m.group(1)
+                    break
+
         sources[source_id] = SourceMetadata(
             source_id=source_id,
             scheme=_opt("scheme"),
@@ -297,6 +334,7 @@ def load_sources_csv(
             file_path=file_path_raw,
             authority_tier=authority_tier,
             notes=_opt("notes"),
+            academic_year=academic_year,
         )
 
     logger.info("Loaded %d source record(s) from %s.", len(sources), csv_path)
@@ -419,6 +457,7 @@ def enrich_chunks(
         "source_url": source.url,
         "domain": source.domain,
         "supersedes_source_id": source.supersedes_source_id,
+        "academic_year": getattr(source, "academic_year", None),
     }
 
     enriched: list[Chunk] = []

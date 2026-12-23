@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-20T06:29:00.812082+00:00",
+  "l4_output": "data/evaluation/results/eval_dev_step_11_5_5_L4.jsonl",
+  "l5_output": "data/evaluation/results/eval_dev_step_11_5_5_L5.jsonl",
+  "shared_cache_dir": "cache/step_11_5_5_shared_dev",
+  "l4_fingerprint": "f5138ea9f334c278",
+  "l5_fingerprint": "b609d58308261963",
+  "l4_completed": 90,
+  "l4_failed_matcher": 10,
+  "l5_completed": 90,
+  "l5_failed_matcher": 10
+}

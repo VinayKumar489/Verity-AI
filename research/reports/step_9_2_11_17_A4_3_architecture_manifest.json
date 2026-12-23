@@ -1,0 +1,34 @@
+{
+  "step": "9.2.11.17",
+  "title": "A4.3 Ingestion Metadata Normalization Architecture & Feasibility Manifest",
+  "timestamp": "2026-11-25T15:00:00+05:30",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "historical_ledger_verdict": "RECONCILED \u2014 AUTHORITATIVE HISTORICAL LEDGER VERIFIED",
+  "a4_3_feasibility_verdict": "FULL ABLATION NOT JUSTIFIED \u2014 REDUNDANT RESEARCH VALUE",
+  "supporting_recommendation": "COMPONENT-LEVEL VALIDATION SUFFICIENT",
+  "embedding_rebuild_required": false,
+  "classification_summary": {
+    "category_1_metadata_only_vector_preserving": 10,
+    "category_2_requires_chunk_identity_changes": 0,
+    "category_3_requires_document_rechunking": 0,
+    "category_4_requires_reembedding": 0,
+    "category_5_not_independently_reversible": 0
+  },
+  "frozen_corpus_inventory": {
+    "total_chunks": 1114,
+    "embedding_dim": 384,
+    "source_documents_indexed": 14,
+    "source_registry_entries": 19,
+    "canonical_schemes": 5
+  },
+  "deliverables": [
+    "research\\reports\\step_9_2_11_17_corrected_consolidated_ablation_ledger.json",
+    "research\\reports\\step_9_2_11_17_corrected_consolidated_ablation_ledger.csv",
+    "research\\reports\\step_9_2_11_17_historical_discrepancy_ledger.csv",
+    "research\\reports\\step_9_2_11_17_A4_3_ingestion_normalization_inventory.csv",
+    "research\\reports\\step_9_2_11_17_A4_3_dependency_matrix.json",
+    "research\\reports\\step_9_2_11_17_A4_3_architecture_manifest.json",
+    "docs/research/step_9_2_11_16_1_A4_2_closure_addendum.md",
+    "docs/research/step_9_2_11_17_A4_3_feasibility_assessment.md"
+  ]
+}

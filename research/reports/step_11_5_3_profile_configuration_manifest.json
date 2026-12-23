@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-18T16:06:32.344398+00:00",
+  "profiles": {
+    "L0_historical_reference": {
+      "top_n_evidence": 5,
+      "compact_schema": false,
+      "corrective_switches": false,
+      "note": "Descriptive historical reference (626.05s)"
+    },
+    "L1_canonical_compact_c4": {
+      "top_n_evidence": 3,
+      "compact_schema": true,
+      "corrective_switches": false,
+      "fingerprint_hash": "ecc66bcea2705ef7",
+      "cache_dir": "cache/step_11_5_3_L1"
+    },
+    "L2_c4_revised_compact": {
+      "top_n_evidence": 3,
+      "compact_schema": true,
+      "corrective_switches": true,
+      "fingerprint_hash": "fe1846f3cbd5bd28",
+      "cache_dir": "cache/step_11_5_3_L2"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "step": "9.2.11.5.1",
+  "protocol_version": "1.0.0",
+  "generated_at": "2026-11-19T13:13:30+05:30",
+  "ablation_target": "Component A3: Phase-Aware Policy Contradiction Handling in D4",
+  "verdict": "READY FOR CONTROLLED A3 ABLATION",
+  "experimental_split": "DEV",
+  "sample_size": 100,
+  "canonical_artifacts": {
+    "benchmark_dataset": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2"
+    },
+    "canonical_control_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "metrics": {
+        "accuracy": 0.61,
+        "balanced_accuracy": 0.6449,
+        "active_macro_f1": 0.5371,
+        "six_class_macro_f1": 0.358,
+        "weighted_f1": 0.6228
+      }
+    },
+    "corpus_faiss_index": {
+      "path": "data/index/corpus_faiss.index",
+      "sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0"
+    },
+    "corpus_chunks": {
+      "path": "data/index/chunks.json",
+      "sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd"
+    },
+    "corpus_sources": {
+      "path": "data/index/sources.csv",
+      "sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34"
+    }
+  },
+  "arms": {
+    "control_a0": {
+      "name": "Arm A0 — Phase-Aware Contradiction Handling Enabled",
+      "enable_phase_aware_contradiction_handling": true,
+      "enable_exclusion_precedence": true,
+      "enable_temporal_retrieval_filtering": true,
+      "enable_scheme_isolation": true,
+      "compact_schema": true,
+      "top_n_evidence": 3,
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "temperature": 0.0
+    },
+    "intervention_a3": {
+      "name": "Arm A3 — Phase-Aware Contradiction Handling Disabled",
+      "enable_phase_aware_contradiction_handling": false,
+      "enable_exclusion_precedence": true,
+      "enable_temporal_retrieval_filtering": true,
+      "enable_scheme_isolation": true,
+      "compact_schema": true,
+      "top_n_evidence": 3,
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "temperature": 0.0
+    }
+  },
+  "experimental_switch": {
+    "flag_name": "enable_phase_aware_contradiction_handling",
+    "type": "bool",
+    "default_value": true,
+    "affected_components": [
+      {
+        "file": "verity/verification/contradiction.py",
+        "class": "ContradictionAnalyzer",
+        "method": "_compare_evidence_pair",
+        "lines": "483-516",
+        "action": "Gate is_different_phase with if not self.enable_phase_aware_contradiction_handling: is_different_phase = False"
+      },
+      {
+        "file": "verity/services/verification_service.py",
+        "class": "VerificationService",
+        "method": "__init__",
+        "action": "Support contradiction_analyzer injection or configuration propagation"
+      },
+      {
+        "file": "verity/evaluation/eval_runner_schema.py",
+        "class": "EvaluationRunConfig",
+        "action": "Add enable_phase_aware_contradiction_handling: bool = Field(default=True)"
+      },
+      {
+        "file": "verity/evaluation/eval_runner.py",
+        "class": "EvaluationRunner",
+        "methods": ["_get_service", "get_configuration_fingerprint"],
+        "action": "Instantiate ContradictionAnalyzer with flag and append to semantic fingerprint"
+      }
+    ]
+  },
+  "phase_sensitive_cohort": {
+    "total_cases": 25,
+    "total_conflict_instances": 218,
+    "scheme_breakdown": {
+      "PM Ujjwala Yojana": 14,
+      "PM-KISAN": 8,
+      "National Scholarship Portal - CSSS": 3,
+      "PMAY-U": 0,
+      "PM-JAY": 0
+    },
+    "case_ids": [
+      "BENCH-CSS-007", "BENCH-CSS-012", "BENCH-CSS-013",
+      "BENCH-PMK-001", "BENCH-PMK-002", "BENCH-PMK-007", "BENCH-PMK-008", "BENCH-PMK-009",
+      "BENCH-PMK-010", "BENCH-PMK-014", "BENCH-PMK-015", "BENCH-PMK-016",
+      "BENCH-PMU-003", "BENCH-PMU-004", "BENCH-PMU-005", "BENCH-PMU-006", "BENCH-PMU-011",
+      "BENCH-PMU-012", "BENCH-PMU-013", "BENCH-PMU-014", "BENCH-PMU-015", "BENCH-PMU-016",
+      "BENCH-PMU-018", "BENCH-PMU-019", "BENCH-PMU-020"
+    ],
+    "baseline_a0_accuracy": 0.48
+  },
+  "statistical_evaluation_plan": {
+    "primary_test": "McNemar paired chi-squared with continuity correction",
+    "exact_test": "Two-sided exact binomial test on discordant pairs",
+    "confidence_interval": "Newcombe 95% CI on difference of paired proportions",
+    "significance_level": 0.05
+  }
+}
+

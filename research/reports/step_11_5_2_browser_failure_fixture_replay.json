@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-18T15:46:59.339996+00:00",
+  "source_trace": "research/reports/step_11_5_1_case_forensic_trace.json",
+  "run_id": "27d76238-b112-4226-94cc-000a7f68027a",
+  "input_answer": "Under the PM-KISAN scheme, eligible farmer families receive financial assistance of Rs. 12,000 per year in three equal instalments.",
+  "legacy_c4_replay": {
+    "claim_0": "PARTIALLY_SUPPORTED",
+    "overall": "PARTIALLY_SUPPORTED"
+  },
+  "c4_revised_replay": {
+    "claim_0": "CONTRADICTED",
+    "overall": "CONTRADICTED"
+  },
+  "verified_by_test": "tests/test_step_11_5_2_corrective_c4_revised.py::test_21_replay_persisted_browser_failure_27d76238"
+}

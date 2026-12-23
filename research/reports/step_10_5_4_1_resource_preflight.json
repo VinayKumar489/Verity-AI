@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-11-28T16:15:04.046838+00:00",
+  "processor": "Intel Core i5-1235U",
+  "physical_ram_gb": 15.68,
+  "initial_memory": {
+    "ram_available_gb": 2.1,
+    "ram_used_gb": 13.58,
+    "ram_percent": 86.6,
+    "swap_used_gb": 1.51,
+    "cpu_percent": 33.3
+  },
+  "c_free_gb": 26.85,
+  "d_free_gb": 69.48,
+  "ollama_models_env": "D:\\AI_Models\\Ollama",
+  "ollama_processes": [
+    {
+      "pid": 16944,
+      "name": "llama-server.exe",
+      "rss_mb": 3017.7
+    },
+    {
+      "pid": 17272,
+      "name": "ollama.exe",
+      "rss_mb": 25.1
+    },
+    {
+      "pid": 24464,
+      "name": "ollama app.exe",
+      "rss_mb": 24.4
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+feature,status,notes
+Scheme selector (5 canonical schemes),Implemented,Reuses CANONICAL_SCHEMES from Frontend/lib/api.ts
+ISO reference date input & validation,Implemented,"Uses isValidIsoDate; optional, defaults to current date on backend"
+Adaptive suggested questions,Implemented,3 scheme-specific suggested questions per canonical scheme
+Generate Answer & Enter submit,Implemented,"Enter submits, Shift+Enter newline; duplicate submit prevented"
+Real stage polling & elapsed timer,Implemented,Polls /api/v1/assistant/progress/{client_request_id} every 2s with unmount cleanup
+Expandable official citations,Implemented,"Displays source_id, title, excerpt, dates, tier, temporal_status, safe HTTP(S) URL"
+Not Yet Verified labeling,Implemented,Explicit badge; never auto-labeled SUPPORTED
+Copy Answer & New Chat,Implemented,Clipboard copy + session-local conversation reset
+Verify Answer handoff control,Prepared (Disabled),VerificationHandoffPayload prepared; disabled until Phase 11.6.4

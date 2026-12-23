@@ -1,0 +1,59 @@
+{
+  "job_id": "job-a89d270a6838",
+  "replay_source": "exact_persisted_evidence_and_signals",
+  "claims": [
+    {
+      "claim_index": 0,
+      "claim_id": "external-final-003-c0-adb7a33fb1b3",
+      "claim_text": "The Tarun category covers loans above \u20b95 lakh under Pradhan Mantri MUDRA Yojana.",
+      "d8_verdict": "SUPPORTED",
+      "decision_strength": 0.85,
+      "reasons": [
+        "corroborated_by_official_source",
+        "numerical_and_rule_consistent",
+        "temporally_current",
+        "multi_source_corroboration"
+      ],
+      "supporting_evidence_ids": [
+        "ev-claim-a09b3b-68d05d0c5df8eb208b20f1bd0888cdf4bc6ee0aed621f16ee7d2e3b749a9f202",
+        "ev-claim-a09b3b-71b742f9602e846d85459e2f77e7f713047db865b71eb91c60cee2648b258145",
+        "ev-claim-a09b3b-1d8d059f36563303fa73dffab5d7a4e4f7b233cb806fa7e30a1c8e6531259568",
+        "ev-claim-a09b3b-a615264d4e35e5414a0e0281e90d574b2ebce771035a889866127c2c365c2900"
+      ],
+      "contradicting_evidence_ids": []
+    },
+    {
+      "claim_index": 1,
+      "claim_id": "external-final-003-c1-2744d1067ba1",
+      "claim_text": "The Tarun category covers loans up to \u20b910 lakh under Pradhan Mantri MUD-RA Yojana.",
+      "d8_verdict": "SUPPORTED",
+      "decision_strength": 0.85,
+      "reasons": [
+        "corroborated_by_official_source",
+        "numerical_and_rule_consistent",
+        "temporally_current",
+        "multi_source_corroboration"
+      ],
+      "supporting_evidence_ids": [
+        "ev-claim-a09b3b-a615264d4e35e5414a0e0281e90d574b2ebce771035a889866127c2c365c2900",
+        "ev-claim-a09b3b-68d05d0c5df8eb208b20f1bd0888cdf4bc6ee0aed621f16ee7d2e3b749a9f202",
+        "ev-claim-a09b3b-71b742f9602e846d85459e2f77e7f713047db865b71eb91c60cee2648b258145",
+        "ev-claim-a09b3b-1d8d059f36563303fa73dffab5d7a4e4f7b233cb806fa7e30a1c8e6531259568"
+      ],
+      "contradicting_evidence_ids": []
+    }
+  ],
+  "overall_decision": {
+    "category": "SUPPORTED",
+    "decision_strength": 0.85,
+    "claims_breakdown": {
+      "SUPPORTED": 2,
+      "CONTRADICTED": 0,
+      "PARTIALLY_SUPPORTED": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "CONFLICTING_EVIDENCE": 0,
+      "TEMPORALLY_UNDETERMINED": 0
+    },
+    "total_claims": 2
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-11-29T12:19:27.549693+00:00",
+  "K1_vs_K0": {
+    "both_correct": 52,
+    "both_incorrect": 36,
+    "correct_to_incorrect_regressions": 9,
+    "incorrect_to_correct_recoveries": 3,
+    "paired_accuracy_difference": -0.06,
+    "paired_95_ci": [
+      -0.1269,
+      0.0069
+    ],
+    "mcnemar_exact_two_sided_p": 0.146
+  },
+  "K1_vs_O1_descriptive": {
+    "both_correct": 51,
+    "both_incorrect": 32,
+    "correct_to_incorrect_regressions": 13,
+    "incorrect_to_correct_recoveries": 4,
+    "paired_accuracy_difference": -0.09,
+    "paired_95_ci": [
+      -0.1689,
+      -0.0111
+    ],
+    "mcnemar_exact_two_sided_p": 0.049
+  }
+}

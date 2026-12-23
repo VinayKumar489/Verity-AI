@@ -1,0 +1,681 @@
+{
+  "audit_metadata": {
+    "step": "9.2.11.3.5",
+    "audit_title": "Arm A Historical-to-Current Reconciliation Audit",
+    "timestamp": "2026-11-15T21:10:00+05:30",
+    "auditor_role": "Independent ML Evaluation Auditor",
+    "verdict": "VERIFIED WITH LIMITATIONS \u2014 DIFFERENCES IDENTIFIED",
+    "recommended_canonical_reference": "Current-code Arm A (Step 9.2.11.3.4)",
+    "validity_of_a1_temporal_experiment": "CONFIRMED VALID \u2014 Eliminates baseline confounding and preserves clean internal validity."
+  },
+  "artifact_checksums": {
+    "canonical_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "expected_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "actual_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "PASS"
+    },
+    "historical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_10_6_remediated.jsonl",
+      "expected_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+      "actual_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+      "status": "PASS"
+    },
+    "current_arm_a": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "expected_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "actual_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "PASS"
+    }
+  },
+  "metrics_summary": {
+    "historical_a0": {
+      "execution_completion": "100/100",
+      "execution_completion_rate": 1.0,
+      "total_benchmark_cases": 100,
+      "completed_cases": 100,
+      "correct_predictions": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "active_class_macro_precision": 0.5443,
+      "active_class_macro_recall": 0.6449,
+      "active_class_macro_f1": 0.5338,
+      "all_class_macro_f1": 0.3559,
+      "weighted_precision": 0.7684,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6274,
+      "supported_precision": 0.9615,
+      "contradicted_recall": 0.8387,
+      "per_class_metrics": {
+        "SUPPORTED": {
+          "tp": 25,
+          "fp": 1,
+          "fn": 29,
+          "gold_support": 54,
+          "predicted_count": 26,
+          "precision": 0.9615,
+          "recall": 0.463,
+          "f1": 0.625
+        },
+        "CONTRADICTED": {
+          "tp": 26,
+          "fp": 13,
+          "fn": 5,
+          "gold_support": 31,
+          "predicted_count": 39,
+          "precision": 0.6667,
+          "recall": 0.8387,
+          "f1": 0.7429
+        },
+        "PARTIALLY_SUPPORTED": {
+          "tp": 3,
+          "fp": 10,
+          "fn": 3,
+          "gold_support": 6,
+          "predicted_count": 13,
+          "precision": 0.2308,
+          "recall": 0.5,
+          "f1": 0.3158
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "tp": 7,
+          "fp": 15,
+          "fn": 2,
+          "gold_support": 9,
+          "predicted_count": 22,
+          "precision": 0.3182,
+          "recall": 0.7778,
+          "f1": 0.4516
+        },
+        "CONFLICTING": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gold_support": 0,
+          "predicted_count": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gold_support": 0,
+          "predicted_count": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 25,
+          "CONTRADICTED": 10,
+          "PARTIALLY_SUPPORTED": 7,
+          "INSUFFICIENT_EVIDENCE": 12,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 26,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "per_scheme_metrics": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        }
+      }
+    },
+    "current_arm_a": {
+      "execution_completion": "100/100",
+      "execution_completion_rate": 1.0,
+      "total_benchmark_cases": 100,
+      "completed_cases": 100,
+      "correct_predictions": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "active_class_macro_precision": 0.5392,
+      "active_class_macro_recall": 0.6449,
+      "active_class_macro_f1": 0.5371,
+      "all_class_macro_f1": 0.358,
+      "weighted_precision": 0.7468,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6228,
+      "supported_precision": 0.9259,
+      "contradicted_recall": 0.8387,
+      "per_class_metrics": {
+        "SUPPORTED": {
+          "tp": 25,
+          "fp": 2,
+          "fn": 29,
+          "gold_support": 54,
+          "predicted_count": 27,
+          "precision": 0.9259,
+          "recall": 0.463,
+          "f1": 0.6173
+        },
+        "CONTRADICTED": {
+          "tp": 26,
+          "fp": 14,
+          "fn": 5,
+          "gold_support": 31,
+          "predicted_count": 40,
+          "precision": 0.65,
+          "recall": 0.8387,
+          "f1": 0.7324
+        },
+        "PARTIALLY_SUPPORTED": {
+          "tp": 3,
+          "fp": 10,
+          "fn": 3,
+          "gold_support": 6,
+          "predicted_count": 13,
+          "precision": 0.2308,
+          "recall": 0.5,
+          "f1": 0.3158
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "tp": 7,
+          "fp": 13,
+          "fn": 2,
+          "gold_support": 9,
+          "predicted_count": 20,
+          "precision": 0.35,
+          "recall": 0.7778,
+          "f1": 0.4828
+        },
+        "CONFLICTING": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gold_support": 0,
+          "predicted_count": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gold_support": 0,
+          "predicted_count": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 25,
+          "CONTRADICTED": 11,
+          "PARTIALLY_SUPPORTED": 8,
+          "INSUFFICIENT_EVIDENCE": 10,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 26,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "per_scheme_metrics": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        }
+      }
+    },
+    "deltas_current_minus_historical": {
+      "accuracy_delta": 0.0,
+      "balanced_accuracy_delta": 0.0,
+      "active_macro_f1_delta": 0.0033,
+      "all_class_macro_f1_delta": 0.0021,
+      "weighted_f1_delta": -0.0046,
+      "supported_precision_delta": -0.0356,
+      "contradicted_recall_delta": 0.0
+    }
+  },
+  "paired_reconciliation": {
+    "both_correct_count": 59,
+    "historical_only_correct_count": 2,
+    "current_only_correct_count": 2,
+    "both_incorrect_count": 37,
+    "total_prediction_changes_count": 5,
+    "prediction_changes": [
+      {
+        "case_id": "BENCH-CSS-010",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold_category": "SUPPORTED",
+        "claim_text": "Within each State Education Board, the CSSS scholarship quota is distributed between Science, Commerce, and Humanities streams in the ratio of 3:2:1.",
+        "reference_date": "2025-06-01",
+        "historical_prediction": "SUPPORTED",
+        "current_prediction": "PARTIALLY_SUPPORTED",
+        "historical_correct": true,
+        "current_correct": false,
+        "retrieval_chunks_identical": false,
+        "historical_chunks": [
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-9bd97cf78070c2a3fc46fbb2cf90c9b9f3dccabb3c8ebda5f815ad88ef9da915",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "current_chunks": [
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+          "ev-ans-f0543597f37e281c-c0-eb81fc683823-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+          "ev-ans-f0543597f37e281c-c1-b997d20206ba-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-9bd97cf78070c2a3fc46fbb2cf90c9b9f3dccabb3c8ebda5f815ad88ef9da915",
+          "ev-ans-f0543597f37e281c-c2-aa4fca4dde2e-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "historical_scores": [
+          0.662,
+          0.4127,
+          0.3128,
+          0.8565,
+          0.6542,
+          0.3116,
+          0.8556,
+          0.3126,
+          0.3094
+        ],
+        "current_scores": [
+          0.6874,
+          0.5433,
+          0.3047,
+          0.8491,
+          0.301,
+          0.2975,
+          0.8496,
+          0.3023,
+          0.2971
+        ],
+        "historical_reasons": [
+          "Overall Answer Verification: SUPPORTED across 3 atomic factual claim(s). Breakdown: 3 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+        ],
+        "current_reasons": [
+          "Overall Answer Verification: PARTIALLY_SUPPORTED across 3 atomic factual claim(s). Breakdown: 2 supported, 0 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.62."
+        ],
+        "verified_root_cause": "Upstream retrieval shift via query-builder acronym normalization"
+      },
+      {
+        "case_id": "BENCH-CSS-013",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold_category": "CONTRADICTED",
+        "claim_text": "CSSS applications must be submitted solely through handwritten postcards mailed to the Prime Minister's Office.",
+        "reference_date": "2025-06-01",
+        "historical_prediction": "CONTRADICTED",
+        "current_prediction": "SUPPORTED",
+        "historical_correct": true,
+        "current_correct": false,
+        "retrieval_chunks_identical": false,
+        "historical_chunks": [
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e"
+        ],
+        "current_chunks": [
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9",
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+          "ev-ans-d47e72d72ee63dbc-c0-09b4e717ecc0-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "historical_scores": [
+          0.3116,
+          0.3102,
+          0.3082
+        ],
+        "current_scores": [
+          0.3589,
+          0.2963,
+          0.2955
+        ],
+        "historical_reasons": [
+          "Overall Answer Verification: CONTRADICTED across 1 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.95."
+        ],
+        "current_reasons": [
+          "Overall Answer Verification: SUPPORTED across 1 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.78."
+        ],
+        "verified_root_cause": "Upstream retrieval shift via query-builder acronym normalization"
+      },
+      {
+        "case_id": "BENCH-CSS-017",
+        "scheme": "National Scholarship Portal - CSSS",
+        "gold_category": "SUPPORTED",
+        "claim_text": "Under CSSS, students must have an active bank account linked with Aadhaar to receive scholarship disbursement via DBT mode.",
+        "reference_date": "2025-06-01",
+        "historical_prediction": "INSUFFICIENT_EVIDENCE",
+        "current_prediction": "SUPPORTED",
+        "historical_correct": false,
+        "current_correct": true,
+        "retrieval_chunks_identical": false,
+        "historical_chunks": [
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e",
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-b3434844dd2d75e374f1e12205e5009be9a91c3a5ca3601096fe2d81e68e35d7",
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-d63522ddb6d939b4eef54e7c2728b6d225cd055a3fe0ef903f83bc23d46c9165",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+        ],
+        "current_chunks": [
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-d63522ddb6d939b4eef54e7c2728b6d225cd055a3fe0ef903f83bc23d46c9165",
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e",
+          "ev-ans-e80cbf374bf1b5fa-c0-7f67801c9f09-b3434844dd2d75e374f1e12205e5009be9a91c3a5ca3601096fe2d81e68e35d7",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-d63522ddb6d939b4eef54e7c2728b6d225cd055a3fe0ef903f83bc23d46c9165",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+          "ev-ans-e80cbf374bf1b5fa-c1-1372cba350bb-5a508db722e223630834a365cd84f6d0701619c21cc084dd0b228a11c6156cf5"
+        ],
+        "historical_scores": [
+          0.5885,
+          0.3298,
+          0.3142,
+          0.8816,
+          0.3193,
+          0.3139
+        ],
+        "current_scores": [
+          0.6607,
+          0.6329,
+          0.3233,
+          0.8778,
+          0.3113,
+          0.3079
+        ],
+        "historical_reasons": [
+          "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+        ],
+        "current_reasons": [
+          "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.81."
+        ],
+        "verified_root_cause": "Upstream retrieval shift via query-builder acronym normalization"
+      },
+      {
+        "case_id": "BENCH-PMA-017",
+        "scheme": "PM Awas Yojana Urban",
+        "gold_category": "SUPPORTED",
+        "claim_text": "Under PMAY-U BLC vertical, beneficiaries must submit land ownership documents and building plans to the Urban Local Body for approval.",
+        "reference_date": "2022-01-01",
+        "historical_prediction": "INSUFFICIENT_EVIDENCE",
+        "current_prediction": "CONTRADICTED",
+        "historical_correct": false,
+        "current_correct": false,
+        "retrieval_chunks_identical": false,
+        "historical_chunks": [
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-5783efcab8e68aa4335a27c177c9d04b6f57d044421e4c32554fe4514225f89d",
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-223e5bb9bc52f04e98e60a911ed9c045b57357a4861192c8b749d90470fb889d",
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-81c9c031768fd19234e6c68a59bfbf5f5a1e5062869749dd637ca276061c13bc",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-09296302a5048be0de2fbbe3a48077a4222c3c3773d4aa8428b13daadb55500f",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8"
+        ],
+        "current_chunks": [
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-5783efcab8e68aa4335a27c177c9d04b6f57d044421e4c32554fe4514225f89d",
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-223e5bb9bc52f04e98e60a911ed9c045b57357a4861192c8b749d90470fb889d",
+          "ev-ans-c4a2975809ee66da-c0-90ecf435b8e9-0bc1cb41cabc93bc976dfac64e27a6fd29406a2d46045f27c09b8ea915f40257",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-b7d61257debd3f1a626f4f03272954f8999d2870a468aa04216c0efa756243ed",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-c2835022a4237d4a7d48640af651bcaefd155efdf56b781908aa9db271c0be5a",
+          "ev-ans-c4a2975809ee66da-c1-b7e619bffd22-4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781"
+        ],
+        "historical_scores": [
+          0.6669,
+          0.6332,
+          0.3128,
+          0.4472,
+          0.3196,
+          0.3131
+        ],
+        "current_scores": [
+          0.8207,
+          0.6324,
+          0.3255,
+          0.8863,
+          0.3251,
+          0.3198
+        ],
+        "historical_reasons": [
+          "Overall Answer Verification: INSUFFICIENT_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 2 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.30."
+        ],
+        "current_reasons": [
+          "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.56."
+        ],
+        "verified_root_cause": "Upstream retrieval shift via query-builder acronym normalization"
+      },
+      {
+        "case_id": "BENCH-PMK-013",
+        "scheme": "PM-KISAN",
+        "gold_category": "CONTRADICTED",
+        "claim_text": "PM-KISAN allows farmers to complete mandatory e-KYC exclusively by physically submitting notarized paper affidavits to the district collector.",
+        "reference_date": "2024-01-01",
+        "historical_prediction": "PARTIALLY_SUPPORTED",
+        "current_prediction": "CONTRADICTED",
+        "historical_correct": false,
+        "current_correct": true,
+        "retrieval_chunks_identical": true,
+        "historical_chunks": [
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "current_chunks": [
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "ev-ans-376316fa7936c104-c0-318aa5d74429-854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+          "ev-ans-376316fa7936c104-c1-450aa7e81c64-1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "historical_scores": [
+          0.9157,
+          0.3321,
+          0.3262,
+          0.3723,
+          0.3711,
+          0.3688
+        ],
+        "current_scores": [
+          0.8782,
+          0.3321,
+          0.3262,
+          0.3723,
+          0.3711,
+          0.3688
+        ],
+        "historical_reasons": [
+          "Overall Answer Verification: PARTIALLY_SUPPORTED across 2 atomic factual claim(s). Breakdown: 1 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.86."
+        ],
+        "current_reasons": [
+          "Overall Answer Verification: CONTRADICTED across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 1 insufficient evidence, 0 conflicting, 0 temporally undetermined. Average decision strength: 0.62."
+        ],
+        "verified_root_cause": "Stage C4 claim-evidence matching sensitivity under similarity score drift (0.9157 vs 0.8782)"
+      }
+    ],
+    "total_retrieval_chunk_differences_count": 31,
+    "retrieval_differences_by_scheme": {
+      "National Scholarship Portal - CSSS": 13,
+      "Ayushman Bharat PM-JAY": 9,
+      "PM Awas Yojana Urban": 2,
+      "PM-KISAN": 1,
+      "PM Ujjwala Yojana": 6
+    },
+    "retrieval_difference_case_ids": [
+      "BENCH-CSS-002",
+      "BENCH-CSS-004",
+      "BENCH-CSS-005",
+      "BENCH-CSS-006",
+      "BENCH-CSS-007",
+      "BENCH-CSS-009",
+      "BENCH-CSS-010",
+      "BENCH-CSS-011",
+      "BENCH-CSS-013",
+      "BENCH-CSS-014",
+      "BENCH-CSS-015",
+      "BENCH-CSS-017",
+      "BENCH-CSS-018",
+      "BENCH-JAY-006",
+      "BENCH-JAY-007",
+      "BENCH-JAY-012",
+      "BENCH-JAY-013",
+      "BENCH-JAY-014",
+      "BENCH-JAY-015",
+      "BENCH-JAY-016",
+      "BENCH-JAY-017",
+      "BENCH-JAY-019",
+      "BENCH-PMA-015",
+      "BENCH-PMA-017",
+      "BENCH-PMK-008",
+      "BENCH-PMU-001",
+      "BENCH-PMU-006",
+      "BENCH-PMU-007",
+      "BENCH-PMU-008",
+      "BENCH-PMU-010",
+      "BENCH-PMU-011"
+    ]
+  },
+  "provenance_and_causal_factors": {
+    "historical_a0_composition": {
+      "targeted_fresh_cases_count": 14,
+      "retained_historical_cases_count": 86,
+      "retained_source_file": "eval_dev_ollama_100case_step_9_2_10_5_remediated.jsonl",
+      "finding": "Historical A0 was a composite file. The 86 retained cases lacked query-builder acronym normalization."
+    },
+    "current_arm_a_composition": {
+      "total_cases_count": 100,
+      "codebase_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+      "finding": "Current Arm A was executed end-to-end with uniform query-builder acronym expansion across all 100 cases."
+    },
+    "root_cause_breakdown_of_5_prediction_changes": {
+      "BENCH-CSS-010": "Query builder expanded CSSS, altering rank-0 candidate and leading to Subclaim 0 being marked insufficient evidence (SUPPORTED -> PARTIALLY_SUPPORTED).",
+      "BENCH-CSS-013": "Query builder expanded CSSS, retrieving chunk d9a07ce4 at rank 0, where LLM hallucinated SUPPORTS on negative phrasing (CONTRADICTED -> SUPPORTED).",
+      "BENCH-CSS-017": "Query builder expanded CSSS, retrieving relevant chunk 080951c9 with score 0.6607, substantiating Subclaim 0 (INSUFFICIENT_EVIDENCE -> SUPPORTED).",
+      "BENCH-PMA-017": "Query builder expanded PMAY-U, increasing similarity score from 0.4472 to 0.8863 on Subclaim 1, triggering contradiction evaluation (INSUFFICIENT_EVIDENCE -> CONTRADICTED).",
+      "BENCH-PMK-013": "Identical chunk hashes. Diverged in Stage C4 matching due to embedding score drift (0.9157 -> 0.8782), causing LLM to shift chunk 0 from SUPPORTS to NOT_RELEVANT, correctly deciding CONTRADICTED."
+    }
+  }
+}

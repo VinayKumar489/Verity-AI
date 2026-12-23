@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-11-29T13:31:12.873692+00:00",
+  "phase": "10.5.5",
+  "target_phase": "10.6 \u2014 Final Held-Out TEST Evaluation",
+  "systems": [
+    "B1 Logistic Regression",
+    "B2 Decision Tree",
+    "B3 Random Forest",
+    "B4 Linear SVM",
+    "B5 Standalone Qwen3-4B",
+    "B6 Corrected Standard Dense RAG (C4)",
+    "B7 Frozen Verity AI C4 (O0)"
+  ],
+  "planned_test_denominator": 700,
+  "records_per_system": 100,
+  "supervised_fitting_policy": "Fit B1-B4 (including TF-IDF vectorizer) strictly ONCE on all 100 canonical DEV claims; zero TEST leakage.",
+  "common_llm_timeout_policy_s": 480.0,
+  "timeout_disclosure": "Updated from historical 240.0s DEV timeout to 480.0s across B5, B6, and B7 for uniform CPU parity on Intel Core i5-1235U / 15.68 GB RAM.",
+  "isolated_test_caches": {
+    "B5": "cache/comparative_b5_test",
+    "B6": "cache/comparative_b6_test",
+    "B7": "cache/comparative_b7_test"
+  },
+  "execution_commands": [
+    "python scripts/run_comparative_test_evaluation.py --validate-synthetic",
+    "python scripts/run_comparative_test_evaluation.py --execute"
+  ],
+  "resource_requirements": "Sequential execution (1 Ollama server, 1 Python worker), OLLAMA_MODELS=D:\\AI_Models\\Ollama, >= 5.5 GB available RAM before Phase 1/3, C4 decoupled mode recommended for B7 if RAM < 6 GB."
+}

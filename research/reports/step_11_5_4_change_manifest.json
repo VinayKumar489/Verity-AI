@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-18T16:22:35.534808+00:00",
+  "modified_files": [
+    "verity/config.py",
+    "verity/claims/matcher.py",
+    "verity/services/verification_service.py",
+    "verity/evaluation/eval_runner_schema.py",
+    "verity/evaluation/eval_runner.py"
+  ],
+  "added_files": [
+    "tests/test_step_11_5_4_ultra_compact_and_fast_path.py",
+    "scripts/run_step_11_5_4_live_profiling.py",
+    "scripts/generate_step_11_5_4_deliverables.py"
+  ],
+  "frozen_artifacts_modified": false,
+  "production_default_changed": false
+}

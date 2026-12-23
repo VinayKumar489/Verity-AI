@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-18T16:06:32.344398+00:00",
+  "runs": [
+    {
+      "profile": "L2",
+      "case_id": "SMOKE-11-5-3-CASE1",
+      "ram_before_gb": 4.61,
+      "ram_after_gb": 1.68,
+      "ram_used_pct_after": 90.0,
+      "min_observed_ram_avail_gb": 1.66,
+      "max_cpu_pct": 68.0
+    },
+    {
+      "profile": "L2",
+      "case_id": "SMOKE-11-5-3-CASE2",
+      "ram_before_gb": 1.68,
+      "ram_after_gb": 2.16,
+      "ram_used_pct_after": 87.1,
+      "min_observed_ram_avail_gb": 1.46,
+      "max_cpu_pct": 88.0
+    },
+    {
+      "profile": "L1",
+      "case_id": "SMOKE-11-5-3-CASE1",
+      "ram_before_gb": 2.47,
+      "ram_after_gb": 0.82,
+      "ram_used_pct_after": 95.1,
+      "min_observed_ram_avail_gb": 0.82,
+      "max_cpu_pct": 78.6
+    },
+    {
+      "profile": "L1",
+      "case_id": "SMOKE-11-5-3-CASE2",
+      "ram_before_gb": 0.82,
+      "ram_after_gb": 0.91,
+      "ram_used_pct_after": 94.6,
+      "min_observed_ram_avail_gb": 0.63,
+      "max_cpu_pct": 72.3
+    }
+  ]
+}

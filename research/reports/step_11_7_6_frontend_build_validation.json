@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-22T11:46:00+00:00",
+  "typescript_check": {
+    "command": "npx tsc --noEmit",
+    "exit_code": 0,
+    "status": "PASSED"
+  },
+  "nextjs_build": {
+    "command": "pnpm build",
+    "nextjs_version": "16.4.6",
+    "bundler": "Turbopack",
+    "exit_code": 0,
+    "routes": ["/", "/_not-found"],
+    "status": "PASSED"
+  }
+}

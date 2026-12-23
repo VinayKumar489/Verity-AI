@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-11-28T16:03:47.553311+00:00",
+  "c5_corpus_build_status": "COMPLETED (160 new chunks embedded cleanly with batch_size=16)",
+  "k1_smoke_test_status": "FAILED_TIMEOUT_240S",
+  "smoke_test_timings_seconds": {
+    "claim_extraction": 57.6,
+    "claim_classification": 48.9,
+    "embedder_load": 10.5,
+    "claim_evidence_matching": ">240.0 (timed out)"
+  },
+  "measured_ram_during_smoke_test": {
+    "total_gb": 15.68,
+    "available_gb": 0.89,
+    "used_percent": 94.3,
+    "ollama_app_mb": 3765.8,
+    "llama_server_mb": 3169.8
+  },
+  "k1_full_eval_executed": false
+}

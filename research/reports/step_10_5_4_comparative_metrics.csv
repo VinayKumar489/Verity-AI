@@ -1,0 +1,6 @@
+arm_id,accuracy,balanced_accuracy,active_macro_precision,active_macro_recall,active_macro_f1,weighted_f1,false_sup_total,false_sup_on_con,status
+O0_K0_reference,0.61,0.6449,0.5392,0.6449,0.5371,0.6228,2,1,COMPLETED
+O1_opt2_prompts,0.64,0.6553,0.5612,0.6553,0.5646,0.6578,2,1,COMPLETED
+O2_opt3_hybrid,0.49,0.5781,0.5277,0.5781,0.4562,0.5411,1,0,COMPLETED
+O3_combined,0.52,0.592,0.5614,0.592,0.4898,0.5776,1,0,COMPLETED
+K1_c5_corpus,,,,,,,,,ABORTED_AT_SMOKE_TEST

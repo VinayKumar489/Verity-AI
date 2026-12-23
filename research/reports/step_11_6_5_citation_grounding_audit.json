@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-21T15:37:02.602861+00:00",
+  "test_a_citation_verified": true,
+  "source_id": "PMK_CABINET_2019",
+  "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+  "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1573024&lang=2&reg=48",
+  "temporal_status": "VALID_AT_REFERENCE_DATE",
+  "authority_tier": 1,
+  "fabricated_citations_or_urls": 0,
+  "test_b_ungrounded_output_blocked": true,
+  "test_b_detail": "Model returned empty cited_indices for unavailable bank account numbers; A6 blocked output with HTTP 502 rather than fabricating citations."
+}

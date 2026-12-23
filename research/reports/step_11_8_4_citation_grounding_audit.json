@@ -1,0 +1,48 @@
+{
+  "phase": "11.8.4",
+  "generated_at": "2026-12-22T13:44:09Z",
+  "local_isolation_check": {
+    "test_id": "TEST_A",
+    "scheme": "PM-KISAN",
+    "retrieval_mode": "LOCAL_C4",
+    "hits_count": 3,
+    "source_ids": ["PMK_CABINET_2026", "PMK_CABINET_2019", "PMK_HOME"],
+    "any_external": false,
+    "status": "PASSED"
+  },
+  "external_assistant_tests": [
+    {
+      "test_id": "TEST_B",
+      "generation_status": "INSUFFICIENT_EVIDENCE",
+      "citations_count": 0,
+      "llm_called": false,
+      "grounded": true,
+      "note": "Properly abstained with zero citations when document acquisition failed; however early-return response metadata omitted retrieval_mode=EXTERNAL_OFFICIAL, runtime_profile=EXT-OFFICIAL-V1, and external_search_metadata."
+    },
+    {
+      "test_id": "TEST_C",
+      "generation_status": "INSUFFICIENT_EVIDENCE",
+      "citations_count": 0,
+      "llm_called": false,
+      "grounded": true,
+      "note": "Properly abstained with zero citations when document acquisition failed; same early-return metadata gap observed."
+    },
+    {
+      "test_id": "TEST_D",
+      "generation_status": "ERROR",
+      "citations_count": 0,
+      "llm_called": false,
+      "grounded": null,
+      "note": "Aborted prior to citation return due to FrozenInstanceError in _stamp_external_provenance."
+    },
+    {
+      "test_id": "TEST_E",
+      "generation_status": "ERROR",
+      "citations_count": 0,
+      "llm_called": false,
+      "grounded": null,
+      "note": "Aborted prior to citation return due to FrozenInstanceError in _stamp_external_provenance."
+    }
+  ],
+  "fabricated_citations_observed": 0
+}

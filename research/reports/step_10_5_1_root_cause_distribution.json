@@ -1,0 +1,40 @@
+{
+  "total_error_cases": 39,
+  "total_dev_cases": 100,
+  "dev_accuracy": 0.61,
+  "error_rate": 0.39,
+  "gold_error_breakdown": {
+    "SUPPORTED": 29,
+    "CONTRADICTED": 5,
+    "PARTIALLY_SUPPORTED": 3,
+    "INSUFFICIENT_EVIDENCE": 2
+  },
+  "failure_categories": {
+    "A_corpus_missing_evidence": {
+      "count": 0,
+      "percentage": 0.0,
+      "description": "Required official evidence absent from the indexed corpus."
+    },
+    "B_retrieval_miss": {
+      "count": 5,
+      "percentage": 12.82,
+      "description": "Relevant evidence exists in corpus but was ranked outside top-k."
+    },
+    "C_llm_reasoning_nli_error": {
+      "count": 30,
+      "percentage": 76.92,
+      "description": "Small 4B LLM misreasoned, hallucinated contradiction, or failed subtle entailment."
+    },
+    "D_pipeline_aggregation_over_conservatism": {
+      "count": 4,
+      "percentage": 10.26,
+      "description": "Sub-claim decomposition splintered compound true claims into partial support."
+    },
+    "E_benchmark_annotation_subtlety": {
+      "count": 0,
+      "percentage": 0.0,
+      "description": "Ambiguous gold annotation or edge-case ground truth label."
+    }
+  },
+  "primary_bottleneck_summary": "76.9% of verification failures stem from 4B parameter LLM reasoning and NLI misclassification (Category C), where the model misinterprets valid evidence or hallucinates false contradictions. Retrieval misses (Category B, 12.8%) and aggregation over-conservatism (Category D, 10.3%) account for the remaining errors."
+}

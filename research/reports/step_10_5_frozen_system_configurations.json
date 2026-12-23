@@ -1,0 +1,196 @@
+{
+  "phase": "Phase 10.5",
+  "title": "Frozen Seven-System Comparative Configurations",
+  "timestamp": "2026-11-26T07:35:00+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "working_tree_clean": false,
+  "working_tree_notes": "Modified files in verity/ and tests/ contain established Phase 9-10 remediation improvements; untracked files are audit logs, scripts, and reports. All runtime code is frozen.",
+  "systems": {
+    "B1": {
+      "system_id": "B1",
+      "name": "TF-IDF + Logistic Regression",
+      "group": "A (Traditional Supervised)",
+      "feature_extractor": {
+        "type": "TfidfVectorizer",
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [1, 2],
+        "min_df": 2,
+        "max_features": 500,
+        "sublinear_tf": true,
+        "norm": "l2",
+        "fit_scope": "Exclusively on all 100 canonical DEV claims (vocabulary and IDF statistics). Zero TEST feature leakage."
+      },
+      "estimator": {
+        "class": "LogisticRegression",
+        "params": {
+          "C": 1.0,
+          "penalty": "l2",
+          "solver": "lbfgs",
+          "class_weight": "balanced",
+          "max_iter": 1000,
+          "random_state": 42
+        }
+      },
+      "scikit_learn_version": "1.7.2",
+      "test_fit_protocol": "Fitted strictly once on 100 DEV claims prior to TEST inference; no test-time updates."
+    },
+    "B2": {
+      "system_id": "B2",
+      "name": "TF-IDF + Decision Tree",
+      "group": "A (Traditional Supervised)",
+      "feature_extractor": {
+        "type": "TfidfVectorizer",
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [1, 2],
+        "min_df": 2,
+        "max_features": 500,
+        "sublinear_tf": true,
+        "norm": "l2",
+        "fit_scope": "Exclusively on all 100 canonical DEV claims."
+      },
+      "estimator": {
+        "class": "DecisionTreeClassifier",
+        "params": {
+          "criterion": "gini",
+          "max_depth": 10,
+          "min_samples_split": 2,
+          "class_weight": "balanced",
+          "random_state": 42
+        }
+      },
+      "scikit_learn_version": "1.7.2",
+      "test_fit_protocol": "Fitted strictly once on 100 DEV claims prior to TEST inference; no test-time updates."
+    },
+    "B3": {
+      "system_id": "B3",
+      "name": "TF-IDF + Random Forest",
+      "group": "A (Traditional Supervised)",
+      "feature_extractor": {
+        "type": "TfidfVectorizer",
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [1, 2],
+        "min_df": 2,
+        "max_features": 500,
+        "sublinear_tf": true,
+        "norm": "l2",
+        "fit_scope": "Exclusively on all 100 canonical DEV claims."
+      },
+      "estimator": {
+        "class": "RandomForestClassifier",
+        "params": {
+          "n_estimators": 100,
+          "max_depth": 10,
+          "class_weight": "balanced",
+          "random_state": 42,
+          "n_jobs": -1
+        }
+      },
+      "scikit_learn_version": "1.7.2",
+      "test_fit_protocol": "Fitted strictly once on 100 DEV claims prior to TEST inference; no test-time updates."
+    },
+    "B4": {
+      "system_id": "B4",
+      "name": "TF-IDF + Linear SVM",
+      "group": "A (Traditional Supervised)",
+      "feature_extractor": {
+        "type": "TfidfVectorizer",
+        "lowercase": true,
+        "strip_accents": "unicode",
+        "ngram_range": [1, 2],
+        "min_df": 2,
+        "max_features": 500,
+        "sublinear_tf": true,
+        "norm": "l2",
+        "fit_scope": "Exclusively on all 100 canonical DEV claims."
+      },
+      "estimator": {
+        "class": "LinearSVC",
+        "params": {
+          "C": 1.0,
+          "loss": "squared_hinge",
+          "class_weight": "balanced",
+          "max_iter": 2000,
+          "random_state": 42
+        }
+      },
+      "scikit_learn_version": "1.7.2",
+      "test_fit_protocol": "Fitted strictly once on 100 DEV claims prior to TEST inference; no test-time updates."
+    },
+    "B5": {
+      "system_id": "B5",
+      "name": "Standalone Qwen3-4B",
+      "group": "B (Parametric LLM)",
+      "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593",
+      "provider": "ollama",
+      "generation_parameters": {
+        "temperature": 0.0,
+        "max_output_tokens": 4096,
+        "timeout_seconds": 240.0,
+        "max_retries": 0
+      },
+      "retrieval": "None (strictly zero retrieved evidence)",
+      "prompt_fingerprint": "9ccb4b8b88fb759f600f8c4e5f855e04b0bad3dda5ab488129686692d932e895",
+      "test_cache_namespace": "cache/comparative_b5_test"
+    },
+    "B6": {
+      "system_id": "B6",
+      "name": "Standard Dense RAG (Corrected)",
+      "group": "C (Standard Dense RAG)",
+      "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593",
+      "provider": "ollama",
+      "generation_parameters": {
+        "temperature": 0.0,
+        "max_output_tokens": 4096,
+        "timeout_seconds": 240.0,
+        "max_retries": 0
+      },
+      "retrieval": {
+        "vector_store_type": "FAISS IndexFlatIP",
+        "persisted_path": "data/vector_store",
+        "total_chunks": 1114,
+        "dimension": 384,
+        "top_k": 3,
+        "embedding_model": "intfloat/multilingual-e5-small",
+        "embedding_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "query_prefix": "query: ",
+        "filtering": "None (unconstrained dense cosine similarity)",
+        "scheme_isolation": false,
+        "temporal_filtering": false
+      },
+      "prompt_template_sha256": "ca11bd886ccd68b97c88ccd2bb3e902edae8b3048416c8b0fd21fb38f9af7e81",
+      "test_cache_namespace": "cache/comparative_b6_test"
+    },
+    "B7": {
+      "system_id": "B7",
+      "name": "Proposed Verity AI (C4 Profile)",
+      "group": "D (Proposed Modular Architecture)",
+      "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593",
+      "provider": "ollama",
+      "configuration_fingerprint": "ecc66bcea2705ef7",
+      "generation_parameters": {
+        "temperature": 0.0,
+        "max_output_tokens": 4096,
+        "top_n_evidence": 3,
+        "compact_schema": true
+      },
+      "active_architectural_components": {
+        "A1": "Temporal retrieval filtering (enabled)",
+        "A2": "Scheme boundary isolation (enabled)",
+        "A3": "Phase-aware contradiction handling (enabled)",
+        "A4.1": "Runtime scheme alias normalization (enabled)",
+        "A4.2": "Runtime canonical metadata fallback (enabled)",
+        "A4.3": "Ingestion metadata normalization (enabled)",
+        "D0_D8": "Complete modular verification pipeline (enabled)",
+        "simulated_metadata_loss": false
+      },
+      "test_cache_namespace": "cache/comparative_b7_test"
+    }
+  }
+}
+

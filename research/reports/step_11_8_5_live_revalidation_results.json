@@ -1,0 +1,95 @@
+{
+  "phase": "11.8.5",
+  "generated_at": "2026-12-22T13:53:55.347866+00:00",
+  "reference_date": "2026-12-22",
+  "verdict": "PARTIAL RECOVERY — DOCUMENTED LIMITATIONS REMAIN",
+  "effective_search_config": {
+    "enabled": true,
+    "assistant_enabled": true,
+    "verification_enabled": true,
+    "max_results": 5,
+    "max_external_docs": 2,
+    "max_document_bytes": 26214400,
+    "require_explicit_consent": true,
+    "tavily_configured": true,
+    "gemini_configured": true
+  },
+  "tests": [
+    {
+      "test_id": "TEST_B",
+      "scheme": "PM Vishwakarma",
+      "government_level": "CENTRAL",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "status": "PASSED",
+      "generation_status": "COMPLETED",
+      "retrieval_mode": "EXTERNAL_OFFICIAL",
+      "runtime_profile": "EXT-OFFICIAL-V1",
+      "wall_seconds": 337.599,
+      "citations_count": 3,
+      "source_urls": [
+        "https://pmvishwakarma.gov.in/FileHandling/ViewFile/MiscFiles%5CPM%20Vishwakarma-Guidelines.pdf"
+      ],
+      "token_usage": { "input_tokens": 1930, "output_tokens": 620 }
+    },
+    {
+      "test_id": "TEST_C",
+      "scheme": "Pradhan Mantri MUDRA Yojana",
+      "government_level": "CENTRAL",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "status": "PASSED",
+      "generation_status": "COMPLETED",
+      "retrieval_mode": "EXTERNAL_OFFICIAL",
+      "runtime_profile": "EXT-OFFICIAL-V1",
+      "wall_seconds": 6.034,
+      "citations_count": 2,
+      "source_urls": [
+        "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-continuation-of-credit-guarantee-fund-for-micro-units",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf"
+      ],
+      "token_usage": { "input_tokens": 1175, "output_tokens": 585 }
+    },
+    {
+      "test_id": "TEST_D",
+      "scheme": "NTR Bharosa Pension Scheme",
+      "government_level": "STATE",
+      "state": "Andhra Pradesh",
+      "provider": "ollama",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "status": "PASSED",
+      "generation_status": "COMPLETED",
+      "retrieval_mode": "EXTERNAL_OFFICIAL",
+      "runtime_profile": "EXT-OFFICIAL-V1",
+      "wall_seconds": 117.247,
+      "citations_count": 1,
+      "source_urls": [
+        "https://sspensions.ap.gov.in/SSP/Downloads/Memo%20No.%203407491_New%20pension%20sanction%20guidelines_Signed.pdf"
+      ],
+      "token_usage": { "prompt_eval_count": 1428, "eval_count": 296 }
+    },
+    {
+      "test_id": "TEST_E",
+      "scheme": "National Blue Mango Student Welfare Scheme XZQ847",
+      "government_level": "CENTRAL",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "status": "PASSED",
+      "generation_status": "INSUFFICIENT_EVIDENCE",
+      "retrieval_mode": "EXTERNAL_OFFICIAL",
+      "runtime_profile": "EXT-OFFICIAL-V1",
+      "wall_seconds": 0.483,
+      "citations_count": 0,
+      "candidates_discovered": 5,
+      "candidates_validated": 0,
+      "candidates_rejected": 5,
+      "summary_status": "NO_VALID_GOV_SOURCES",
+      "token_usage": null
+    },
+    {
+      "test_id": "TEST_F",
+      "status": "SKIPPED",
+      "reason": "Stopped per Section 12 unsafe memory pressure guard: RAM dropped to 0.973 GB free (93% load) after Qwen3-4B loaded during TEST_D."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "phase": "Phase 10.5",
+  "title": "Locked Held-Out TEST Evaluation Protocol",
+  "execution_phase": "Phase 10.6",
+  "timestamp": "2026-11-26T07:35:00+00:00",
+  "target_split": "TEST",
+  "expected_test_cases": 100,
+  "zero_test_access_confirmed": true,
+  "supervision_protocol": {
+    "training_set": "100 canonical DEV claims exclusively",
+    "feature_extraction": "TF-IDF (1-2 grams, min_df=2, max_features=500) fit on DEV only",
+    "total_supervised_fits": 4,
+    "fit_isolation": "Zero TEST claim text, gold label, or metadata shall be accessible during fitting."
+  },
+  "inference_plan": {
+    "B1": {"cases": 100, "output_file": "data/evaluation/results/eval_test_step_10_6_B1_logistic_regression.jsonl"},
+    "B2": {"cases": 100, "output_file": "data/evaluation/results/eval_test_step_10_6_B2_decision_tree.jsonl"},
+    "B3": {"cases": 100, "output_file": "data/evaluation/results/eval_test_step_10_6_B3_random_forest.jsonl"},
+    "B4": {"cases": 100, "output_file": "data/evaluation/results/eval_test_step_10_6_B4_linear_svm.jsonl"},
+    "B5": {"cases": 100, "output_file": "data/evaluation/results/eval_test_step_10_6_B5_standalone_qwen3.jsonl", "cache_dir": "cache/comparative_b5_test"},
+    "B6": {"cases": 100, "output_file": "data/evaluation/results/eval_test_step_10_6_B6_standard_rag.jsonl", "cache_dir": "cache/comparative_b6_test"},
+    "B7": {"cases": 100, "output_file": "data/evaluation/results/eval_test_step_10_6_B7_verity_ai.jsonl", "cache_dir": "cache/comparative_b7_test"}
+  },
+  "total_records_planned": 700,
+  "cache_isolation_policy": {
+    "live_inference_required": true,
+    "substitution_of_dev_cache_prohibited": true,
+    "cache_keys": "Exact SHA-256 hash of complete prompt + model parameters"
+  },
+  "denominator_preservation_and_failure_policy": {
+    "full_denominator_enforced": true,
+    "denominator_n": 100,
+    "silent_drop_prohibited": true,
+    "timeout_handling": "Mark execution_status='TIMEOUT', predicted_verdict='EXECUTION_ERROR'",
+    "parse_failure_handling": "Multi-stage fallback parser; if unrecoverable, execution_status='PARSE_ERROR', predicted_verdict='EXECUTION_ERROR'",
+    "network_error_handling": "Log detailed exception, record execution_status='EXECUTION_ERROR', do not drop claim"
+  },
+  "execution_command": "python scripts/run_comparative_test_evaluation.py --execute"
+}
+

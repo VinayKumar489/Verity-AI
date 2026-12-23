@@ -1,0 +1,19 @@
+{
+  "phase": "11.8.5",
+  "files_modified": [
+    "verity/config.py",
+    "verity/search/scheme_validation.py",
+    "verity/search/source_validator.py",
+    "verity/search/external_policy_service.py",
+    "verity/search/document_acquirer.py",
+    "verity/search/external_retriever.py",
+    "verity/services/assistant_service.py"
+  ],
+  "files_created": [
+    "tests/test_step_11_8_5_tavily_reliability.py"
+  ],
+  "frontend_files_modified": [],
+  "configs_default_yaml_modified": false,
+  "env_modified": false,
+  "frozen_corpus_modified": false
+}

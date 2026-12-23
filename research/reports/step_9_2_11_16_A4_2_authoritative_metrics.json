@@ -1,0 +1,564 @@
+{
+  "meta": {
+    "step": "9.2.11.16",
+    "evaluation_type": "Independent Result Audit and Authoritative Reconstruction",
+    "reference_benchmark_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2"
+  },
+  "arm_metrics": {
+    "arm1": {
+      "total_claims": 100,
+      "completed_claims": 100,
+      "correct_claims": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6448626045400239,
+      "active_macro_f1": 0.5370566027970832,
+      "fixed_6class_macro_f1": 0.3580377351980555,
+      "weighted_f1": 0.6227712311375817,
+      "confusion_matrix": [
+        [
+          25,
+          11,
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          26,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.6172839506172839,
+          "support": 54
+        },
+        "CONTRADICTED": {
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831,
+          "support": 31
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105,
+          "support": 6
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.4827586206896552,
+          "support": 9
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    },
+    "arm2": {
+      "total_claims": 100,
+      "completed_claims": 100,
+      "correct_claims": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6448626045400239,
+      "active_macro_f1": 0.5370566027970832,
+      "fixed_6class_macro_f1": 0.3580377351980555,
+      "weighted_f1": 0.6227712311375817,
+      "confusion_matrix": [
+        [
+          25,
+          11,
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          26,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.6172839506172839,
+          "support": 54
+        },
+        "CONTRADICTED": {
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831,
+          "support": 31
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105,
+          "support": 6
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.4827586206896552,
+          "support": 9
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    },
+    "arm3": {
+      "total_claims": 100,
+      "completed_claims": 100,
+      "correct_claims": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6448626045400239,
+      "active_macro_f1": 0.5370566027970832,
+      "fixed_6class_macro_f1": 0.3580377351980555,
+      "weighted_f1": 0.6227712311375817,
+      "confusion_matrix": [
+        [
+          25,
+          11,
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          26,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.6172839506172839,
+          "support": 54
+        },
+        "CONTRADICTED": {
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831,
+          "support": 31
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105,
+          "support": 6
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.4827586206896552,
+          "support": 9
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    },
+    "arm4": {
+      "total_claims": 100,
+      "completed_claims": 100,
+      "correct_claims": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6448626045400239,
+      "active_macro_f1": 0.5370566027970832,
+      "fixed_6class_macro_f1": 0.3580377351980555,
+      "weighted_f1": 0.6227712311375817,
+      "confusion_matrix": [
+        [
+          25,
+          11,
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          26,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.6172839506172839,
+          "support": 54
+        },
+        "CONTRADICTED": {
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831,
+          "support": 31
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105,
+          "support": 6
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.4827586206896552,
+          "support": 9
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    },
+    "historical_canonical_a0": {
+      "total_claims": 100,
+      "completed_claims": 100,
+      "correct_claims": 61,
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6448626045400239,
+      "active_macro_f1": 0.5370566027970832,
+      "fixed_6class_macro_f1": 0.3580377351980555,
+      "weighted_f1": 0.6227712311375817,
+      "confusion_matrix": [
+        [
+          25,
+          11,
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          26,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "class_metrics": {
+        "SUPPORTED": {
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.6172839506172839,
+          "support": 54
+        },
+        "CONTRADICTED": {
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831,
+          "support": 31
+        },
+        "PARTIALLY_SUPPORTED": {
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105,
+          "support": 6
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.4827586206896552,
+          "support": 9
+        },
+        "CONFLICTING_EVIDENCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    }
+  },
+  "paired_statistical_tests": {
+    "arm3_vs_arm4_stress_cohort": {
+      "contingency_matrix": {
+        "both_correct_n11": 61,
+        "arm_a_only_correct_n10": 0,
+        "arm_b_only_correct_n01": 0,
+        "both_wrong_n00": 39,
+        "total_discordant": 0
+      },
+      "mcnemar_exact_two_sided_p": 1.0,
+      "observed_accuracy_diff": 0.0,
+      "newcombe_paired_95_ci": [
+        -0.008138569605536774,
+        0.008138569605536774
+      ],
+      "discordance_rate": 0.0,
+      "clopper_pearson_discordance_95_ci": [
+        0.0,
+        0.03621669264519054
+      ]
+    },
+    "arm1_vs_arm2_canonical_cohort": {
+      "contingency_matrix": {
+        "both_correct_n11": 61,
+        "arm_a_only_correct_n10": 0,
+        "arm_b_only_correct_n01": 0,
+        "both_wrong_n00": 39,
+        "total_discordant": 0
+      },
+      "mcnemar_exact_two_sided_p": 1.0,
+      "observed_accuracy_diff": 0.0,
+      "newcombe_paired_95_ci": [
+        -0.008138569605536774,
+        0.008138569605536774
+      ],
+      "discordance_rate": 0.0,
+      "clopper_pearson_discordance_95_ci": [
+        0.0,
+        0.03621669264519054
+      ]
+    },
+    "bootstrap_interaction_analysis": {
+      "point_estimate": 0.0,
+      "n_bootstraps": 10000,
+      "bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "is_degenerate": true
+    }
+  },
+  "temporal_passage_recovery_metrics": {
+    "total_evidence_passages": 516,
+    "unique_chunks": 130,
+    "arm4_date_loss_passages": 411,
+    "arm4_date_loss_percentage": 79.65116279069767,
+    "arm3_rescued_passages": 411,
+    "arm3_recovery_rate": 100.0,
+    "concordance_with_arm1": {
+      "arm1": 1.0,
+      "arm2": 1.0,
+      "arm3": 1.0,
+      "arm4": 0.20348837209302326
+    }
+  }
+}

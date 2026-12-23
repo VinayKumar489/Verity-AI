@@ -1,0 +1,30 @@
+{
+  "phase": "11.8.12",
+  "runs_compared": [
+    {
+      "run": "Run 1",
+      "job_id": "job-5e2c58e40e18",
+      "processing_time_s": 382.1,
+      "retrieval_mode": "LOCAL_C4 (buggy routing)",
+      "overall_verdict": "PARTIALLY_SUPPORTED",
+      "notes": "Cold local inference + wrong cross-scheme C4 retrieval."
+    },
+    {
+      "run": "Run 2",
+      "job_id": "job-a89d270a6838",
+      "processing_time_s": 440.2,
+      "retrieval_mode": "EXTERNAL_OFFICIAL",
+      "overall_verdict": null,
+      "notes": "First external run for this MUDRA claim; populated cache/ollama for C1/C2/C4; D8 hit FrozenInstanceError."
+    },
+    {
+      "run": "Run 3",
+      "job_id": "job-57d51ac71bf8",
+      "processing_time_s": 32.94,
+      "retrieval_mode": "EXTERNAL_OFFICIAL",
+      "overall_verdict": "SUPPORTED",
+      "notes": "Reused cache/ollama entries from Run 2 for identical claim text (C1/C2/C4) while executing live Tavily search (1), HTML acquisition (2), E5 embeddings, DeBERTa NLI, and D2-D8."
+    }
+  ],
+  "algorithmic_speedup_claimed": false
+}

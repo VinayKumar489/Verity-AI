@@ -1,0 +1,16 @@
+claim_or_metric,value,source_file
+Canonical O0 fingerprint,ecc66bcea2705ef7,verity/api/routes/health.py
+Frozen C4 corpus chunks,1114,data/vector_store/chunks.json
+Registered sources,19,data/sources.csv
+B7 DEV accuracy,0.61,research/Verity_AI_Research_Evaluation/AUTHORITATIVE_DEV_METRICS.csv
+B7 TEST accuracy,0.33,research/Verity_AI_Research_Evaluation/AUTHORITATIVE_TEST_METRICS.csv
+B7 TEST balanced accuracy,0.3137,research/Verity_AI_Research_Evaluation/AUTHORITATIVE_TEST_METRICS.csv
+B7 TEST macro F1,0.2622,research/Verity_AI_Research_Evaluation/AUTHORITATIVE_TEST_METRICS.csv
+B7 TEST false SUPPORTED,2,research/Verity_AI_Research_Evaluation/AUTHORITATIVE_TEST_METRICS.csv
+B3 TEST accuracy,0.56,research/Verity_AI_Research_Evaluation/AUTHORITATIVE_TEST_METRICS.csv
+B6 TEST accuracy (corrected),0.40,research/Verity_AI_Research_Evaluation/AUTHORITATIVE_TEST_METRICS.csv
+P1 B7 vs B5 exact McNemar p,0.3915,research/reports/step_10_6_statistical_comparisons.json
+P2 B7 vs B6 exact McNemar p,0.3368,research/reports/step_10_6_statistical_comparisons.json
+Final backend pytest count,207 passed / 0 failed,research/reports/step_11_7_6_regression_test_results.json
+Phase 11.7.6 Part A Gemini latency,21.784s,research/reports/step_11_7_6_live_validation_results.json
+Phase 11.7.6 Part B job latency,202.5s elapsed / 203.207s wall,research/reports/step_11_7_6_live_validation_results.json

@@ -1,0 +1,15 @@
+{
+  "phase": "11.8.10",
+  "tests_verified": [
+    "test_05_response_serialization_preserves_decisions_and_ext_metadata",
+    "test_06_http_202_job_serializes_decisions_cleanly"
+  ],
+  "verified_fields": {
+    "status": "COMPLETED",
+    "retrieval_mode": "EXTERNAL_OFFICIAL",
+    "runtime_profile": "EXT-OFFICIAL-V1",
+    "custom_scheme_name": "Pradhan Mantri MUDRA Yojana",
+    "overall_decision_category": "SUPPORTED",
+    "claim_final_decision_non_null": true
+  }
+}

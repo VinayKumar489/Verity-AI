@@ -1,0 +1,25 @@
+{
+  "baseline_id": "B2",
+  "baseline_name": "TF-IDF + Decision Tree",
+  "execution_phase": "10.3",
+  "split": "DEV",
+  "evaluation_mode": "5-fold Stratified Cross-Validation (Pooled OOF)",
+  "total_cases_evaluated": 100,
+  "output_file": "data\\evaluation\\results\\eval_dev_step_10_3_B2_decision_tree.jsonl",
+  "output_file_sha256": "cee5958a3ea5612ab71a281ab7f9c71656f530f043738593add17aeb3f201f72",
+  "successful_cases": 100,
+  "failed_cases": 0,
+  "feature_configuration": {
+    "vectorizer": "TfidfVectorizer",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 500,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "feature_fingerprint": "2d840d0f5ba6e05e"
+  },
+  "model_configuration_fingerprint": "126ed5ad569f68ee"
+}

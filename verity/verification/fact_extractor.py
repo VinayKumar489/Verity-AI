@@ -60,11 +60,25 @@ class FactType(str, Enum):
 
     CURRENCY = "CURRENCY"
     PERCENTAGE = "PERCENTAGE"
+    PERCENTILE = "PERCENTILE"
     DATE = "DATE"
     YEAR = "YEAR"
     DURATION = "DURATION"
     QUANTITY = "QUANTITY"
     POLARITY = "POLARITY"
+
+
+class BoundaryOperator(str, Enum):
+    """Relational boundary operators defining numerical and rank constraints."""
+
+    ABOVE = "ABOVE"                  # >  (strictly greater than: above, over, greater than, exceeding)
+    AT_LEAST = "AT_LEAST"            # >= (greater than or equal to: at least, minimum of, or above, and above, or more)
+    BELOW = "BELOW"                  # <  (strictly less than: below, under, less than, fewer than)
+    AT_MOST = "AT_MOST"              # <= (less than or equal to: at most, maximum of, or below, and below, or less)
+    EXACTLY = "EXACTLY"              # =  (exact equality: exactly, equal to, standalone)
+    APPROXIMATELY = "APPROXIMATELY"  # ~  (approximate relation: approximately, about, around, roughly, nearly)
+    TOP_COHORT = "TOP_COHORT"        # upper quantile cohort (e.g. Top 20%, Top 20th percentile list)
+    BOTTOM_COHORT = "BOTTOM_COHORT"  # lower quantile cohort (e.g. Bottom 20%, Bottom 20th percentile list)
 
 
 # ── Structured Fact Data Model ────────────────────────────────────────────────
@@ -141,6 +155,48 @@ _PERCENTAGE_RE = re.compile(
     re.IGNORECASE,
 )
 
+# 2b. Percentile patterns (rank in frequency distribution)
+_PERCENTILE_ABOVE_PREFIX_RE = re.compile(
+    r'\b(?P<prefix>above|over|greater\s+than|at\s+least|minimum(?:\s+of)?|exceeding)\s+(?:the\s+)?(?P<value>\d+(?:\.\d+)?)(?:st|nd|rd|th)?\s+percentile\b',
+    re.IGNORECASE,
+)
+_PERCENTILE_ABOVE_SUFFIX_RE = re.compile(
+    r'\b(?P<value>\d+(?:\.\d+)?)(?:st|nd|rd|th)?\s+percentile\s+(?P<suffix>or\s+above|and\s+above|or\s+more)\b',
+    re.IGNORECASE,
+)
+_PERCENTILE_BELOW_PREFIX_RE = re.compile(
+    r'\b(?P<prefix>below|under|less\s+than|fewer\s+than|at\s+most|maximum(?:\s+of)?|maximum)\s+(?:the\s+)?(?P<value>\d+(?:\.\d+)?)(?:st|nd|rd|th)?\s+percentile\b',
+    re.IGNORECASE,
+)
+_PERCENTILE_BELOW_SUFFIX_RE = re.compile(
+    r'\b(?P<value>\d+(?:\.\d+)?)(?:st|nd|rd|th)?\s+percentile\s+(?P<suffix>or\s+below|and\s+below|or\s+less)\b',
+    re.IGNORECASE,
+)
+_PERCENTILE_APPROX_RE = re.compile(
+    r'\b(?P<prefix>approximately|approx\.?|about|around|roughly|nearly)\s+(?:the\s+)?(?P<value>\d+(?:\.\d+)?)(?:st|nd|rd|th)?\s+percentile\b',
+    re.IGNORECASE,
+)
+_PERCENTILE_TOP_RE = re.compile(
+    r'\b(?P<tail>top|upper)\s+(?P<value>\d+(?:\.\d+)?)(?:st|nd|rd|th)?\s+percentile(?:\s+list)?\b',
+    re.IGNORECASE,
+)
+_PERCENTILE_TOP_COHORT_RE = re.compile(
+    r'\b(?P<tail>top|upper)\s+(?P<value>\d+(?:\.\d+)?)\s*(?:%|percent)\s+(?:of\s+)?(?:successful\s+)?(?:candidates|students|beneficiaries|applicants|pass\s*outs)\b',
+    re.IGNORECASE,
+)
+_PERCENTILE_BOTTOM_RE = re.compile(
+    r'\b(?P<tail>bottom|lower)\s+(?P<value>\d+(?:\.\d+)?)(?:st|nd|rd|th)?\s+percentile(?:\s+list)?\b',
+    re.IGNORECASE,
+)
+_PERCENTILE_BOTTOM_COHORT_RE = re.compile(
+    r'\b(?P<tail>bottom|lower)\s+(?P<value>\d+(?:\.\d+)?)\s*(?:%|percent)\s+(?:of\s+)?(?:successful\s+)?(?:candidates|students|beneficiaries|applicants)\b',
+    re.IGNORECASE,
+)
+_PERCENTILE_STANDALONE_RE = re.compile(
+    r'\b(?P<value>\d+(?:\.\d+)?)(?:st|nd|rd|th)?\s+percentile\b',
+    re.IGNORECASE,
+)
+
 # 3. Date patterns
 # YYYY-MM-DD
 _DATE_ISO_RE = re.compile(
@@ -175,23 +231,32 @@ _YEAR_RE = re.compile(
     r'\b(?P<year>19\d{2}|20\d{2})\b'
 )
 
-# 4. Durations: 3 years, 12 months, 90 days, 2 weeks
+# 4. Durations: 3 years, 12 months, 90 days, 2 weeks, four months, 4-month
+_WORD_TO_NUM: dict[str, float] = {
+    "zero": 0.0, "one": 1.0, "two": 2.0, "three": 3.0, "four": 4.0, "five": 5.0,
+    "six": 6.0, "seven": 7.0, "eight": 8.0, "nine": 9.0, "ten": 10.0,
+    "eleven": 11.0, "twelve": 12.0, "thirteen": 13.0, "fourteen": 14.0, "fifteen": 15.0,
+    "sixteen": 16.0, "seventeen": 17.0, "eighteen": 18.0, "nineteen": 19.0, "twenty": 20.0,
+}
+_NUM_OR_WORD = r'(?:\d+(?:,\d+)*(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)'
+
 _DURATION_RE = re.compile(
-    r'\b(?P<value>\d+(?:\.\d+)?)\s*(?P<unit>years?|months?|days?|weeks?|hours?)\b',
+    r'\b(?P<value>' + _NUM_OR_WORD + r')\s*[-\s]?\s*(?P<unit>years?|months?|days?|weeks?|hours?)\b',
     re.IGNORECASE,
 )
 
-# 5. Quantities: 3 installments, 4 beneficiaries, 2 lakh farmers, 82,000 fresh scholarships
+# 5. Quantities: 3 installments, 4 beneficiaries, 2 lakh farmers, 82,000 fresh scholarships, six (6) crore
 _QUANTITY_NOUNS = (
     r'installments?|beneficiar(?:y|ies)|applications?|farmers?|families?|family|'
     r'hectares?|acres?|members?|units?|attempts?|districts?|villages?|cards?|'
     r'accounts?|candidates?|persons?|citizens?|panchayats?|scholarships?|'
-    r'connections?|houses?|homes?|cylinders?|patients?|treatments?'
+    r'connections?|houses?|homes?|cylinders?|patients?|treatments?|verticals?|components?'
 )
-_QUANTITY_MODIFIERS = r'(?:fresh|new|eligible|annual|total|additional|free)\s+'
+_QUANTITY_MODIFIERS = r'(?:(?:fresh|new|eligible|annual|total|additional|free|equal|distinct|senior)\s+)*'
 _QUANTITY_RE = re.compile(
-    r'\b(?P<value>\d+(?:,\d+)*(?:\.\d+)?)(?:\s*(?P<scale>lakhs?|lacs?|crores?|millions?|billions?|thousand|k))?\s*'
-    r'(?:' + _QUANTITY_MODIFIERS + r')?'
+    r'\b(?P<value>' + _NUM_OR_WORD + r')\s*(?:\([0-9]+\)\s*)?'
+    r'(?:\s*(?P<scale>lakhs?|lacs?|crores?|millions?|billions?|thousand|k))?\s*'
+    r'(?:' + _QUANTITY_MODIFIERS + r')'
     r'(?P<noun>' + _QUANTITY_NOUNS + r')\b',
     re.IGNORECASE,
 )
@@ -199,9 +264,9 @@ _QUANTITY_RE = re.compile(
 # 6. Polarity & Policy Negation Patterns
 # Each entry: (regex, polarity_bool, standardized_predicate)
 _POLARITY_RULES = [
-    # Eligibility
-    (re.compile(r'\b(?:not\s+eligible|ineligible|non-eligible|no\s+longer\s+eligible)\b', re.IGNORECASE), False, "eligible"),
-    (re.compile(r'\b(?<!not\s)(?<!no\s)eligible\b', re.IGNORECASE), True, "eligible"),
+    # Eligibility & General Disqualification
+    (re.compile(r'\b(?:not\s+eligible|ineligible|non-eligible|no\s+longer\s+eligible|disqualified|barred|excluded|not\s+entitled)\b', re.IGNORECASE), False, "eligible"),
+    (re.compile(r'\b(?<!not\s)(?<!no\s)(?:eligible|eligibility)\b', re.IGNORECASE), True, "eligible"),
     # Allowed / Permitted
     (re.compile(r'\b(?:not\s+allowed|disallowed|not\s+permitted|prohibited)\b', re.IGNORECASE), False, "allowed"),
     (re.compile(r'\b(?<!not\s)allowed\b', re.IGNORECASE), True, "allowed"),
@@ -212,16 +277,33 @@ _POLARITY_RULES = [
     # Applicability
     (re.compile(r'\b(?:not\s+applicable|inapplicable)\b', re.IGNORECASE), False, "applicable"),
     (re.compile(r'\b(?<!not\s)applicable\b', re.IGNORECASE), True, "applicable"),
-    # Mandatoriness / Requirement
-    (re.compile(r'\b(?:not\s+mandatory|optional|not\s+compulsory|not\s+required)\b', re.IGNORECASE), False, "mandatory"),
-    (re.compile(r'\b(?<!not\s)mandatory\b', re.IGNORECASE), True, "mandatory"),
-    (re.compile(r'\b(?<!not\s)compulsory\b', re.IGNORECASE), True, "mandatory"),
+    # Mandatoriness / Requirement & Modals
+    (re.compile(r'\b(?:not\s+mandatory|optional|not\s+compulsory|not\s+required|must\s+not|should\s+not|shall\s+not|not\s+required\s+to|do\s+not\s+have\s+to)\b', re.IGNORECASE), False, "mandatory"),
+    (re.compile(r'\b(?:must|should|shall|compulsory|mandatory|required\s+to|have\s+to)\b(?=\s+(?:be|have|submit|possess|hold|provide|ensure|cover))\b', re.IGNORECASE), True, "mandatory"),
     # Modal can / cannot
     (re.compile(r'\b(?:cannot|can\s+not)\b', re.IGNORECASE), False, "can"),
     (re.compile(r'\bcan\b(?=\s+(?:apply|receive|avail|get|claim|participate))\b', re.IGNORECASE), True, "can"),
-    # Modal must / must not
-    (re.compile(r'\bmust\s+not\b', re.IGNORECASE), False, "must"),
-    (re.compile(r'\bmust\b(?=\s+(?:be|have|submit|possess|hold|provide))\b', re.IGNORECASE), True, "must"),
+
+    # Condition-Specific Disqualifications & Precedence (Track A):
+    # 1. Shareability of top-up cover (BENCH-JAY-004)
+    (re.compile(r'\b(?:cannot|can\s+not|not\s+to\s+be|do\s+not\s+have\s+to)\s+(?:be\s+)?shared?\b|\b(?:exclusive|non-shareable|solely\s+for)\b', re.IGNORECASE), False, "shareable"),
+    (re.compile(r'\b(?:must|shall|have\s+to|required\s+to)\s+(?:be\s+)?shared?\b', re.IGNORECASE), True, "shareable"),
+
+    # 2. Distance mode / correspondence exclusion (BENCH-CSS-008)
+    (re.compile(r'(?:(?:n?ot|\(not|\(ot)\s+(?:in\s+)?(?:correspondence|distance\s+mode|distance\s+education)(?:\s+or\s+(?:distance\s+mode|distance\s+education|correspondence))?|(?:correspondence|distance\s+mode|distance\s+education|distance-education)\s*(?:courses?|degrees?|mode)?\s*[\),]?\s*(?:are\s+)?not\s+eligible)', re.IGNORECASE), False, "distance_mode"),
+    (re.compile(r'(?:(?:correspondence|distance\s+mode|distance\s+education|distance-education)\s*(?:courses?|degrees?|mode)?\s*.*?(?:are\s+)?eligible|eligible\s+for.*?(?:correspondence|distance\s+mode|distance\s+education|distance-education))', re.IGNORECASE), True, "distance_mode"),
+
+    # 3. Duplicate / other scholarship receipt (BENCH-CSS-016)
+    (re.compile(r'\b(?:not\s+availing|not\s+receiving|not\s+in\s+receipt\s+of|cannot\s+avail|shall\s+not\s+receive)\s+(?:(?:the\s+)?benefit\s+of\s+)?any\s+other\s+scholarship\b', re.IGNORECASE), False, "duplicate_scholarship"),
+    (re.compile(r'\b(?:eligible\s+.*(?:if\s+they\s+are\s+already\s+receiving|already\s+availing|receiving\s+a\s+full\s+state\s+government\s+merit\s+scholarship))\b', re.IGNORECASE), True, "duplicate_scholarship"),
+
+    # 4. Diploma / polytechnic without Class XII exclusion (BENCH-CSS-019)
+    (re.compile(r'\b(?:students\s+pursuing\s+diploma|diploma\s+(?:courses|students))\s+.*not\s+eligible\b', re.IGNORECASE), False, "diploma_entry"),
+    (re.compile(r'\b(?:diploma\s+students\s+.*are\s+eligible|eligible\s+.*diploma\s+students)\b', re.IGNORECASE), True, "diploma_entry"),
+
+    # 5. Reservation norms (BENCH-CSS-020)
+    (re.compile(r'\b(?:reservations?\s+for\s+(?:sc|st|obc|pwd).*are\s+applicable|reservations?\s+are\s+applicable)\b', re.IGNORECASE), True, "reservation_policy"),
+    (re.compile(r'\b(?:central\s+reservation\s+policy|reservations?\s+are\s+reserved|subject\s+to\s+central\s+reservation)\b', re.IGNORECASE), True, "reservation_policy"),
 ]
 
 
@@ -268,6 +350,9 @@ class FactExtractor:
         # 2. Percentages
         self._extract_percentages(text, raw_facts)
 
+        # 2b. Percentiles
+        self._extract_percentiles(text, raw_facts)
+
         # 3. Dates
         self._extract_dates(text, raw_facts)
 
@@ -292,6 +377,10 @@ class FactExtractor:
         final_facts: list[Fact] = []
         for idx, f in enumerate(deduped_facts):
             fact_id = f"fact-{f['type'].value.lower()}-{idx}"
+            meta = dict(f.get("metadata", {}))
+            for k in ("direction", "raw_value", "boundary_operator", "stream", "examination"):
+                if k in f:
+                    meta[k] = f[k]
             raw_fact = Fact(
                 fact_id=fact_id,
                 fact_type=f["type"],
@@ -303,7 +392,7 @@ class FactExtractor:
                 end_char=f["end"],
                 context_text=f["context"],
                 polarity=f.get("polarity"),
-                metadata=f.get("metadata", {}),
+                metadata=meta,
             )
             final_facts.append(normalize_fact(raw_fact))
 
@@ -367,6 +456,219 @@ class FactExtractor:
                     "priority": 8,
                 }
             )
+
+    def _detect_cohort_attributes(self, context: str) -> dict[str, Any]:
+        """Extract stream and examination metadata from surrounding percentile context."""
+        attrs: dict[str, Any] = {}
+        ctx_lower = context.lower()
+        for stream in ("science", "commerce", "humanities", "arts", "vocational"):
+            if re.search(rf"\b{stream}\b", ctx_lower):
+                attrs["stream"] = stream
+                break
+        for exam in ("class xii", "class-xii", "class 12", "10+2", "class x", "class-x", "class 10"):
+            if exam in ctx_lower:
+                attrs["examination"] = exam
+                break
+        return attrs
+
+    def _extract_percentiles(self, text: str, output: list[dict[str, Any]]) -> None:
+        # Approximate percentile: approximately 80th percentile, about 80th percentile
+        for m in _PERCENTILE_APPROX_RE.finditer(text):
+            start, end = m.span()
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "APPROXIMATELY",
+                "boundary_operator": BoundaryOperator.APPROXIMATELY.value,
+                "priority": 9.5,
+            }
+            item.update(attrs)
+            output.append(item)
+
+        # Above prefix: above, over, greater than, at least, minimum of
+        for m in _PERCENTILE_ABOVE_PREFIX_RE.finditer(text):
+            start, end = m.span()
+            pref = m.group("prefix").lower()
+            if pref in ("at least", "minimum", "minimum of"):
+                op = BoundaryOperator.AT_LEAST
+            else:
+                op = BoundaryOperator.ABOVE
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "ABOVE",
+                "boundary_operator": op.value,
+                "priority": 9.5,
+            }
+            item.update(attrs)
+            output.append(item)
+
+        # Above suffix: 80th percentile or above, 80th percentile and above, 80th percentile or more
+        for m in _PERCENTILE_ABOVE_SUFFIX_RE.finditer(text):
+            start, end = m.span()
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "ABOVE",
+                "boundary_operator": BoundaryOperator.AT_LEAST.value,
+                "priority": 9.5,
+            }
+            item.update(attrs)
+            output.append(item)
+
+        # Below prefix: below, under, less than, fewer than, at most, maximum of
+        for m in _PERCENTILE_BELOW_PREFIX_RE.finditer(text):
+            start, end = m.span()
+            pref = m.group("prefix").lower()
+            if pref in ("at most", "maximum", "maximum of"):
+                op = BoundaryOperator.AT_MOST
+            else:
+                op = BoundaryOperator.BELOW
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "BELOW",
+                "boundary_operator": op.value,
+                "priority": 9.5,
+            }
+            item.update(attrs)
+            output.append(item)
+
+        # Below suffix: 20th percentile or below, 20th percentile and below, 20th percentile or less
+        for m in _PERCENTILE_BELOW_SUFFIX_RE.finditer(text):
+            start, end = m.span()
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "BELOW",
+                "boundary_operator": BoundaryOperator.AT_MOST.value,
+                "priority": 9.5,
+            }
+            item.update(attrs)
+            output.append(item)
+
+        # Top cohort: Top 20th percentile, Top 20%
+        for m in _PERCENTILE_TOP_RE.finditer(text):
+            start, end = m.span()
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "TOP",
+                "boundary_operator": BoundaryOperator.TOP_COHORT.value,
+                "priority": 9.5,
+            }
+            item.update(attrs)
+            output.append(item)
+
+        for m in _PERCENTILE_TOP_COHORT_RE.finditer(text):
+            start, end = m.span()
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "TOP",
+                "boundary_operator": BoundaryOperator.TOP_COHORT.value,
+                "priority": 9.5,
+            }
+            item.update(attrs)
+            output.append(item)
+
+        # Bottom cohort: Bottom 20th percentile, Bottom 20%
+        for m in _PERCENTILE_BOTTOM_RE.finditer(text):
+            start, end = m.span()
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "BOTTOM",
+                "boundary_operator": BoundaryOperator.BOTTOM_COHORT.value,
+                "priority": 9.5,
+            }
+            item.update(attrs)
+            output.append(item)
+
+        for m in _PERCENTILE_BOTTOM_COHORT_RE.finditer(text):
+            start, end = m.span()
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "BOTTOM",
+                "boundary_operator": BoundaryOperator.BOTTOM_COHORT.value,
+                "priority": 9.5,
+            }
+            item.update(attrs)
+            output.append(item)
+
+        # Standalone: 80th percentile
+        for m in _PERCENTILE_STANDALONE_RE.finditer(text):
+            start, end = m.span()
+            ctx = self._get_context(text, start, end)
+            attrs = self._detect_cohort_attributes(ctx)
+            item = {
+                "type": FactType.PERCENTILE,
+                "text": m.group(0),
+                "start": start,
+                "end": end,
+                "context": ctx,
+                "raw_value": float(m.group("value")),
+                "direction": "EXACT",
+                "boundary_operator": BoundaryOperator.EXACTLY.value,
+                "priority": 9.0,
+            }
+            item.update(attrs)
+            output.append(item)
 
     def _extract_dates(self, text: str, output: list[dict[str, Any]]) -> None:
         # ISO

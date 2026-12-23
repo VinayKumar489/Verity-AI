@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-11T16:13:04.519318+00:00",
+  "scripts_created": [
+    "scripts/start_verity_ai.ps1",
+    "scripts/stop_verity_ai.ps1",
+    "scripts/check_verity_ai.ps1"
+  ],
+  "launcher_test_result": {
+    "start_exit_code": 0,
+    "backend_bound_to": "127.0.0.1:8000 (--workers 1)",
+    "frontend_bound_to": "127.0.0.1:3000 (http://localhost:3000)",
+    "frontend_http_up": true,
+    "backend_http_up": true,
+    "ollama_up": true,
+    "model_qwen3_4b_ready": true,
+    "c4_corpus_present": true,
+    "stop_exit_code": 0,
+    "postgresql_and_ollama_preserved_on_stop": true
+  }
+}

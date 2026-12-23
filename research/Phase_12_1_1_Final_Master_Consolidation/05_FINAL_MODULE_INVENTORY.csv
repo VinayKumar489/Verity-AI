@@ -1,0 +1,39 @@
+module_path,layer,role,benchmark_or_extension,key_responsibility
+verity/config.py,Core,Configuration,Both,Pydantic Settings for LLM Decision Embedding VectorStore Search and AssistantConfig
+verity/api/main.py,Backend API,App Entry,Extension,FastAPI app creation CORS and router mounting
+verity/api/concurrency.py,Backend API,Concurrency,Extension,Shared single-worker CPU inference lock (HTTP 429 guard)
+verity/api/verify_jobs.py,Backend API,Jobs,Extension,Durable disk-backed HTTP 202 background job manager with dedup_key
+verity/api/routes/health.py,Backend API,Health,Extension,API DB and /health/runtime status endpoints
+verity/api/routes/verification.py,Backend API,Verification,Extension,/verify /verify/progress and /verify/jobs/* endpoints
+verity/api/routes/assistant.py,Backend API,Assistant,Extension,/assistant/generate and /assistant/progress/* endpoints
+verity/api/routes/history.py,Backend API,History,Extension,/verifications and /claims/{id}/evidence endpoints
+verity/services/verification_service.py,Services,Verification,Both,Orchestrates C1-C4 and D0-D8 with exclusive LOCAL_C4 vs EXTERNAL_OFFICIAL routing
+verity/services/assistant_service.py,Services,Assistant,Extension,Hybrid Gemini/Ollama QA with adaptive retrieval structured JSON and policy overlay
+verity/services/persistence_coordinator.py,Services,Persistence,Extension,Persists runs claims evidence (content_sha256) signals provenance and search logs
+verity/search/scheme_validation.py,External Search,Validation,Extension,Consent PII screening custom scheme validation and distinctive-token relevance
+verity/search/external_policy_service.py,External Search,Orchestrator,Extension,Request-scoped discover_pool with immutable dataclasses.replace provenance
+verity/search/external_retriever.py,External Search,Pipeline,Extension,Tavily search validation acquisition chunking and temp VectorStore ranking
+verity/search/source_validator.py,External Search,Security,Extension,gov.in/nic.in allowlist SSRF IP/DNS checks and scheme relevance
+verity/search/document_acquirer.py,External Search,Acquisition,Extension,25 MiB streaming HTML/PDF fetcher with %PDF- signature & strict TLS
+verity/search/tavily_client.py,External Search,Client,Extension,Tavily API client with auth/quota/connection error mapping
+verity/claims/extractor.py,Claims,C1,Both,Atomic factual claim extraction
+verity/claims/classifier.py,Claims,C2,Both,Batch claim type classification
+verity/claims/matcher.py,Claims,C4,Both,Evidence-to-claim matching (compact_schema=True in O0)
+verity/retrieval/retriever.py,Retrieval,C3,Both,Scheme-isolated dense evidence retriever (EvidenceResult frozen dataclass)
+verity/retrieval/vector_store.py,Retrieval,Storage,Both,FAISS IndexFlatIP + chunks.json loader
+verity/verification/nli.py,Verification,D1,Both,Cross-encoder NLI entailment/contradiction scoring
+verity/verification/consistency.py,Verification,D2,Both,Numerical and consistency checks
+verity/verification/temporal.py,Verification,D3,Both,Reference-date temporal applicability validation
+verity/verification/contradiction.py,Verification,D4,Both,Phase-aware contradiction detection
+verity/verification/source_reliability.py,Verification,D5,Both,Authority-tier source reliability assessment
+verity/verification/provenance.py,Verification,D6,Both,Evidence provenance validation
+verity/verification/signal_aggregator.py,Verification,D7,Both,Multi-signal aggregation
+verity/verification/final_decision.py,Verification,D8,Both,Final 6-class decision engine with isolated EXT-OFFICIAL-V1 safeguards
+verity/llm/ollama_client.py,LLM,Local Provider,Both,Ollama qwen3:4b-instruct-2507-q4_K_M client with cache
+verity/llm/gemini_client.py,LLM,Cloud Provider,Extension,google-genai client for Gemini Assistant (gemini-2.5-flash)
+verity/db/models/,Database,ORM,Extension,SQLAlchemy 2.0 models (6 core tables)
+Frontend/app/page.tsx,Frontend,Shell,Extension,8-module dashboard Overview and Settings separation
+Frontend/lib/api.ts,Frontend,API Client,Extension,Typed fetch helpers for verification jobs assistant and history
+Frontend/components/ai-assistant.tsx,Frontend,UI,Extension,Hybrid provider selector structured rendering citations and handoff
+Frontend/components/live-verification.tsx,Frontend,UI,Extension,HTTP 202 job submission polling localStorage recovery and Decision Unavailable banner
+Frontend/components/government-scheme-selector.tsx,Frontend,UI,Extension,5 canonical schemes + Other Government Scheme (Central/State + consent)

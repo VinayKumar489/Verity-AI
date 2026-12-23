@@ -1,0 +1,29 @@
+{
+  "total_gold_supported": 54,
+  "supported_correct": 25,
+  "supported_incorrect": 29,
+  "supported_recall": 0.463,
+  "error_verdict_transitions": {
+    "CONTRADICTED": 11,
+    "INSUFFICIENT_EVIDENCE": 10,
+    "PARTIALLY_SUPPORTED": 8
+  },
+  "root_cause_breakdown": {
+    "hallucinated_direct_contradiction": {
+      "count": 11,
+      "percentage_of_supported_errors": 37.93,
+      "mechanism": "4B LLM NLI module hallucinated that official phrasing contradicted valid claim facts."
+    },
+    "retrieval_miss_or_unranked": {
+      "count": 10,
+      "percentage_of_supported_errors": 34.48,
+      "mechanism": "Top-3 dense retrieval returned topically adjacent chunks that lacked the specific statutory clause."
+    },
+    "subclaim_splintering_over_conservatism": {
+      "count": 8,
+      "percentage_of_supported_errors": 27.59,
+      "mechanism": "Compound factual claims decomposed into multiple sub-claims where one sub-clause was marked unverified."
+    }
+  },
+  "safeguard_retention_warning": "While addressing false contradictions and subclaim splintering can recover up to 19 SUPPORTED claims, loosening contradiction thresholds risks increasing false SUPPORTED errors on CONTRADICTED claims (compromising the 90.00% safety error reduction achieved over traditional models)."
+}

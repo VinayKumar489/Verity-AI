@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-12-20T06:29:00.812082+00:00",
+  "host_ram_total_gb": 15.68,
+  "host_ram_available_gb": 8.46,
+  "fresh_l5_run1_cold_s": 127.232,
+  "fresh_l5_run2_warm_s": 23.362,
+  "fresh_l5_run3_conditional_warm_s": 57.194
+}

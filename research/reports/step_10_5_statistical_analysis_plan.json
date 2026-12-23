@@ -1,0 +1,76 @@
+{
+  "phase": "Phase 10.5",
+  "title": "Locked Statistical Analysis Plan for Comparative Evaluation",
+  "timestamp": "2026-11-26T07:35:00+00:00",
+  "primary_hypothesis_family": {
+    "P1": {
+      "hypothesis_id": "P1",
+      "treatment": "B7 Proposed Verity AI",
+      "control": "B5 Standalone Qwen3-4B",
+      "metric": "Overall Verification Accuracy",
+      "test_type": "Exact two-sided paired McNemar test",
+      "interval_method": "Newcombe Method 10 paired difference 95% confidence interval",
+      "nominal_alpha": 0.05,
+      "directionality": "Delta = p_B7 - p_B5; positive indicates B7 superiority"
+    },
+    "P2": {
+      "hypothesis_id": "P2",
+      "treatment": "B7 Proposed Verity AI",
+      "control": "B6 Standard Dense RAG (Corrected)",
+      "metric": "Overall Verification Accuracy",
+      "test_type": "Exact two-sided paired McNemar test",
+      "interval_method": "Newcombe Method 10 paired difference 95% confidence interval",
+      "nominal_alpha": 0.05,
+      "directionality": "Delta = p_B7 - p_B6; positive indicates B7 superiority"
+    },
+    "multiplicity_documentation": "Both primary hypotheses are evaluated at nominal alpha = 0.05 without combined family-wise error rate adjustment. On DEV, P1 achieved p < 0.001 while P2 had an observed difference of +4.00 pp (p = 0.6271), making P2 the key confirmatory test on held-out TEST data."
+  },
+  "secondary_hypothesis_family": {
+    "H3": {
+      "hypothesis_id": "H3",
+      "treatment": "B6 Standard Dense RAG (Corrected)",
+      "control": "B5 Standalone Qwen3-4B",
+      "metric": "Overall Verification Accuracy",
+      "test_type": "Exact two-sided paired McNemar test",
+      "interval_method": "Newcombe Method 10 paired difference 95% confidence interval"
+    },
+    "H4": {
+      "hypothesis_id": "H4",
+      "treatment": "B7 Proposed Verity AI",
+      "control": "B4 Best Traditional Supervised (Linear SVM)",
+      "metric": "Overall Verification Accuracy",
+      "test_type": "Exact two-sided paired McNemar test",
+      "interval_method": "Newcombe Method 10 paired difference 95% confidence interval",
+      "qualification": "Evaluated against pooled out-of-fold predictions on DEV, and against fixed DEV-fitted model predictions on TEST."
+    },
+    "multiplicity_control": {
+      "procedure": "Benjamini-Hochberg False Discovery Rate (FDR) control at q = 0.05",
+      "supplementary_fwer": "Holm-Bonferroni step-down correction"
+    }
+  },
+  "metric_definitions_and_conventions": {
+    "accuracy": "Proportion of cases where predicted_verdict equals expected_category out of total cases (N=100).",
+    "balanced_accuracy": "Unweighted arithmetic mean of recall across active classes with non-zero support in ground truth. Strictly equivalent to active_macro_recall.",
+    "prospective_active_class_convention": "Active classes are defined dynamically as C_active = {c in LABEL_ORDER : Support(c) > 0}. This ensures mathematical validity regardless of whether TEST contains 4, 5, or 6 active ground truth classes.",
+    "active_macro_precision": "Unweighted arithmetic mean of precision across classes in C_active.",
+    "active_macro_recall": "Unweighted arithmetic mean of recall across classes in C_active (identically equals balanced accuracy).",
+    "active_macro_f1": "Unweighted arithmetic mean of harmonic mean F1 scores across classes in C_active.",
+    "fixed_six_class_macro_f1": "Unweighted arithmetic mean of F1 scores across all six canonical schema classes, with 0.0 assigned to unrepresented classes.",
+    "weighted_f1": "Precision-recall harmonic mean weighted by ground truth class support.",
+    "safety_metrics": {
+      "false_supported_count": "Total count of claims where ground_truth != 'SUPPORTED' but predicted_verdict == 'SUPPORTED'.",
+      "false_supported_on_contradicted": "Count of claims where ground_truth == 'CONTRADICTED' but predicted_verdict == 'SUPPORTED'.",
+      "false_conflicting_count": "Count of claims where ground_truth != 'CONFLICTING_EVIDENCE' but predicted_verdict == 'CONFLICTING_EVIDENCE'.",
+      "execution_failure_count": "Count of claims where execution_status != 'SUCCESS'."
+    },
+    "label_order": [
+      "SUPPORTED",
+      "CONTRADICTED",
+      "PARTIALLY_SUPPORTED",
+      "INSUFFICIENT_EVIDENCE",
+      "CONFLICTING_EVIDENCE",
+      "TEMPORALLY_UNDETERMINED"
+    ]
+  }
+}
+

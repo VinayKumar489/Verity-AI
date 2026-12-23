@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-20T06:29:00.812082+00:00",
+  "dataset": "data/evaluation/benchmark_dataset.jsonl",
+  "split": "DEV (100 cases, zero TEST access)",
+  "model": "qwen3:4b-instruct-2507-q4_K_M (0edcdef34593)",
+  "embeddings": "intfloat/multilingual-e5-small (384-dim)",
+  "corpus": "Frozen C4 (1,114 chunks)",
+  "profiles": {
+    "O0": "Historical frozen C4 reference",
+    "L4": "C4-Revised + ultra-compact C4 (fast path disabled)",
+    "L5": "L4 + deterministic numeric fast path enabled"
+  },
+  "prespecified_promotion_gates": {
+    "execution_completion": "100/100",
+    "accuracy_min": 0.61,
+    "balanced_accuracy_min": 0.6449,
+    "active_macro_f1_min": 0.5371,
+    "weighted_f1_min": 0.6228,
+    "max_total_false_supported": 2,
+    "max_false_supported_on_contradicted": 1,
+    "new_false_supported_on_contradicted_vs_l4": 0
+  }
+}

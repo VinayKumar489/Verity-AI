@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-22T11:32:00+00:00",
+  "reconciliation": [
+    {
+      "event": "Original uncached verification",
+      "run_id": "0d22b86d-9af4-49de-9e8c-73db903d5867",
+      "request_id": "req-5e851ab31618",
+      "source_answer_id": "asst-asst-5c19f549b8e7",
+      "processing_time_ms": 1353365.37,
+      "user_observed_backend_wall_s": 1424.72,
+      "cache_status": "uncached"
+    },
+    {
+      "event": "Browser client timeout",
+      "configured_timeout_s": 1200,
+      "behavior": "Frontend AbortController cancelled browser HTTP wait at 1200s; backend continued synchronous execution and persisted Run 1."
+    },
+    {
+      "event": "Displayed verification report",
+      "run_id": "9d909c52-c52b-4165-b9f7-04431ae90d59",
+      "request_id": "req-a74009ec5f54",
+      "source_answer_id": "asst-asst-5c19f549b8e7",
+      "processing_time_ms": 2926.33,
+      "displayed_duration_s": 2.9,
+      "cache_status": "warm_cached_replay"
+    }
+  ]
+}

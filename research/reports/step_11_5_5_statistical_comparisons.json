@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-20T06:29:00.812082+00:00",
+  "O0_vs_L4": {
+    "comparison": "L4_vs_O0",
+    "n": 100,
+    "both_correct_n11": 54,
+    "a_only_correct_regressions": 7,
+    "b_only_correct_rescues": 0,
+    "both_incorrect_n00": 39,
+    "accuracy_diff_pp": -7,
+    "mcnemar_exact_two_sided_p": 0.015625,
+    "newcombe_95_ci_pp": [
+      -11.89,
+      -2.02
+    ],
+    "prediction_agreement_rate": 0.85,
+    "correctness_pearson_r": 0.8663339822384793,
+    "regression_case_ids": [
+      "BENCH-CSS-008",
+      "BENCH-JAY-014",
+      "BENCH-PMA-002",
+      "BENCH-PMA-007",
+      "BENCH-PMK-004",
+      "BENCH-PMK-013",
+      "BENCH-PMK-015"
+    ],
+    "rescue_case_ids": []
+  },
+  "O0_vs_L5": {
+    "comparison": "L5_vs_O0",
+    "n": 100,
+    "both_correct_n11": 54,
+    "a_only_correct_regressions": 7,
+    "b_only_correct_rescues": 0,
+    "both_incorrect_n00": 39,
+    "accuracy_diff_pp": -7,
+    "mcnemar_exact_two_sided_p": 0.015625,
+    "newcombe_95_ci_pp": [
+      -11.89,
+      -2.02
+    ],
+    "prediction_agreement_rate": 0.85,
+    "correctness_pearson_r": 0.8663339822384793,
+    "regression_case_ids": [
+      "BENCH-CSS-008",
+      "BENCH-JAY-014",
+      "BENCH-PMA-002",
+      "BENCH-PMA-007",
+      "BENCH-PMK-004",
+      "BENCH-PMK-013",
+      "BENCH-PMK-015"
+    ],
+    "rescue_case_ids": []
+  },
+  "L4_vs_L5": {
+    "comparison": "L5_vs_L4",
+    "n": 100,
+    "both_correct_n11": 54,
+    "a_only_correct_regressions": 0,
+    "b_only_correct_rescues": 0,
+    "both_incorrect_n00": 46,
+    "accuracy_diff_pp": 0,
+    "mcnemar_exact_two_sided_p": 1.0,
+    "newcombe_95_ci_pp": [
+      -0.3,
+      0.3
+    ],
+    "prediction_agreement_rate": 1.0,
+    "correctness_pearson_r": 1.0,
+    "regression_case_ids": [],
+    "rescue_case_ids": []
+  }
+}

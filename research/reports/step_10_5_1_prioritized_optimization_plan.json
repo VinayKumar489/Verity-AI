@@ -1,0 +1,45 @@
+{
+  "phase": "Phase 10.5.1",
+  "title": "Bounded and Scientifically Grounded Optimization Plan",
+  "timestamp": "2026-11-26T07:45:00+00:00",
+  "aspirational_targets_assessment": {
+    "target_accuracy": "> 90%",
+    "target_active_precision": "> 90%",
+    "target_active_recall": "> 90%",
+    "target_active_f1": "> 90%",
+    "target_balanced_accuracy": "> 90%",
+    "achievability_verdict": "NOT ATTAINABLE WITHIN CONSTRAINED 4B LOCAL CPU STACK",
+    "mathematical_limitation": "Fixed 6-class macro metrics are mathematically capped at 66.67% on DEV due to 2 unrepresented classes with zero ground truth support. Active 4-class metrics could realistically reach 70-75% with bounded optimizations, but >90% is unrealistic without frontier models or specialized fine-tuning."
+  },
+  "prioritized_candidates": [
+    {
+      "priority": 1,
+      "candidate_id": "OPT-2",
+      "title": "Strict Contradiction Gating & Calibrated Multi-Clause Aggregation",
+      "target_gain": "+5 to +8 percentage points accuracy (reaching ~66-69% DEV accuracy)",
+      "target_focus": "Recover false CONTRADICTED and false PARTIALLY_SUPPORTED verdicts on genuine SUPPORTED claims without compromising safety on true CONTRADICTED claims.",
+      "selection_criteria": "Net DEV accuracy increase without exceeding <= 2 False SUPPORTED errors.",
+      "estimated_time_budget_hours": 8
+    },
+    {
+      "priority": 2,
+      "candidate_id": "OPT-3",
+      "title": "Hybrid BM25 + Dense Retrieval Fusion",
+      "target_gain": "+2 to +4 percentage points accuracy (recovering 3-4 retrieval misses)",
+      "target_focus": "Ensure statutory keyword numbers (e.g. 'Rs. 6000', 'May 2019') are retrieved alongside semantic matches.",
+      "selection_criteria": "Top-3 retrieval recall >= 95% on gold sources.",
+      "estimated_time_budget_hours": 6
+    },
+    {
+      "priority": 3,
+      "candidate_id": "OPT-1",
+      "title": "Evaluator LLM Scaling (Optional Future Work)",
+      "target_gain": "+10 to +15 percentage points (reaching ~75-80% accuracy)",
+      "target_focus": "Upgrade from 4B CPU model to 8B/14B local or frontier cloud API.",
+      "selection_criteria": "Requires dedicated GPU or cloud API keys; deferred to future work.",
+      "estimated_time_budget_hours": 12
+    }
+  ],
+  "recommended_total_time_budget": "14 engineering hours (1.5 working days)",
+  "recommended_verdict": "TARGETED OPTIMIZATION JUSTIFIED \u2014 CLEAR PERFORMANCE BOTTLENECK IDENTIFIED"
+}

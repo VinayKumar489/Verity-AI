@@ -1,0 +1,70 @@
+{
+  "safety_gating_status": {
+    "total_false_supported_threshold": 2,
+    "false_supported_on_contradicted_threshold": 1,
+    "o0_status": {
+      "total_false_supported": 2,
+      "false_supported_on_contradicted": 1,
+      "passed_thresholds": true
+    },
+    "o1_status": {
+      "total_false_supported": 2,
+      "false_supported_on_contradicted": 1,
+      "passed_thresholds": true
+    },
+    "o2_status": {
+      "total_false_supported": 1,
+      "false_supported_on_contradicted": 0,
+      "passed_thresholds": true
+    },
+    "o3_status": {
+      "total_false_supported": 1,
+      "false_supported_on_contradicted": 0,
+      "passed_thresholds": true
+    }
+  },
+  "o1_transitions": {
+    "recovered_cases_count": 4,
+    "recovered_cases": [
+      {
+        "case_id": "BENCH-CSS-010",
+        "gold": "SUPPORTED",
+        "o0_pred": "PARTIALLY_SUPPORTED",
+        "o1_pred": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-JAY-009",
+        "gold": "SUPPORTED",
+        "o0_pred": "PARTIALLY_SUPPORTED",
+        "o1_pred": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-005",
+        "gold": "SUPPORTED",
+        "o0_pred": "PARTIALLY_SUPPORTED",
+        "o1_pred": "SUPPORTED"
+      },
+      {
+        "case_id": "BENCH-PMU-012",
+        "gold": "SUPPORTED",
+        "o0_pred": "PARTIALLY_SUPPORTED",
+        "o1_pred": "SUPPORTED"
+      }
+    ],
+    "regressed_cases_count": 1,
+    "regressed_cases": [
+      {
+        "case_id": "BENCH-CSS-011",
+        "gold": "CONTRADICTED",
+        "o0_pred": "CONTRADICTED",
+        "o1_pred": "INSUFFICIENT_EVIDENCE"
+      }
+    ],
+    "net_gain": 3
+  },
+  "o2_transitions": {
+    "recovered_count": 2,
+    "regressed_count": 14,
+    "net_loss": 12
+  }
+}

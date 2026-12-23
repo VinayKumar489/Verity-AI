@@ -1,0 +1,5 @@
+Stage,Source_Location,Calls_Per_Answer_2Claims,Prompt_Tokens_Observed,Output_Tokens_Observed,Sequential_or_Batched,Notes
+C1 Claim Extraction,verity/claims/extractor.py:264,1,Not in single-run log,Not in single-run log,1 call per answer,Decomposed input into 2 atomic claims
+C2 Claim Classification,verity/claims/classifier.py:280,2,Not in single-run log,Not in single-run log,Sequential (1 per claim),"Classified Claim 0=FINANCIAL, Claim 1=PROCEDURAL"
+C4 Evidence Matching,verity/claims/matcher.py:662,2 (+optional repair :712),1703 (Claim 1 observed),640 (Claim 1 observed),1 batched call per claim (5 passages),compact_schema=False default causes ~640 output tokens (~205s CPU gen)
+D0-D8 Verification Stages,verity/verification/*.py,0,0,0,N/A (Deterministic / NLI),Zero LLM calls in D0-D8

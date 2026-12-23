@@ -1,0 +1,56 @@
+{
+  "title": "Verity AI Structured Assistant Output Schema (Phase 11.7.3)",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ANSWERED", "INSUFFICIENT_EVIDENCE"]
+    },
+    "direct_answer": { "type": "string" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "heading": { "type": "string" },
+          "paragraphs": { "type": "array", "items": { "type": "string" } },
+          "bullets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": { "type": "string" },
+                "cited_indices": { "type": "array", "items": { "type": "integer" } }
+              },
+              "required": ["text", "cited_indices"]
+            }
+          },
+          "cited_indices": { "type": "array", "items": { "type": "integer" } }
+        },
+        "required": ["heading", "paragraphs", "bullets", "cited_indices"]
+      }
+    },
+    "key_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" },
+          "cited_indices": { "type": "array", "items": { "type": "integer" } }
+        },
+        "required": ["label", "value", "cited_indices"]
+      }
+    },
+    "evidence_limitations": { "type": "array", "items": { "type": "string" } },
+    "cited_indices": { "type": "array", "items": { "type": "integer" } }
+  },
+  "required": [
+    "status",
+    "direct_answer",
+    "sections",
+    "key_facts",
+    "evidence_limitations",
+    "cited_indices"
+  ]
+}

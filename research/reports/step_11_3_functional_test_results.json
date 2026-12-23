@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-11T16:03:50.784313+00:00",
+  "frontend_validation": {
+    "tsc_noEmit": {
+      "exit_code": 0,
+      "status": "PASSED"
+    },
+    "next_build": {
+      "exit_code": 0,
+      "status": "PASSED",
+      "next_version": "16.4.6",
+      "static_pages": 3
+    },
+    "automated_browser_testing": {
+      "status": "UNAVAILABLE",
+      "reason": "Playwright not installed, chrome/msedge not on PATH, Chrome DevToolsActivePort inactive"
+    }
+  },
+  "backend_pytest_suites": [
+    {
+      "command": "python -m pytest tests/test_api_integration_step_11_2.py tests/test_api_functional_step_11_3.py -v",
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 11.17
+    },
+    {
+      "command": "python -m pytest tests/test_api_health.py tests/test_api_history.py tests/test_api_verification.py tests/test_schemas.py tests/test_verification_persistence.py -v",
+      "passed": 107,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 11.91
+    }
+  ],
+  "total_pytest_passed": 124,
+  "total_pytest_failed": 0,
+  "total_pytest_skipped": 0,
+  "persisted_record_verified": {
+    "id": "e40c670f-c76e-4896-b137-7d90079e8d91",
+    "status": "COMPLETED",
+    "scheme": "PM-KISAN",
+    "claims_count": 1,
+    "evidence_count": 5
+  }
+}

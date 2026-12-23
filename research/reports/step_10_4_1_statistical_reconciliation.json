@@ -1,0 +1,79 @@
+{
+  "primary_hypotheses": {
+    "P1_B7_vs_B5": {
+      "comparison": "B7 Proposed Verity AI vs B5 Standalone Qwen3",
+      "accuracy_B7": 0.61,
+      "accuracy_B5": 0.37,
+      "accuracy_diff_pp": 24.0,
+      "both_correct_n11": 28,
+      "both_incorrect_n00": 30,
+      "b7_only_correct_n10": 33,
+      "comparator_only_correct_n01": 9,
+      "total_discordant": 42,
+      "mcnemar_exact_two_sided_p": 0.0002715392342906853,
+      "newcombe_paired_95_ci": [
+        0.1185773922187686,
+        0.3504164946535172
+      ],
+      "is_significant_nominal_05": true
+    },
+    "P2_B7_vs_B6": {
+      "comparison": "B7 Proposed Verity AI vs B6 Standard Dense RAG (Corrected)",
+      "accuracy_B7": 0.61,
+      "accuracy_B6": 0.57,
+      "accuracy_diff_pp": 4.0,
+      "both_correct_n11": 40,
+      "both_incorrect_n00": 22,
+      "b7_only_correct_n10": 21,
+      "comparator_only_correct_n01": 17,
+      "total_discordant": 38,
+      "mcnemar_exact_two_sided_p": 0.6271025701571489,
+      "newcombe_paired_95_ci": [
+        -0.07938449678230727,
+        0.1576268195291501
+      ],
+      "is_significant_nominal_05": false
+    }
+  },
+  "secondary_hypotheses": {
+    "H3_B6_vs_B5": {
+      "comparison": "B6 Standard Dense RAG (Corrected) vs B5 Standalone Qwen3",
+      "accuracy_B6": 0.57,
+      "accuracy_B5": 0.37,
+      "accuracy_diff_pp": 20.0,
+      "both_correct_n11": 31,
+      "both_incorrect_n00": 37,
+      "b6_only_correct_n10": 26,
+      "comparator_only_correct_n01": 6,
+      "total_discordant": 32,
+      "mcnemar_p_raw": 0.0005350527353584766,
+      "newcombe_paired_95_ci": [
+        0.09415501326526853,
+        0.2979121990268966
+      ],
+      "bh_adjusted_p": 0.0010701054707169533,
+      "hb_adjusted_p": 0.0010701054707169533,
+      "bh_significant_05": true
+    },
+    "H4_B7_vs_Best_Traditional_B4": {
+      "comparison": "B7 Proposed Verity AI vs Best Traditional (B4 Linear SVM)",
+      "accuracy_B7": 0.61,
+      "accuracy_B4": 0.62,
+      "accuracy_diff_pp": -1.0,
+      "both_correct_n11": 29,
+      "both_incorrect_n00": 6,
+      "b7_only_correct_n10": 32,
+      "comparator_only_correct_n01": 33,
+      "total_discordant": 65,
+      "mcnemar_p_raw": 1.0,
+      "newcombe_paired_95_ci": [
+        -0.1649898793431082,
+        0.14558747610157038
+      ],
+      "bh_adjusted_p": 1.0,
+      "hb_adjusted_p": 1.0,
+      "bh_significant_05": false,
+      "qualification": "Tested on pooled out-of-fold predictions; subject to in-domain CV training dependence."
+    }
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "hashes": {
+    "benchmark_dataset_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "a0_prediction_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+    "a2_prediction_sha256": "5b830a712b3f0f146fa7d97b788d28d8c383fe24be32586371139e7d1dac709b",
+    "manifest_sha256": "08c976ddbdf2d2e228a1b34d9197b3d91b8a567df4abe221babcf9c5f641ba5d",
+    "paired_sha256": "754bd67e05c7ae5b2f3ffd2abfa059f9970385ce8bd130e082a5111799205516"
+  },
+  "metrics_a0": {
+    "correct": 61,
+    "accuracy": 0.61,
+    "balanced_accuracy": 0.6448626045400239,
+    "macro_precision_active": 0.5391737891737892,
+    "macro_recall_active": 0.6448626045400239,
+    "macro_f1_active": 0.5370566027970832,
+    "macro_f1_all": 0.3580377351980555,
+    "weighted_precision": 0.7468461538461539,
+    "weighted_recall": 0.61,
+    "weighted_f1": 0.6227712311375817,
+    "per_class": {
+      "SUPPORTED": {
+        "tp": 25,
+        "pred": 27,
+        "gold": 54,
+        "prec": 0.9259259259259259,
+        "rec": 0.46296296296296297,
+        "f1": 0.617283950617284
+      },
+      "CONTRADICTED": {
+        "tp": 26,
+        "pred": 40,
+        "gold": 31,
+        "prec": 0.65,
+        "rec": 0.8387096774193549,
+        "f1": 0.7323943661971831
+      },
+      "PARTIALLY_SUPPORTED": {
+        "tp": 3,
+        "pred": 13,
+        "gold": 6,
+        "prec": 0.23076923076923078,
+        "rec": 0.5,
+        "f1": 0.3157894736842105
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "tp": 7,
+        "pred": 20,
+        "gold": 9,
+        "prec": 0.35,
+        "rec": 0.7777777777777778,
+        "f1": 0.48275862068965514
+      },
+      "CONFLICTING_EVIDENCE": {
+        "tp": 0,
+        "pred": 0,
+        "gold": 0,
+        "prec": 0.0,
+        "rec": 0.0,
+        "f1": 0.0
+      },
+      "TEMPORALLY_UNDETERMINED": {
+        "tp": 0,
+        "pred": 0,
+        "gold": 0,
+        "prec": 0.0,
+        "rec": 0.0,
+        "f1": 0.0
+      }
+    },
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 25,
+        "CONTRADICTED": 11,
+        "PARTIALLY_SUPPORTED": 8,
+        "INSUFFICIENT_EVIDENCE": 10,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 1,
+        "CONTRADICTED": 26,
+        "PARTIALLY_SUPPORTED": 2,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "PARTIALLY_SUPPORTED": {
+        "SUPPORTED": 1,
+        "CONTRADICTED": 1,
+        "PARTIALLY_SUPPORTED": 3,
+        "INSUFFICIENT_EVIDENCE": 1,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 2,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 7,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "CONFLICTING_EVIDENCE": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "TEMPORALLY_UNDETERMINED": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      }
+    },
+    "active_classes": [
+      "SUPPORTED",
+      "CONTRADICTED",
+      "PARTIALLY_SUPPORTED",
+      "INSUFFICIENT_EVIDENCE"
+    ]
+  },
+  "metrics_a2": {
+    "correct": 55,
+    "accuracy": 0.55,
+    "balanced_accuracy": 0.5869175627240143,
+    "macro_precision_active": 0.525388198757764,
+    "macro_recall_active": 0.5869175627240143,
+    "macro_f1_active": 0.49943091391367245,
+    "macro_f1_all": 0.332953942609115,
+    "weighted_precision": 0.700195652173913,
+    "weighted_recall": 0.55,
+    "weighted_f1": 0.5465643597781529,
+    "per_class": {
+      "SUPPORTED": {
+        "tp": 18,
+        "pred": 21,
+        "gold": 54,
+        "prec": 0.8571428571428571,
+        "rec": 0.3333333333333333,
+        "f1": 0.48
+      },
+      "CONTRADICTED": {
+        "tp": 28,
+        "pred": 46,
+        "gold": 31,
+        "prec": 0.6086956521739131,
+        "rec": 0.9032258064516129,
+        "f1": 0.7272727272727272
+      },
+      "PARTIALLY_SUPPORTED": {
+        "tp": 2,
+        "pred": 7,
+        "gold": 6,
+        "prec": 0.2857142857142857,
+        "rec": 0.3333333333333333,
+        "f1": 0.30769230769230765
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "tp": 7,
+        "pred": 20,
+        "gold": 9,
+        "prec": 0.35,
+        "rec": 0.7777777777777778,
+        "f1": 0.48275862068965514
+      },
+      "CONFLICTING_EVIDENCE": {
+        "tp": 0,
+        "pred": 6,
+        "gold": 0,
+        "prec": 0.0,
+        "rec": 0.0,
+        "f1": 0.0
+      },
+      "TEMPORALLY_UNDETERMINED": {
+        "tp": 0,
+        "pred": 0,
+        "gold": 0,
+        "prec": 0.0,
+        "rec": 0.0,
+        "f1": 0.0
+      }
+    },
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 18,
+        "CONTRADICTED": 14,
+        "PARTIALLY_SUPPORTED": 5,
+        "INSUFFICIENT_EVIDENCE": 12,
+        "CONFLICTING_EVIDENCE": 5,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 1,
+        "CONTRADICTED": 28,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 1,
+        "CONFLICTING_EVIDENCE": 1,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "PARTIALLY_SUPPORTED": {
+        "SUPPORTED": 2,
+        "CONTRADICTED": 2,
+        "PARTIALLY_SUPPORTED": 2,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 2,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 7,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "CONFLICTING_EVIDENCE": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "TEMPORALLY_UNDETERMINED": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "CONFLICTING_EVIDENCE": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      }
+    },
+    "active_classes": [
+      "SUPPORTED",
+      "CONTRADICTED",
+      "PARTIALLY_SUPPORTED",
+      "INSUFFICIENT_EVIDENCE"
+    ]
+  },
+  "scheme_acc_a0": {
+    "PM-KISAN": {
+      "tot": 20,
+      "corr": 14
+    },
+    "PM-JAY": {
+      "tot": 20,
+      "corr": 14
+    },
+    "PMAY-U": {
+      "tot": 20,
+      "corr": 11
+    },
+    "PMUY": {
+      "tot": 20,
+      "corr": 9
+    },
+    "CSSS": {
+      "tot": 20,
+      "corr": 13
+    }
+  },
+  "scheme_acc_a2": {
+    "PM-KISAN": {
+      "tot": 20,
+      "corr": 14
+    },
+    "PM-JAY": {
+      "tot": 20,
+      "corr": 9
+    },
+    "PMAY-U": {
+      "tot": 20,
+      "corr": 11
+    },
+    "PMUY": {
+      "tot": 20,
+      "corr": 9
+    },
+    "CSSS": {
+      "tot": 20,
+      "corr": 12
+    }
+  },
+  "contingency": {
+    "a": 53,
+    "b": 8,
+    "c": 2,
+    "d": 37
+  },
+  "mcnemar": {
+    "chi2": 2.5,
+    "p_chi2": 0.11384629800665769,
+    "exact_p": 0.109375,
+    "ci_95": [
+      -0.11947854590471524,
+      0.0005496308809162173
+    ]
+  },
+  "conflicts": [
+    {
+      "case_id": "BENCH-CSS-009",
+      "target_scheme": "National Scholarship Portal - CSSS",
+      "gold_label": "SUPPORTED",
+      "a0_pred": "SUPPORTED",
+      "a2_pred": "CONFLICTING_EVIDENCE",
+      "same_scheme_count": 4,
+      "cross_scheme_count": 2,
+      "same_scheme_chunks": [
+        [
+          "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "National Scholarship Portal - CSSS",
+          "CSSS_GUIDELINES_2019"
+        ],
+        [
+          "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "National Scholarship Portal - CSSS",
+          "NSP_ALL_SCHEMES"
+        ],
+        [
+          "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+          "National Scholarship Portal - CSSS",
+          "CSSS_GUIDELINES_2019"
+        ],
+        [
+          "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+          "National Scholarship Portal - CSSS",
+          "NSP_ALL_SCHEMES"
+        ]
+      ],
+      "cross_scheme_chunks": [
+        [
+          "b48fbb3b6a7501392bb4291f62d0508168106305b89fa4535a55013d4f60783b",
+          "PM-KISAN",
+          "PMK_CABINET_2019"
+        ],
+        [
+          "3c05b93c5621582fb4938c2338391f1f2a1f86bf8bdea262d4339d509664a584",
+          "Ayushman Bharat PM-JAY",
+          "PMJAY_CABINET_2024"
+        ]
+      ],
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 1 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.77. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 2,
+        "synthesis_contradicting_count": 1,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    {
+      "case_id": "BENCH-JAY-001",
+      "target_scheme": "Ayushman Bharat PM-JAY",
+      "gold_label": "SUPPORTED",
+      "a0_pred": "SUPPORTED",
+      "a2_pred": "CONFLICTING_EVIDENCE",
+      "same_scheme_count": 2,
+      "cross_scheme_count": 4,
+      "same_scheme_chunks": [
+        [
+          "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "Ayushman Bharat PM-JAY",
+          "PMJAY_CABINET_2024"
+        ],
+        [
+          "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "Ayushman Bharat PM-JAY",
+          "PMJAY_CABINET_2024"
+        ]
+      ],
+      "cross_scheme_chunks": [
+        [
+          "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+          "PM Awas Yojana Urban",
+          "PMAYU_2024_GUIDELINES"
+        ],
+        [
+          "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+          "PM-KISAN",
+          "PMK_2020_GUIDELINES"
+        ],
+        [
+          "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+          "PM-KISAN",
+          "PMK_2020_GUIDELINES"
+        ],
+        [
+          "2adf5aa0c62045b987eec0f2d3507a2ce966f058117310983c5fcd5c612aeb11",
+          "PM Awas Yojana Urban",
+          "PMAYU_2021_GUIDELINES"
+        ]
+      ],
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 2 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 2 unresolved evidence conflict(s)."
+      ],
+      "module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 2,
+        "synthesis_contradicting_count": 1,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    {
+      "case_id": "BENCH-JAY-003",
+      "target_scheme": "Ayushman Bharat PM-JAY",
+      "gold_label": "SUPPORTED",
+      "a0_pred": "SUPPORTED",
+      "a2_pred": "CONFLICTING_EVIDENCE",
+      "same_scheme_count": 1,
+      "cross_scheme_count": 2,
+      "same_scheme_chunks": [
+        [
+          "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "Ayushman Bharat PM-JAY",
+          "PMJAY_CABINET_2024"
+        ]
+      ],
+      "cross_scheme_chunks": [
+        [
+          "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "PM-KISAN",
+          "PMK_CABINET_2019"
+        ],
+        [
+          "c914d733d9ffe1e97230e570095290cab8a611a87946ba0093216bef5038a809",
+          "PM-KISAN",
+          "PMK_HOME"
+        ]
+      ],
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 1,
+        "synthesis_contradicting_count": 1,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    {
+      "case_id": "BENCH-JAY-006",
+      "target_scheme": "Ayushman Bharat PM-JAY",
+      "gold_label": "SUPPORTED",
+      "a0_pred": "SUPPORTED",
+      "a2_pred": "CONFLICTING_EVIDENCE",
+      "same_scheme_count": 1,
+      "cross_scheme_count": 2,
+      "same_scheme_chunks": [
+        [
+          "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+          "Ayushman Bharat PM-JAY",
+          "PMJAY_CABINET_2024"
+        ]
+      ],
+      "cross_scheme_chunks": [
+        [
+          "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+          "PM-KISAN",
+          "PMK_CABINET_2019"
+        ],
+        [
+          "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+          "PM Awas Yojana Urban",
+          "PMAYU_2024_GUIDELINES"
+        ]
+      ],
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 1,
+        "synthesis_contradicting_count": 2,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    {
+      "case_id": "BENCH-JAY-012",
+      "target_scheme": "Ayushman Bharat PM-JAY",
+      "gold_label": "SUPPORTED",
+      "a0_pred": "SUPPORTED",
+      "a2_pred": "CONFLICTING_EVIDENCE",
+      "same_scheme_count": 1,
+      "cross_scheme_count": 2,
+      "same_scheme_chunks": [
+        [
+          "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "Ayushman Bharat PM-JAY",
+          "PMJAY_CABINET_2024"
+        ]
+      ],
+      "cross_scheme_chunks": [
+        [
+          "ffdea21b954c428934fa123b654a924855df0fac3ec083ea8e5aed7ad329d457",
+          "PM Awas Yojana Urban",
+          "PMAYU_2024_GUIDELINES"
+        ],
+        [
+          "f40d52fe8148faf5d76c14d859b4185bb7e52a91477347489ae97fdd31b69b5f",
+          "PM Awas Yojana Urban",
+          "PMAYU_2021_GUIDELINES"
+        ]
+      ],
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 1 atomic factual claim(s). Breakdown: 0 supported, 0 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.75. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 1,
+        "synthesis_contradicting_count": 1,
+        "synthesis_disagreements_count": 0
+      }
+    },
+    {
+      "case_id": "BENCH-JAY-015",
+      "target_scheme": "Ayushman Bharat PM-JAY",
+      "gold_label": "CONTRADICTED",
+      "a0_pred": "PARTIALLY_SUPPORTED",
+      "a2_pred": "CONFLICTING_EVIDENCE",
+      "same_scheme_count": 2,
+      "cross_scheme_count": 4,
+      "same_scheme_chunks": [
+        [
+          "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+          "Ayushman Bharat PM-JAY",
+          "PMJAY_CABINET_2024"
+        ],
+        [
+          "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+          "Ayushman Bharat PM-JAY",
+          "PMJAY_CABINET_2024"
+        ]
+      ],
+      "cross_scheme_chunks": [
+        [
+          "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+          "PM Awas Yojana Urban",
+          "PMAYU_2024_GUIDELINES"
+        ],
+        [
+          "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+          "PM Awas Yojana Urban",
+          "PMAYU_2021_GUIDELINES"
+        ],
+        [
+          "aed8a0f46001e9dcce831bda8e2911467ede9bbc8f2d2384e7a46d899980c8f6",
+          "PM Awas Yojana Urban",
+          "PMAYU_2024_GUIDELINES"
+        ],
+        [
+          "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+          "PM-KISAN",
+          "PMK_2020_GUIDELINES"
+        ]
+      ],
+      "reasons": [
+        "Overall Answer Verification: CONFLICTING_EVIDENCE across 2 atomic factual claim(s). Breakdown: 0 supported, 1 contradicted, 0 partially supported, 0 insufficient evidence, 1 conflicting, 0 temporally undetermined. Average decision strength: 0.85. Identified 1 unresolved evidence conflict(s)."
+      ],
+      "module_signals": {
+        "nli_verdicts": [],
+        "consistency_verdicts": [],
+        "temporal_verdict": null,
+        "contradiction_detected": false,
+        "source_reliability_average": null,
+        "provenance_valid": true,
+        "synthesis_supporting_count": 1,
+        "synthesis_contradicting_count": 2,
+        "synthesis_disagreements_count": 0
+      }
+    }
+  ],
+  "penetration": {
+    "total_cases": 60,
+    "total_chunks": 130,
+    "by_scheme": {
+      "PM-KISAN": {
+        "cases": 20,
+        "pen_cases": 3,
+        "pen_chunks": 3
+      },
+      "PM-JAY": {
+        "cases": 20,
+        "pen_cases": 20,
+        "pen_chunks": 56
+      },
+      "PMAY-U": {
+        "cases": 20,
+        "pen_cases": 4,
+        "pen_chunks": 6
+      },
+      "PMUY": {
+        "cases": 20,
+        "pen_cases": 15,
+        "pen_chunks": 33
+      },
+      "CSSS": {
+        "cases": 20,
+        "pen_cases": 18,
+        "pen_chunks": 32
+      }
+    }
+  },
+  "telemetry": {
+    "latency": {
+      "a0": {
+        "mean": 57343.249200000006,
+        "median": 2180.6
+      },
+      "a2": {
+        "mean": 97065.5368,
+        "median": 95824.88
+      }
+    },
+    "tokens": {
+      "a0": {
+        "input": 334120,
+        "output": 79498,
+        "total": 413618
+      },
+      "a2": {
+        "input": 337664,
+        "output": 78635,
+        "total": 416299
+      }
+    }
+  }
+}

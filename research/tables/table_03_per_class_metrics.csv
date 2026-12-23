@@ -1,0 +1,43 @@
+Run Name,Category,Support (N),Predicted Count,Precision,Recall,F1-Score
+Groq Canonical Pilot,SUPPORTED,4,2,1.0,0.5,0.6667
+Groq Canonical Pilot,CONTRADICTED,4,4,0.75,0.75,0.75
+Groq Canonical Pilot,PARTIALLY_SUPPORTED,0,0,0.0,0.0,0.0
+Groq Canonical Pilot,INSUFFICIENT_EVIDENCE,0,0,0.0,0.0,0.0
+Groq Canonical Pilot,CONFLICTING_EVIDENCE,0,2,0.0,0.0,0.0
+Groq Canonical Pilot,TEMPORALLY_UNDETERMINED,0,0,0.0,0.0,0.0
+Ollama Baseline Pilot (Top-5 Full),SUPPORTED,2,1,1.0,0.5,0.6667
+Ollama Baseline Pilot (Top-5 Full),CONTRADICTED,2,2,1.0,1.0,1.0
+Ollama Baseline Pilot (Top-5 Full),PARTIALLY_SUPPORTED,0,0,0.0,0.0,0.0
+Ollama Baseline Pilot (Top-5 Full),INSUFFICIENT_EVIDENCE,0,0,0.0,0.0,0.0
+Ollama Baseline Pilot (Top-5 Full),CONFLICTING_EVIDENCE,0,1,0.0,0.0,0.0
+Ollama Baseline Pilot (Top-5 Full),TEMPORALLY_UNDETERMINED,0,0,0.0,0.0,0.0
+Ollama Top-3 Compact Pilot,SUPPORTED,3,2,1.0,0.6667,0.8
+Ollama Top-3 Compact Pilot,CONTRADICTED,2,2,1.0,1.0,1.0
+Ollama Top-3 Compact Pilot,PARTIALLY_SUPPORTED,0,0,0.0,0.0,0.0
+Ollama Top-3 Compact Pilot,INSUFFICIENT_EVIDENCE,0,0,0.0,0.0,0.0
+Ollama Top-3 Compact Pilot,CONFLICTING_EVIDENCE,0,1,0.0,0.0,0.0
+Ollama Top-3 Compact Pilot,TEMPORALLY_UNDETERMINED,0,0,0.0,0.0,0.0
+Ollama Post-Fix 5-Case Pilot,SUPPORTED,3,3,1.0,1.0,1.0
+Ollama Post-Fix 5-Case Pilot,CONTRADICTED,2,2,1.0,1.0,1.0
+Ollama Post-Fix 5-Case Pilot,PARTIALLY_SUPPORTED,0,0,0.0,0.0,0.0
+Ollama Post-Fix 5-Case Pilot,INSUFFICIENT_EVIDENCE,0,0,0.0,0.0,0.0
+Ollama Post-Fix 5-Case Pilot,CONFLICTING_EVIDENCE,0,0,0.0,0.0,0.0
+Ollama Post-Fix 5-Case Pilot,TEMPORALLY_UNDETERMINED,0,0,0.0,0.0,0.0
+Ollama 20-Case Baseline (Top-5),SUPPORTED,5,3,1.0,0.6,0.75
+Ollama 20-Case Baseline (Top-5),CONTRADICTED,7,6,0.8333,0.7143,0.7692
+Ollama 20-Case Baseline (Top-5),PARTIALLY_SUPPORTED,0,0,0.0,0.0,0.0
+Ollama 20-Case Baseline (Top-5),INSUFFICIENT_EVIDENCE,0,0,0.0,0.0,0.0
+Ollama 20-Case Baseline (Top-5),CONFLICTING_EVIDENCE,0,3,0.0,0.0,0.0
+Ollama 20-Case Baseline (Top-5),TEMPORALLY_UNDETERMINED,0,0,0.0,0.0,0.0
+Ollama 20-Case Optimized (Top-3),SUPPORTED,10,6,1.0,0.6,0.75
+Ollama 20-Case Optimized (Top-3),CONTRADICTED,10,7,0.8571,0.6,0.7059
+Ollama 20-Case Optimized (Top-3),PARTIALLY_SUPPORTED,0,3,0.0,0.0,0.0
+Ollama 20-Case Optimized (Top-3),INSUFFICIENT_EVIDENCE,0,1,0.0,0.0,0.0
+Ollama 20-Case Optimized (Top-3),CONFLICTING_EVIDENCE,0,2,0.0,0.0,0.0
+Ollama 20-Case Optimized (Top-3),TEMPORALLY_UNDETERMINED,0,1,0.0,0.0,0.0
+Full DEV Benchmark Pilot (100 Cases),SUPPORTED,17,5,1.0,0.2941,0.4545
+Full DEV Benchmark Pilot (100 Cases),CONTRADICTED,10,9,0.7778,0.7,0.7368
+Full DEV Benchmark Pilot (100 Cases),PARTIALLY_SUPPORTED,1,3,0.0,0.0,0.0
+Full DEV Benchmark Pilot (100 Cases),INSUFFICIENT_EVIDENCE,1,3,0.3333,1.0,0.5
+Full DEV Benchmark Pilot (100 Cases),CONFLICTING_EVIDENCE,0,9,0.0,0.0,0.0
+Full DEV Benchmark Pilot (100 Cases),TEMPORALLY_UNDETERMINED,0,0,0.0,0.0,0.0

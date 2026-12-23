@@ -1,0 +1,72 @@
+{
+  "step": "9.2.11.13",
+  "title": "A4.2 Runtime Canonical Metadata Fallback Architecture Audit and Feasibility Assessment",
+  "auditor_role": "Senior ML Research Engineer, Metadata Architecture Specialist, Experimental Methodology Engineer, and Reproducibility Auditor",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "verified_checksums": {
+    "data/evaluation/benchmark_dataset.jsonl": {
+      "expected": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "actual": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "PASS"
+    },
+    "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl": {
+      "expected": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "actual": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "status": "PASS"
+    },
+    "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl": {
+      "expected": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "actual": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "PASS"
+    },
+    "data/sources.csv": {
+      "expected": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "actual": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "status": "PASS"
+    },
+    "data/vector_store/faiss.index": {
+      "expected": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "actual": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "status": "PASS"
+    },
+    "data/vector_store/chunks.json": {
+      "expected": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "actual": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "status": "PASS"
+    }
+  },
+  "model_provenance": {
+    "llm_provider": "ollama",
+    "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_architecture": "Qwen 3 (4B parameters)",
+    "quantization": "Q4_K_M (4-bit Medium GGUF)",
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "timeout_seconds": 240.0,
+    "max_retries": 0,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_dimension": 384,
+    "gemini_api_inference_used": false,
+    "weights_trained_or_finetuned": false,
+    "same_model_across_a0_to_a4_1": true,
+    "provenance_notes": "All benchmark evaluations (A0, A1, A2, A3, A4.1) were executed locally using Ollama running Qwen3-4B-Instruct in 4-bit quantization with temperature 0.0 for deterministic greedy decoding. No Gemini API calls were made during benchmark runs, and no model fine-tuning was performed."
+  },
+  "a4_1_closure_errata": {
+    "arm_4_active_macro_f1_exact": 0.49943091391367256,
+    "arm_4_active_macro_f1_rounded": 0.4994,
+    "total_corpus_chunks": 1114,
+    "corpus_chunk_clarification": "Corrected earlier prose typo stating 64 chunks to authoritative count of 1,114 chunks across 14 documents in chunks.json."
+  },
+  "a4_2_scope": {
+    "target_component": "A4.2 Runtime Canonical Metadata Fallback",
+    "primary_target_code": "verity/verification/temporal.py L431-L438 (TemporalValidator.validate)",
+    "secondary_target_code": "verity/verification/source_reliability.py L470-L477, verity/verification/provenance.py L586-L615",
+    "provisional_flag": "enable_runtime_canonical_metadata_fallback"
+  },
+  "experimental_feasibility": {
+    "natural_dev_activation": "0.0% (0 / 100 cases)",
+    "natural_dev_feasibility": "UNFEASIBLE FOR NATURAL ABLATION (disabling produces an identical 0.00 pp delta / no-op)",
+    "recommended_experimental_option": "Option B \u2014 Canonical control plus derived stress cohort",
+    "final_readiness_verdict": "READY WITH LIMITATIONS \u2014 DERIVED STRESS COHORT REQUIRED"
+  }
+}

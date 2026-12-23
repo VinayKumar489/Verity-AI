@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-21T15:00:00+00:00",
+  "existing_answer_generation_found": false,
+  "reusable_backend_components": [
+    {
+      "component": "VerificationService singleton",
+      "file": "verity/services/verification_service.py",
+      "symbol": "get_verification_service()",
+      "reuse_role": "Provides shared llm_client, embedder, vector_store, evidence_retriever, temporal_validator, source_reliability_assessor without loading duplicate models."
+    },
+    {
+      "component": "OllamaClient",
+      "file": "verity/llm/ollama_client.py",
+      "symbol": "OllamaClient.generate",
+      "reuse_role": "Local Qwen3-4B inference with temperature=0.0, structured JSON schema support, timeout=480.0s, and SHA-256 prompt cache."
+    },
+    {
+      "component": "EvidenceRetriever",
+      "file": "verity/retrieval/retriever.py",
+      "symbol": "EvidenceRetriever.retrieve_evidence / EvidenceResult",
+      "reuse_role": "Dense FAISS top-3 retrieval with scheme isolation, runtime alias normalization, temporal filtering, and full source provenance."
+    },
+    {
+      "component": "TemporalValidator (D3)",
+      "file": "verity/verification/temporal.py",
+      "symbol": "TemporalValidator.validate",
+      "reuse_role": "Filters or flags NOT_YET_EFFECTIVE and SUPERSEDED passages relative to reference_date."
+    },
+    {
+      "component": "SourceReliabilityAssessor (D5)",
+      "file": "verity/verification/source_reliability.py",
+      "symbol": "SourceReliabilityAssessor.assess_source",
+      "reuse_role": "Provides authority tier and official domain verification for retrieved citations."
+    },
+    {
+      "component": "API Router & Lock",
+      "file": "verity/api/routes/__init__.py & verity/api/routes/verification.py",
+      "symbol": "api_v1_router / _verification_lock",
+      "reuse_role": "Register assistant router under /api/v1; extract _verification_lock into a shared CPU worker lock."
+    }
+  ],
+  "reusable_frontend_components": [
+    {
+      "component": "API Client",
+      "file": "Frontend/lib/api.ts",
+      "symbol": "CANONICAL_SCHEMES, API_BASE_URL, isValidIsoDate",
+      "reuse_role": "Add generateAssistantAnswer() and fetchAssistantProgress()."
+    },
+    {
+      "component": "Verify Answer Component",
+      "file": "Frontend/components/live-verification.tsx",
+      "symbol": "LiveVerification",
+      "reuse_role": "Accept optional prefill props (initialAnswer, initialScheme, initialReferenceDate) for one-click Verify Answer handoff."
+    },
+    {
+      "component": "AI Assistant Placeholder",
+      "file": "Frontend/app/page.tsx",
+      "symbol": "Assistant (lines 313-340)",
+      "reuse_role": "Replace Deferred Feature card with interactive AiAssistant component preserving Verity AI styling."
+    }
+  ]
+}

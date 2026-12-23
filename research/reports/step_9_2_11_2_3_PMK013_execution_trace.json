@@ -1,0 +1,164 @@
+{
+  "case_id": "BENCH-PMK-013",
+  "scheme": "PM-KISAN",
+  "claim_text": "Under PM-KISAN, farmers are permitted to complete their mandatory e-KYC verification exclusively by physically submitting notarized paper affidavits to the district collector.",
+  "gold_category": "CONTRADICTED",
+  "reconstructed_execution_traces": {
+    "configuration_a_d0_enabled": {
+      "source_run": "eval_dev_ollama_100case_step_9_2_10_6_remediated.jsonl",
+      "evaluation_timestamp": "2026-11-14T10:21:33.285239+00:00",
+      "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+      "configuration_fingerprint": "ecc66bcea2705ef7",
+      "enable_exclusion_precedence": true,
+      "retrieval": {
+        "chunk_ids": [
+          "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49",
+          "1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+          "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "scores": [
+          0.9157,
+          0.3321,
+          0.3262,
+          0.3723,
+          0.3711,
+          0.3688
+        ]
+      },
+      "subclaims": [
+        {
+          "subclaim_index": 0,
+          "claim_id": "ans-376316fa7936c104-c0-318aa5d74429",
+          "claim_text": "PM-KISAN allows farmers to complete mandatory e-KYC",
+          "c4_relationship": "SUPPORTS",
+          "c4_confidence": 0.98,
+          "c4_evidence_index": 0,
+          "d0_eligibility_evaluated": false,
+          "d0_rule_triggered": false,
+          "active_decision_rule": "Step D.4 (Direct Corroboration Dominance)",
+          "predicted_category": "SUPPORTED",
+          "decision_strength": 0.78,
+          "decision_reasons": [
+            "corroborated_by_official_source",
+            "numerical_and_rule_consistent",
+            "temporally_current"
+          ]
+        },
+        {
+          "subclaim_index": 1,
+          "claim_id": "ans-376316fa7936c104-c1-450aa7e81c64",
+          "claim_text": "exclusively by physically submitting notarized paper affidavits to the district collector",
+          "c4_relationship": "CONTRADICTS",
+          "c4_confidence": 0.0,
+          "c4_evidence_index": 0,
+          "d0_eligibility_evaluated": false,
+          "d0_rule_triggered": false,
+          "active_decision_rule": "Step D.3 (Direct Refutation Dominance)",
+          "predicted_category": "CONTRADICTED",
+          "decision_strength": 0.95,
+          "decision_reasons": [
+            "direct_nli_contradiction",
+            "multi_source_corroboration"
+          ]
+        }
+      ],
+      "d8_multi_claim_aggregation": {
+        "rule": "elif n_supported > 0 and n_contradicted > 0: overall_cat = DecisionCategory.PARTIALLY_SUPPORTED",
+        "overall_category": "PARTIALLY_SUPPORTED",
+        "decision_strength": 0.865
+      },
+      "benchmark_mapping": {
+        "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+        "mapped_category": "PARTIALLY_SUPPORTED",
+        "is_ambiguous": true
+      },
+      "final_predicted_category": "PARTIALLY_SUPPORTED",
+      "is_correct": false
+    },
+    "configuration_b_d0_disabled": {
+      "source_run": "eval_dev_ollama_100case_step_9_2_11_2_A6_exclusion_precedence.jsonl",
+      "evaluation_timestamp": "2026-11-14T14:34:50.874064+00:00",
+      "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+      "configuration_fingerprint": "e95f92a71277653d",
+      "enable_exclusion_precedence": false,
+      "retrieval": {
+        "chunk_ids": [
+          "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+          "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+          "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+          "deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49",
+          "1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+          "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+        ],
+        "scores": [
+          0.8782,
+          0.3321,
+          0.3262,
+          0.3723,
+          0.3711,
+          0.3688
+        ]
+      },
+      "subclaims": [
+        {
+          "subclaim_index": 0,
+          "claim_id": "ans-376316fa7936c104-c0-318aa5d74429",
+          "claim_text": "PM-KISAN allows farmers to complete mandatory e-KYC",
+          "c4_relationship": "NOT_RELEVANT",
+          "c4_confidence": 0.0,
+          "c4_evidence_index": 0,
+          "d0_eligibility_evaluated": false,
+          "d0_rule_triggered": false,
+          "active_decision_rule": "Step D.6 (Fallback to Insufficient Evidence)",
+          "predicted_category": "INSUFFICIENT_EVIDENCE",
+          "decision_strength": 0.3,
+          "decision_reasons": [
+            "no_relevant_evidence"
+          ]
+        },
+        {
+          "subclaim_index": 1,
+          "claim_id": "ans-376316fa7936c104-c1-450aa7e81c64",
+          "claim_text": "exclusively by physically submitting notarized paper affidavits to the district collector",
+          "c4_relationship": "CONTRADICTS",
+          "c4_confidence": 0.0,
+          "c4_evidence_index": 0,
+          "d0_eligibility_evaluated": false,
+          "d0_rule_triggered": false,
+          "active_decision_rule": "Step D.3 (Direct Refutation Dominance)",
+          "predicted_category": "CONTRADICTED",
+          "decision_strength": 0.95,
+          "decision_reasons": [
+            "direct_nli_contradiction",
+            "multi_source_corroboration"
+          ]
+        }
+      ],
+      "d8_multi_claim_aggregation": {
+        "rule": "elif n_contradicted > 0: overall_cat = DecisionCategory.CONTRADICTED",
+        "overall_category": "CONTRADICTED",
+        "decision_strength": 0.625
+      },
+      "benchmark_mapping": {
+        "mapping_status": "MULTI_CLAIM_SYNTHESIZED",
+        "mapped_category": "CONTRADICTED",
+        "is_ambiguous": true
+      },
+      "final_predicted_category": "CONTRADICTED",
+      "is_correct": true
+    }
+  },
+  "causal_divergence_analysis": {
+    "point_of_divergence": "Upstream C4 LLM Claim-Evidence Matching for Subclaim 0",
+    "d0_activated_in_a0": false,
+    "d0_activated_in_a6": false,
+    "d0_direct_involvement": false,
+    "d0_indirect_involvement": false,
+    "causal_mechanism": "In A0, C4 matcher returned SUPPORTS (confidence 0.98) on chunk 74159f..., populating supp_ids and triggering Step D.4 (SUPPORTED). In A6, C4 matcher returned NOT_RELEVANT on chunk 74159f..., leaving supp_ids empty and triggering Step D.6 (INSUFFICIENT_EVIDENCE). When aggregated with Subclaim 1 (CONTRADICTED), A0 produced PARTIALLY_SUPPORTED while A6 produced CONTRADICTED. This divergence is entirely upstream of Step D.0.",
+    "replay_isolation_status": "COMPROMISED_BY_UPSTREAM_VARIATION"
+  },
+  "verdict": "D.0 EFFECT NOT DEMONSTRATED"
+}

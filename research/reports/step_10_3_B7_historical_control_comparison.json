@@ -1,0 +1,7 @@
+{
+  "fresh_b7_accuracy": 0.61,
+  "historical_a0_accuracy": 0.61,
+  "agreement_count": 100,
+  "agreement_rate": 1.0,
+  "prediction_drift_count": 0
+}

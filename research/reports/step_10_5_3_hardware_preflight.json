@@ -1,0 +1,57 @@
+{
+  "preflight_version": "1.0",
+  "phase": "10.5.3",
+  "timestamp": "2026-11-27T10:24:03.337834+00:00",
+  "host_system": {
+    "os": "Windows 11 x64",
+    "cpu": "x86_64 Multi-Core CPU",
+    "gpu_acceleration": "None (pure CPU inference)",
+    "memory": {
+      "total_physical_ram_gb": 15.68,
+      "used_ram_gb": 10.57,
+      "used_ram_percent": 67.4,
+      "available_ram_gb": 5.11
+    },
+    "disk": {
+      "system_drive_c": {
+        "total_gb": 244.93,
+        "used_gb": 244.77,
+        "free_gb": 0.16,
+        "status": "CRITICALLY_EXHAUSTED"
+      },
+      "workspace_drive_d": {
+        "total_gb": 230.16,
+        "used_gb": 158.35,
+        "free_gb": 71.81,
+        "status": "HEALTHY"
+      }
+    }
+  },
+  "target_model_requirements": {
+    "model_tag": "qwen2.5:7b",
+    "required_disk_gb": 4.7,
+    "required_ram_gb": 6.8,
+    "disk_gap_on_c_drive_gb": 4.54,
+    "ram_gap_on_host_gb": 1.69
+  },
+  "synthetic_benchmark_reference_4b": {
+    "fixture_type": "Synthetic welfare claim (NOT DEV, NOT TEST)",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "prompt_eval_tokens": 88,
+    "prompt_eval_seconds": 2.19,
+    "prompt_eval_tps": 40.18,
+    "generation_tokens": 89,
+    "generation_seconds": 8.72,
+    "generation_tps": 10.21,
+    "total_elapsed_seconds": 18.69,
+    "structured_output_valid": true
+  },
+  "feasibility_assessment": {
+    "can_model_be_stored": false,
+    "storage_blocker": "Ollama default model store (C:\\Users\\chiti\\.ollama\\models) has only 0.16 GB free space; 4.7 GB model requires 4.54 GB more than available.",
+    "can_model_be_loaded_in_ram": false,
+    "memory_blocker": "Available RAM is 5.11 GB; 7B model requires 6.8 GB working set. Memory deficit would force Windows page-file expansion, but C: drive has 0.16 GB free, causing pagefile allocation failure and process termination.",
+    "stability_risk": "CRITICAL_SYSTEM_INSTABILITY",
+    "preflight_verdict": "MODEL SCALING INFEASIBLE \u2014 HARDWARE OR COMPATIBILITY LIMITATION"
+  }
+}

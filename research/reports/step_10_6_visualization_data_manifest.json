@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-11-30T10:27:44.605439+00:00",
+  "master_directory": "research/Verity_AI_Research_Evaluation/",
+  "ready_for_phase_10_7": true,
+  "data_sources": [
+    "research/reports/step_10_6_comparative_metrics.csv",
+    "research/reports/step_10_6_per_class_metrics.csv",
+    "research/reports/step_10_6_per_scheme_metrics.csv",
+    "research/reports/step_10_6_confusion_matrices.json",
+    "research/reports/step_10_6_correctness_correlation_matrix.csv",
+    "research/reports/step_10_6_model_agreement_matrix.csv",
+    "research/reports/step_10_6_dev_test_comparison.csv",
+    "research/reports/step_10_6_statistical_comparisons.json",
+    "research/reports/step_10_5_5_authoritative_optimization_metrics.json"
+  ]
+}

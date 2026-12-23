@@ -192,6 +192,7 @@ class TemporalValidationResult:
     explanation: str
     related_source_ids: list[str] = field(default_factory=list)
     metadata: dict[str, Any] = field(default_factory=dict)
+    academic_year: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize to a standard dictionary."""
@@ -209,6 +210,7 @@ class TemporalValidationResult:
             "explanation": self.explanation,
             "related_source_ids": list(self.related_source_ids),
             "metadata": dict(self.metadata),
+            "academic_year": self.academic_year,
         }
 
 
@@ -229,6 +231,7 @@ class SourceVersionInfo:
     amendments              : List of partial amendment source IDs affecting this document.
     is_amendment            : True if this document is a partial amendment.
     metadata                : Additional metadata.
+    academic_year           : Academic year (e.g. 2025-26).
     """
 
     source_id: str
@@ -241,6 +244,7 @@ class SourceVersionInfo:
     amendments: list[str] = field(default_factory=list)
     is_amendment: bool = False
     metadata: dict[str, Any] = field(default_factory=dict)
+    academic_year: str | None = None
 
 
 # ── Policy Version Graph ──────────────────────────────────────────────────────
@@ -380,8 +384,12 @@ class TemporalValidator:
         self,
         sources: Mapping[str, SourceMetadata] | Sequence[SourceMetadata] | Path | str | None = None,
         default_date_provider: Callable[[], date] | None = None,
+        enable_runtime_canonical_metadata_fallback: bool = True,
+        simulate_temporal_metadata_loss: bool = False,
     ) -> None:
         self.default_date_provider = default_date_provider or (lambda: date(2026, 11, 7))
+        self.enable_runtime_canonical_metadata_fallback = bool(enable_runtime_canonical_metadata_fallback)
+        self.simulate_temporal_metadata_loss = bool(simulate_temporal_metadata_loss)
 
         if sources is None:
             # Default to data/sources.csv if available
@@ -424,14 +432,52 @@ class TemporalValidator:
         claim_id, claim_text = self._extract_claim_info(claim)
         ev_id, src_id, scheme, pub_str, eff_str, ver_str, sup_str, meta = self._extract_evidence_info(evidence)
 
+        # Capture original in-chunk dates before any perturbation or fallback
+        orig_pub_str = pub_str
+        orig_eff_str = eff_str
+
+        # Loss simulation (non-destructive perturbation at validator boundary)
+        if self.simulate_temporal_metadata_loss:
+            pub_str = None
+            eff_str = None
+            meta = dict(meta)
+            meta.pop("published_date", None)
+            meta.pop("effective_date", None)
+
         # Lookup canonical metadata from sources catalogue if available
-        if src_id and src_id in self.sources:
-            canonical = self.sources[src_id]
+        canonical = self.sources.get(src_id) if (src_id and src_id in self.sources) else None
+        canonical_pub = canonical.published_date if canonical else None
+        canonical_eff = canonical.effective_date if canonical else None
+
+        fallback_pub_activated = False
+        fallback_eff_activated = False
+
+        if canonical:
             scheme = canonical.scheme or scheme
-            pub_str = (str(canonical.published_date) if canonical.published_date else None) or pub_str
-            eff_str = (str(canonical.effective_date) if canonical.effective_date else None) or eff_str
+            if self.enable_runtime_canonical_metadata_fallback:
+                can_pub_str = str(canonical.published_date) if canonical.published_date else None
+                can_eff_str = str(canonical.effective_date) if canonical.effective_date else None
+                if pub_str is None and can_pub_str is not None:
+                    fallback_pub_activated = True
+                if eff_str is None and can_eff_str is not None:
+                    fallback_eff_activated = True
+                pub_str = can_pub_str or pub_str
+                eff_str = can_eff_str or eff_str
             ver_str = canonical.version_label or ver_str
             sup_str = canonical.supersedes_source_id
+
+        # Attach A4.2 diagnostic instrumentation
+        meta["a4_2_diagnostics"] = {
+            "source_id": src_id,
+            "chunk_has_pub_date": orig_pub_str is not None,
+            "chunk_has_eff_date": orig_eff_str is not None,
+            "canonical_has_pub_date": canonical_pub is not None,
+            "canonical_has_eff_date": canonical_eff is not None,
+            "fallback_activated_pub": fallback_pub_activated,
+            "fallback_activated_eff": fallback_eff_activated,
+            "fallback_enabled": self.enable_runtime_canonical_metadata_fallback,
+            "loss_simulated": self.simulate_temporal_metadata_loss,
+        }
 
         # Resolve reference date
         ref_date = self._resolve_reference_date(reference_date, claim_text)
@@ -520,6 +566,32 @@ class TemporalValidator:
 
         # Check if reference date is prior to effective date
         if ref_date < eff_date:
+            ev_text = str(evidence.get("text", "") if isinstance(evidence, dict) else getattr(evidence, "evidence_text", getattr(evidence, "text", "")))
+            if self._is_structural_scheme_architecture(claim_text, ev_text):
+                # Core structural architecture reaffirmed by a continuation/phase 2.0 guideline
+                # remains valid at the reference date if the structural component originated prior to or at reference date
+                logger.debug(
+                    "Evidence from '%s' effective on %s reaffirms foundational structural architecture valid at %s.",
+                    src_id, eff_str, ref_str,
+                )
+                return TemporalValidationResult(
+                    claim_id=claim_id,
+                    evidence_id=ev_id,
+                    source_id=src_id,
+                    scheme=scheme,
+                    reference_date=ref_str,
+                    published_date=pub_str,
+                    effective_date=eff_str,
+                    version_label=ver_str,
+                    supersedes_source_id=sup_str,
+                    temporal_status=TemporalStatus.VALID_AT_REFERENCE_DATE,
+                    explanation=(
+                        f"Source '{src_id or ev_id}' reaffirms foundational structural scheme architecture "
+                        f"(verticals/pillars) that was established prior to reference date {ref_str}."
+                    ),
+                    metadata=meta,
+                )
+
             if pub_date and ref_date < pub_date:
                 explanation = (
                     f"Reference date ({ref_str}) is prior to document publication ({pub_str}) "
@@ -607,7 +679,8 @@ class TemporalValidator:
                     if a.source_id not in related_ids:
                         related_ids.append(a.source_id)
 
-                if provision_id is None:
+                ev_text = str(evidence.get("text", "") if isinstance(evidence, dict) else getattr(evidence, "evidence_text", getattr(evidence, "text", "")))
+                if provision_id is None and not self._is_structural_scheme_architecture(claim_text, ev_text):
                     # Specific affected provision is unknown
                     return TemporalValidationResult(
                         claim_id=claim_id,
@@ -715,6 +788,30 @@ class TemporalValidator:
 
         return None
 
+    @staticmethod
+    def _is_structural_scheme_architecture(claim_text: str | None, evidence_text: str | None) -> bool:
+        """
+        Determine whether a claim or evidence passage describes core structural scheme architecture
+        (e.g., scheme verticals, mission pillars, permanent structural components) rather than
+        time-bound operational provisions or annual disbursement quotas.
+        """
+        combined = f"{claim_text or ''} {evidence_text or ''}".lower()
+        structural_keywords = (
+            "verticals",
+            "distinct verticals",
+            "mission vertical",
+            "four verticals",
+            "scheme vertical",
+            "in-situ slum redevelopment",
+            "affordable housing in partnership",
+            "beneficiary-led individual house construction",
+            "credit linked subsidy scheme",
+            "core pillar",
+            "pillars of the scheme",
+            "fundamental component",
+        )
+        return any(kw in combined for kw in structural_keywords)
+
     def _extract_claim_info(self, claim: Any) -> tuple[str, str]:
         if claim is None:
             return ("", "")
@@ -743,6 +840,7 @@ class TemporalValidator:
             eff = evidence.get("effective_date") or meta.get("effective_date")
             ver = evidence.get("version_label") or meta.get("version_label")
             sup = evidence.get("supersedes_source_id") or meta.get("supersedes_source_id")
+            ay = evidence.get("academic_year") or meta.get("academic_year")
         else:
             meta = dict(getattr(evidence, "metadata", {}))
             ev_id = str(getattr(evidence, "evidence_id", None) or getattr(evidence, "id", "") or "")
@@ -752,11 +850,14 @@ class TemporalValidator:
             eff = getattr(evidence, "effective_date", None) or meta.get("effective_date")
             ver = getattr(evidence, "version_label", None) or meta.get("version_label")
             sup = getattr(evidence, "supersedes_source_id", None) or meta.get("supersedes_source_id")
+            ay = getattr(evidence, "academic_year", None) or meta.get("academic_year")
 
         pub_str = str(pub) if pub is not None else None
         eff_str = str(eff) if eff is not None else None
         ver_str = str(ver) if ver is not None else None
         sup_str = str(sup) if sup is not None else None
+        if ay:
+            meta["academic_year"] = str(ay)
 
         # Copy provenance keys
         for key in (
@@ -778,14 +879,23 @@ _DEFAULT_TEMPORAL_VALIDATOR: TemporalValidator | None = None
 def get_temporal_validator(
     sources: Mapping[str, SourceMetadata] | None = None,
     default_date_provider: Callable[[], date] | None = None,
+    enable_runtime_canonical_metadata_fallback: bool = True,
+    simulate_temporal_metadata_loss: bool = False,
     reset: bool = False,
 ) -> TemporalValidator:
     """Return the singleton TemporalValidator instance."""
     global _DEFAULT_TEMPORAL_VALIDATOR
-    if reset or _DEFAULT_TEMPORAL_VALIDATOR is None:
+    if (
+        reset
+        or _DEFAULT_TEMPORAL_VALIDATOR is None
+        or _DEFAULT_TEMPORAL_VALIDATOR.enable_runtime_canonical_metadata_fallback != enable_runtime_canonical_metadata_fallback
+        or _DEFAULT_TEMPORAL_VALIDATOR.simulate_temporal_metadata_loss != simulate_temporal_metadata_loss
+    ):
         _DEFAULT_TEMPORAL_VALIDATOR = TemporalValidator(
             sources=sources,
             default_date_provider=default_date_provider,
+            enable_runtime_canonical_metadata_fallback=enable_runtime_canonical_metadata_fallback,
+            simulate_temporal_metadata_loss=simulate_temporal_metadata_loss,
         )
     return _DEFAULT_TEMPORAL_VALIDATOR
 

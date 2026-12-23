@@ -1,0 +1,609 @@
+{
+  "total_cases_audited": 100,
+  "query_strings_identical": true,
+  "selected_evidence_ids_identical": true,
+  "evidence_ordering_identical": true,
+  "retrieval_scores_identical": true,
+  "case_retrieval_checks": [
+    {
+      "case_id": "BENCH-CSS-001",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-002",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-003",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-004",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-005",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-006",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-007",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-008",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-009",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-010",
+      "evidence_count": 9,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-011",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-012",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-013",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-014",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-015",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-016",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-017",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-018",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-019",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-CSS-020",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-001",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-002",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-003",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-004",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-005",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-006",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-007",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-008",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-009",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-010",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-011",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-012",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-013",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-014",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-015",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-016",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-017",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-018",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-019",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-JAY-020",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-001",
+      "evidence_count": 15,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-002",
+      "evidence_count": 9,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-003",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-004",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-005",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-006",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-007",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-008",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-009",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-010",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-011",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-012",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-013",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-014",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-015",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-016",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-017",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-018",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-019",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMA-020",
+      "evidence_count": 9,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-001",
+      "evidence_count": 12,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-002",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-003",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-004",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-005",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-006",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-007",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-008",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-009",
+      "evidence_count": 12,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-010",
+      "evidence_count": 12,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-011",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-012",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-013",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-014",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-015",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-016",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-017",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-018",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-019",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMK-020",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-001",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-002",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-003",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-004",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-005",
+      "evidence_count": 15,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-006",
+      "evidence_count": 9,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-007",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-008",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-009",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-010",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-011",
+      "evidence_count": 21,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-012",
+      "evidence_count": 9,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-013",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-014",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-015",
+      "evidence_count": 6,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-016",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-017",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-018",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-019",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    },
+    {
+      "case_id": "BENCH-PMU-020",
+      "evidence_count": 3,
+      "evidence_match_across_all_arms": true,
+      "score_match_across_all_arms": true
+    }
+  ]
+}

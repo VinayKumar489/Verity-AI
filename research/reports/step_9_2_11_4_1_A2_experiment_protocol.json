@@ -1,0 +1,92 @@
+{
+  "ablation_id": "A2",
+  "ablation_name": "Scheme Isolation in Evidence Retrieval",
+  "audit_step": "9.2.11.4.1",
+  "timestamp": "2026-11-18T22:35:00+05:30",
+  "auditor_role": "Senior ML Systems Engineer & Independent Experimental-Methodology Auditor",
+  "readiness_verdict": "READY WITH LIMITATIONS — EXPERIMENTAL RISKS IDENTIFIED",
+  "canonical_control": {
+    "arm_id": "Arm A0",
+    "description": "Current-code Arm A (Step 9.2.11.3.4 canonical reference with full scheme isolation)",
+    "result_file_path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+    "result_file_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+    "canonical_benchmark_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "configuration_fingerprint": "ecc66bcea2705ef7",
+    "prompt_fingerprint": "7f17c123e742fd24",
+    "verified_metrics": {
+      "execution_completion": "100/100 (100.0%)",
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "active_class_macro_f1": 0.5371,
+      "all_class_macro_f1": 0.358,
+      "weighted_precision": 0.7468,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6228,
+      "supported_precision": 0.9259,
+      "contradicted_recall": 0.8387,
+      "false_supported_on_contradicted": 1
+    }
+  },
+  "experimental_intervention": {
+    "arm_id": "Arm A2",
+    "intervention_name": "Scheme Isolation Disabled",
+    "intervention_mechanism": "Disable candidate pool partitioning in EvidenceRetriever._select_reference_date_aware, allowing all corpus passages to compete strictly on raw vector similarity and temporal validity",
+    "target_result_file": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_4_2_A2_scheme_isolation.jsonl",
+    "proposed_switch": {
+      "parameter_name": "enable_scheme_isolation",
+      "target_location": "verity.retrieval.retriever.EvidenceRetriever._select_reference_date_aware",
+      "control_value_a0": true,
+      "ablation_value_a2": false,
+      "default_in_production": true
+    }
+  },
+  "immutable_constants": {
+    "benchmark_split": "DEV",
+    "case_count": 100,
+    "codebase_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_dimension": 384,
+    "vector_store_index_sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+    "sources_csv_sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+    "llm_provider": "ollama",
+    "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "llm_temperature": 0.0,
+    "timeout": 240.0,
+    "max_retries": 0,
+    "structured_output_mode": "json_schema",
+    "compact_schema": true,
+    "top_n_evidence": 3,
+    "enable_temporal_retrieval_filtering": true,
+    "enable_exclusion_precedence": true
+  },
+  "architectural_audit_findings": {
+    "implementation_location": "verity/retrieval/retriever.py lines 302-370, 411-458",
+    "flag_status": "ABSENT in current codebase. Scheme isolation currently operates unconditionally whenever scheme is passed or inferred.",
+    "top_match_fallback_risk": "EvidenceRetriever._select_reference_date_aware line 363 contains `target_scheme = scheme or ((raw_matches[0].metadata or {}).get('scheme') if raw_matches else None)`. Passing `scheme=None` does NOT disable scheme isolation because the top match's scheme is automatically inferred as target scheme.",
+    "query_prefixing_interaction": "RetrievalQueryBuilder.build prepends `{scheme}: ` to claims lacking scheme tokens in 29 DEV cases. The ablation protocol must explicitly disentangle query prefixing from post-search candidate partitioning.",
+    "cross_scheme_penetration_empirical_rates": {
+      "cases_with_cross_scheme_in_top25": 75,
+      "cases_with_cross_scheme_penetrating_top3": 14,
+      "highest_impact_schemes": {
+        "PM Ujjwala Yojana": "9/20 cases (45.0%) direct top-3 penetration",
+        "National Scholarship Portal - CSSS": "3/20 cases (15.0%) direct top-3 penetration",
+        "PM-KISAN": "1/20 cases (5.0%) direct top-3 penetration",
+        "Ayushman Bharat PM-JAY": "1/20 cases (5.0%) direct top-3 penetration",
+        "PM Awas Yojana Urban": "0/20 cases (0.0%) direct top-3 penetration"
+      }
+    }
+  },
+  "experimental_confounders": {
+    "candidate_pool_size": "Guaranteed identical (fetch_k = min(size, max(k*6, 25)) = 25) because reference_date is present in all cases.",
+    "temporal_filtering": "Must remain ENABLED (enable_temporal_retrieval_filtering = True) in both arms.",
+    "source_diversity": "With isolation disabled, source diversity (limit_per_source = 1) is applied across all corpus sources globally rather than within same-scheme sources first.",
+    "downstream_prompt_tokens": "Cross-scheme evidence will alter C4 prompt tokens, claim matching decisions, and NLI verdicts."
+  },
+  "execution_prerequisites": [
+    "Introduce explicit `enable_scheme_isolation: bool = True` parameter to EvidenceRetriever and _select_reference_date_aware.",
+    "Ensure `enable_scheme_isolation = False` bypasses both explicit `scheme` partitioning and line 363 top-match fallback.",
+    "Preserve `query_builder.build` scheme prefixing to isolate post-retrieval candidate partitioning, OR parameterize query prefixing separately.",
+    "Ensure EvaluationConfig captures `enable_scheme_isolation` in configuration fingerprint."
+  ]
+}
+

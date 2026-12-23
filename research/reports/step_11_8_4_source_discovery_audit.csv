@@ -1,0 +1,5 @@
+test_id,scheme,government_level,state,discovery_provider,logical_search_calls,outcome,notes
+TEST_B,PM Vishwakarma,CENTRAL,,tavily,1,CANDIDATES_VALIDATED,Two official URLs reached acquisition (pmvishwakarma.gov.in PDF; www.pib.gov.in press release); exact candidate count omitted due to early-return metadata gap
+TEST_C,Pradhan Mantri MUDRA Yojana,CENTRAL,,tavily,1,CANDIDATES_VALIDATED,Two official URLs reached acquisition (www.pmindia.gov.in news update; static.pib.gov.in PDF); exact candidate count omitted due to early-return metadata gap
+TEST_D,NTR Bharosa Pension Scheme,STATE,Andhra Pradesh,tavily,1,DOCUMENT_ACQUIRED_THEN_FAILED,At least one official document downloaded and parsed before FrozenInstanceError in _stamp_external_provenance
+TEST_E,National Blue Mango Student Welfare Scheme XZQ847,CENTRAL,,tavily,1,DOCUMENT_ACQUIRED_THEN_FAILED,Tavily returned candidate(s) and at least one document acquired before FrozenInstanceError in _stamp_external_provenance (cross-scheme filter could not finish)

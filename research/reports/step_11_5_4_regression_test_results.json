@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-18T16:22:35.534808+00:00",
+  "command": "python -m pytest tests/test_step_11_5_4_ultra_compact_and_fast_path.py tests/test_step_11_5_2_corrective_c4_revised.py tests/test_claim_matcher.py -q",
+  "returncode": 0,
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.10.11, pytest-9.2.0, pluggy-1.7.0\nrootdir: D:\\Verity AI\nconfigfile: pyproject.toml\nplugins: anyio-4.10.0\ncollected 55 items\n\ntests\\test_step_11_5_4_ultra_compact_and_fast_path.py ................   [ 29%]\ntests\\test_step_11_5_2_corrective_c4_revised.py ..................       [ 61%]\ntests\\test_claim_matcher.py .....................                        [100%]\n\n============================== warnings summary ===============================\nC:\\Users\\chiti\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python310\\site-packages\\_pytest\\config\\__init__.py:1636\n  C:\\Users\\chiti\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python310\\site-packages\\_pytest\\config\\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 55 passed, 1 warning in 2.41s ========================",
+  "total_passed": 55,
+  "failed": 0,
+  "skipped": 0
+}

@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-11-28T16:21:17.266398+00:00",
+  "O1_vs_O0": {
+    "both_correct": 60,
+    "both_incorrect": 35,
+    "correct_to_incorrect_regressions": 1,
+    "incorrect_to_correct_recoveries": 4,
+    "paired_accuracy_difference": 0.03,
+    "paired_95_ci": [
+      -0.0134,
+      0.0734
+    ],
+    "mcnemar_exact_two_sided_p": 0.375
+  },
+  "O2_vs_O0": {
+    "both_correct": 47,
+    "both_incorrect": 37,
+    "correct_to_incorrect_regressions": 14,
+    "incorrect_to_correct_recoveries": 2,
+    "paired_accuracy_difference": -0.12,
+    "paired_95_ci": [
+      -0.1948,
+      -0.0452
+    ],
+    "mcnemar_exact_two_sided_p": 0.0042
+  },
+  "O3_vs_O0": {
+    "both_correct": 47,
+    "both_incorrect": 34,
+    "correct_to_incorrect_regressions": 14,
+    "incorrect_to_correct_recoveries": 5,
+    "paired_accuracy_difference": -0.09,
+    "paired_95_ci": [
+      -0.1736,
+      -0.0064
+    ],
+    "mcnemar_exact_two_sided_p": 0.0636
+  },
+  "K1_vs_K0": {
+    "status": "NOT_RUN_DUE_TO_STAGE_C_TIMEOUT_AND_CPU_RAM_LIMITATION"
+  },
+  "phase": "10.5.4.1"
+}

@@ -81,6 +81,45 @@ class TestNumericalAndMonetaryComparison:
         assert len(unpaired_curr) == 1
         assert unpaired_curr[0].evidence_fact.normalized_value == 200000.0
 
+    def test_central_scheme_currency_not_paired_with_state_top_up(self):
+        """Central PM-KISAN installment (₹2,000) does not pair with state top-up amount (₹4,000)."""
+        claim = "Each installment of the PM-KISAN scheme is Rs. 2,000."
+        evidence = "Under Rythu Bharosa, the state government provides a top-up installment of Rs. 4,000 to eligible farmers."
+        res = check_consistency(claim, evidence)
+
+        # State top-up Rs 4000 must NOT mismatch central claim Rs 2000
+        mismatched = [c for c in res.comparisons if c.status == ComparisonStatus.MISMATCH]
+        assert len(mismatched) == 0
+
+    def test_macro_budget_does_not_mismatch_per_beneficiary_assistance(self):
+        """Macro scheme budget (₹8,000 crore) does not pair as a mismatch against per-connection assistance (₹1,600)."""
+        claim = "The Central Government provides financial assistance of Rs. 1,600 per connection for a 14.2 kg cylinder."
+        evidence = "Under the scheme, Rs 8000 crore has been earmarked for providing five crore LPG connections to Women from BPL Households."
+        res = check_consistency(claim, evidence)
+
+        # Rs 8000 crore is a macro budget; it must NOT create a MISMATCH against Rs 1600 per connection
+        mismatched = [c for c in res.comparisons if c.status == ComparisonStatus.MISMATCH]
+        assert len(mismatched) == 0
+
+    def test_itemized_subcomponent_does_not_mismatch_aggregate_package(self):
+        """Itemized sub-clause breakdown (cylinder security deposit ₹1,250) does not mismatch aggregate assistance (₹1,600)."""
+        claim = "Under PMUY, the financial assistance provided is Rs. 1,600 per connection."
+        evidence = "The cash assistance covers: Security Deposit of Cylinder – Rs. 1250 for 14.2 kg cylinder and Pressure Regulator – Rs. 150."
+        res = check_consistency(claim, evidence)
+
+        # Cylinder deposit Rs 1250 must NOT mismatch the total assistance package Rs 1600
+        mismatched = [c for c in res.comparisons if c.status == ComparisonStatus.MISMATCH]
+        assert len(mismatched) == 0
+
+    def test_cylinder_variant_scope_separated(self):
+        """Package option for 5 kg cylinder (₹1,150) does not mismatch 14.2 kg cylinder claim (₹1,600)."""
+        claim = "Financial assistance of Rs. 1,600 is provided for a 14.2 kg cylinder connection."
+        evidence = "Assistance of Rs. 1150 for a 5 kg cylinder connection."
+        res = check_consistency(claim, evidence)
+
+        mismatched = [c for c in res.comparisons if c.status == ComparisonStatus.MISMATCH]
+        assert len(mismatched) == 0
+
 
 class TestPercentageComparison:
     def test_percentage_match(self):

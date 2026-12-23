@@ -1,0 +1,288 @@
+{
+  "generated_at": "2026-12-18T16:39:45.357682+00:00",
+  "profile": "L5",
+  "cache_dir": "D:\\Verity AI\\cache\\step_11_5_5_fresh_l5",
+  "results": [
+    {
+      "run_order": 1,
+      "run_condition": "cold_start_and_model_load",
+      "case_id": "SMOKE-11-5-3-CASE1",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected_verdict": "CONTRADICTED",
+      "actual_verdict": "CONTRADICTED",
+      "verdict_match": true,
+      "claim_count": 2,
+      "wall_clock_s": 127.232,
+      "c1_c2_inference_s": 74.647,
+      "c3_retrieval_and_embed_s": 15.32,
+      "c4_inference_s": 33.936,
+      "stage_times_s": {
+        "C1_extract": 39.63210099999924,
+        "C2_classify": 35.021335100002034,
+        "D3_temporal": 0.00046969999675638974,
+        "D6_provenance": 0.04753349999737111,
+        "D1_nli": 3.210322399998404,
+        "D2_consistency": 0.02515329999732785,
+        "D4_contradiction": 0.001762700001563644,
+        "D7_aggregate": 0.001021500000206288,
+        "D8_decide_claim": 0.00041200000123353675,
+        "C4_match": 33.95078339999964,
+        "D8_decide_overall": 6.3900002714945e-05
+      },
+      "llm_call_count": 3,
+      "c4_call_count": 1,
+      "any_cache_hit": false,
+      "fast_path_audit": [
+        {
+          "claim_id": "FRESH-L5-SMOKE-11-5-3-CASE1-c0-731f9685b5d1",
+          "eligible": true,
+          "gates": {
+            "scheme_unambiguous": true,
+            "no_conditional_clauses": true,
+            "explicit_currency_in_claim": true,
+            "single_unambiguous_numeric_intent": true,
+            "period_aligned": true,
+            "subject_aligned": true,
+            "comparable_fact_established": true,
+            "temporal_applicable": true,
+            "authority_and_provenance_verified": true,
+            "no_unresolved_conflict": true,
+            "scheme_isolation_ok": true
+          },
+          "abstain_reason": null
+        },
+        {
+          "claim_id": "FRESH-L5-SMOKE-11-5-3-CASE1-c1-ca1c11092289",
+          "eligible": false,
+          "gates": {
+            "scheme_unambiguous": true,
+            "no_conditional_clauses": true,
+            "explicit_currency_in_claim": false,
+            "single_unambiguous_numeric_intent": false
+          },
+          "abstain_reason": "precheck_gate_failed"
+        }
+      ],
+      "llm_calls": [
+        {
+          "stage": "C1_extract",
+          "wall_s": 39.629,
+          "cache_hit": false,
+          "prompt_eval_count": 553,
+          "eval_count": 70,
+          "load_duration_s": 4.991,
+          "prompt_eval_duration_s": 22.36,
+          "eval_duration_s": 10.084,
+          "total_duration_s": 37.457,
+          "ram_avail_gb": 2.65,
+          "cpu_pct": 57.3
+        },
+        {
+          "stage": "C2_classify",
+          "wall_s": 35.018,
+          "cache_hit": false,
+          "prompt_eval_count": 490,
+          "eval_count": 101,
+          "load_duration_s": 0.034,
+          "prompt_eval_duration_s": 18.78,
+          "eval_duration_s": 14.094,
+          "total_duration_s": 32.951,
+          "ram_avail_gb": 2.64,
+          "cpu_pct": 56.5
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 33.936,
+          "cache_hit": false,
+          "prompt_eval_count": 631,
+          "eval_count": 50,
+          "load_duration_s": 0.03,
+          "prompt_eval_duration_s": 24.709,
+          "eval_duration_s": 7.048,
+          "total_duration_s": 31.842,
+          "ram_avail_gb": 1.14,
+          "cpu_pct": 45.0
+        }
+      ],
+      "model_residency_before": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
+      "model_residency_after": "NAME                             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3:4b-instruct-2507-q4_K_M    0edcdef34593    3.2 GB    100% CPU     4096       llamacpp    4 minutes from now",
+      "ram_before_gb": 5.13,
+      "ram_after_gb": 1.06,
+      "cpu_pct_during_run": 86.9
+    },
+    {
+      "run_order": 2,
+      "run_condition": "warm_model_fresh_input",
+      "case_id": "SMOKE-11-5-3-CASE2",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected_verdict": "SUPPORTED",
+      "actual_verdict": "SUPPORTED",
+      "verdict_match": true,
+      "claim_count": 1,
+      "wall_clock_s": 23.362,
+      "c1_c2_inference_s": 22.774,
+      "c3_retrieval_and_embed_s": 0.094,
+      "c4_inference_s": 0,
+      "stage_times_s": {
+        "C1_extract": 10.092275099999824,
+        "C2_classify": 12.68344100000104,
+        "D3_temporal": 0.00032270000156131573,
+        "D6_provenance": 0.021669599998858757,
+        "D1_nli": 0.4453942999971332,
+        "D2_consistency": 0.011024600004020613,
+        "D4_contradiction": 0.0005777000005764421,
+        "D7_aggregate": 0.00031550000130664557,
+        "D8_decide_claim": 0.00015530000018770806,
+        "D8_decide_overall": 5.439999949885532e-05
+      },
+      "llm_call_count": 2,
+      "c4_call_count": 0,
+      "any_cache_hit": false,
+      "fast_path_audit": [
+        {
+          "claim_id": "FRESH-L5-SMOKE-11-5-3-CASE2-c0-c57cc46ec373",
+          "eligible": true,
+          "gates": {
+            "scheme_unambiguous": true,
+            "no_conditional_clauses": true,
+            "explicit_currency_in_claim": true,
+            "single_unambiguous_numeric_intent": true,
+            "period_aligned": true,
+            "subject_aligned": true,
+            "comparable_fact_established": true,
+            "temporal_applicable": true,
+            "authority_and_provenance_verified": true,
+            "no_unresolved_conflict": true,
+            "scheme_isolation_ok": true
+          },
+          "abstain_reason": null
+        }
+      ],
+      "llm_calls": [
+        {
+          "stage": "C1_extract",
+          "wall_s": 10.091,
+          "cache_hit": false,
+          "prompt_eval_count": 552,
+          "eval_count": 51,
+          "load_duration_s": 0.011,
+          "prompt_eval_duration_s": 0.866,
+          "eval_duration_s": 7.079,
+          "total_duration_s": 8.034,
+          "ram_avail_gb": 1.04,
+          "cpu_pct": 50.7
+        },
+        {
+          "stage": "C2_classify",
+          "wall_s": 12.683,
+          "cache_hit": false,
+          "prompt_eval_count": 478,
+          "eval_count": 58,
+          "load_duration_s": 0.005,
+          "prompt_eval_duration_s": 2.398,
+          "eval_duration_s": 8.131,
+          "total_duration_s": 10.603,
+          "ram_avail_gb": 1.2,
+          "cpu_pct": 55.6
+        }
+      ],
+      "model_residency_before": "NAME                             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3:4b-instruct-2507-q4_K_M    0edcdef34593    3.2 GB    100% CPU     4096       llamacpp    4 minutes from now",
+      "model_residency_after": "NAME                             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3:4b-instruct-2507-q4_K_M    0edcdef34593    3.2 GB    100% CPU     4096       llamacpp    4 minutes from now",
+      "ram_before_gb": 1.06,
+      "ram_after_gb": 1.13,
+      "cpu_pct_during_run": 88.1
+    },
+    {
+      "run_order": 3,
+      "run_condition": "warm_model_fresh_input",
+      "case_id": "FRESH-L5-CASE3-CONDITIONAL",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected_verdict": null,
+      "actual_verdict": "CONTRADICTED",
+      "verdict_match": null,
+      "claim_count": 1,
+      "wall_clock_s": 57.194,
+      "c1_c2_inference_s": 20.344,
+      "c3_retrieval_and_embed_s": 0.093,
+      "c4_inference_s": 36.101,
+      "stage_times_s": {
+        "C1_extract": 9.175894900003186,
+        "C2_classify": 11.172472700000071,
+        "C4_match": 36.13695270000244,
+        "D1_nli": 0.5720122999991872,
+        "D2_consistency": 0.011798999999882653,
+        "D3_temporal": 0.00015899999561952427,
+        "D4_contradiction": 0.00018879999697674066,
+        "D6_provenance": 0.01272610000523855,
+        "D7_aggregate": 0.015270399999280926,
+        "D8_decide_claim": 0.00019550000070012175,
+        "D8_decide_overall": 5.120000059832819e-05
+      },
+      "llm_call_count": 3,
+      "c4_call_count": 1,
+      "any_cache_hit": false,
+      "fast_path_audit": [
+        {
+          "claim_id": "FRESH-L5-FRESH-L5-CASE3-CONDITIONAL-c0-0dabe7aa6387",
+          "eligible": false,
+          "gates": {
+            "scheme_unambiguous": true,
+            "no_conditional_clauses": false,
+            "explicit_currency_in_claim": false,
+            "single_unambiguous_numeric_intent": false
+          },
+          "abstain_reason": "precheck_gate_failed"
+        }
+      ],
+      "llm_calls": [
+        {
+          "stage": "C1_extract",
+          "wall_s": 9.172,
+          "cache_hit": false,
+          "prompt_eval_count": 543,
+          "eval_count": 42,
+          "load_duration_s": 0.007,
+          "prompt_eval_duration_s": 1.212,
+          "eval_duration_s": 5.852,
+          "total_duration_s": 7.131,
+          "ram_avail_gb": 1.21,
+          "cpu_pct": 48.4
+        },
+        {
+          "stage": "C2_classify",
+          "wall_s": 11.172,
+          "cache_hit": false,
+          "prompt_eval_count": 469,
+          "eval_count": 57,
+          "load_duration_s": 0.012,
+          "prompt_eval_duration_s": 1.145,
+          "eval_duration_s": 7.884,
+          "total_duration_s": 9.095,
+          "ram_avail_gb": 1.18,
+          "cpu_pct": 50.5
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 36.101,
+          "cache_hit": false,
+          "prompt_eval_count": 581,
+          "eval_count": 47,
+          "load_duration_s": 0.006,
+          "prompt_eval_duration_s": 25.463,
+          "eval_duration_s": 8.508,
+          "total_duration_s": 34.012,
+          "ram_avail_gb": 1.5,
+          "cpu_pct": 68.2
+        }
+      ],
+      "model_residency_before": "NAME                             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3:4b-instruct-2507-q4_K_M    0edcdef34593    3.2 GB    100% CPU     4096       llamacpp    4 minutes from now",
+      "model_residency_after": "NAME                             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3:4b-instruct-2507-q4_K_M    0edcdef34593    3.2 GB    100% CPU     4096       llamacpp    4 minutes from now",
+      "ram_before_gb": 1.13,
+      "ram_after_gb": 1.38,
+      "cpu_pct_during_run": 95.2
+    }
+  ]
+}

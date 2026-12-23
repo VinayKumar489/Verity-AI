@@ -1,0 +1,189 @@
+{
+  "audit_metadata": {
+    "step": "9.2.11.3.6",
+    "audit_title": "Current Arm A Metric Reconciliation Audit",
+    "timestamp": "2026-11-18T22:15:00+05:30",
+    "auditor_role": "Independent ML Evaluation Auditor",
+    "verdict": "VERIFIED \u2014 WEIGHTED F1 DISCREPANCY RESOLVED (CANONICAL VALUE = 0.6228)"
+  },
+  "input_artifacts": {
+    "canonical_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "PASS"
+    },
+    "current_arm_a": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "PASS"
+    }
+  },
+  "reconstructed_canonical_metrics": {
+    "total_cases": 100,
+    "completed_cases": 100,
+    "execution_completion_rate": 1.0,
+    "correct_predictions": 61,
+    "accuracy": 0.61,
+    "balanced_accuracy": 0.6449,
+    "active_class_macro_precision": 0.5392,
+    "active_class_macro_recall": 0.6449,
+    "active_class_macro_f1": 0.5371,
+    "all_class_macro_f1": 0.358,
+    "weighted_precision": 0.7468,
+    "weighted_recall": 0.61,
+    "weighted_f1": 0.6228,
+    "weighted_f1_unrounded": 0.6227712311375817,
+    "supported_precision": 0.9259,
+    "contradicted_recall": 0.8387,
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 25,
+        "CONTRADICTED": 11,
+        "PARTIALLY_SUPPORTED": 8,
+        "INSUFFICIENT_EVIDENCE": 10,
+        "CONFLICTING": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 1,
+        "CONTRADICTED": 26,
+        "PARTIALLY_SUPPORTED": 2,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "CONFLICTING": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "PARTIALLY_SUPPORTED": {
+        "SUPPORTED": 1,
+        "CONTRADICTED": 1,
+        "PARTIALLY_SUPPORTED": 3,
+        "INSUFFICIENT_EVIDENCE": 1,
+        "CONFLICTING": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 2,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 7,
+        "CONFLICTING": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "CONFLICTING": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "CONFLICTING": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      },
+      "TEMPORALLY_UNDETERMINED": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "PARTIALLY_SUPPORTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "CONFLICTING": 0,
+        "TEMPORALLY_UNDETERMINED": 0
+      }
+    },
+    "per_class_metrics": {
+      "SUPPORTED": {
+        "tp": 25,
+        "fp": 2,
+        "fn": 29,
+        "gold_support": 54,
+        "predicted_count": 27,
+        "precision": 0.9259,
+        "recall": 0.463,
+        "f1": 0.6173
+      },
+      "CONTRADICTED": {
+        "tp": 26,
+        "fp": 14,
+        "fn": 5,
+        "gold_support": 31,
+        "predicted_count": 40,
+        "precision": 0.65,
+        "recall": 0.8387,
+        "f1": 0.7324
+      },
+      "PARTIALLY_SUPPORTED": {
+        "tp": 3,
+        "fp": 10,
+        "fn": 3,
+        "gold_support": 6,
+        "predicted_count": 13,
+        "precision": 0.2308,
+        "recall": 0.5,
+        "f1": 0.3158
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "tp": 7,
+        "fp": 13,
+        "fn": 2,
+        "gold_support": 9,
+        "predicted_count": 20,
+        "precision": 0.35,
+        "recall": 0.7778,
+        "f1": 0.4828
+      },
+      "CONFLICTING": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "gold_support": 0,
+        "predicted_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "TEMPORALLY_UNDETERMINED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "gold_support": 0,
+        "predicted_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "per_scheme_metrics": {
+      "Ayushman Bharat PM-JAY": {
+        "total": 20,
+        "correct": 14,
+        "accuracy": 0.7
+      },
+      "National Scholarship Portal - CSSS": {
+        "total": 20,
+        "correct": 13,
+        "accuracy": 0.65
+      },
+      "PM Awas Yojana Urban": {
+        "total": 20,
+        "correct": 11,
+        "accuracy": 0.55
+      },
+      "PM Ujjwala Yojana": {
+        "total": 20,
+        "correct": 9,
+        "accuracy": 0.45
+      },
+      "PM-KISAN": {
+        "total": 20,
+        "correct": 14,
+        "accuracy": 0.7
+      }
+    }
+  },
+  "discrepancy_audit": {
+    "step_9_2_11_3_4_report_markdown_value": 0.6277,
+    "step_9_2_11_3_4_metrics_json_value": 0.6228,
+    "step_9_2_11_3_5_report_markdown_value": 0.6228,
+    "step_9_2_11_3_5_metrics_json_value": 0.6228,
+    "verified_canonical_value": 0.6228,
+    "exact_unrounded_value": 0.6227712311375817,
+    "exact_rounded_component_value": 0.6227860000000001,
+    "root_cause_of_discrepancy": "Transcription error in Step 9.2.11.3.4 markdown prose. The underlying Step 9.2.11.3.4 machine-readable JSON (step_9_2_11_3_4_reconstructed_metrics.json) correctly calculated and persisted weighted_f1 as 0.6228. During authoring of the Step 9.2.11.3.4 markdown report, 0.6277 was erroneously transcribed into the table, likely by adding the Active Macro F1 gain (+0.0033) to Historical A0's weighted F1 (0.6274 + 0.0033 = 0.6277). Step 9.2.11.3.5 correctly computed and reported 0.6228 in both its report and JSON."
+  },
+  "other_discrepancies": []
+}

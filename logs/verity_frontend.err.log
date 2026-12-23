@@ -1,0 +1,4 @@
+$ next start "-H" "127.0.0.1" "-p" "3000"
+⚠ Warning: Next.js ignored pnpm-workspace.yaml in D:\ because it is outside the current Git repository (D:\Verity AI).
+ To use this directory, set `outputFileTracingRoot` in your Next.js config.
+

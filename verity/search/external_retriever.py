@@ -210,9 +210,11 @@ class ExternalEvidenceRetriever:
         # Map candidate URL to validated SourceCandidate for provenance lookup
         cand_by_url = {c.url: c for c in valid_candidates}
 
-        # 4. Safe Original Document Acquisition
+        # 4. Safe Original Document Acquisition (try validated candidates until max_external_docs acquired)
         acquired_docs: list[AcquiredDocument] = []
-        for candidate in valid_candidates[:self.max_external_docs]:
+        for candidate in valid_candidates:
+            if len(acquired_docs) >= self.max_external_docs:
+                break
             doc = self.document_acquirer.acquire_document(candidate, scheme=scheme or "Government Scheme")
             if doc.status == AcquisitionStatus.ACQUIRED:
                 acquired_docs.append(doc)

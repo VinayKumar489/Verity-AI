@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-11-29T13:31:12.873692+00:00",
+  "phase": "10.5.5",
+  "original_frozen_reference": "O0 / C4 (61.00% acc, 64.49% bal acc, 0.5371 active macro F1, 1,114-chunk C4 corpus)",
+  "best_observed_exploratory_configuration": "O1 / C4 + OPT-2 (64.00% acc, 65.53% bal acc, 0.5646 active macro F1; failed 67% balanced accuracy promotion threshold; McNemar p=0.3750)",
+  "rejected_corpus_expansion": "K1 / C5 (55.00% acc, 66.46% bal acc, 0.5178 active macro F1; failed accuracy and macro F1 screening gates; PM-JAY dropped 70% -> 40%)",
+  "selected_final_primary_research_configuration": {
+    "id": "O0 / B7 Verity AI C4 Frozen Reference",
+    "llm_provider": "ollama",
+    "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "llm_model_id": "0edcdef34593",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "corpus_version": "C4 (1,114 chunks, 14 indexed docs, 19 registered sources)",
+    "top_n_evidence": 3,
+    "compact_schema": true,
+    "enable_exclusion_precedence": true,
+    "enable_temporal_retrieval_filtering": true,
+    "enable_scheme_isolation": true,
+    "enable_phase_aware_contradiction_handling": true,
+    "enable_runtime_scheme_alias_normalization": true,
+    "enable_runtime_canonical_metadata_fallback": true,
+    "enable_bm25_hybrid_retrieval": false,
+    "enable_evidence_grounded_contradiction_gating": false,
+    "enable_calibrated_multiclause_aggregation": false
+  },
+  "dataset_expansion_decision": "DEFER_500_CLAIM_TRAIN_SET_CONSTRUCTION_AS_FUTURE_WORK"
+}

@@ -3,11 +3,11 @@
 
 # ── LLM ──────────────────────────────────────────────────────────────────────
 llm:
-  provider: "groq"                # "groq", "gemini", or "ollama"
-  model: "gemini-2.0-flash"       # Model used when provider is gemini
+  provider: "ollama"              # "groq", "gemini", or "ollama"
+  model: "qwen3:4b-instruct-2507-q4_K_M"
   temperature: 0.0
-  max_output_tokens: 8192
-  cache_dir: "cache/gemini"
+  max_output_tokens: 4096
+  cache_dir: "cache/ollama"
   groq:
     model: "openai/gpt-oss-20b"
     base_url: "https://api.groq.com/openai/v1"
@@ -20,7 +20,8 @@ llm:
     base_url: "http://localhost:11434"
     temperature: 0.0
     max_output_tokens: 4096
-    timeout: 60.0
+    timeout: 480.0
+    max_retries: 0
     cache_dir: "cache/ollama"
 
 # ── Ingestion / Chunking ──────────────────────────────────────────────────────
@@ -42,7 +43,8 @@ ranking:
 
 # ── Evidence selection ────────────────────────────────────────────────────────
 evidence:
-  top_n_after_rerank: 5    # passages passed to NLI per claim
+  top_n_after_rerank: 3    # canonical O0 top-3 passages passed to C4/NLI per claim
+  compact_schema: true     # canonical O0 compact C4 matcher schema
 
 # ── Allowed government domains (allowlist for Source Validation) ──────────────
 allowed_gov_domains:
@@ -59,7 +61,7 @@ vector_store:
   embedding_dimension: 384
   index_type: "flat_ip"
   storage_path: "data/vector_store"
-  default_top_k: 5
+  default_top_k: 3
 
 # ── Embedding model (CPU-only) ────────────────────────────────────────────────
 embedding:
@@ -94,6 +96,8 @@ api:
 temporal:
   # Number of days beyond which an evidence document is considered stale
   staleness_threshold_days: 365
+  enable_runtime_canonical_metadata_fallback: true
+  simulate_temporal_metadata_loss: false
 
 # ── Web search (Tavily API) ───────────────────────────────────────────────────
 search:

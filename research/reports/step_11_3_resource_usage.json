@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-11T16:03:50.784313+00:00",
+  "hardware": {
+    "model": "HP 15s-fq5xxx",
+    "cpu": "Intel Core i5-1235U",
+    "ram_total_gb": 16.84,
+    "inference": "CPU-only"
+  },
+  "observed_live_verification_footprint": {
+    "ram_before_gb": 2.81,
+    "ram_after_gb": 0.54,
+    "ram_used_pct_after": 96.8,
+    "duration_s": 441.12
+  },
+  "stabilization_controls": [
+    "Single-worker process-local asyncio.Lock() returning HTTP 429 on overlapping POST /api/v1/verify",
+    "Production Next.js server (pnpm start -p 3000) preferred over next dev to reduce RAM overhead",
+    "VerificationService singleton preserved without risky mid-request teardown; memory pressure documented as hardware limitation"
+  ],
+  "current_ram_available_gb": 3.96
+}

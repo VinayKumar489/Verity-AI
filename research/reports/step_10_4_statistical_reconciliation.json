@@ -1,0 +1,74 @@
+{
+  "primary_hypotheses": {
+    "P1_B7_vs_B5": {
+      "comparison": "B7 Proposed Verity AI vs B5 Standalone Qwen3",
+      "accuracy_B7": 0.61,
+      "accuracy_B5": 0.37,
+      "accuracy_diff_pp": 24.0,
+      "both_correct_n11": 28,
+      "both_incorrect_n00": 30,
+      "b7_only_correct_n10": 33,
+      "comparator_only_correct_n01": 9,
+      "total_discordant": 42,
+      "mcnemar_exact_two_sided_p": 0.0002715392342906853,
+      "newcombe_paired_95_ci": [
+        0.1185773922187686,
+        0.3504164946535172
+      ],
+      "status": "VALID_STATISTICALLY_SIGNIFICANT",
+      "inference": "B7 demonstrates statistically significant superiority over standalone Qwen3-4B (p=0.00027, 95% CI [+11.86 pp, +35.04 pp])."
+    },
+    "P2_B7_vs_B6": {
+      "comparison": "B7 Proposed Verity AI vs B6 Standard Dense RAG",
+      "accuracy_B7": 0.61,
+      "accuracy_B6": 0.09,
+      "accuracy_diff_pp": 52.0,
+      "both_correct_n11": 7,
+      "both_incorrect_n00": 37,
+      "b7_only_correct_n10": 54,
+      "comparator_only_correct_n01": 2,
+      "total_discordant": 56,
+      "mcnemar_exact_two_sided_p": 4.4325654258159375e-14,
+      "newcombe_paired_95_ci": [
+        0.40472548966673044,
+        0.6149351719332696
+      ],
+      "status": "COMPROMISED_BY_BASELINE_DEFECT",
+      "inference": "Numerically p=4.43e-14, but comparison is invalid because B6 suffered an uninitialized vector store defect with 0 retrieved evidence."
+    }
+  },
+  "secondary_hypotheses": {
+    "H3_B6_vs_B5": {
+      "comparison": "B6 Standard Dense RAG vs B5 Standalone Qwen3",
+      "accuracy_B6": 0.09,
+      "accuracy_B5": 0.37,
+      "accuracy_diff_pp": -28.0,
+      "both_correct_n11": 0,
+      "both_incorrect_n00": 54,
+      "b6_only_correct_n10": 9,
+      "comparator_only_correct_n01": 37,
+      "total_discordant": 46,
+      "mcnemar_p_raw": 4.0560361327379724e-05,
+      "bh_adjusted_p": 8.112072265475945e-05,
+      "hb_adjusted_p": 8.112072265475945e-05,
+      "status": "COMPROMISED_BY_BASELINE_DEFECT",
+      "inference": "Numerically p_BH=8.11e-05, but invalid because B6 retrieval returned empty chunks rather than demonstrating context fragmentation."
+    },
+    "H4_B7_vs_Best_Traditional_B4": {
+      "comparison": "B7 Proposed Verity AI vs B4 Linear SVM",
+      "accuracy_B7": 0.61,
+      "accuracy_B4": 0.62,
+      "accuracy_diff_pp": -1.0,
+      "both_correct_n11": 29,
+      "both_incorrect_n00": 6,
+      "b7_only_correct_n10": 32,
+      "comparator_only_correct_n01": 33,
+      "total_discordant": 65,
+      "mcnemar_p_raw": 1.0,
+      "bh_adjusted_p": 1.0,
+      "hb_adjusted_p": 1.0,
+      "status": "VALID_EXPLORATORY_NOT_SIGNIFICANT",
+      "inference": "No statistically significant difference in unweighted accuracy (p=1.0), but B4 exhibits 20 false SUPPORTED errors vs 2 for B7, and relies on in-domain lexical training."
+    }
+  }
+}

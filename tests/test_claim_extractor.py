@@ -195,6 +195,43 @@ class TestPreservationOfKeyFactualElements:
         assert "up to 2 hectares" in claims[0].claim_text
         assert "cultivable land" in claims[0].claim_text
 
+    def test_exclusive_modifier_sanitization_when_not_in_source(self):
+        """Test 8b: Spurious exclusive modifiers ('only', 'exclusively', 'solely') not in source are stripped."""
+        text = "Senior citizens aged 70 and above whose families are already covered receive an additional top-up cover."
+        mock_response = {
+            "claims": [
+                {"claim_text": "The top-up cover is only available if the family is already covered."},
+                {"claim_text": "Senior citizens aged 70 and above are exclusively eligible."},
+                {"claim_text": "The benefit is solely provided for medical treatments."}
+            ]
+        }
+        client = MockGeminiClient(mock_response)
+        claims = extract_claims(text, client=client)
+
+        assert len(claims) == 3
+        assert "only" not in claims[0].claim_text.lower()
+        assert "available if the family is already covered" in claims[0].claim_text
+        assert "exclusively" not in claims[1].claim_text.lower()
+        assert "eligible" in claims[1].claim_text
+        assert "solely" not in claims[2].claim_text.lower()
+        assert "provided for medical treatments" in claims[2].claim_text
+
+    def test_exclusive_modifier_preservation_when_present_in_source(self):
+        """Test 8c: Exclusive modifiers ('only', 'exclusively', 'solely') present in source are strictly preserved."""
+        text = "Only families below poverty line are eligible, and benefits are exclusively for rural areas."
+        mock_response = {
+            "claims": [
+                {"claim_text": "Only families below poverty line are eligible."},
+                {"claim_text": "Benefits are exclusively for rural areas."}
+            ]
+        }
+        client = MockGeminiClient(mock_response)
+        claims = extract_claims(text, client=client)
+
+        assert len(claims) == 2
+        assert "only" in claims[0].claim_text.lower()
+        assert "exclusively" in claims[1].claim_text.lower()
+
 
 class TestEmptyAndNonFactualInput:
     def test_empty_answer_returns_empty_list(self):

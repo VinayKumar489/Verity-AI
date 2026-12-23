@@ -1,0 +1,143 @@
+{
+  "audit_step": "9.2.11.12",
+  "audit_title": "A4.1 Independent Result Audit, Metric Reconciliation, and A2 Mechanistic Convergence Investigation",
+  "auditor_role": "Independent ML Research Auditor, Statistical Validation Specialist, and Reproducibility Engineer",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "audit_verdict": "VERIFIED WITH CORRECTED METRICS",
+  "architecture_recommendation": "KEEP ENABLED WITH LIMITATIONS",
+  "zero_inference_confirmed": true,
+  "checksums_verified": {
+    "data/evaluation/benchmark_dataset.jsonl": {
+      "expected": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "verified": true
+    },
+    "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl": {
+      "expected": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "verified": true
+    },
+    "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl": {
+      "expected": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "verified": true
+    },
+    "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_4_2_A2_scheme_isolation.jsonl": {
+      "expected": "5b830a712b3f0f146fa7d97b788d28d8c383fe24be32586371139e7d1dac709b",
+      "verified": true
+    },
+    "data/sources.csv": {
+      "expected": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "verified": true
+    },
+    "data/vector_store/faiss.index": {
+      "expected": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "verified": true
+    },
+    "data/vector_store/chunks.json": {
+      "expected": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "verified": true
+    },
+    "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_11_A4_1_canonical_enabled.jsonl": {
+      "expected": "e66bfe1d2bbdcf8d9ee0fdd4327e253310f0d49df70c062c3347653418eb630e",
+      "verified": true
+    },
+    "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_11_A4_1_canonical_disabled.jsonl": {
+      "expected": "26fe60b52c2471f82f08586b0fa480376c5134b04d1abdec4b6722aec5115685",
+      "verified": true
+    },
+    "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_11_A4_1_acronym_enabled.jsonl": {
+      "expected": "99c9fe31816f8e12e9213b3c52a2df61caa5fff73a7676f8f9933b44f695e75b",
+      "verified": true
+    },
+    "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_11_A4_1_acronym_disabled.jsonl": {
+      "expected": "b4e5e63896b46498a0fbc7c0146d89ef78ef69b46a3d947db85342c4890b1ce1",
+      "verified": true
+    }
+  },
+  "discrepancy_reconciliation_summary": {
+    "total_discrepancies": 5,
+    "root_cause": "Human drafting / transcription error in Markdown prose report (docs/research/step_9_2_11_11_A4_1_dual_cohort_execution_report.md). The machine execution manifest research/reports/step_9_2_11_11_A4_1_execution_manifest.json already had 100% correct metrics.",
+    "details": [
+      {
+        "discrepancy": "A",
+        "metric": "Arm 1 Supported/Contradicted F1",
+        "report_claimed": "0.7458 / 0.7302",
+        "verified_metric": "0.6173 / 0.7324",
+        "error_type": "Transcription error in markdown table"
+      },
+      {
+        "discrepancy": "B",
+        "metric": "Arm 1 Macro F1",
+        "report_claimed": "0.6450 (or 0.6210)",
+        "verified_metric": "0.5371 (4-class active) / 0.3580 (6-class fixed)",
+        "error_type": "Unverified metric cited in prose"
+      },
+      {
+        "discrepancy": "C",
+        "metric": "Arm 1 Balanced Accuracy",
+        "report_claimed": "66.17%",
+        "verified_metric": "64.49%",
+        "error_type": "Transcription error in markdown table"
+      },
+      {
+        "discrepancy": "D",
+        "metric": "Arm 1 Overall Accuracy",
+        "report_claimed": "63.00%",
+        "verified_metric": "61.00%",
+        "error_type": "Transcription error in markdown table"
+      },
+      {
+        "discrepancy": "E",
+        "metric": "Arm 1 vs A0 Canonical Identity",
+        "report_claimed": "Identical in text but conflicting metrics in tables",
+        "verified_metric": "100/100 identical predictions, identical confusion matrix, identical metrics to A0 canonical",
+        "error_type": "Self-contradiction between prose text and tables"
+      }
+    ]
+  },
+  "a2_mechanistic_convergence_verdict": {
+    "status": "PROVEN",
+    "identical_predictions": "100/100",
+    "identical_retrieved_evidence_ids": "100/100",
+    "identical_metrics": true,
+    "mechanism_explanation": "Corpus chunks only contain canonical scheme names. When alias normalization is disabled on Cohort B (acronym queries), string equality fails for all chunks, resulting in an empty primary pool. Fallback to secondary pool behaves identically to A2 disabled (scheme isolation disabled), proving A4.1 alias normalization is the functional prerequisite for A2 scheme isolation."
+  },
+  "statistical_tests": {
+    "comparison_a_canonical": {
+      "accuracy_delta_pp": 0.0,
+      "mcnemar_p_value": 1.0,
+      "newcombe_ci_pp": [
+        -3.64,
+        3.64
+      ],
+      "significant": false
+    },
+    "comparison_b_acronym": {
+      "accuracy_delta_pp": -6.0,
+      "mcnemar_p_value": 0.109375,
+      "newcombe_ci_pp": [
+        -11.95,
+        0.05
+      ],
+      "significant": false,
+      "practical_effect": "Meaningful performance degradation (8 regressions vs 2 rescues) despite missing p < 0.05 threshold on N=100"
+    },
+    "comparison_c_acronym_penalty_enabled": {
+      "accuracy_delta_pp": 0.0,
+      "mcnemar_p_value": 1.0,
+      "newcombe_ci_pp": [
+        -3.64,
+        3.64
+      ],
+      "significant": false
+    },
+    "comparison_d_acronym_penalty_disabled": {
+      "accuracy_delta_pp": -6.0,
+      "mcnemar_p_value": 0.109375,
+      "newcombe_ci_pp": [
+        -11.95,
+        0.05
+      ],
+      "significant": false
+    },
+    "did_interaction_pp": 6.0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "baseline_id": "B7",
+  "baseline_name": "Proposed Verity AI Architecture (C4 Profile)",
+  "execution_phase": "10.3",
+  "split": "DEV",
+  "evaluation_mode": "Evidence-aware modular verification pipeline (C4 Profile)",
+  "total_cases_evaluated": 100,
+  "successful_cases": 100,
+  "failed_cases": 0,
+  "output_file": "data\\evaluation\\results\\eval_dev_step_10_3_B7_verity_ai.jsonl",
+  "output_file_sha256": "80a8080f994acd551f743526d0a3bb036e1d82c2b91a38fb829580ad1eb73009",
+  "configuration_fingerprint": "ecc66bcea2705ef7",
+  "active_components": [
+    "A1",
+    "A2",
+    "A3",
+    "A4.1",
+    "A4.2",
+    "A4.3",
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8"
+  ],
+  "model_configuration": {
+    "provider": "ollama",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593",
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "top_n_evidence": 3,
+    "compact_schema": true
+  }
+}

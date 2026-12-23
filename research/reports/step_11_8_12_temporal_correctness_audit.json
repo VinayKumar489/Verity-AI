@@ -1,0 +1,12 @@
+{
+  "phase": "11.8.12",
+  "reference_date": null,
+  "retrieval_timestamp": "2026-12-22T16:07:49.951554+00:00",
+  "all_passages_published_date": null,
+  "all_passages_effective_date": null,
+  "all_passages_temporal_status": "TEMPORAL_UNDETERMINED",
+  "temporally_current_reason_emitted": true,
+  "temporally_current_justified": false,
+  "root_cause": "verity/verification/final_decision.py line 896 unconditionally appends DecisionReason.TEMPORALLY_CURRENT on the SUPPORTED branch without checking whether passages are TEMPORAL_UNDETERMINED.",
+  "dates_fabricated": false
+}

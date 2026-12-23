@@ -109,6 +109,17 @@ class VerificationService:
         enable_external_search: bool | None = None,
         persistence_coordinator: Any | None = None,
         decision_engine: Any | None = None,
+        enable_phase_aware_contradiction_handling: bool | None = None,
+        enable_runtime_canonical_metadata_fallback: bool | None = None,
+        simulate_temporal_metadata_loss: bool | None = None,
+        enable_period_aware_numerical_consistency: bool | None = None,
+        enable_evidence_grounded_numeric_precedence: bool | None = None,
+        enable_critical_claim_aggregation: bool | None = None,
+        enable_ultra_compact_evidence_matching: bool | None = None,
+        enable_deterministic_numeric_fast_path: bool | None = None,
+        enable_ultra_compact_reliability_recovery: bool | None = None,
+        matcher_compact_schema: bool | None = None,
+        top_n_evidence: int | None = None,
     ) -> None:
         self._gemini_client = gemini_client
         self._llm_client = llm_client
@@ -131,6 +142,18 @@ class VerificationService:
         self._enable_external_search = enable_external_search
         self._persistence_coordinator = persistence_coordinator
         self._decision_engine = decision_engine
+        self._enable_phase_aware_contradiction_handling = enable_phase_aware_contradiction_handling
+        self._enable_runtime_canonical_metadata_fallback = enable_runtime_canonical_metadata_fallback
+        self._simulate_temporal_metadata_loss = simulate_temporal_metadata_loss
+        self._enable_period_aware_numerical_consistency = enable_period_aware_numerical_consistency
+        self._enable_evidence_grounded_numeric_precedence = enable_evidence_grounded_numeric_precedence
+        self._enable_critical_claim_aggregation = enable_critical_claim_aggregation
+        self._enable_ultra_compact_evidence_matching = enable_ultra_compact_evidence_matching
+        self._enable_deterministic_numeric_fast_path = enable_deterministic_numeric_fast_path
+        self._enable_ultra_compact_reliability_recovery = enable_ultra_compact_reliability_recovery
+        self._matcher_compact_schema = matcher_compact_schema
+        self._top_n_evidence = top_n_evidence
+        self._fast_path_audit_log: list[dict[str, Any]] = []
 
     # ── Lazy Component Accessors ──────────────────────────────────────────────
 
@@ -200,10 +223,14 @@ class VerificationService:
             from verity.retrieval.retriever import EvidenceRetriever
 
             cfg = get_settings().vector_store
+            ret_cfg = get_settings().retrieval
+            effective_top_k = self._top_n_evidence if self._top_n_evidence is not None else cfg.default_top_k
             self._evidence_retriever = EvidenceRetriever(
                 vector_store=self.vector_store,
                 embedder=self._embedder,
-                default_top_k=cfg.default_top_k,
+                default_top_k=effective_top_k,
+                enable_temporal_retrieval_filtering=ret_cfg.enable_temporal_retrieval_filtering,
+                enable_scheme_isolation=getattr(ret_cfg, "enable_scheme_isolation", True),
             )
         return self._evidence_retriever
 
@@ -211,7 +238,28 @@ class VerificationService:
     def claim_matcher(self) -> ClaimEvidenceMatcher:
         if self._claim_matcher is None:
             from verity.claims.matcher import ClaimEvidenceMatcher
-            self._claim_matcher = ClaimEvidenceMatcher(llm_client=self.llm_client)
+            from verity.config import get_settings
+            compact = (
+                self._matcher_compact_schema
+                if self._matcher_compact_schema is not None
+                else getattr(get_settings().evidence, "compact_schema", False)
+            )
+            ultra_compact = (
+                self._enable_ultra_compact_evidence_matching
+                if self._enable_ultra_compact_evidence_matching is not None
+                else getattr(get_settings().decision, "enable_ultra_compact_evidence_matching", False)
+            )
+            reliability_recovery = (
+                self._enable_ultra_compact_reliability_recovery
+                if self._enable_ultra_compact_reliability_recovery is not None
+                else getattr(get_settings().decision, "enable_ultra_compact_reliability_recovery", False)
+            )
+            self._claim_matcher = ClaimEvidenceMatcher(
+                llm_client=self.llm_client,
+                compact_schema=compact,
+                ultra_compact=ultra_compact,
+                reliability_recovery=reliability_recovery,
+            )
         return self._claim_matcher
 
     @property
@@ -231,22 +279,38 @@ class VerificationService:
     @property
     def consistency_checker(self) -> ConsistencyChecker:
         if self._consistency_checker is None:
+            from verity.config import get_settings
             from verity.verification.consistency import get_consistency_checker
-            self._consistency_checker = get_consistency_checker()
+            period_aware = (
+                self._enable_period_aware_numerical_consistency
+                if self._enable_period_aware_numerical_consistency is not None
+                else getattr(get_settings().decision, "enable_period_aware_numerical_consistency", False)
+            )
+            self._consistency_checker = get_consistency_checker(
+                enable_period_aware_numerical_consistency=period_aware
+            )
         return self._consistency_checker
 
     @property
     def temporal_validator(self) -> TemporalValidator:
         if self._temporal_validator is None:
             from verity.verification.temporal import get_temporal_validator
-            self._temporal_validator = get_temporal_validator()
+            kwargs = {}
+            if self._enable_runtime_canonical_metadata_fallback is not None:
+                kwargs["enable_runtime_canonical_metadata_fallback"] = self._enable_runtime_canonical_metadata_fallback
+            if self._simulate_temporal_metadata_loss is not None:
+                kwargs["simulate_temporal_metadata_loss"] = self._simulate_temporal_metadata_loss
+            self._temporal_validator = get_temporal_validator(**kwargs)
         return self._temporal_validator
 
     @property
     def contradiction_analyzer(self) -> ContradictionAnalyzer:
         if self._contradiction_analyzer is None:
             from verity.verification.contradiction import get_contradiction_analyzer
-            self._contradiction_analyzer = get_contradiction_analyzer()
+            kwargs = {}
+            if self._enable_phase_aware_contradiction_handling is not None:
+                kwargs["enable_phase_aware_contradiction_handling"] = self._enable_phase_aware_contradiction_handling
+            self._contradiction_analyzer = get_contradiction_analyzer(**kwargs)
         return self._contradiction_analyzer
 
     @property
@@ -297,8 +361,36 @@ class VerificationService:
     @property
     def decision_engine(self) -> Any:
         if self._decision_engine is None:
-            from verity.verification.final_decision import get_decision_engine
-            self._decision_engine = get_decision_engine()
+            from verity.config import get_settings
+            from verity.verification.final_decision import DecisionConfig, EvidenceAwareDecisionEngine, get_decision_engine
+            if (
+                self._enable_evidence_grounded_numeric_precedence is not None
+                or self._enable_critical_claim_aggregation is not None
+            ):
+                cfg = get_settings().decision
+                d_cfg = DecisionConfig(
+                    min_similarity_threshold=cfg.min_similarity_threshold,
+                    min_entailment_threshold=cfg.min_entailment_threshold,
+                    min_contradiction_threshold=cfg.min_contradiction_threshold,
+                    min_reliability_score=cfg.min_reliability_score,
+                    allow_future_evidence=cfg.allow_future_evidence,
+                    allow_superseded_evidence=cfg.allow_superseded_evidence,
+                    high_severity_conflict_blocks_support=cfg.high_severity_conflict_blocks_support,
+                    enable_exclusion_precedence=getattr(cfg, "enable_exclusion_precedence", True),
+                    enable_evidence_grounded_numeric_precedence=(
+                        self._enable_evidence_grounded_numeric_precedence
+                        if self._enable_evidence_grounded_numeric_precedence is not None
+                        else getattr(cfg, "enable_evidence_grounded_numeric_precedence", False)
+                    ),
+                    enable_critical_claim_aggregation=(
+                        self._enable_critical_claim_aggregation
+                        if self._enable_critical_claim_aggregation is not None
+                        else getattr(cfg, "enable_critical_claim_aggregation", False)
+                    ),
+                )
+                self._decision_engine = EvidenceAwareDecisionEngine(config=d_cfg)
+            else:
+                self._decision_engine = get_decision_engine()
         return self._decision_engine
 
     def _is_local_evidence_adequate(self, local_evidence: list[EvidenceResult]) -> bool:
@@ -321,6 +413,13 @@ class VerificationService:
         enable_external_search: bool | None = None,
         persist: bool | None = None,
         db_session: Any | None = None,
+        retrieval_scheme: str | None = None,
+        progress_callback: Any | None = None,
+        retrieval_mode: str | None = None,
+        custom_scheme_name: str | None = None,
+        government_level: str | None = None,
+        state: str | None = None,
+        external_policy_service: Any | None = None,
     ) -> VerifyResponse:
         """
         Execute end-to-end verification pipeline over an LLM answer.
@@ -337,14 +436,54 @@ class VerificationService:
         request_id = f"req-{uuid4().hex[:12]}"
         limitations: list[str] = []
 
-        # Check local vector store availability
-        vstore = self.vector_store
-        if vstore.size == 0:
-            limitations.append(
-                "Local vector store contains 0 indexed chunks; no local document passages could be retrieved."
+        from verity.search.scheme_validation import (
+            EXT_RUNTIME_PROFILE,
+            RETRIEVAL_MODE_EXTERNAL,
+            RETRIEVAL_MODE_LOCAL,
+            ValidatedSchemeContext,
+            matches_scheme_relevance,
+        )
+
+        eff_mode = (retrieval_mode or RETRIEVAL_MODE_LOCAL).strip().upper()
+        is_ext_mode = eff_mode == RETRIEVAL_MODE_EXTERNAL
+        eff_scheme = (custom_scheme_name or scheme or "").strip() or None
+        if not is_ext_mode and (scheme or "").strip().upper() == "OTHER":
+            raise InvalidVerificationRequestError(
+                "scheme='OTHER' requires retrieval_mode='EXTERNAL_OFFICIAL' and a custom_scheme_name."
+            )
+        if is_ext_mode and not eff_scheme:
+            raise InvalidVerificationRequestError(
+                "custom_scheme_name is required when retrieval_mode='EXTERNAL_OFFICIAL'."
             )
 
+        ext_ctx: ValidatedSchemeContext | None = None
+        if is_ext_mode:
+            ext_ctx = ValidatedSchemeContext(
+                retrieval_mode=RETRIEVAL_MODE_EXTERNAL,
+                scheme=scheme or "OTHER",
+                effective_scheme_name=eff_scheme or "",
+                government_level=(government_level or "CENTRAL").strip().upper(),
+                state=state,
+                is_external_mode=True,
+            )
+
+        # Check local vector store availability only in LOCAL_C4 mode
+        if not is_ext_mode:
+            vstore = self.vector_store
+            if vstore.size == 0:
+                limitations.append(
+                    "Local vector store contains 0 indexed chunks; no local document passages could be retrieved."
+                )
+
+        def _emit(stage: str, completed: int | None = None, total: int | None = None) -> None:
+            if progress_callback is not None:
+                try:
+                    progress_callback(stage, completed, total)
+                except Exception:
+                    pass
+
         # ── Step 1: C1 Claim Extraction ─────────────────────────────────────────
+        _emit("Claim extraction", None, None)
         try:
             extracted_claims = self.claim_extractor.extract(
                 answer=clean_answer,
@@ -369,6 +508,7 @@ class VerificationService:
                 limitations=limitations,
                 created_at=datetime.now(timezone.utc).isoformat(),
             )
+            _emit("Database persistence", 0, 0)
             return self._handle_persistence(
                 response=resp,
                 clean_answer=clean_answer,
@@ -378,6 +518,7 @@ class VerificationService:
             )
 
         # ── Step 2: C2 Claim Classification ─────────────────────────────────────
+        _emit("Claim classification", 0, len(extracted_claims))
         classifications_by_id: dict[str, ClaimClassification] = {}
         try:
             classified_list = self.claim_classifier.classify_claims(extracted_claims)
@@ -387,17 +528,73 @@ class VerificationService:
             logger.warning("Claim classification stage encountered an issue: %s", exc)
             limitations.append("Claim classification was partially or fully unavailable.")
 
+        # ── Step 2.5: Request-Scoped External Discovery (Exclusive in EXTERNAL_OFFICIAL) ──
+        ext_pool: list[EvidenceResult] = []
+        ext_tel: Any = None
+        ext_meta: dict[str, Any] | None = None
+        ext_error_msg: str | None = None
+        if is_ext_mode and ext_ctx is not None:
+            _emit("External official evidence discovery", 0, len(extracted_claims))
+            from verity.search.external_policy_service import ExternalPolicyEvidenceService
+            ext_svc = external_policy_service or ExternalPolicyEvidenceService()
+            try:
+                ext_pool, ext_tel = ext_svc.discover_pool(
+                    query_text=clean_answer,
+                    ctx=ext_ctx,
+                    reference_date=reference_date,
+                    top_k=5,
+                )
+                ext_meta = {
+                    "retrieval_mode": RETRIEVAL_MODE_EXTERNAL,
+                    "retrieval_provider": "tavily",
+                    "discovery_attempted": True,
+                    "logical_search_calls": ext_tel.logical_search_calls,
+                    "http_attempts": ext_tel.http_attempts,
+                    "candidates_discovered": ext_tel.candidates_discovered,
+                    "candidates_validated": ext_tel.candidates_validated,
+                    "candidates_rejected": getattr(ext_tel, "candidates_rejected", 0),
+                    "documents_acquired": ext_tel.documents_acquired,
+                    "documents_failed": getattr(ext_tel, "documents_failed", 0),
+                    "passages_returned": ext_tel.passages_returned,
+                    "summary_status": getattr(ext_tel, "summary_status", "UNKNOWN"),
+                    "failure_category": getattr(ext_tel, "failure_category", None),
+                    "retrieval_timestamp": ext_tel.retrieval_timestamp,
+                }
+                for w in getattr(ext_tel, "warnings", []) or []:
+                    if w not in limitations:
+                        limitations.append(w)
+            except Exception as ext_exc:
+                ext_error_msg = f"[{type(ext_exc).__name__}] {ext_exc}"
+                logger.warning("External discovery failed for %s: %s", eff_scheme, ext_error_msg)
+                ext_meta = {
+                    "retrieval_mode": RETRIEVAL_MODE_EXTERNAL,
+                    "retrieval_provider": "tavily",
+                    "discovery_attempted": True,
+                    "logical_search_calls": 1,
+                    "failure_category": "SEARCH_UNAVAILABLE",
+                    "error": ext_error_msg,
+                }
+                limitations.append(f"External official discovery failed: {ext_error_msg}")
+
         # ── Steps 3–12: Per-Claim Verification Loop (Isolated) ─────────────────
         claim_results: list[ClaimVerificationResult] = []
 
         for c_idx, claim_obj in enumerate(extracted_claims):
             try:
+                _emit("Official evidence retrieval", c_idx, len(extracted_claims))
                 res = self._process_single_claim(
                     claim_obj=claim_obj,
-                    scheme=scheme,
+                    scheme=eff_scheme or scheme,
                     reference_date=reference_date,
                     classification=classifications_by_id.get(claim_obj.claim_id),
                     enable_external_search=enable_external_search,
+                    retrieval_scheme=retrieval_scheme,
+                    progress_emit=lambda st: _emit(st, c_idx, len(extracted_claims)),
+                    retrieval_mode=eff_mode,
+                    external_context=ext_ctx,
+                    external_pool=ext_pool,
+                    external_telemetry=ext_tel,
+                    external_error=ext_error_msg,
                 )
                 claim_results.append(res)
             except Exception as exc:
@@ -421,9 +618,14 @@ class VerificationService:
                 )
 
         elapsed_ms = (time.perf_counter() - start_time) * 1000.0
+        corpus_desc = (
+            "external official government documents (EXT-OFFICIAL-V1)"
+            if is_ext_mode
+            else "local official document corpus"
+        )
         summary_text = (
             f"Extracted {len(extracted_claims)} factual claims. "
-            f"Evaluated against local official document corpus with multi-stage verification."
+            f"Evaluated against {corpus_desc} with multi-stage verification."
         )
 
         # ── Overall D8 Decision Aggregation across Claims ─────────────────────
@@ -454,6 +656,7 @@ class VerificationService:
                     logger.debug("Could not map claim decision for overall aggregation: %s", build_exc)
 
         if claim_decisions:
+            _emit("Final decision generation", len(claim_results), len(extracted_claims))
             try:
                 overall_res = self.decision_engine.decide_overall(claim_decisions)
                 overall_decision_model = OverallDecisionSummary(
@@ -469,30 +672,49 @@ class VerificationService:
             except Exception as overall_exc:
                 logger.warning("Overall decision aggregation failed: %s", overall_exc)
 
-        external_attempted = any(
+        external_attempted = is_ext_mode or any(
             getattr(c, "external_search", None) is not None and c.external_search.attempted
             for c in claim_results
         )
 
+        overall_status = "COMPLETED"
+        failed_decision_claims = [
+            cr for cr in claim_results
+            if cr.status in ("STAGE_FAILED", "MATCHER_FAILED", "MATCHER_INCOMPLETE")
+            or (cr.status == "COMPLETED" and cr.final_decision is None)
+        ]
+        if extracted_claims and failed_decision_claims:
+            overall_status = "DECISION_FAILED" if len(failed_decision_claims) == len(claim_results) else "PARTIAL_FAILURE"
+            limitations.append(
+                f"{len(failed_decision_claims)} of {len(claim_results)} claim(s) failed final decision generation; check claim error_message details."
+            )
+
         completed_resp = VerifyResponse(
             request_id=request_id,
             answer_id=ans_id,
-            query_scheme=scheme,
+            query_scheme=eff_scheme or scheme,
             reference_date=reference_date,
             claim_count=len(extracted_claims),
             claims=claim_results,
             summary=summary_text,
-            status="COMPLETED",
+            status=overall_status,
             processing_time_ms=round(elapsed_ms, 2),
             external_search_attempted=external_attempted,
+            retrieval_mode=eff_mode,
+            runtime_profile=EXT_RUNTIME_PROFILE if is_ext_mode else "O0",
+            custom_scheme_name=eff_scheme if is_ext_mode else None,
+            government_level=ext_ctx.government_level if ext_ctx else None,
+            state=ext_ctx.state if ext_ctx else None,
+            external_search_metadata=ext_meta,
             limitations=limitations,
             created_at=datetime.now(timezone.utc).isoformat(),
             overall_decision=overall_decision_model,
         )
+        _emit("Database persistence", len(claim_results), len(extracted_claims))
         return self._handle_persistence(
             response=completed_resp,
             clean_answer=clean_answer,
-            scheme=scheme,
+            scheme=eff_scheme or scheme,
             persist=persist,
             db_session=db_session,
         )
@@ -572,6 +794,141 @@ class VerificationService:
 
     # ── Single Claim Processing (C3–D7) ───────────────────────────────────────
 
+    def _try_deterministic_numeric_fast_path(
+        self,
+        claim_obj: Any,
+        evidence_results: Sequence[Any],
+        scheme: str | None,
+        reference_date: str | None,
+    ) -> list[Any] | None:
+        """
+        10-gate deterministic numerical fast path (opt-in experimental feature).
+        Synthesizes ClaimEvidenceMatch objects deterministically ONLY when all 10
+        safety gates pass; otherwise abstains (returns None) to run full C4 LLM matching.
+        """
+        from verity.claims.matcher import ClaimEvidenceMatch, MatchRelationship
+        from verity.verification.consistency import ComparisonStatus, ConsistencyChecker
+        from verity.verification.fact_extractor import FactExtractor, FactType
+
+        ctext = getattr(claim_obj, "claim_text", str(claim_obj))
+        cid = getattr(claim_obj, "claim_id", "claim-fp")
+        low = ctext.lower()
+
+        gates: dict[str, bool] = {}
+        abstain_reason: str | None = None
+
+        # Gate 1: Unambiguous scheme
+        gates["scheme_unambiguous"] = bool(scheme and scheme.strip())
+        # Gate 2: No conditional / exception / dependent clauses
+        conditional_cues = ("if ", "unless ", "except ", "provided that", "subject to", "however", "only if", "depending on", "in case", "whereas", "although")
+        gates["no_conditional_clauses"] = not any(cue in low for cue in conditional_cues)
+        # Gate 3 & 10: Explicit single currency fact in claim
+        facts = FactExtractor(context_window=60).extract(ctext)
+        curr_facts = [f for f in facts if f.fact_type == FactType.CURRENCY]
+        gates["explicit_currency_in_claim"] = len(curr_facts) >= 1
+        gates["single_unambiguous_numeric_intent"] = len(curr_facts) == 1
+
+        if not (gates["scheme_unambiguous"] and gates["no_conditional_clauses"] and gates["explicit_currency_in_claim"] and gates["single_unambiguous_numeric_intent"]):
+            abstain_reason = "precheck_gate_failed"
+            self._fast_path_audit_log.append({"claim_id": cid, "eligible": False, "gates": gates, "abstain_reason": abstain_reason})
+            return None
+
+        # Run D2 period-aware consistency + D3 + D5 + D6 checks
+        checker = ConsistencyChecker(enable_period_aware_numerical_consistency=True)
+        temp_results = [
+            self.temporal_validator.validate(
+                evidence=ev,
+                reference_date=reference_date,
+                claim=claim_obj,
+            )
+            for ev in evidence_results
+        ]
+        assessor = self.source_reliability_assessor
+        assess_fn = getattr(assessor, "assess_source", getattr(assessor, "assess", None))
+        rel_results = [assess_fn(ev) for ev in evidence_results]
+        prov_results = [self.provenance_validator.validate(ev) for ev in evidence_results]
+
+        ev_comparisons: list[tuple[Any, str | None, str | None]] = []
+        has_ambiguous_curr = False
+        match_sources: set[str] = set()
+        mismatch_sources: set[str] = set()
+        applicable_comparable = 0
+
+        for idx, ev in enumerate(evidence_results):
+            c_res = checker.check(claim=claim_obj, evidence=ev)
+            curr_comps = [cp for cp in c_res.comparisons if cp.comparison_type == FactType.CURRENCY.value]
+            if any(cp.status == ComparisonStatus.AMBIGUOUS for cp in curr_comps):
+                has_ambiguous_curr = True
+            has_m = any(cp.status == ComparisonStatus.MATCH for cp in curr_comps)
+            has_mm = any(cp.status == ComparisonStatus.MISMATCH for cp in curr_comps)
+
+            t_stat = getattr(getattr(temp_results[idx], "temporal_status", None), "value", str(getattr(temp_results[idx], "temporal_status", "")))
+            tier = getattr(getattr(rel_results[idx], "authority_tier", None), "value", getattr(rel_results[idx], "authority_tier", 3))
+            id_stat = getattr(getattr(prov_results[idx], "source_identity_status", None), "value", str(getattr(prov_results[idx], "source_identity_status", "")))
+
+            if has_m or has_mm:
+                if t_stat == "VALID_AT_REFERENCE_DATE" and (isinstance(tier, int) and tier <= 2) and str(id_stat).upper() == "VERIFIED":
+                    applicable_comparable += 1
+                    src_key = getattr(ev, "source_id", None) or getattr(ev, "chunk_id", str(idx))
+                    if has_m:
+                        match_sources.add(src_key)
+                    if has_mm:
+                        mismatch_sources.add(src_key)
+                    ev_comparisons.append((ev, "MATCH" if has_m and not has_mm else "MISMATCH", c_res.comparisons[0].explanation if c_res.comparisons else ""))
+                else:
+                    ev_comparisons.append((ev, None, None))
+            else:
+                ev_comparisons.append((ev, None, None))
+
+        gates["period_aligned"] = not has_ambiguous_curr
+        gates["subject_aligned"] = applicable_comparable >= 1
+        gates["comparable_fact_established"] = applicable_comparable >= 1
+        gates["temporal_applicable"] = applicable_comparable >= 1
+        gates["authority_and_provenance_verified"] = applicable_comparable >= 1
+        gates["no_unresolved_conflict"] = not (len(match_sources) > 0 and len(mismatch_sources) > 0)
+        # Gate: scheme isolation check on comparable passages
+        if scheme:
+            gates["scheme_isolation_ok"] = all(
+                (not getattr(ev, "scheme", None)) or scheme.lower() in str(getattr(ev, "scheme", "")).lower() or str(getattr(ev, "scheme", "")).lower() in scheme.lower()
+                for ev, tag, _ in ev_comparisons if tag is not None
+            )
+        else:
+            gates["scheme_isolation_ok"] = False
+
+        if not all(gates.values()):
+            abstain_reason = "safety_gate_failed:" + ",".join(k for k, v in gates.items() if not v)
+            self._fast_path_audit_log.append({"claim_id": cid, "eligible": False, "gates": gates, "abstain_reason": abstain_reason})
+            return None
+
+        synthesized: list[ClaimEvidenceMatch] = []
+        for ev, tag, expl in ev_comparisons:
+            if tag == "MATCH":
+                rel_enum = MatchRelationship.SUPPORTS
+                conf = 0.95
+                rat = f"Deterministic numeric fast path: {expl}"
+            elif tag == "MISMATCH":
+                rel_enum = MatchRelationship.CONTRADICTS
+                conf = 0.95
+                rat = f"Deterministic numeric fast path: {expl}"
+            else:
+                rel_enum = MatchRelationship.NOT_RELEVANT
+                conf = 0.85
+                rat = "Deterministic numeric fast path: passage does not establish comparable monetary fact."
+            synthesized.append(
+                ClaimEvidenceMatch.from_match_assessment(
+                    claim_id=cid,
+                    claim_text=ctext,
+                    evidence=ev,
+                    relationship=rel_enum,
+                    confidence=conf,
+                    rationale=rat,
+                    metadata={"derivation_mode": "deterministic_numeric_fast_path"},
+                )
+            )
+
+        self._fast_path_audit_log.append({"claim_id": cid, "eligible": True, "gates": gates, "abstain_reason": None})
+        return synthesized
+
     def _process_single_claim(
         self,
         claim_obj: ExtractedClaim,
@@ -579,12 +936,22 @@ class VerificationService:
         reference_date: str | None,
         classification: ClaimClassification | None,
         enable_external_search: bool | None = None,
+        retrieval_scheme: str | None = None,
+        progress_emit: Any | None = None,
+        retrieval_mode: str = "LOCAL_C4",
+        external_context: Any | None = None,
+        external_pool: list[EvidenceResult] | None = None,
+        external_telemetry: Any | None = None,
+        external_error: str | None = None,
     ) -> ClaimVerificationResult:
+        from verity.config import get_settings
         from verity.retrieval.ranker import RankedEvidenceSet
+        from verity.search.scheme_validation import RETRIEVAL_MODE_EXTERNAL, matches_scheme_relevance
         from verity.verification.signal_aggregator import VerificationSignalBundle
 
         cid = claim_obj.claim_id
         ctext = claim_obj.claim_text
+        is_ext_mode = (retrieval_mode or "LOCAL_C4").strip().upper() == RETRIEVAL_MODE_EXTERNAL
 
         # Classification summary model
         classification_summary = None
@@ -596,126 +963,200 @@ class VerificationService:
                 rationale=classification.rationale,
             )
 
-        # ── C3 Evidence Retrieval (Local Vector Store) ──────────────────────────
-        try:
-            evidence_results: list[EvidenceResult] = self.evidence_retriever.retrieve_evidence(
-                claim=claim_obj,
-                scheme=scheme,
-            )
-        except Exception as exc:
-            logger.error("Evidence retrieval failed for claim '%s': %s", cid, exc)
-            raise EvidenceRetrievalFailureError(f"C3 Evidence retrieval failed: {exc}") from exc
-
-        # ── Optional Tavily Search Fallback ─────────────────────────────────────
-        from verity.config import get_settings
-        search_cfg = get_settings().search
-        global_search_enabled = getattr(search_cfg, "enabled", True)
-
-        search_permitted = (
-            enable_external_search
-            if enable_external_search is not None
-            else (self._enable_external_search if self._enable_external_search is not None else global_search_enabled)
-        )
-
         external_summary_model: Optional[ExternalSearchSummaryModel] = None
+        if is_ext_mode:
+            # EXCLUSIVE EXTERNAL_OFFICIAL ROUTING: zero Local C4 FAISS calls!
+            eligible_ext: list[EvidenceResult] = []
+            rejected_notes: list[str] = []
+            eff_scheme = getattr(external_context, "effective_scheme_name", None) or (scheme or "")
+            gov_level = getattr(external_context, "government_level", None)
+            target_state = getattr(external_context, "state", None)
 
-        if not self._is_local_evidence_adequate(evidence_results) and search_permitted and self.tavily_client.is_available:
-            logger.info("Local evidence for claim '%s' is insufficient/absent; attempting Tavily external discovery.", cid)
-            try:
-                primary_cat = classification.primary_category.value if classification else None
-                ext_evidence, ext_summary = self.external_retriever.discover_and_retrieve(
-                    claim=claim_obj,
-                    scheme=scheme,
-                    category=primary_cat,
-                    reference_date=reference_date,
-                )
-                evidence_results = list(evidence_results) + list(ext_evidence)
+            for ev in (external_pool or []):
+                meta = getattr(ev, "metadata", None) or {}
+                is_ext_ev = bool(getattr(ev, "is_external", False) or meta.get("is_external", False))
+                ev_mode = getattr(ev, "retrieval_mode", None) or meta.get("retrieval_mode")
+                src_url = getattr(ev, "source_url", None) or meta.get("final_validated_url")
+                tier = getattr(ev, "authority_tier", None)
+                if not is_ext_ev or (ev_mode and ev_mode != RETRIEVAL_MODE_EXTERNAL) or not src_url:
+                    rejected_notes.append(f"Rejected non-external or untraceable passage {ev.evidence_id}")
+                    continue
+                if isinstance(tier, int) and tier > 2:
+                    rejected_notes.append(f"Rejected low-authority passage {ev.evidence_id} (tier={tier})")
+                    continue
+                combined = f"{ev.doc_title or ''} {src_url or ''} {ev.evidence_text or ''}"
+                if eff_scheme and not matches_scheme_relevance(eff_scheme, combined):
+                    rejected_notes.append(f"Rejected cross-scheme passage {ev.evidence_id} ({ev.doc_title or ev.scheme})")
+                    continue
+                if gov_level == "STATE" and target_state and target_state.lower() not in combined.lower():
+                    rejected_notes.append(f"Rejected cross-state passage {ev.evidence_id} (missing {target_state})")
+                    continue
+                if ev.claim_id != cid:
+                    from dataclasses import is_dataclass, replace
+                    if is_dataclass(ev) and not isinstance(ev, type):
+                        ev = replace(ev, claim_id=cid, evidence_id=f"ev-{cid}-{ev.chunk_id}")
+                eligible_ext.append(ev)
 
-                # Register acquired external sources and fingerprints with D5 & D6
-                from verity.ingestion.metadata import SourceMetadata, _parse_date
-                for adoc in getattr(ext_summary, "acquired_documents", []):
-                    try:
-                        cand = next((c for c in ext_summary.candidates if c.url == adoc.url), None)
-                        pub_date = None
-                        if cand and cand.published_date:
-                            pub_date = _parse_date(cand.published_date[:10], "published_date", adoc.source_id)
-                        dl_date = (
-                            _parse_date(adoc.retrieved_at[:10], "downloaded_date", adoc.source_id)
-                            if adoc.retrieved_at else None
-                        )
-                        tier = getattr(cand, "authority_tier", 2) or 2
-                        ext_src_meta = SourceMetadata(
-                            source_id=adoc.source_id,
-                            scheme=adoc.scheme,
-                            title=adoc.title,
-                            url=adoc.url,
-                            domain=adoc.domain,
-                            doc_type=adoc.file_type,
-                            published_date=pub_date,
-                            effective_date=None,
-                            version_label="External Discovered Document",
-                            supersedes_source_id=None,
-                            downloaded_date=dl_date,
-                            file_path=adoc.url,
-                            authority_tier=tier,
-                            notes=f"Externally acquired via Tavily Search on {adoc.retrieved_at}",
-                        )
-                        object.__setattr__(ext_src_meta, "is_external", True) if hasattr(ext_src_meta, "__dataclass_fields__") and getattr(ext_src_meta, "__dataclass_params__", None) and ext_src_meta.__dataclass_params__.frozen else setattr(ext_src_meta, "is_external", True)
-
-                        if hasattr(self.provenance_validator, "register_source"):
-                            self.provenance_validator.register_source(ext_src_meta, expected_sha256=adoc.content_sha256)
-                        if hasattr(self.source_reliability_assessor, "register_source"):
-                            self.source_reliability_assessor.register_source(ext_src_meta)
-                    except Exception as reg_exc:
-                        logger.debug("Could not register external source %s in validator: %s", adoc.source_id, reg_exc)
-
-                candidate_models = [
-                    DiscoveredCandidateSummary(
-                        url=c.url,
-                        domain=c.domain,
-                        title=c.title,
-                        status=c.status.value if hasattr(c.status, "value") else str(c.status),
-                        authority_tier=c.authority_tier,
-                        rejection_reason=c.rejection_reason,
-                        is_valid=c.is_valid,
-                    )
-                    for c in ext_summary.candidates
-                ]
+            evidence_results = eligible_ext[:5]
+            if external_error:
                 external_summary_model = ExternalSearchSummaryModel(
                     attempted=True,
-                    status=ext_summary.status,
-                    query_used=ext_summary.query_used,
-                    candidate_count=ext_summary.candidate_count,
-                    validated_count=ext_summary.validated_count,
-                    acquired_count=ext_summary.acquired_count,
-                    rejected_count=ext_summary.rejected_count,
-                    candidates=candidate_models,
-                    warnings=ext_summary.warnings,
+                    status="SEARCH_UNAVAILABLE",
+                    failure_category="SEARCH_UNAVAILABLE",
+                    warnings=[external_error] + rejected_notes,
                 )
-            except Exception as ext_exc:
-                logger.warning("External evidence discovery encountered an error for claim '%s': %s", cid, ext_exc)
+            elif external_telemetry is not None:
+                fcat = getattr(external_telemetry, "failure_category", None)
+                raw_q_used = getattr(external_telemetry, "query_used", None)
                 external_summary_model = ExternalSearchSummaryModel(
                     attempted=True,
-                    status="FAILED",
-                    warnings=[f"External retrieval failed: {ext_exc}"],
+                    status=fcat or getattr(external_telemetry, "summary_status", "SUCCESS"),
+                    query_used=raw_q_used if isinstance(raw_q_used, str) else None,
+                    candidate_count=getattr(external_telemetry, "candidates_discovered", 0),
+                    validated_count=getattr(external_telemetry, "candidates_validated", 0),
+                    acquired_count=getattr(external_telemetry, "documents_acquired", 0),
+                    rejected_count=getattr(external_telemetry, "candidates_rejected", 0),
+                    failure_category=fcat,
+                    warnings=list(getattr(external_telemetry, "warnings", []) or []) + rejected_notes,
                 )
-        elif not self._is_local_evidence_adequate(evidence_results) and not self.tavily_client.is_available:
-            external_summary_model = ExternalSearchSummaryModel(
-                attempted=False,
-                status="NOT_CONFIGURED",
-                warnings=["Local evidence was insufficient, but TAVILY_API_KEY is not configured."],
-            )
-        elif not self._is_local_evidence_adequate(evidence_results) and not search_permitted:
-            external_summary_model = ExternalSearchSummaryModel(
-                attempted=False,
-                status="DISABLED",
-                warnings=["Local evidence was insufficient, but external search was disabled."],
-            )
+            else:
+                external_summary_model = ExternalSearchSummaryModel(
+                    attempted=True,
+                    status="NO_ELIGIBLE_EXTERNAL_EVIDENCE" if not evidence_results else "SUCCESS",
+                    warnings=rejected_notes,
+                )
         else:
-            external_summary_model = ExternalSearchSummaryModel(
-                attempted=False,
-                status="SKIPPED_LOCAL_SUFFICIENT",
+            # ── C3 Evidence Retrieval (Local Vector Store — Canonical O0) ───────
+            try:
+                try:
+                    evidence_results = self.evidence_retriever.retrieve_evidence(
+                        claim=claim_obj,
+                        scheme=scheme,
+                        reference_date=reference_date,
+                        retrieval_scheme=retrieval_scheme,
+                    )
+                except TypeError:
+                    try:
+                        evidence_results = self.evidence_retriever.retrieve_evidence(
+                            claim=claim_obj,
+                            scheme=scheme,
+                            reference_date=reference_date,
+                        )
+                    except TypeError:
+                        evidence_results = self.evidence_retriever.retrieve_evidence(
+                            claim=claim_obj,
+                            scheme=scheme,
+                        )
+            except Exception as exc:
+                logger.error("Evidence retrieval failed for claim '%s': %s", cid, exc)
+                raise EvidenceRetrievalFailureError(f"C3 Evidence retrieval failed: {exc}") from exc
+
+            # ── Optional Tavily Search Fallback (LOCAL_C4 only) ──────────────────
+            search_cfg = get_settings().search
+            global_search_enabled = getattr(search_cfg, "enabled", True)
+
+            search_permitted = (
+                enable_external_search
+                if enable_external_search is not None
+                else (self._enable_external_search if self._enable_external_search is not None else global_search_enabled)
             )
+
+            if not self._is_local_evidence_adequate(evidence_results) and search_permitted and self.tavily_client.is_available:
+                logger.info("Local evidence for claim '%s' is insufficient/absent; attempting Tavily external discovery.", cid)
+                try:
+                    primary_cat = classification.primary_category.value if classification else None
+                    ext_evidence, ext_summary = self.external_retriever.discover_and_retrieve(
+                        claim=claim_obj,
+                        scheme=scheme,
+                        category=primary_cat,
+                        reference_date=reference_date,
+                    )
+                    evidence_results = list(evidence_results) + list(ext_evidence)
+
+                    from verity.ingestion.metadata import SourceMetadata, _parse_date
+                    for adoc in getattr(ext_summary, "acquired_documents", []):
+                        try:
+                            cand = next((c for c in ext_summary.candidates if c.url == adoc.url), None)
+                            pub_date = None
+                            if cand and cand.published_date:
+                                pub_date = _parse_date(cand.published_date[:10], "published_date", adoc.source_id)
+                            dl_date = (
+                                _parse_date(adoc.retrieved_at[:10], "downloaded_date", adoc.source_id)
+                                if adoc.retrieved_at else None
+                            )
+                            tier = getattr(cand, "authority_tier", 2) or 2
+                            ext_src_meta = SourceMetadata(
+                                source_id=adoc.source_id,
+                                scheme=adoc.scheme,
+                                title=adoc.title,
+                                url=adoc.url,
+                                domain=adoc.domain,
+                                doc_type=adoc.file_type,
+                                published_date=pub_date,
+                                effective_date=None,
+                                version_label="External Discovered Document",
+                                supersedes_source_id=None,
+                                downloaded_date=dl_date,
+                                file_path=adoc.url,
+                                authority_tier=tier,
+                                notes=f"Externally acquired via Tavily Search on {adoc.retrieved_at}",
+                            )
+                            object.__setattr__(ext_src_meta, "is_external", True) if hasattr(ext_src_meta, "__dataclass_fields__") and getattr(ext_src_meta, "__dataclass_params__", None) and ext_src_meta.__dataclass_params__.frozen else setattr(ext_src_meta, "is_external", True)
+
+                            if hasattr(self.provenance_validator, "register_source"):
+                                self.provenance_validator.register_source(ext_src_meta, expected_sha256=adoc.content_sha256)
+                            if hasattr(self.source_reliability_assessor, "register_source"):
+                                self.source_reliability_assessor.register_source(ext_src_meta)
+                        except Exception as reg_exc:
+                            logger.debug("Could not register external source %s in validator: %s", adoc.source_id, reg_exc)
+
+                    candidate_models = [
+                        DiscoveredCandidateSummary(
+                            url=c.url,
+                            domain=c.domain,
+                            title=c.title,
+                            status=c.status.value if hasattr(c.status, "value") else str(c.status),
+                            authority_tier=c.authority_tier,
+                            rejection_reason=c.rejection_reason,
+                            is_valid=c.is_valid,
+                        )
+                        for c in ext_summary.candidates
+                    ]
+                    external_summary_model = ExternalSearchSummaryModel(
+                        attempted=True,
+                        status=ext_summary.status,
+                        query_used=ext_summary.query_used,
+                        candidate_count=ext_summary.candidate_count,
+                        validated_count=ext_summary.validated_count,
+                        acquired_count=ext_summary.acquired_count,
+                        rejected_count=ext_summary.rejected_count,
+                        candidates=candidate_models,
+                        warnings=ext_summary.warnings,
+                    )
+                except Exception as ext_exc:
+                    logger.warning("External evidence discovery encountered an error for claim '%s': %s", cid, ext_exc)
+                    external_summary_model = ExternalSearchSummaryModel(
+                        attempted=True,
+                        status="FAILED",
+                        warnings=[f"External retrieval failed: {ext_exc}"],
+                    )
+            elif not self._is_local_evidence_adequate(evidence_results) and not self.tavily_client.is_available:
+                external_summary_model = ExternalSearchSummaryModel(
+                    attempted=False,
+                    status="NOT_CONFIGURED",
+                    warnings=["Local evidence was insufficient, but TAVILY_API_KEY is not configured."],
+                )
+            elif not self._is_local_evidence_adequate(evidence_results) and not search_permitted:
+                external_summary_model = ExternalSearchSummaryModel(
+                    attempted=False,
+                    status="DISABLED",
+                    warnings=["Local evidence was insufficient, but external search was disabled."],
+                )
+            else:
+                external_summary_model = ExternalSearchSummaryModel(
+                    attempted=False,
+                    status="SKIPPED_LOCAL_SUFFICIENT",
+                )
 
         if not evidence_results:
             # Vector store had 0 results and no external evidence acquired
@@ -765,8 +1206,24 @@ class VerificationService:
                 external_search=external_summary_model,
             )
 
-        # ── C4 Claim-Evidence Matching ──────────────────────────────────────────
-        matches = self.claim_matcher.match(claim=claim_obj, evidence=evidence_results)
+        # ── C4 Claim-Evidence Matching (or 10-gate Deterministic Numeric Fast Path) ──
+        if progress_emit is not None:
+            progress_emit("Evidence matching")
+        fast_path_enabled = (
+            self._enable_deterministic_numeric_fast_path
+            if self._enable_deterministic_numeric_fast_path is not None
+            else getattr(get_settings().decision, "enable_deterministic_numeric_fast_path", False)
+        )
+        matches = None
+        if fast_path_enabled:
+            matches = self._try_deterministic_numeric_fast_path(
+                claim_obj=claim_obj,
+                evidence_results=evidence_results,
+                scheme=retrieval_scheme or scheme,
+                reference_date=reference_date,
+            )
+        if matches is None:
+            matches = self.claim_matcher.match(claim=claim_obj, evidence=evidence_results)
 
         # ── C5 Evidence Ranking ─────────────────────────────────────────────────
         ranked_set: RankedEvidenceSet = self.evidence_ranker.rank_evidence(matches)
@@ -783,6 +1240,8 @@ class VerificationService:
             logger.warning("D1 NLI failed for claim '%s': %s", cid, exc)
 
         # ── D2 Numerical Consistency ────────────────────────────────────────────
+        if progress_emit is not None:
+            progress_emit("Numerical and temporal validation")
         consistency_results = []
         for ev in ranked_evidence_list:
             try:
@@ -894,6 +1353,7 @@ class VerificationService:
                 end_page=ev.end_page,
                 evidence_text=ev.evidence_text,
                 is_external=bool(ev.metadata.get("is_external", False)),
+                content_sha256=ev.metadata.get("document_content_hash") or ev.metadata.get("content_sha256"),
                 ranking_reasons=ev.ranking_reasons,
             )
             for ev in ranked_evidence_list
@@ -1027,8 +1487,21 @@ class VerificationService:
 
         # ── D8 Evidence-Aware Final Decision Engine ───────────────────────────
         final_decision_model = None
+        d8_error_msg: str | None = None
         try:
-            claim_decision = self.decision_engine.evaluate_bundle(
+            active_engine = self.decision_engine
+            if is_ext_mode:
+                from dataclasses import replace
+                from verity.verification.final_decision import EvidenceAwareDecisionEngine
+                ext_d_cfg = replace(
+                    active_engine.config,
+                    exclude_not_relevant_from_decisive_sets=True,
+                    require_relevant_match_for_numeric_support=True,
+                    use_authority_aware_corroboration=True,
+                    require_confirmed_temporal_for_current_reason=True,
+                )
+                active_engine = EvidenceAwareDecisionEngine(config=ext_d_cfg)
+            claim_decision = active_engine.evaluate_bundle(
                 bundle=bundle,
                 reference_date=reference_date,
             )
@@ -1046,13 +1519,14 @@ class VerificationService:
                 explanation=claim_decision.explanation,
             )
         except Exception as d8_exc:
-            logger.warning("D8 Final decision engine failed for claim '%s': %s", cid, d8_exc)
+            d8_error_msg = f"D8 final decision engine failed: [{type(d8_exc).__name__}] {d8_exc}"
+            logger.exception("D8 Final decision engine failed for claim '%s': %s", cid, d8_exc)
 
         return ClaimVerificationResult(
             claim_id=cid,
             claim_text=ctext,
             claim_index=claim_obj.claim_index,
-            status="COMPLETED",
+            status="STAGE_FAILED" if d8_error_msg else "COMPLETED",
             classification=classification_summary,
             evidence_count=len(ranked_evidence_list),
             ranked_evidence=ranked_evidence_summaries,
@@ -1066,6 +1540,7 @@ class VerificationService:
             final_decision=final_decision_model,
             provenance_trail=provenance_trail,
             external_search=external_summary_model,
+            error_message=d8_error_msg,
         )
 
     @staticmethod

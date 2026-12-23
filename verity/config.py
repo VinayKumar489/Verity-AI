@@ -45,16 +45,17 @@ class OllamaLLMConfig(BaseModel):
     base_url: str = "http://localhost:11434"
     temperature: float = 0.0
     max_output_tokens: int = 4096
-    timeout: float = 60.0
+    timeout: float = 480.0
+    max_retries: int = 0
     cache_dir: str = "cache/ollama"
 
 
 class LLMConfig(BaseModel):
-    provider: str = "groq"
-    model: str = "gemini-2.0-flash"
+    provider: str = "ollama"
+    model: str = "qwen3:4b-instruct-2507-q4_K_M"
     temperature: float = 0.0
-    max_output_tokens: int = 8192
-    cache_dir: str = "cache/gemini"
+    max_output_tokens: int = 4096
+    cache_dir: str = "cache/ollama"
     groq: GroqLLMConfig = Field(default_factory=GroqLLMConfig)
     ollama: OllamaLLMConfig = Field(default_factory=OllamaLLMConfig)
 
@@ -68,6 +69,9 @@ class RetrievalConfig(BaseModel):
     top_k: int = 20
     bm25_weight: float = 0.4
     dense_weight: float = 0.6
+    enable_temporal_retrieval_filtering: bool = True
+    enable_scheme_isolation: bool = True
+    enable_runtime_scheme_alias_normalization: bool = True
 
 
 class RankingWeights(BaseModel):
@@ -82,7 +86,8 @@ class RankingWeights(BaseModel):
 
 
 class EvidenceConfig(BaseModel):
-    top_n_after_rerank: int = 5
+    top_n_after_rerank: int = 3
+    compact_schema: bool = True
 
 
 class ChromaConfig(BaseModel):
@@ -94,7 +99,7 @@ class VectorStoreConfig(BaseModel):
     embedding_dimension: int = 384
     index_type: str = "flat_ip"
     storage_path: str = "data/vector_store"
-    default_top_k: int = 5
+    default_top_k: int = 3
 
 
 class EmbeddingConfig(BaseModel):
@@ -131,15 +136,25 @@ class APIConfig(BaseModel):
 
 class TemporalConfig(BaseModel):
     staleness_threshold_days: int = 365
+    enable_runtime_canonical_metadata_fallback: bool = True
+    simulate_temporal_metadata_loss: bool = False
 
 
 class SearchConfig(BaseModel):
     enabled: bool = False
+    assistant_enabled: bool = False
+    verification_enabled: bool = False
+    require_explicit_consent: bool = True
     max_results: int = 5
+    max_external_docs: int = 2
+    max_document_bytes: int = 26_214_400  # 25 MiB external acquisition limit
+    max_search_requests_per_operation: int = 1
     search_depth: str = "advanced"
     timeout: float = 10.0
     max_retries: int = 2
     min_local_similarity_threshold: float = 0.65
+    allow_official_domains_only: bool = True
+    persist_external_embeddings: bool = False
     tier_1_domains: list[str] = Field(default_factory=list)
 
 
@@ -152,6 +167,24 @@ class DatabaseConfig(BaseModel):
     pool_recycle: int = 1800
 
 
+class AssistantConfig(BaseModel):
+    default_provider: str = "ollama"
+    gemini_model: str = "gemini-2.5-flash"
+    allowed_gemini_models: list[str] = Field(
+        default_factory=lambda: ["gemini-2.5-flash", "gemini-3.6-flash", "gemini-3.8-flash"]
+    )
+    gemini_timeout: float = 60.0
+    gemini_max_retries: int = 1
+    gemini_cache_dir: str = "cache/gemini"
+    max_output_tokens: int = 640
+    gemini_max_output_tokens: int = 1024
+    temperature: float = 0.0
+    top_k: int = 5
+    gemini_top_k: int = 7
+    candidate_pool_k: int = 12
+    enable_neighbor_chunk_expansion: bool = True
+
+
 class DecisionSettingsConfig(BaseModel):
     min_similarity_threshold: float = 0.40
     min_entailment_threshold: float = 0.50
@@ -160,6 +193,13 @@ class DecisionSettingsConfig(BaseModel):
     allow_future_evidence: bool = False
     allow_superseded_evidence: bool = False
     high_severity_conflict_blocks_support: bool = True
+    enable_exclusion_precedence: bool = True
+    enable_period_aware_numerical_consistency: bool = False
+    enable_evidence_grounded_numeric_precedence: bool = False
+    enable_critical_claim_aggregation: bool = False
+    enable_ultra_compact_evidence_matching: bool = False
+    enable_deterministic_numeric_fast_path: bool = False
+    enable_ultra_compact_reliability_recovery: bool = False
 
 
 # ── Top-level settings (env vars take priority over YAML) ─────────────────────
@@ -194,6 +234,7 @@ class Settings(BaseSettings):
     llm_provider: str | None = Field(default=None, alias="LLM_PROVIDER")
     ollama_base_url: str | None = Field(default=None, alias="OLLAMA_BASE_URL")
     ollama_model: str | None = Field(default=None, alias="OLLAMA_MODEL")
+    ollama_timeout: float | None = Field(default=None, alias="OLLAMA_TIMEOUT")
 
     llm: LLMConfig = Field(default_factory=LLMConfig)
     ingestion: IngestionConfig = Field(default_factory=IngestionConfig)
@@ -210,6 +251,7 @@ class Settings(BaseSettings):
     search: SearchConfig = Field(default_factory=SearchConfig)
     database: DatabaseConfig = Field(default_factory=DatabaseConfig)
     decision: DecisionSettingsConfig = Field(default_factory=DecisionSettingsConfig)
+    assistant: AssistantConfig = Field(default_factory=AssistantConfig)
 
     def model_post_init(self, __context: object) -> None:
         if self.llm_provider:
@@ -218,6 +260,8 @@ class Settings(BaseSettings):
             self.llm.ollama.base_url = self.ollama_base_url
         if self.ollama_model:
             self.llm.ollama.model = self.ollama_model
+        if self.ollama_timeout is not None:
+            self.llm.ollama.timeout = self.ollama_timeout
 
     @classmethod
     def settings_customise_sources(

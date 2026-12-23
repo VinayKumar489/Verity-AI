@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-20T07:23:57.123198+00:00",
+  "runtime_endpoint_snapshot": {
+    "profile_id": "O0",
+    "reference_fingerprint": "ecc66bcea2705ef7",
+    "llm_provider": "ollama",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593",
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "timeout_s": 480.0,
+    "ollama_available": true,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_dimension": 384,
+    "top_n_evidence": 3,
+    "compact_schema": true,
+    "corpus_name": "Frozen C4",
+    "corpus_chunks": 1114,
+    "worker_mode": "single_worker_sequential_cpu",
+    "experimental_flags": {
+      "enable_period_aware_numerical_consistency": false,
+      "enable_evidence_grounded_numeric_precedence": false,
+      "enable_critical_claim_aggregation": false,
+      "enable_ultra_compact_evidence_matching": false,
+      "enable_deterministic_numeric_fast_path": false,
+      "enable_ultra_compact_reliability_recovery": false
+    },
+    "timestamp": "2026-12-20T07:12:23.923742+00:00"
+  }
+}

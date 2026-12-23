@@ -1,0 +1,50 @@
+{
+  "phase": "11.8.5",
+  "env_proxy": {
+    "HTTP_PROXY": false,
+    "HTTPS_PROXY": false,
+    "ALL_PROXY": false,
+    "http_proxy": false,
+    "https_proxy": false,
+    "all_proxy": false
+  },
+  "diagnosis_conclusion": "Transient host/network reachability outage during Phase 11.8.4. All four official government hosts resolve IPv4 only (no AAAA records), complete TCP IPv4 + TLSv1.3 handshakes, and respond identically under httpx default and IPv4-forced transports.",
+  "hosts": {
+    "www.pib.gov.in": {
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2215839",
+      "dns_v4": ["49.44.120.88", "49.44.120.99"],
+      "dns_v6": ["ERR:gaierror:[Errno 11004] getaddrinfo failed"],
+      "tcp_v4": "OK",
+      "tls_v4": "OK:TLSv1.3",
+      "httpx_default": "HTTP_302_len=174_ct=text/html; charset=utf-8",
+      "httpx_ipv4": "HTTP_302_len=174_ct=text/html; charset=utf-8"
+    },
+    "static.pib.gov.in": {
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf",
+      "dns_v4": ["49.44.120.115", "49.44.120.88"],
+      "dns_v6": ["ERR:gaierror:[Errno 11004] getaddrinfo failed"],
+      "tcp_v4": "OK",
+      "tls_v4": "OK:TLSv1.3",
+      "httpx_default": "HTTP_200_len=936293_ct=application/pdf",
+      "httpx_ipv4": "HTTP_200_len=936293_ct=application/pdf"
+    },
+    "www.pmindia.gov.in": {
+      "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-continuation-of-credit-guarantee-fund-for-micro-units",
+      "dns_v4": ["49.44.120.112", "49.44.120.115"],
+      "dns_v6": ["ERR:gaierror:[Errno 11004] getaddrinfo failed"],
+      "tcp_v4": "OK",
+      "tls_v4": "OK:TLSv1.3",
+      "httpx_default": "HTTP_301_len=0_ct=text/html; charset=UTF-8",
+      "httpx_ipv4": "HTTP_301_len=0_ct=text/html; charset=UTF-8"
+    },
+    "pmvishwakarma.gov.in": {
+      "url": "https://pmvishwakarma.gov.in/FileHandling/ViewFile/MiscFiles%5CPM%20Vishwakarma-Guidelines.pdf",
+      "dns_v4": ["115.124.113.237"],
+      "dns_v6": ["ERR:gaierror:[Errno 11001] getaddrinfo failed"],
+      "tcp_v4": "OK",
+      "tls_v4": "OK:TLSv1.3",
+      "httpx_default": "HTTP_200_len=21449357_ct=application/pdf",
+      "httpx_ipv4": "HTTP_200_len=21449357_ct=application/pdf"
+    }
+  }
+}

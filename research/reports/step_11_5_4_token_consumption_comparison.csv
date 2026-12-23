@@ -1,0 +1,10 @@
+profile,case_id,claim_count,c4_call_count,c4_prompt_tokens,c4_output_tokens,total_prompt_tokens,total_output_tokens
+L0_historical,SMOKE-11-5-3-CASE1,2,2,,,,
+L2_C4_Revised,SMOKE-11-5-3-CASE1,2,2,2860,872,3903,1043
+L2_C4_Revised,SMOKE-11-5-3-CASE2,1,1,1393,462,2423,571
+L1_C4_Compact,SMOKE-11-5-3-CASE1,1,1,1406,448,2438,558
+L1_C4_Compact,SMOKE-11-5-3-CASE2,1,1,1393,445,2423,554
+L4_UltraCompact,SMOKE-11-5-3-CASE1,2,2,1278,97,2321,268
+L4_UltraCompact,SMOKE-11-5-3-CASE2,1,1,602,50,1632,159
+L5_UltraCompact_FastPath,SMOKE-11-5-3-CASE1,1,0,0,0,1032,110
+L5_UltraCompact_FastPath,SMOKE-11-5-3-CASE2,1,0,0,0,1030,109

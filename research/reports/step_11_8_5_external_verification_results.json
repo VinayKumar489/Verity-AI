@@ -1,0 +1,9 @@
+{
+  "phase": "11.8.5",
+  "test_id": "TEST_F",
+  "status": "SKIPPED",
+  "reason": "Stopped per Section 12 unsafe memory pressure rule: physical RAM dropped to 0.973 GB free (93% load) immediately after Qwen3-4B loaded during TEST_D.",
+  "candidate_claim_ready_for_next_run": "The Tarun category covers loans above ₹5 lakh and up to ₹10 lakh under Pradhan Mantri MUDRA Yojana.",
+  "candidate_claim_source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf",
+  "job_submissions": 0
+}

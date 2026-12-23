@@ -1,0 +1,6 @@
+# Verity AI — Phase 11.7.1 Implementation Roadmap (Pending Authorization)
+
+1. **Step 1 — Extend `GeminiClient` & Provider Abstraction (`verity/llm/gemini_client.py`):** Support explicit `model` parameter (defaulting to a stable Flash model such as `gemini-2.5-flash` or configurable `GEMINI_ASSISTANT_MODEL`), `cache_dir="cache/gemini"`, `provider`+`model` cache keys, and bounded `429`/`503`/timeout handling.
+2. **Step 2 — Update `AssistantService` & API Schema (`verity/services/assistant_service.py`, `verity/api/routes/assistant.py`):** Accept `provider: Literal["gemini", "ollama"] = "gemini"` per request (no silent fallback), map `max_output_tokens` vs `num_predict` per provider, add PII/sensitive-input guard before cloud calls, and keep `O0` verification untouched.
+3. **Step 3 — Update Frontend (`Frontend/lib/api.ts`, `Frontend/components/ai-assistant.tsx`):** Add provider selector, cloud privacy notice, and real provider/model badges.
+4. **Step 4 — Deterministic & Bounded Live Validation:** Unit-test both providers, PII guard, no-silent-fallback, and cache isolation, then run bounded live verification (`tsc`, `pnpm build`, `pytest`, and 1–3 live Gemini assistant + `O0` handoff checks).

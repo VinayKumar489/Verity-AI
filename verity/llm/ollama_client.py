@@ -39,8 +39,8 @@ logger = logging.getLogger(__name__)
 # ── Defaults & Retry Configuration ────────────────────────────────────────────
 _DEFAULT_BASE_URL = "http://localhost:11434"
 _DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
-_DEFAULT_TIMEOUT = 60.0
-_DEFAULT_MAX_RETRIES = 2
+_DEFAULT_TIMEOUT = 240.0
+_DEFAULT_MAX_RETRIES = 0
 _DEFAULT_BACKOFF_BASE = 1.5
 _RETRYABLE_STATUS_CODES = {500, 502, 503, 504}
 
@@ -59,7 +59,7 @@ class OllamaClient(BaseLLMClient):
         max_output_tokens: int | None = None,
         timeout: float | None = None,
         cache_dir: str | Path | None = None,
-        max_retries: int = _DEFAULT_MAX_RETRIES,
+        max_retries: int | None = None,
         backoff_base: float = _DEFAULT_BACKOFF_BASE,
     ) -> None:
         settings = get_settings()
@@ -91,9 +91,16 @@ class OllamaClient(BaseLLMClient):
             if timeout is not None
             else getattr(ollama_cfg, "timeout", _DEFAULT_TIMEOUT)
         )
-        self._max_retries = max_retries
+        self._max_retries = (
+            max_retries
+            if max_retries is not None
+            else getattr(ollama_cfg, "max_retries", _DEFAULT_MAX_RETRIES)
+        )
         self._backoff_base = backoff_base
         self._last_usage: dict[str, Any] = {}
+        self._session_prompt_tokens: int = 0
+        self._session_completion_tokens: int = 0
+        self._has_session_telemetry: bool = False
 
         # Resolve cache directory relative to project root
         _root = Path(__file__).resolve().parent.parent.parent
@@ -125,6 +132,33 @@ class OllamaClient(BaseLLMClient):
     def last_usage(self) -> dict[str, Any]:
         """Return resource/token statistics from the last Ollama generation response."""
         return self._last_usage
+
+    def reset_token_usage(self) -> None:
+        """Reset session or case-level accumulated token telemetry counters."""
+        self._session_prompt_tokens = 0
+        self._session_completion_tokens = 0
+        self._has_session_telemetry = False
+
+    def get_token_usage(self) -> dict[str, int | None]:
+        """
+        Return token usage statistics accumulated since last reset.
+        If no telemetry was captured from the API or cache, return None for all fields.
+        """
+        if not self._has_session_telemetry:
+            return {
+                "input_tokens": None,
+                "output_tokens": None,
+                "total_tokens": None,
+                "prompt_tokens": None,
+                "completion_tokens": None,
+            }
+        return {
+            "input_tokens": self._session_prompt_tokens,
+            "output_tokens": self._session_completion_tokens,
+            "total_tokens": self._session_prompt_tokens + self._session_completion_tokens,
+            "prompt_tokens": self._session_prompt_tokens,
+            "completion_tokens": self._session_completion_tokens,
+        }
 
     def __repr__(self) -> str:
         return f"OllamaClient(model='{self._model}', base_url='{self._base_url}')"
@@ -184,7 +218,7 @@ class OllamaClient(BaseLLMClient):
         else:
             result = response_text
 
-        self._write_cache(cache_key, result)
+        self._write_cache(cache_key, result, usage=self._last_usage)
         return result
 
     # ── Internal Call with Retry ──────────────────────────────────────────────
@@ -244,9 +278,20 @@ class OllamaClient(BaseLLMClient):
                         if content is None:
                             raise LLMResponseParsingError("Ollama response missing message content.")
 
+                        p_tokens = data.get("prompt_eval_count")
+                        e_tokens = data.get("eval_count")
+                        if p_tokens is not None or e_tokens is not None:
+                            self._has_session_telemetry = True
+                            if p_tokens is not None:
+                                self._session_prompt_tokens += int(p_tokens)
+                            if e_tokens is not None:
+                                self._session_completion_tokens += int(e_tokens)
+
                         self._last_usage = {
-                            "prompt_eval_count": data.get("prompt_eval_count", 0),
-                            "eval_count": data.get("eval_count", 0),
+                            "prompt_eval_count": p_tokens or 0,
+                            "prompt_eval_duration": data.get("prompt_eval_duration", 0),
+                            "eval_count": e_tokens or 0,
+                            "eval_duration": data.get("eval_duration", 0),
                             "total_duration": data.get("total_duration", 0),
                             "load_duration": data.get("load_duration", 0),
                         }
@@ -307,8 +352,9 @@ class OllamaClient(BaseLLMClient):
                         )
                         time.sleep(delay)
                     else:
+                        retries_str = f"after {self._max_retries} retries " if self._max_retries > 0 else ""
                         raise LLMTimeoutError(
-                            f"Ollama API call timed out after {self._max_retries} retries ({self._timeout}s timeout)."
+                            f"Ollama API call timed out {retries_str}({self._timeout}s timeout)."
                         ) from exc
 
                 except (LLMError, EnvironmentError):
@@ -336,7 +382,7 @@ class OllamaClient(BaseLLMClient):
     def _make_cache_key(self, **kwargs: Any) -> str:
         """Return a hex SHA-256 string keying this exact call."""
         payload = json.dumps(
-            {"provider": self.provider, "model": self._model, **kwargs},
+            {"provider": self.provider, "model": self._model, "temperature": self._temperature, **kwargs},
             sort_keys=True,
             default=str,
         )
@@ -349,14 +395,33 @@ class OllamaClient(BaseLLMClient):
         try:
             with cache_file.open("r", encoding="utf-8") as fh:
                 data = json.load(fh)
+                usage = data.get("usage")
+                if isinstance(usage, dict):
+                    p_tokens = usage.get("prompt_eval_count")
+                    e_tokens = usage.get("eval_count")
+                    if p_tokens is not None or e_tokens is not None:
+                        self._has_session_telemetry = True
+                        if p_tokens is not None:
+                            self._session_prompt_tokens += int(p_tokens)
+                        if e_tokens is not None:
+                            self._session_completion_tokens += int(e_tokens)
+                    self._last_usage = usage
                 return data.get("result")
         except Exception:  # noqa: BLE001
             return None
 
-    def _write_cache(self, key: str, result: dict[str, Any] | str) -> None:
+    def _write_cache(
+        self,
+        key: str,
+        result: dict[str, Any] | str,
+        usage: dict[str, Any] | None = None,
+    ) -> None:
         cache_file = self._cache_dir / f"{key}.json"
         try:
+            payload: dict[str, Any] = {"key": key, "result": result}
+            if usage is not None:
+                payload["usage"] = usage
             with cache_file.open("w", encoding="utf-8") as fh:
-                json.dump({"key": key, "result": result}, fh, ensure_ascii=False, indent=2)
+                json.dump(payload, fh, ensure_ascii=False, indent=2)
         except Exception as exc:  # noqa: BLE001
             logger.warning("Could not write Ollama cache file '%s': %s", cache_file, exc)

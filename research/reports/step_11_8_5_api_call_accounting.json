@@ -1,0 +1,21 @@
+{
+  "phase": "11.8.5",
+  "usage": {
+    "tavily_logical_searches": 4,
+    "gemini_ops": 2,
+    "gemini_physical_retries_observed": 1,
+    "qwen_assistant_ops": 1,
+    "external_verify_submissions": 0,
+    "network_diagnostic_http_probes": 8
+  },
+  "authorized_budgets": {
+    "tavily_logical_searches": 6,
+    "gemini_ops": 3,
+    "gemini_physical_attempts": 6,
+    "qwen_assistant_ops": 1,
+    "external_verify_submissions": 1,
+    "network_diagnostic_http_probes": 12
+  },
+  "within_budget": true,
+  "note": "TEST_B observed one transient Gemini 503 UNAVAILABLE that succeeded on retry 1/1."
+}

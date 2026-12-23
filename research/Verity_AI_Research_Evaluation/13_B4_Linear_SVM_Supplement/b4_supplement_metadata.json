@@ -1,0 +1,10 @@
+{
+  "source_file": "data/evaluation/results/eval_test_step_10_6_B4_linear_svm.jsonl",
+  "score_type": "decision_function",
+  "note": "Uncalibrated LinearSVC margins are valid for ranking-based ROC/PR curves but are not calibrated probabilities.",
+  "full_test_n": 100,
+  "common_4class_n": 91,
+  "excluded_untrained_classes_n": 9,
+  "micro_roc_auc": 0.8228,
+  "micro_ap": 0.6192
+}

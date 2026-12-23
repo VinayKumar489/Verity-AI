@@ -1,0 +1,13 @@
+scenario,mapped_test_or_check,status
+1. Valid grounded answer generation,tests/test_step_11_6_2_ai_assistant.py::test_01_valid_grounded_answer_generation_and_21_not_yet_verified_and_22_no_verify,PASS
+2. All 5 supported scheme identifiers,tests/test_step_11_6_2_ai_assistant.py::test_02_all_five_supported_schemes_accepted (5 parametrized),PASS
+"3-5. Invalid scheme, question, date rejection",tests/test_step_11_6_2_ai_assistant.py::test_03_04_05_request_validation_rejects_invalid_scheme_question_date + test_26 (HTTP 400),PASS
+"6-9. Cross-scheme, future, superseded exclusion & 0 LLM calls",tests/test_step_11_6_2_ai_assistant.py::test_06_07_08_09_cross_scheme_future_superseded_excluded_and_zero_llm_calls,PASS
+10. Citation metadata resolution & deduplication,tests/test_step_11_6_2_ai_assistant.py::test_10_citation_metadata_resolution_and_deduplication,PASS
+"11-14. Out-of-range, bool, missing citation & malformed JSON",tests/test_step_11_6_2_ai_assistant.py::test_11_12_13_14_citation_and_json_validation_failures + test_26 (HTTP 502),PASS
+15-16. Ollama timeout & unavailability,tests/test_step_11_6_2_ai_assistant.py::test_15_16_timeout_and_unavailability_errors + test_26 (HTTP 504/503),PASS
+"17-19. Shared lock contention, exception release, cancel safety",tests/test_step_11_6_2_ai_assistant.py::test_17_18_19_shared_concurrency_lock_exception_and_cancellation_safety + test_26 (reverse 429),PASS
+"20, 25. Responsive health, progress, bounded cleanup",tests/test_step_11_6_2_ai_assistant.py::test_20_25_api_routes_progress_cleanup_and_429_contention,PASS
+21-22. NOT_YET_VERIFIED invariant & no auto-verification,tests/test_step_11_6_2_ai_assistant.py::test_01_valid_grounded_answer_generation_and_21_not_yet_verified_and_22_no_verify,PASS
+23-24. Singleton reuse & assistant config isolation,tests/test_step_11_6_2_ai_assistant.py::test_23_24_singleton_reuse_and_assistant_config_isolation,PASS
+Handoff UI & TypeScript/Next.js build,Frontend tsc --noEmit + next build (AiAssistant -> handoffDraft -> LiveVerification),PASS (live browser pending 11.6.5)

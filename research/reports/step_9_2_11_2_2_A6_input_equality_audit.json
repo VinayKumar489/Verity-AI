@@ -1,0 +1,2812 @@
+{
+  "audit_step": "9.2.11.2.2",
+  "title": "Controlled A6 Exclusion Precedence Decision-Layer Input Equality Audit",
+  "total_dev_cases": 100,
+  "clean_paired_cases_count": 69,
+  "confounded_cases_count": 31,
+  "clean_cohort_coverage_pct": 69.0,
+  "breakdown_of_confounding": {
+    "operational_timeouts": 1,
+    "retrieval_ranking_only_differences": 9,
+    "retrieval_membership_differences": 22,
+    "subclaim_extraction_differences": 0
+  },
+  "immutable_hashes": {
+    "benchmark_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "a0_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+    "a6_sha256": "037e4819dfdccbf469d7f7c0004c53b74654d95afe77f87741b8fdabf54987e4"
+  },
+  "case_details": {
+    "BENCH-PMK-001": {
+      "case_id": "BENCH-PMK-001",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "7e61f2194f3ceda7c0da4b996072d2c0aa1e0b44ad03e98dbe8f8df1c7cd5b18",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+      ],
+      "a6_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "7e61f2194f3ceda7c0da4b996072d2c0aa1e0b44ad03e98dbe8f8df1c7cd5b18",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-002": {
+      "case_id": "BENCH-PMK-002",
+      "scheme": "PM-KISAN",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+      ],
+      "a6_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-003": {
+      "case_id": "BENCH-PMK-003",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "88ced05ef2c12268757b38bd4bffb48277f7565907f8654e38c6b8d19d0032bb"
+      ],
+      "a6_retrieved_chunks": [
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "88ced05ef2c12268757b38bd4bffb48277f7565907f8654e38c6b8d19d0032bb"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-004": {
+      "case_id": "BENCH-PMK-004",
+      "scheme": "PM-KISAN",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+        "88ced05ef2c12268757b38bd4bffb48277f7565907f8654e38c6b8d19d0032bb"
+      ],
+      "a6_retrieved_chunks": [
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+        "88ced05ef2c12268757b38bd4bffb48277f7565907f8654e38c6b8d19d0032bb"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-005": {
+      "case_id": "BENCH-PMK-005",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "5e1c30e4c60f9dcac32d832d7a42dfb33569e2c4d2cb4d71d91a87021c5f3c1a",
+        "aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+        "deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49"
+      ],
+      "a6_retrieved_chunks": [
+        "5e1c30e4c60f9dcac32d832d7a42dfb33569e2c4d2cb4d71d91a87021c5f3c1a",
+        "aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+        "deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-006": {
+      "case_id": "BENCH-PMK-006",
+      "scheme": "PM-KISAN",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4",
+        "aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+        "e9ba476fa8af72b11ea6fab522222e30ba008e2c1c03d373e104adef59797e87",
+        "be4ffccdda4e1a6c9e86672fd42eaffed90f9e4e76913cc8b678cf8426aadaaf"
+      ],
+      "a6_retrieved_chunks": [
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4",
+        "aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+        "e9ba476fa8af72b11ea6fab522222e30ba008e2c1c03d373e104adef59797e87",
+        "be4ffccdda4e1a6c9e86672fd42eaffed90f9e4e76913cc8b678cf8426aadaaf"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-007": {
+      "case_id": "BENCH-PMK-007",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+        "6f9e3235493db7a01bf1229ab74fc321b68b6e6eb396eb56db3378534afdcc8d",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8"
+      ],
+      "a6_retrieved_chunks": [
+        "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+        "6f9e3235493db7a01bf1229ab74fc321b68b6e6eb396eb56db3378534afdcc8d",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-008": {
+      "case_id": "BENCH-PMK-008",
+      "scheme": "PM-KISAN",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156"
+      ],
+      "a6_retrieved_chunks": [
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156",
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk ranking/ordering mismatch: A0=['921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8', '1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346', 'be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156'], A6=['be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156', '921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8', '1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346']"
+      ]
+    },
+    "BENCH-PMK-009": {
+      "case_id": "BENCH-PMK-009",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "8f4238c3364d36a2fe0cf44575f6a791528c4a535b755847bb93a75975772d2c",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156"
+      ],
+      "a6_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "8f4238c3364d36a2fe0cf44575f6a791528c4a535b755847bb93a75975772d2c",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-010": {
+      "case_id": "BENCH-PMK-010",
+      "scheme": "PM-KISAN",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4",
+        "6f9e3235493db7a01bf1229ab74fc321b68b6e6eb396eb56db3378534afdcc8d",
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36"
+      ],
+      "a6_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4",
+        "6f9e3235493db7a01bf1229ab74fc321b68b6e6eb396eb56db3378534afdcc8d",
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-011": {
+      "case_id": "BENCH-PMK-011",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+      ],
+      "a6_retrieved_chunks": [
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-012": {
+      "case_id": "BENCH-PMK-012",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+        "aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b"
+      ],
+      "a6_retrieved_chunks": [
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b",
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+        "aacda2e67fea12344be520f5db223208f7bf0545fe8133616d9cc4c0895fc73b"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-013": {
+      "case_id": "BENCH-PMK-013",
+      "scheme": "PM-KISAN",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49",
+        "1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+      ],
+      "a6_retrieved_chunks": [
+        "74159f79ec7d6bfac5cd7c966599bf8653a9b3f5c42e35004bda4ae974d36ba8",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "deb62e49dd142c26626f86909cc1c4c1376206ba0d4bd38d723b14ab7d258b49",
+        "1817a4ad510b7788ab231303a2810902e5a4f5ba71f962b7046d5d409d6c8a36",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-014": {
+      "case_id": "BENCH-PMK-014",
+      "scheme": "PM-KISAN",
+      "gold_category": "PARTIALLY_SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4"
+      ],
+      "a6_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "040b0750a8b94c6f64d153f958cea3406da6c077736aa2e8085d46530eaa30ae",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-015": {
+      "case_id": "BENCH-PMK-015",
+      "scheme": "PM-KISAN",
+      "gold_category": "PARTIALLY_SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4"
+      ],
+      "a6_retrieved_chunks": [
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "a59c52f1052b908c9ba2912fb06d5a2d81240bb3ef8ef3cc61916e43624ca747",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "b189a74aec317f3e4ec65060e36c08cc2d73a4ae9cb76f2673bd9427064893c4"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-016": {
+      "case_id": "BENCH-PMK-016",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "93c1ab2c1e1474e4e3f88bf07be0e26d242c94e6e2b5799211032debb72fd510",
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156"
+      ],
+      "a6_retrieved_chunks": [
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "93c1ab2c1e1474e4e3f88bf07be0e26d242c94e6e2b5799211032debb72fd510",
+        "be667ac734ef9d4c2e8e7013a3142afd4c39790ef70d7d13055bf97e040e3156"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-017": {
+      "case_id": "BENCH-PMK-017",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+      ],
+      "a6_retrieved_chunks": [
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-018": {
+      "case_id": "BENCH-PMK-018",
+      "scheme": "PM-KISAN",
+      "gold_category": "INSUFFICIENT_EVIDENCE",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "a813ac16974e722fb203a3a0986f913f6b6375686c96fef2f1b34e48bad9661d"
+      ],
+      "a6_retrieved_chunks": [
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "a813ac16974e722fb203a3a0986f913f6b6375686c96fef2f1b34e48bad9661d"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-019": {
+      "case_id": "BENCH-PMK-019",
+      "scheme": "PM-KISAN",
+      "gold_category": "INSUFFICIENT_EVIDENCE",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70"
+      ],
+      "a6_retrieved_chunks": [
+        "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+        "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "854f3b00412c7cbcb90a4cda608cd3522713f297e9bcc0faf0246dcdf119b001",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346",
+        "52d4eb9d590aa3b1ff7bb3a9a8c1bb02004d0c15030dda89513260021bfe6c70"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMK-020": {
+      "case_id": "BENCH-PMK-020",
+      "scheme": "PM-KISAN",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "43bc46078db2878ff29ca98ac233b0cb31378bd0b8e7fd151261b96b51845f3a",
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+      ],
+      "a6_retrieved_chunks": [
+        "43bc46078db2878ff29ca98ac233b0cb31378bd0b8e7fd151261b96b51845f3a",
+        "921785bbe7cd4f0b253d3d39a0be7e2b94429032a8c018844ef0fdb2b2bb9fb8",
+        "1a68594d68dc51ab72864fc40e61a31a23bb0611015c62df866da183b8b3e346"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-001": {
+      "case_id": "BENCH-JAY-001",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "a6_retrieved_chunks": [
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-002": {
+      "case_id": "BENCH-JAY-002",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "a6_retrieved_chunks": [
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-003": {
+      "case_id": "BENCH-JAY-003",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "a6_retrieved_chunks": [
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-004": {
+      "case_id": "BENCH-JAY-004",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+      ],
+      "a6_retrieved_chunks": [
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-005": {
+      "case_id": "BENCH-JAY-005",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce"
+      ],
+      "a6_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-006": {
+      "case_id": "BENCH-JAY-006",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633"
+      ],
+      "a6_retrieved_chunks": [
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk ranking/ordering mismatch: A0=['97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3', '64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633'], A6=['64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633', '97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3']"
+      ]
+    },
+    "BENCH-JAY-007": {
+      "case_id": "BENCH-JAY-007",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "a6_retrieved_chunks": [
+        "7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3'], gained=['64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633']"
+      ]
+    },
+    "BENCH-JAY-008": {
+      "case_id": "BENCH-JAY-008",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633"
+      ],
+      "a6_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-009": {
+      "case_id": "BENCH-JAY-009",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4"
+      ],
+      "a6_retrieved_chunks": [
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-010": {
+      "case_id": "BENCH-JAY-010",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+      ],
+      "a6_retrieved_chunks": [
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-011": {
+      "case_id": "BENCH-JAY-011",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "4cb17b0a907d388a8dbdd9955b4e2c29249306c831dd702ef82edfb86bf1b472",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "4cb17b0a907d388a8dbdd9955b4e2c29249306c831dd702ef82edfb86bf1b472"
+      ],
+      "a6_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "4cb17b0a907d388a8dbdd9955b4e2c29249306c831dd702ef82edfb86bf1b472",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "4cb17b0a907d388a8dbdd9955b4e2c29249306c831dd702ef82edfb86bf1b472"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-012": {
+      "case_id": "BENCH-JAY-012",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+      ],
+      "a6_retrieved_chunks": [
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583'], gained=['64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633']"
+      ]
+    },
+    "BENCH-JAY-013": {
+      "case_id": "BENCH-JAY-013",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+      ],
+      "a6_retrieved_chunks": [
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk ranking/ordering mismatch: A0=['a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3', '64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3', '64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633', '97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583'], A6=['a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4', '97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583', '64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633', '64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3', '97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583']"
+      ]
+    },
+    "BENCH-JAY-014": {
+      "case_id": "BENCH-JAY-014",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "PARTIALLY_SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "a6_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk ranking/ordering mismatch: A0=['97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3', '64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633', '97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583', '64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3'], A6=['74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3', '97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583', '64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633', '97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583', '64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3']"
+      ]
+    },
+    "BENCH-JAY-015": {
+      "case_id": "BENCH-JAY-015",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "a6_retrieved_chunks": [
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['7d7f519e0b3e3961ee17644945a91f82b270cc60342c826c1a06caeb3c6f5fce'], gained=[]"
+      ]
+    },
+    "BENCH-JAY-016": {
+      "case_id": "BENCH-JAY-016",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9"
+      ],
+      "a6_retrieved_chunks": [
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk ranking/ordering mismatch: A0=['74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3', '73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101', '931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9'], A6=['73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101', '931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3']"
+      ]
+    },
+    "BENCH-JAY-017": {
+      "case_id": "BENCH-JAY-017",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "INSUFFICIENT_EVIDENCE",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9"
+      ],
+      "a6_retrieved_chunks": [
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk ranking/ordering mismatch: A0=['74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3', '73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101', '931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9'], A6=['73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101', '931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9', '74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3']"
+      ]
+    },
+    "BENCH-JAY-018": {
+      "case_id": "BENCH-JAY-018",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "INSUFFICIENT_EVIDENCE",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9"
+      ],
+      "a6_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "73ae910eb7d894d1e4d2ea00c689e11dc640b486bf6aa0268754147bc0f08101",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-JAY-019": {
+      "case_id": "BENCH-JAY-019",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "a6_retrieved_chunks": [
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "64e18b7542c8dd994e444605dd67e8fca2bd1b3b4470f18617bc08e6fc836633",
+        "97a6e97ea2993e8b6bb7c12757ee726ffb4e03b1d57e1d03e89fb6977259e583",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['a014555e9d48e82286d6e503bdb2f9f204290bbec9cb797eec1ca5678fe9bef4'], gained=[]"
+      ]
+    },
+    "BENCH-JAY-020": {
+      "case_id": "BENCH-JAY-020",
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "4cb17b0a907d388a8dbdd9955b4e2c29249306c831dd702ef82edfb86bf1b472",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "4cb17b0a907d388a8dbdd9955b4e2c29249306c831dd702ef82edfb86bf1b472"
+      ],
+      "a6_retrieved_chunks": [
+        "4cb17b0a907d388a8dbdd9955b4e2c29249306c831dd702ef82edfb86bf1b472",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "931f3e2d782f0d8fef7ecac8be08fd2392daf38205ddc799fb43f3acd8c82fa9",
+        "74cd39745da4dc4ab0e44815602588546f912ee273feae3cc9c90e8cad7320b3",
+        "4cb17b0a907d388a8dbdd9955b4e2c29249306c831dd702ef82edfb86bf1b472"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-001": {
+      "case_id": "BENCH-PMA-001",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "dce247d959fadb27cb55289f95e03871a8105a82e9499d0cf08b070f184bdb21"
+      ],
+      "a6_retrieved_chunks": [
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "6dfa32c9f024eed50a271e64def5f773182ee381193359119bac3879cb51c7e3",
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781",
+        "7df93347542efc448c5e01d6f9f264ce34c1b262b0c5cdbe5bc0019fbd2c8f23",
+        "dce247d959fadb27cb55289f95e03871a8105a82e9499d0cf08b070f184bdb21"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-002": {
+      "case_id": "BENCH-PMA-002",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "70d448911622b96aaccc99014f21d8ce76052bdedd538acbc2ce76627e115033",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "f29ac4d0f8f76eb63eb032e56ea0a001b7c298288fea203ab0cf7abe405ebd70",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+      ],
+      "a6_retrieved_chunks": [
+        "70d448911622b96aaccc99014f21d8ce76052bdedd538acbc2ce76627e115033",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "f29ac4d0f8f76eb63eb032e56ea0a001b7c298288fea203ab0cf7abe405ebd70",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-003": {
+      "case_id": "BENCH-PMA-003",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "8b34bd672da244f24029aed97bff4e0d1ad55338160f4ef550414245ddcb3fb6",
+        "3cf51646ec9dd0fb92f0553c5d14ab4d58cec6855cb79be330e9500b874bcc3c",
+        "fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73"
+      ],
+      "a6_retrieved_chunks": [
+        "8b34bd672da244f24029aed97bff4e0d1ad55338160f4ef550414245ddcb3fb6",
+        "3cf51646ec9dd0fb92f0553c5d14ab4d58cec6855cb79be330e9500b874bcc3c",
+        "fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-004": {
+      "case_id": "BENCH-PMA-004",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "3cf51646ec9dd0fb92f0553c5d14ab4d58cec6855cb79be330e9500b874bcc3c",
+        "8b34bd672da244f24029aed97bff4e0d1ad55338160f4ef550414245ddcb3fb6",
+        "fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+        "fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73"
+      ],
+      "a6_retrieved_chunks": [
+        "3cf51646ec9dd0fb92f0553c5d14ab4d58cec6855cb79be330e9500b874bcc3c",
+        "8b34bd672da244f24029aed97bff4e0d1ad55338160f4ef550414245ddcb3fb6",
+        "fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+        "fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-005": {
+      "case_id": "BENCH-PMA-005",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a"
+      ],
+      "a6_retrieved_chunks": [
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-006": {
+      "case_id": "BENCH-PMA-006",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "faa55d130de8d8dfc48ac7f7693c8d5f079202b24a6ba5da10c775f33456317e",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+      ],
+      "a6_retrieved_chunks": [
+        "faa55d130de8d8dfc48ac7f7693c8d5f079202b24a6ba5da10c775f33456317e",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-007": {
+      "case_id": "BENCH-PMA-007",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "b10d000c0972636ee96d27ea01f3d8d09f45948671af285a8a596ef21e0257bc",
+        "584c72c2f2949c6bb0a2d8a26e13e903381dc88e4c054f6c9b6026c445087288",
+        "c83e861c42e7f6dc270ddc349d26462abea1cb7c5626535f6291951c96285bc3"
+      ],
+      "a6_retrieved_chunks": [
+        "b10d000c0972636ee96d27ea01f3d8d09f45948671af285a8a596ef21e0257bc",
+        "584c72c2f2949c6bb0a2d8a26e13e903381dc88e4c054f6c9b6026c445087288",
+        "c83e861c42e7f6dc270ddc349d26462abea1cb7c5626535f6291951c96285bc3"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-008": {
+      "case_id": "BENCH-PMA-008",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "fa3d51325c2db2a2a7d46225215f8f2e71ea07d8646bbab0850ec2c73ecbbdae",
+        "30f5d8fd12ce0d75a14ba022a5fec50b05bbdb383b6ec9128a99c75a99fe3fc7",
+        "f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0"
+      ],
+      "a6_retrieved_chunks": [
+        "fa3d51325c2db2a2a7d46225215f8f2e71ea07d8646bbab0850ec2c73ecbbdae",
+        "30f5d8fd12ce0d75a14ba022a5fec50b05bbdb383b6ec9128a99c75a99fe3fc7",
+        "f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-009": {
+      "case_id": "BENCH-PMA-009",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "fd3f8544426855319efd1a7a8d7aee175d10480cb13dcc02e57cfb27c625d670",
+        "36c82b9cc598d7eb97995369ef009f820712796f7b5b766c5437e76a8d7f3a9c",
+        "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af"
+      ],
+      "a6_retrieved_chunks": [
+        "fd3f8544426855319efd1a7a8d7aee175d10480cb13dcc02e57cfb27c625d670",
+        "36c82b9cc598d7eb97995369ef009f820712796f7b5b766c5437e76a8d7f3a9c",
+        "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-010": {
+      "case_id": "BENCH-PMA-010",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "e9551b589772ef431255445954d6d16dfb8af154efb3c289690c34d60ff4398f",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "f66ff0bc603a7b8b8ddcb5cebd4faf5be27853aeddc62e8feea3824feaf2facd"
+      ],
+      "a6_retrieved_chunks": [
+        "e9551b589772ef431255445954d6d16dfb8af154efb3c289690c34d60ff4398f",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "f66ff0bc603a7b8b8ddcb5cebd4faf5be27853aeddc62e8feea3824feaf2facd"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-011": {
+      "case_id": "BENCH-PMA-011",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "0e9f30ea34ecae83ef064324bdca274654dea80de6ff51a583ce1cf5be8d7e39",
+        "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084"
+      ],
+      "a6_retrieved_chunks": [
+        "0e9f30ea34ecae83ef064324bdca274654dea80de6ff51a583ce1cf5be8d7e39",
+        "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-012": {
+      "case_id": "BENCH-PMA-012",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "82daed1bd09e2930be5f103266ffda077a1cbda67eb19eea209163efb088d16e",
+        "d23c78853898284a0ca7732eb20b33592d8d8920c2d61c83aefec9d9a1f3accb",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+      ],
+      "a6_retrieved_chunks": [
+        "82daed1bd09e2930be5f103266ffda077a1cbda67eb19eea209163efb088d16e",
+        "d23c78853898284a0ca7732eb20b33592d8d8920c2d61c83aefec9d9a1f3accb",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-013": {
+      "case_id": "BENCH-PMA-013",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f3930025b3862d0f08c1518eccceb33c11f8bf8d342c7ffb407e5d7735e21ea8",
+        "8cfaa915bea910931ca2729ab7979e487e69a93092e6bbc6f80f0d4447bf4374",
+        "a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e"
+      ],
+      "a6_retrieved_chunks": [
+        "f3930025b3862d0f08c1518eccceb33c11f8bf8d342c7ffb407e5d7735e21ea8",
+        "8cfaa915bea910931ca2729ab7979e487e69a93092e6bbc6f80f0d4447bf4374",
+        "a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-014": {
+      "case_id": "BENCH-PMA-014",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "PARTIALLY_SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+        "9498369c5f959f4f9a459d2ec33ab8b64e7b8d0b467a86df91a649a8e3e70fb3",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+      ],
+      "a6_retrieved_chunks": [
+        "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+        "9498369c5f959f4f9a459d2ec33ab8b64e7b8d0b467a86df91a649a8e3e70fb3",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-015": {
+      "case_id": "BENCH-PMA-015",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a"
+      ],
+      "a6_retrieved_chunks": [
+        "199ae4dcff449d604ca993238f58642a4dc4719e1ea2d2b79beca06424646399",
+        "b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "f29ac4d0f8f76eb63eb032e56ea0a001b7c298288fea203ab0cf7abe405ebd70"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084', '272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a'], gained=['f29ac4d0f8f76eb63eb032e56ea0a001b7c298288fea203ab0cf7abe405ebd70', 'b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337', '199ae4dcff449d604ca993238f58642a4dc4719e1ea2d2b79beca06424646399']"
+      ]
+    },
+    "BENCH-PMA-016": {
+      "case_id": "BENCH-PMA-016",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "INSUFFICIENT_EVIDENCE",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73",
+        "a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084"
+      ],
+      "a6_retrieved_chunks": [
+        "fabb8170c42e8d8f4c22c220c3b0d3ed859ffa0a51cc9a12bb5ac8921784ec73",
+        "a69ec2edb82aba1dcbebb56147a673e837213ee258dfa40bef181838b925175e",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-017": {
+      "case_id": "BENCH-PMA-017",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "5783efcab8e68aa4335a27c177c9d04b6f57d044421e4c32554fe4514225f89d",
+        "223e5bb9bc52f04e98e60a911ed9c045b57357a4861192c8b749d90470fb889d",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "81c9c031768fd19234e6c68a59bfbf5f5a1e5062869749dd637ca276061c13bc",
+        "09296302a5048be0de2fbbe3a48077a4222c3c3773d4aa8428b13daadb55500f",
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8"
+      ],
+      "a6_retrieved_chunks": [
+        "5783efcab8e68aa4335a27c177c9d04b6f57d044421e4c32554fe4514225f89d",
+        "223e5bb9bc52f04e98e60a911ed9c045b57357a4861192c8b749d90470fb889d",
+        "0bc1cb41cabc93bc976dfac64e27a6fd29406a2d46045f27c09b8ea915f40257",
+        "b7d61257debd3f1a626f4f03272954f8999d2870a468aa04216c0efa756243ed",
+        "c2835022a4237d4a7d48640af651bcaefd155efdf56b781908aa9db271c0be5a",
+        "4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8', '81c9c031768fd19234e6c68a59bfbf5f5a1e5062869749dd637ca276061c13bc', '09296302a5048be0de2fbbe3a48077a4222c3c3773d4aa8428b13daadb55500f'], gained=['0bc1cb41cabc93bc976dfac64e27a6fd29406a2d46045f27c09b8ea915f40257', 'c2835022a4237d4a7d48640af651bcaefd155efdf56b781908aa9db271c0be5a', 'b7d61257debd3f1a626f4f03272954f8999d2870a468aa04216c0efa756243ed', '4b68153dfa75eb2fdf8e9b791bf0ab110260825cf57de3f71604dd814ec17781']"
+      ]
+    },
+    "BENCH-PMA-018": {
+      "case_id": "BENCH-PMA-018",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "69e7abc3979d929cca860f0ab9434159dbda35ff4ed31737a352ceaa965162ce",
+        "e82fea7d28eb8e5f4d37ddd0ca8cbe5b724c0e88dc95968fd14efaec504210c9",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84"
+      ],
+      "a6_retrieved_chunks": [
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "69e7abc3979d929cca860f0ab9434159dbda35ff4ed31737a352ceaa965162ce",
+        "e82fea7d28eb8e5f4d37ddd0ca8cbe5b724c0e88dc95968fd14efaec504210c9",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-019": {
+      "case_id": "BENCH-PMA-019",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "761ad2790483909aefb5c8d8cfa58bbb744f0de1de23d26bb146a66298c2f280",
+        "c1e456192848d6182afb961eff4852b3ecfd7f541933e3fdfc67b970aaade4fb",
+        "d3f30a48cf8e60d8c28d6e08461291ba5eb521fea43b88a0a36669c2e2df5e02",
+        "761ad2790483909aefb5c8d8cfa58bbb744f0de1de23d26bb146a66298c2f280",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440"
+      ],
+      "a6_retrieved_chunks": [
+        "761ad2790483909aefb5c8d8cfa58bbb744f0de1de23d26bb146a66298c2f280",
+        "c1e456192848d6182afb961eff4852b3ecfd7f541933e3fdfc67b970aaade4fb",
+        "d3f30a48cf8e60d8c28d6e08461291ba5eb521fea43b88a0a36669c2e2df5e02",
+        "761ad2790483909aefb5c8d8cfa58bbb744f0de1de23d26bb146a66298c2f280",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMA-020": {
+      "case_id": "BENCH-PMA-020",
+      "scheme": "PM Awas Yojana Urban",
+      "gold_category": "INSUFFICIENT_EVIDENCE",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+        "b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+        "b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "8153f03a08b460e232f8f645bca4f7e7e1f458728120ae2dd1ebac647b408855",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84"
+      ],
+      "a6_retrieved_chunks": [
+        "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+        "b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+        "b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+        "138feaae2f9e04d8aef9095555c494891643996dec415bbb4dccf94d035f2440",
+        "8153f03a08b460e232f8f645bca4f7e7e1f458728120ae2dd1ebac647b408855",
+        "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+        "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+        "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-001": {
+      "case_id": "BENCH-PMU-001",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "80592901ba8df8a51cf8ccff8d927a9a9c6d9ed36f54eebb0248f36ed7f77a1b",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "764235cdddcbb69abe3fe5997fa2bf16587588550acdda0751367d35093c0083",
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3"
+      ],
+      "a6_retrieved_chunks": [
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "80592901ba8df8a51cf8ccff8d927a9a9c6d9ed36f54eebb0248f36ed7f77a1b",
+        "764235cdddcbb69abe3fe5997fa2bf16587588550acdda0751367d35093c0083",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk ranking/ordering mismatch: A0=['a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6', '80592901ba8df8a51cf8ccff8d927a9a9c6d9ed36f54eebb0248f36ed7f77a1b', '386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6', '764235cdddcbb69abe3fe5997fa2bf16587588550acdda0751367d35093c0083', 'b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3'], A6=['a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6', '80592901ba8df8a51cf8ccff8d927a9a9c6d9ed36f54eebb0248f36ed7f77a1b', '764235cdddcbb69abe3fe5997fa2bf16587588550acdda0751367d35093c0083', '386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6', 'b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3']"
+      ]
+    },
+    "BENCH-PMU-002": {
+      "case_id": "BENCH-PMU-002",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "74738f4d5e5a971927b6a4020f943895e3f3a85416e644aaa85a47e16164eb3a",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+      ],
+      "a6_retrieved_chunks": [
+        "74738f4d5e5a971927b6a4020f943895e3f3a85416e644aaa85a47e16164eb3a",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-003": {
+      "case_id": "BENCH-PMU-003",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "a6_retrieved_chunks": [
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-004": {
+      "case_id": "BENCH-PMU-004",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+      ],
+      "a6_retrieved_chunks": [
+        "6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-005": {
+      "case_id": "BENCH-PMU-005",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+        "e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "a6_retrieved_chunks": [
+        "6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+        "e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-006": {
+      "case_id": "BENCH-PMU-006",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+        "b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74"
+      ],
+      "a6_retrieved_chunks": [
+        "45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+        "45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+        "886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99', 'da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9'], gained=['d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743']"
+      ]
+    },
+    "BENCH-PMU-007": {
+      "case_id": "BENCH-PMU-007",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+        "886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74",
+        "5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "a6_retrieved_chunks": [
+        "45b52a7c0d3b2f989e9a52023053d564c425ee8eab96f63f1d10878415ce2964",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+        "886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74",
+        "5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9'], gained=[]"
+      ]
+    },
+    "BENCH-PMU-008": {
+      "case_id": "BENCH-PMU-008",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+      ],
+      "a6_retrieved_chunks": [
+        "711a5d98f73621ee9d07b17e0c6cd0e54066a09f95dd4a8f0eaf8f488e547137",
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6'], gained=['711a5d98f73621ee9d07b17e0c6cd0e54066a09f95dd4a8f0eaf8f488e547137']"
+      ]
+    },
+    "BENCH-PMU-009": {
+      "case_id": "BENCH-PMU-009",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "a6_retrieved_chunks": [
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-010": {
+      "case_id": "BENCH-PMU-010",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "05b57df4b7fb42c261c379d0fcadbfd025d4dffef4b97a3af02d6844b956ed11",
+        "886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74",
+        "d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+        "764235cdddcbb69abe3fe5997fa2bf16587588550acdda0751367d35093c0083",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "80592901ba8df8a51cf8ccff8d927a9a9c6d9ed36f54eebb0248f36ed7f77a1b"
+      ],
+      "a6_retrieved_chunks": [
+        "c8bbed66c70c8935f7c12a5b658687ef65837f1d9d7a12038f17eada954e0be5",
+        "05b57df4b7fb42c261c379d0fcadbfd025d4dffef4b97a3af02d6844b956ed11",
+        "ff52cfcbb67cfc4ba11199c7395bbd794e32ee83422b24528b45363376d8b120",
+        "764235cdddcbb69abe3fe5997fa2bf16587588550acdda0751367d35093c0083",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "80592901ba8df8a51cf8ccff8d927a9a9c6d9ed36f54eebb0248f36ed7f77a1b"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['886ed152b5390ea1eb8eabe1ab389171175dbbf1f48e30e0eda0cbbe355c1b74', 'd1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743'], gained=['ff52cfcbb67cfc4ba11199c7395bbd794e32ee83422b24528b45363376d8b120', 'c8bbed66c70c8935f7c12a5b658687ef65837f1d9d7a12038f17eada954e0be5']"
+      ]
+    },
+    "BENCH-PMU-011": {
+      "case_id": "BENCH-PMU-011",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+        "b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+        "b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+        "f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0",
+        "b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99"
+      ],
+      "a6_retrieved_chunks": [
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+        "b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+        "b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+        "f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0",
+        "b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk ranking/ordering mismatch: A0=['a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5', 'b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5', 'b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5', '386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5', '306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5', '386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', 'b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99', '306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb', '8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e', 'f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0', 'b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99'], A6=['a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5', 'b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5', 'b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb', 'b9f89b2b2c08f248ec0a21a84321333e0b712446a46523049d0e534137d953f7', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5', '306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', '38d18b466799976e9b53527f35acdbafa11767d121c3670d5c7ea85700fc87c5', '386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6', 'a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15', 'b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99', '306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb', '8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e', 'f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0', 'b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99']"
+      ]
+    },
+    "BENCH-PMU-012": {
+      "case_id": "BENCH-PMU-012",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2"
+      ],
+      "a6_retrieved_chunks": [
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-013": {
+      "case_id": "BENCH-PMU-013",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de"
+      ],
+      "a6_retrieved_chunks": [
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "5c73451bfe3b2e72447e2391db5b4cd698735fb156ce23d14ee9f0aebdd523de"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-014": {
+      "case_id": "BENCH-PMU-014",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f",
+        "d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "a6_retrieved_chunks": [
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f",
+        "d7f079bffd5c018ac7d391f4c9ca5eaf72c5b084de0dce6bea3d63294b334a3f",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-015": {
+      "case_id": "BENCH-PMU-015",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "PARTIALLY_SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40"
+      ],
+      "a6_retrieved_chunks": [
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-016": {
+      "case_id": "BENCH-PMU-016",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+      ],
+      "a6_retrieved_chunks": [
+        "6de9c3d2b8c543fb99f39a536c308843edd6cfa93c3cb11eb69fc2a655bdf7fd",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-017": {
+      "case_id": "BENCH-PMU-017",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "INSUFFICIENT_EVIDENCE",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15"
+      ],
+      "a6_retrieved_chunks": [
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+        "a29b4390d8e167bae81123d0f19296cfd9856e382d95f0f4e857e3efade03f15"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-018": {
+      "case_id": "BENCH-PMU-018",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3"
+      ],
+      "a6_retrieved_chunks": [
+        "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+        "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+        "b576102abd3476e495746c0f02d8c72f0792a74ac4e73002fbf3607a742eaac3"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-019": {
+      "case_id": "BENCH-PMU-019",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "INSUFFICIENT_EVIDENCE",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+        "d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9"
+      ],
+      "a6_retrieved_chunks": [
+        "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+        "d1a1b75688f7829554ceedfd165e21330108390aabecd762c892334d35461743",
+        "d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-PMU-020": {
+      "case_id": "BENCH-PMU-020",
+      "scheme": "PM Ujjwala Yojana",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "a6_retrieved_chunks": [
+        "306b6b61d955d315f30ad132fdd6560fdb623a76cf5ba29dde59169be7f983cb",
+        "b41ccff081308b37350b6d05e7f12e5d26de95539c7288f8da86fd188fa8af99",
+        "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-CSS-001": {
+      "case_id": "BENCH-CSS-001",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-CSS-002": {
+      "case_id": "BENCH-CSS-002",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": false,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "TIMEOUT",
+      "a0_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [],
+      "discrepancy_reasons": [
+        "Execution status mismatch: A0=SUCCESS, A6=TIMEOUT",
+        "Retrieved chunk set membership mismatch: lost=['c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6', '8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562', 'dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06'], gained=[]"
+      ]
+    },
+    "BENCH-CSS-003": {
+      "case_id": "BENCH-CSS-003",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-CSS-004": {
+      "case_id": "BENCH-CSS-004",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk ranking/ordering mismatch: A0=['c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6', '8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562', 'dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06'], A6=['8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562', 'c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6', 'dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06']"
+      ]
+    },
+    "BENCH-CSS-005": {
+      "case_id": "BENCH-CSS-005",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+        "a3914f1103aaddc109fd07ae18ce72d4e1ddf07cf896e5cfe98c20bf55c64e76",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+        "a3914f1103aaddc109fd07ae18ce72d4e1ddf07cf896e5cfe98c20bf55c64e76",
+        "f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06'], gained=['f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0']"
+      ]
+    },
+    "BENCH-CSS-006": {
+      "case_id": "BENCH-CSS-006",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+        "ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+        "d53bb12077c4aa26f15cc07035fb85b35e82b7b6c1d4b02a9663cafb998281a3",
+        "0ba55a56ee50f047caf285c5d50d5f367cccfe2c606262223a6d73e2e5d1a425"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0', 'dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06'], gained=['d53bb12077c4aa26f15cc07035fb85b35e82b7b6c1d4b02a9663cafb998281a3', '0ba55a56ee50f047caf285c5d50d5f367cccfe2c606262223a6d73e2e5d1a425']"
+      ]
+    },
+    "BENCH-CSS-007": {
+      "case_id": "BENCH-CSS-007",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+        "a9c94c00149440855da99083ae2481ae335fbf86bd2ad3f621be76dc1d71b0a1",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+        "14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98"
+      ],
+      "a6_retrieved_chunks": [
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+        "d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9",
+        "d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9",
+        "14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0', 'a9c94c00149440855da99083ae2481ae335fbf86bd2ad3f621be76dc1d71b0a1'], gained=['d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9']"
+      ]
+    },
+    "BENCH-CSS-008": {
+      "case_id": "BENCH-CSS-008",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "69dcee6e4b7fb8144324c5063d4e99c7d5fc75543694214ceb90e2d0a878850a",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "69dcee6e4b7fb8144324c5063d4e99c7d5fc75543694214ceb90e2d0a878850a",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-CSS-009": {
+      "case_id": "BENCH-CSS-009",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "a3914f1103aaddc109fd07ae18ce72d4e1ddf07cf896e5cfe98c20bf55c64e76",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['a3914f1103aaddc109fd07ae18ce72d4e1ddf07cf896e5cfe98c20bf55c64e76'], gained=[]"
+      ]
+    },
+    "BENCH-CSS-010": {
+      "case_id": "BENCH-CSS-010",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+        "9bd97cf78070c2a3fc46fbb2cf90c9b9f3dccabb3c8ebda5f815ad88ef9da915",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+        "14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+        "9bd97cf78070c2a3fc46fbb2cf90c9b9f3dccabb3c8ebda5f815ad88ef9da915",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562'], gained=['080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108']"
+      ]
+    },
+    "BENCH-CSS-011": {
+      "case_id": "BENCH-CSS-011",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "9bd97cf78070c2a3fc46fbb2cf90c9b9f3dccabb3c8ebda5f815ad88ef9da915",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108"
+      ],
+      "a6_retrieved_chunks": [
+        "ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f",
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['9bd97cf78070c2a3fc46fbb2cf90c9b9f3dccabb3c8ebda5f815ad88ef9da915'], gained=['c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6', 'ef8b75890f146e7d5737815a0b3d921364cee49fbccefae0ebcd8d3e3cf12f8f']"
+      ]
+    },
+    "BENCH-CSS-012": {
+      "case_id": "BENCH-CSS-012",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+        "a3914f1103aaddc109fd07ae18ce72d4e1ddf07cf896e5cfe98c20bf55c64e76",
+        "bd4deef7c2beda427f7488d8bbd2498579739dfa7594b385adc2dd37c3cb64cf",
+        "f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+        "bd4deef7c2beda427f7488d8bbd2498579739dfa7594b385adc2dd37c3cb64cf",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+        "a3914f1103aaddc109fd07ae18ce72d4e1ddf07cf896e5cfe98c20bf55c64e76",
+        "bd4deef7c2beda427f7488d8bbd2498579739dfa7594b385adc2dd37c3cb64cf",
+        "f7200f8a7521ea51061cba74f9648850783b13ab1da58ac306f9b94a397faad0",
+        "bd4deef7c2beda427f7488d8bbd2498579739dfa7594b385adc2dd37c3cb64cf",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-CSS-013": {
+      "case_id": "BENCH-CSS-013",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+        "f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e"
+      ],
+      "a6_retrieved_chunks": [
+        "d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9",
+        "36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e'], gained=['d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9']"
+      ]
+    },
+    "BENCH-CSS-014": {
+      "case_id": "BENCH-CSS-014",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "PARTIALLY_SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "7cbe24e424a4d31d22d152887750a703633e899022e90272b6c91717f5a1433d"
+      ],
+      "a6_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "7cbe24e424a4d31d22d152887750a703633e899022e90272b6c91717f5a1433d",
+        "a0d79a3031e9a274e94096b7b74dd980365c5b7ff2d58dcb2859cbc21e328442",
+        "080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['8ca0993aceceeaa48e7948e17ecdd17d97f36bdb5d3ad69b9854a7a5f8ca9562'], gained=['a0d79a3031e9a274e94096b7b74dd980365c5b7ff2d58dcb2859cbc21e328442', '080951c904f308e6c81e6a69acd5fa3504c6759e44dd6a0f55d106cc699fa108']"
+      ]
+    },
+    "BENCH-CSS-015": {
+      "case_id": "BENCH-CSS-015",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "897c36b860b4d30243db023ab50b8334c331a16e684515f52604da012c6e3a7e",
+        "897c36b860b4d30243db023ab50b8334c331a16e684515f52604da012c6e3a7e",
+        "36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "69dcee6e4b7fb8144324c5063d4e99c7d5fc75543694214ceb90e2d0a878850a",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "897c36b860b4d30243db023ab50b8334c331a16e684515f52604da012c6e3a7e",
+        "897c36b860b4d30243db023ab50b8334c331a16e684515f52604da012c6e3a7e",
+        "36c4cd8df5b1d2bd6e943f2604a1aecc014f47a456c38ba1a328b79a639741b7",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=[], gained=['69dcee6e4b7fb8144324c5063d4e99c7d5fc75543694214ceb90e2d0a878850a']"
+      ]
+    },
+    "BENCH-CSS-016": {
+      "case_id": "BENCH-CSS-016",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0"
+      ],
+      "a6_retrieved_chunks": [
+        "14cfd4e74c680334bfd060dbfebedcdfd52be6e8d39c552a773162218e61fb98",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-CSS-017": {
+      "case_id": "BENCH-CSS-017",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e",
+        "b3434844dd2d75e374f1e12205e5009be9a91c3a5ca3601096fe2d81e68e35d7",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "d63522ddb6d939b4eef54e7c2728b6d225cd055a3fe0ef903f83bc23d46c9165",
+        "950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "d63522ddb6d939b4eef54e7c2728b6d225cd055a3fe0ef903f83bc23d46c9165",
+        "f404d7853a0f25049f9c3b0d5a17083f58397dbe0d5f4977213f336b437dd45e",
+        "b3434844dd2d75e374f1e12205e5009be9a91c3a5ca3601096fe2d81e68e35d7",
+        "d63522ddb6d939b4eef54e7c2728b6d225cd055a3fe0ef903f83bc23d46c9165",
+        "950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+        "5a508db722e223630834a365cd84f6d0701619c21cc084dd0b228a11c6156cf5"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06'], gained=['5a508db722e223630834a365cd84f6d0701619c21cc084dd0b228a11c6156cf5']"
+      ]
+    },
+    "BENCH-CSS-018": {
+      "case_id": "BENCH-CSS-018",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "INSUFFICIENT_EVIDENCE",
+      "is_clean_paired": false,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": false,
+      "retrieval_order_equality": false,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06",
+        "b3434844dd2d75e374f1e12205e5009be9a91c3a5ca3601096fe2d81e68e35d7"
+      ],
+      "a6_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "7d55e1e9b06d25598592472a8f433a84e16b2cc47c5639a9389ed7b8d2458b08",
+        "d53bb12077c4aa26f15cc07035fb85b35e82b7b6c1d4b02a9663cafb998281a3"
+      ],
+      "discrepancy_reasons": [
+        "Retrieved chunk set membership mismatch: lost=['dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06', 'b3434844dd2d75e374f1e12205e5009be9a91c3a5ca3601096fe2d81e68e35d7'], gained=['d53bb12077c4aa26f15cc07035fb85b35e82b7b6c1d4b02a9663cafb998281a3', '7d55e1e9b06d25598592472a8f433a84e16b2cc47c5639a9389ed7b8d2458b08']"
+      ]
+    },
+    "BENCH-CSS-019": {
+      "case_id": "BENCH-CSS-019",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "CONTRADICTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "d53bb12077c4aa26f15cc07035fb85b35e82b7b6c1d4b02a9663cafb998281a3",
+        "5bbaac50f3b3ccd25860766b2be0c5a42a589da11bc3afc0d34840352dd60026"
+      ],
+      "a6_retrieved_chunks": [
+        "c323c41a7186483482e9f899f9f478fdd95feba711c34b4aa7116fac3397aac6",
+        "d53bb12077c4aa26f15cc07035fb85b35e82b7b6c1d4b02a9663cafb998281a3",
+        "5bbaac50f3b3ccd25860766b2be0c5a42a589da11bc3afc0d34840352dd60026"
+      ],
+      "discrepancy_reasons": []
+    },
+    "BENCH-CSS-020": {
+      "case_id": "BENCH-CSS-020",
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold_category": "SUPPORTED",
+      "is_clean_paired": true,
+      "status_equality": true,
+      "subclaim_equality": true,
+      "retrieval_set_equality": true,
+      "retrieval_order_equality": true,
+      "a0_execution_status": "SUCCESS",
+      "a6_execution_status": "SUCCESS",
+      "a0_retrieved_chunks": [
+        "dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0",
+        "7cbe24e424a4d31d22d152887750a703633e899022e90272b6c91717f5a1433d",
+        "a0d79a3031e9a274e94096b7b74dd980365c5b7ff2d58dcb2859cbc21e328442",
+        "dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0",
+        "950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "a6_retrieved_chunks": [
+        "dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0",
+        "7cbe24e424a4d31d22d152887750a703633e899022e90272b6c91717f5a1433d",
+        "a0d79a3031e9a274e94096b7b74dd980365c5b7ff2d58dcb2859cbc21e328442",
+        "dc9a33be3cf58e7f281d7943255fc7065cc3e22237ef9de5f1979a91a00921e0",
+        "950255b4963d4a7f3618294ea7c2ad3d20b7cdcc8b03add58ecc9d8b43642e01",
+        "dff9d6b7210fa1c2c6961ca06dd7d19b551bc3aa6a7ac354ede88cc1377bcc06"
+      ],
+      "discrepancy_reasons": []
+    }
+  }
+}

@@ -1,0 +1,31 @@
+module_path,layer,role,key_responsibility
+verity/config.py,Core,Configuration,Pydantic Settings including LLM Decision Embedding VectorStore and isolated AssistantConfig
+verity/pipeline.py,Core,Pipeline,Legacy/direct CLI verification pipeline wrapper
+verity/api/main.py,Backend API,App Entry,FastAPI app creation CORS and router mounting
+verity/api/concurrency.py,Backend API,Concurrency,Shared single-worker inference lock (HTTP 429 guard)
+verity/api/verify_jobs.py,Backend API,Jobs,Durable disk-backed HTTP 202 background verification job manager
+verity/api/routes/health.py,Backend API,Health,API DB and /health/runtime metadata (including non-sensitive assistant_runtime)
+verity/api/routes/verification.py,Backend API,Verification,/api/v1/verify /verify/progress and /verify/jobs/* endpoints
+verity/api/routes/assistant.py,Backend API,Assistant,/api/v1/assistant/generate and progress polling
+verity/api/routes/history.py,Backend API,History,/api/v1/verifications and /claims/{id}/evidence endpoints
+verity/services/verification_service.py,Services,Verification,Orchestrates C1-C4 and D0-D8 with PostgreSQL persistence
+verity/services/assistant_service.py,Services,Assistant,Hybrid Gemini/Ollama QA with adaptive retrieval structured JSON and policy overlay v11.7.6
+verity/claims/extractor.py,Claims,C1,Atomic factual claim extraction
+verity/claims/classifier.py,Claims,C2,Batch claim type classification
+verity/claims/matcher.py,Claims,C4,Evidence-to-claim matching (compact_schema=True in O0)
+verity/retrieval/retriever.py,Retrieval,C3,Scheme-isolated dense evidence retriever
+verity/retrieval/vector_store.py,Retrieval,Storage,FAISS IndexFlatIP + chunks.json loader
+verity/verification/nli.py,Verification,D1,Cross-encoder NLI entailment/contradiction scoring
+verity/verification/consistency.py,Verification,D2,Numerical and consistency checks
+verity/verification/temporal.py,Verification,D3,Reference-date temporal applicability validation
+verity/verification/contradiction.py,Verification,D4,Phase-aware contradiction detection
+verity/verification/source_reliability.py,Verification,D5,Authority-tier source reliability assessment
+verity/verification/provenance.py,Verification,D6,Evidence provenance validation
+verity/verification/signal_aggregator.py,Verification,D7,Multi-signal aggregation
+verity/verification/final_decision.py,Verification,D8,Final six-class verdict decision synthesis
+verity/llm/ollama_client.py,LLM,Local Provider,Ollama qwen3:4b-instruct-2507-q4_K_M client with cache
+verity/llm/gemini_client.py,LLM,Cloud Provider,google-genai client with num_predict translation auth/quota/503 handling and cache
+Frontend/app/page.tsx,Frontend,Shell,8-module dashboard Overview and Settings separation
+Frontend/lib/api.ts,Frontend,API Client,Typed fetch helpers for verification jobs assistant and history
+Frontend/components/ai-assistant.tsx,Frontend,UI,Hybrid provider selector structured rendering citations and deduplicated handoff
+Frontend/components/live-verification.tsx,Frontend,UI,HTTP 202 background job submission polling and localStorage recovery

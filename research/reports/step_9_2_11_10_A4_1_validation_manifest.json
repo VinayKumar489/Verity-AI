@@ -1,0 +1,184 @@
+{
+  "step": "9.2.11.10",
+  "step_name": "A4.1 Runtime Retrieval Scheme Separation Implementation and Validation",
+  "timestamp": "2026-11-25T12:37:30Z",
+  "status": "COMPLETED_AND_VALIDATED",
+  "readiness_classification": "READY FOR CONTROLLED A4.1 DUAL-COHORT INFERENCE",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "zero_inference_confirmed": true,
+  "frozen_reference_artifacts": {
+    "canonical_benchmark_dataset": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "verified": true,
+      "total_cases": 200,
+      "dev_cases": 100
+    },
+    "derived_cohort_b_dataset": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "verified": true,
+      "dev_cases": 100,
+      "pydantic_schema_validated": true
+    },
+    "canonical_control_result_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "verified": true,
+      "records_count": 100
+    },
+    "knowledge_base_sources": {
+      "path": "data/sources.csv",
+      "sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "verified": true
+    },
+    "vector_store_index": {
+      "path": "data/vector_store/faiss.index",
+      "sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "verified": true
+    },
+    "vector_store_chunks": {
+      "path": "data/vector_store/chunks.json",
+      "sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "verified": true
+    },
+    "vector_store_manifest": {
+      "path": "data/vector_store/build_manifest.json",
+      "sha256": "e668bcf014e279995189a44cc9432b65523c542181fd409cfe810ca51decf168",
+      "verified": true
+    }
+  },
+  "implementation_modifications": [
+    {
+      "module": "verity/evaluation/benchmark_schema.py",
+      "entity": "BenchmarkRecord",
+      "nature": "Added Optional[str] retrieval_scheme field with empty/whitespace rejection validator"
+    },
+    {
+      "module": "verity/evaluation/eval_runner_schema.py",
+      "entity": "EvaluationResultRecord",
+      "nature": "Added Optional[str] retrieval_scheme field for result serialization and audit traceability"
+    },
+    {
+      "module": "verity/retrieval/retriever.py",
+      "entity": "EvidenceRetriever.retrieve_evidence",
+      "nature": "Added retrieval_scheme parameter; query formulation uses canonical scheme, candidate partition target uses target_partition_scheme = retrieval_scheme or scheme"
+    },
+    {
+      "module": "verity/services/verification_service.py",
+      "entity": "VerificationService.verify_answer and _process_single_claim",
+      "nature": "Propagated optional retrieval_scheme keyword argument down to retriever.retrieve_evidence"
+    },
+    {
+      "module": "verity/evaluation/eval_runner.py",
+      "entity": "EvaluationRunner.evaluate_case",
+      "nature": "Extracted retrieval_scheme from BenchmarkRecord, forwarded to verify_answer, stored canonical scheme in EvaluationResultRecord.scheme, and stored retrieval_scheme in EvaluationResultRecord.retrieval_scheme"
+    }
+  ],
+  "four_arm_dry_run_ledger": [
+    {
+      "arm_name": "Arm 1: Cohort A (Canonical DEV) + A0 (Alias Enabled)",
+      "dataset_path": "data/evaluation/benchmark_dataset.jsonl",
+      "split": "DEV",
+      "canonical_scheme": "PM Awas Yojana Urban",
+      "retrieval_scheme": null,
+      "query_builder_input": "PM Awas Yojana Urban",
+      "partition_target_scheme": "PM Awas Yojana Urban",
+      "alias_normalization_flag": true,
+      "fingerprint_hash": "ecc66bcea2705ef7",
+      "fingerprint_matches_canonical_a0": true,
+      "mechanistic_partition_result": "Same-scheme chunk prioritized via alias/exact match"
+    },
+    {
+      "arm_name": "Arm 2: Cohort A (Canonical DEV) + A4.1 (Alias Disabled)",
+      "dataset_path": "data/evaluation/benchmark_dataset.jsonl",
+      "split": "DEV",
+      "canonical_scheme": "PM Awas Yojana Urban",
+      "retrieval_scheme": null,
+      "query_builder_input": "PM Awas Yojana Urban",
+      "partition_target_scheme": "PM Awas Yojana Urban",
+      "alias_normalization_flag": false,
+      "fingerprint_hash": "053073ef45d04887",
+      "fingerprint_matches_canonical_a0": false,
+      "mechanistic_partition_result": "Same-scheme chunk prioritized via exact string equality"
+    },
+    {
+      "arm_name": "Arm 3: Cohort B (Acronym DEV) + A0 (Alias Enabled)",
+      "dataset_path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "split": "DEV",
+      "canonical_scheme": "PM Awas Yojana Urban",
+      "retrieval_scheme": "PMAY-U",
+      "query_builder_input": "PM Awas Yojana Urban",
+      "partition_target_scheme": "PMAY-U",
+      "alias_normalization_flag": true,
+      "fingerprint_hash": "0e94c97e97cf7f8e",
+      "fingerprint_matches_canonical_a0": false,
+      "mechanistic_partition_result": "Same-scheme chunk prioritized via alias expansion PMAY-U -> PM Awas Yojana Urban"
+    },
+    {
+      "arm_name": "Arm 4: Cohort B (Acronym DEV) + A4.1 (Alias Disabled)",
+      "dataset_path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "split": "DEV",
+      "canonical_scheme": "PM Awas Yojana Urban",
+      "retrieval_scheme": "PMAY-U",
+      "query_builder_input": "PM Awas Yojana Urban",
+      "partition_target_scheme": "PMAY-U",
+      "alias_normalization_flag": false,
+      "fingerprint_hash": "24042fc8db69e456",
+      "fingerprint_matches_canonical_a0": false,
+      "mechanistic_partition_result": "Exact match fails (pmay-u != pm awas yojana urban); raw similarity score fallback selected cross-scheme chunk"
+    }
+  ],
+  "test_suite_results": {
+    "dedicated_separation_suite": {
+      "path": "tests/test_a4_1_retrieval_scheme_separation.py",
+      "tests_run": 22,
+      "tests_passed": 22,
+      "status": "PASSED"
+    },
+    "alias_normalization_suite": {
+      "path": "tests/test_a4_1_scheme_alias.py",
+      "tests_run": 19,
+      "tests_passed": 19,
+      "status": "PASSED"
+    },
+    "scheme_isolation_suite": {
+      "path": "tests/test_a2_scheme_isolation.py",
+      "tests_run": 13,
+      "tests_passed": 13,
+      "status": "PASSED"
+    },
+    "temporal_retrieval_ablation_suite": {
+      "path": "tests/test_a1_temporal_retrieval_ablation.py",
+      "tests_run": 15,
+      "tests_passed": 15,
+      "status": "PASSED"
+    },
+    "contradiction_ablation_suite": {
+      "path": "tests/test_a3_phase_aware_contradiction.py",
+      "tests_run": 17,
+      "tests_passed": 17,
+      "status": "PASSED"
+    },
+    "evaluation_runner_suite": {
+      "path": "tests/test_evaluation_runner.py",
+      "tests_run": 22,
+      "tests_passed": 22,
+      "status": "PASSED"
+    },
+    "core_retriever_suite": {
+      "path": "tests/test_retriever.py",
+      "tests_run": 22,
+      "tests_passed": 22,
+      "status": "PASSED"
+    },
+    "overall_regression_metrics": {
+      "total_tests": 130,
+      "passed": 130,
+      "failed": 0,
+      "skipped": 0,
+      "execution_duration_seconds": 3.63
+    }
+  }
+}
+

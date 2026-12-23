@@ -1,0 +1,6 @@
+phase_or_test,endpoint,wall_clock_s,cache_status,ram_before_gb,ram_after_gb,notes
+Preflight,GET /api/v1/health/runtime,N/A,N/A,4.78,4.78,"O0 canonical compact C4, Ollama ready"
+Live Test A (cold),POST /api/v1/assistant/generate,71.704,uncached,4.78,1.03,"COMPLETED, NOT_YET_VERIFIED, 1 citation"
+Live Test A (replay),POST /api/v1/assistant/generate,0.026,cached,1.03,1.03,Cache hit during Test C orchestration
+Live Test B,POST /api/v1/assistant/generate,N/A,uncached,1.03,1.03,HTTP 502: A6 rejected abstention with empty cited_indices
+Live Test C (handoff),POST /api/v1/verify,506.371,uncached,1.03,1.14,"SUPPORTED, 3 claims, PERSISTED (29271723-166b-41a2-9c9a-642c29e8ddc9)"

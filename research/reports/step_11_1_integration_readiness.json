@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-11T14:53:44.151633+00:00",
+  "verdict": "FRONTEND INTEGRATION BLOCKED \u2014 BACKEND OR API COMPATIBILITY ISSUE",
+  "blocking_issues": [
+    {
+      "id": "BLK-1",
+      "title": "API Endpoint and Schema Mismatch",
+      "detail": "Frontend/lib/api.ts calls POST /api/v1/verifications with {title, question, answer, generate_answer, include_live_search} and expects {report, extracted_claims, ...}, whereas backend exposes POST /api/v1/verify accepting VerifyRequest {answer, scheme, reference_date, source_answer_id, enable_external_search, persist} and returning VerifyResponse."
+    },
+    {
+      "id": "BLK-2",
+      "title": "Frontend Build/Exec Blocked by Windows pnpm Symlink Permissions",
+      "detail": "Frontend/node_modules lacks .bin symlinks and next binary; pnpm exec tsc --noEmit fails with Access is denied (os error 5). Direct node execution of typescript@5.7.3 tsc --noEmit succeeds (exit 0)."
+    }
+  ],
+  "documented_limitations": [
+    "120s frontend AbortController timeout vs up to 480s/call CPU Ollama latency (up to 997.4s multi-claim).",
+    "5-class frontend ClaimAssessment vs 6-class backend verdict taxonomy.",
+    "configs/default.yaml has database.persist_runs=false and llm.provider='groq' by default.",
+    "Overview, History, Evidence Explorer, Government Sources, Analytics use mock data; AI Assistant and Settings are UI-only.",
+    "Selected C4 Verity AI configuration achieved 33% held-out TEST accuracy (research limitation)."
+  ],
+  "recommended_next_phase": "Phase 11.2: Update Frontend/lib/api.ts and Frontend/components/live-verification.tsx to consume POST /api/v1/verify and GET /api/v1/verifications, resolve Windows node_modules linking (e.g., node-linker=hoisted or Developer Mode), and run end-to-end live verification smoke test."
+}

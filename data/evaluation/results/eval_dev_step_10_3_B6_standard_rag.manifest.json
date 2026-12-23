@@ -1,0 +1,30 @@
+{
+  "baseline_id": "B6",
+  "baseline_name": "Standard RAG",
+  "execution_phase": "10.3",
+  "split": "DEV",
+  "evaluation_mode": "Unconstrained dense top-3 retrieval + LLM",
+  "total_cases_evaluated": 100,
+  "successful_cases": 100,
+  "failed_cases": 0,
+  "output_file": "data\\evaluation\\results\\eval_dev_step_10_3_B6_standard_rag.jsonl",
+  "output_file_sha256": "fce442b09267111daf697050571c038807f2cd95b790cfa57395dbccfa6d4f6c",
+  "model_configuration": {
+    "provider": "ollama",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593",
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "timeout": 240.0,
+    "max_retries": 0,
+    "cache_dir": "cache/comparative_b6"
+  },
+  "retrieval_configuration": {
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_dim": 384,
+    "vector_store": "FAISS IndexFlatIP (1114 chunks)",
+    "top_k": 3,
+    "retrieval_filtering": "None (unconstrained dense cosine similarity)"
+  },
+  "prompt_fingerprint": "ed284163d85db97e778eceb8b176695b1f8807570a690eacb8b86d1522e04c8d"
+}

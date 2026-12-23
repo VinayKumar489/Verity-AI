@@ -1,0 +1,11 @@
+{
+  "phase": "11.8.10",
+  "frontend_files_modified": [
+    "Frontend/components/live-verification.tsx"
+  ],
+  "tsc_command": "npx tsc --noEmit",
+  "tsc_exit_code": 0,
+  "build_command": "pnpm build",
+  "build_exit_code": 0,
+  "next_version": "16.4.6 (Turbopack)"
+}

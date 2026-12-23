@@ -1,0 +1,56 @@
+{
+  "manifest_version": "1.0",
+  "step": "10.5.3",
+  "title": "Phase 10.5.3 Integrity and Provenance Manifest",
+  "generated_at": "2026-11-27T10:24:03.337834+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "frozen_reference_artifacts": {
+    "canonical_dev_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "expected": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "VERIFIED_MATCH"
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "expected": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "status": "VERIFIED_MATCH"
+    },
+    "historical_canonical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "expected": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "VERIFIED_MATCH"
+    },
+    "source_registry": {
+      "path": "data/sources.csv",
+      "sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "expected": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "status": "VERIFIED_MATCH"
+    },
+    "faiss_index": {
+      "path": "data/vector_store/faiss.index",
+      "sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "expected": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "status": "VERIFIED_MATCH"
+    },
+    "chunk_metadata": {
+      "path": "data/vector_store/chunks.json",
+      "sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "expected": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "status": "VERIFIED_MATCH"
+    }
+  },
+  "phase_10_5_3_reports": {
+    "model_selection_manifest": "4ff052e9489a26493e65f0ecce012d8cd5ed6756e9c9033aced32614415a2001",
+    "hardware_preflight": "f8a9b21b8a9ac4c26eac55f78f113267fb8d61750b5857e4975963efe3656f26",
+    "authoritative_metrics": "d4e180630b407043d35c468b615dd8b15999f1739bf972283dbfe677517d7b51",
+    "comparative_metrics": "bcbfa8c33e87df96021aff7e8386ec2a6387f7b1cdabd853f334be8a6ed4b44b",
+    "case_transition_ledger": "05712151a807b1024d81191644abad8670e2d769cae14fe33b25bf8ccff127cf",
+    "dataset_coverage_audit": "8371a02e06143d3753a013fee1f5e51225ec23acb658853bc6853db2e2b3ed6a",
+    "dataset_expansion_plan": "d758341cd88d9e1c27086b5050005a73e9e83f68de3ad8432ce5ee203fba582f"
+  },
+  "zero_test_access_compliance": "VERIFIED (Zero TEST claims, labels, or evidence accessed or parsed)",
+  "final_step_verdict": "MODEL SCALING INFEASIBLE \u2014 HARDWARE OR COMPATIBILITY LIMITATION"
+}

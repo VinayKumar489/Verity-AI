@@ -1004,3 +1004,204 @@ def test_embedded_quota_exhaustion_in_claim_status_sets_quota_exhausted(
     assert len(results) == 1
     assert results[0].execution_status == ExecutionStatus.QUOTA_EXHAUSTED
 
+
+# ── Step 9.2.7.2: Execution Runner and Resume Reliability Tests ─────────────
+
+def test_multi_claim_partial_execution_not_marked_success(
+    sample_records: list[BenchmarkRecord],
+) -> None:
+    """
+    Verify that when a case has multiple claims and one claim fails verification,
+    the overall case MUST NOT be marked SUCCESS and predicted_category MUST be None.
+    (Prevents regression of historical BENCH-CSS-006 / BENCH-JAY-008 defects).
+    """
+    mock_service = MagicMock(spec=VerificationService)
+    # Claim 0 succeeded (CONTRADICTED)
+    claim_0 = ClaimVerificationResult(
+        claim_id="c0",
+        claim_text="Senior citizens 70+ receive 5 lakh",
+        claim_index=0,
+        status="SUCCESS",
+        evidence_count=1,
+        final_decision=ClaimDecisionSummary(
+            category=DecisionCategory.CONTRADICTED.value,
+            decision_strength=0.9,
+            reasons=["Evidence directly refutes claim."],
+        ),
+    )
+    # Claim 1 failed (MATCHER_FAILED, final_decision=None)
+    claim_1 = ClaimVerificationResult(
+        claim_id="c1",
+        claim_text="Cover applies irrespective of income",
+        claim_index=1,
+        status="MATCHER_FAILED",
+        evidence_count=0,
+        final_decision=None,
+        error_message="Matcher failed to parse LLM structured output",
+    )
+
+    mock_resp = make_mock_verify_response()
+    object.__setattr__(mock_resp, "claims", [claim_0, claim_1])
+    object.__setattr__(mock_resp, "status", "STAGE_FAILED")
+    mock_service.verify_answer.return_value = mock_resp
+
+    runner = EvaluationRunner(service=mock_service)
+    result = runner.evaluate_case(sample_records[0])
+
+    assert result.execution_status == ExecutionStatus.MATCHER_FAILED
+    assert result.predicted_category is None
+    assert result.claim_mapping.is_ambiguous is True
+    assert len(result.extracted_claims) == 2
+    assert result.extracted_claims[0].predicted_category == DecisionCategory.CONTRADICTED
+    assert result.extracted_claims[1].predicted_category is None
+
+
+def test_resume_retries_partial_execution_case(
+    sample_records: list[BenchmarkRecord],
+    tmp_path: Path,
+) -> None:
+    """
+    Verify that if a historical or interrupted result file contains a case
+    where one subclaim has null predicted_category, resume DOES NOT skip it
+    and successfully re-executes it.
+    """
+    out_file = tmp_path / "resume_partial.jsonl"
+
+    # Pre-populate output file with a historical record that was marked SUCCESS but has an incomplete claim
+    partial_record_dict = {
+        "case_id": "BENCH-PMK-001",
+        "split": "DEV",
+        "scheme": "PM-KISAN",
+        "input_claim": "PM-KISAN provides Rs 6000 per year.",
+        "predicted_category": "CONTRADICTED",
+        "expected_category": "SUPPORTED",
+        "extracted_claims": [
+            {"claim_id": "c0", "claim_text": "part 1", "claim_index": 0, "predicted_category": "CONTRADICTED", "evidence_count": 1},
+            {"claim_id": "c1", "claim_text": "part 2", "claim_index": 1, "predicted_category": None, "evidence_count": 0},
+        ],
+        "execution_status": "SUCCESS",  # Old defect where it was marked SUCCESS
+        "claim_mapping_status": "BEST_TEXT_MATCH",
+    }
+    with open(out_file, "w", encoding="utf-8") as f:
+        f.write(json.dumps(partial_record_dict) + "\n")
+
+    mock_service = MagicMock(spec=VerificationService)
+    # Return a fully successful 1-claim response on retry
+    mock_service.verify_answer.return_value = make_mock_verify_response()
+
+    config = EvaluationRunConfig(
+        output_path=out_file,
+        split=SplitType.DEV,
+        resume=True,
+        limit=1,
+    )
+    runner = EvaluationRunner(service=mock_service, config=config)
+    manifest = runner.run_evaluation(records=[sample_records[0]])
+
+    # Case was NOT skipped; it was re-executed and updated
+    assert manifest.skipped_cases == 0
+    assert manifest.total_cases_executed == 1
+    assert manifest.successful_cases == 1
+
+    # Output file now contains the cleanly re-executed record
+    reloaded = EvaluationRunner.load_results(out_file)
+    assert len(reloaded) == 1
+    assert reloaded[0].case_id == "BENCH-PMK-001"
+    assert reloaded[0].execution_status == ExecutionStatus.SUCCESS
+    assert all(c.predicted_category is not None for c in reloaded[0].extracted_claims)
+
+
+def test_resume_split_protection_aborts_on_cross_split_file(
+    sample_records: list[BenchmarkRecord],
+    tmp_path: Path,
+) -> None:
+    """
+    Verify that resuming an evaluation pointing to an output file containing
+    records from a different split (e.g. TEST partition in a DEV run) immediately
+    aborts with ValueError to prevent cross-split contamination.
+    """
+    out_file = tmp_path / "cross_split.jsonl"
+    # Pre-populate with a TEST record
+    test_record_dict = {
+        "case_id": "BENCH-PMK-021",
+        "split": "TEST",
+        "scheme": "PM-KISAN",
+        "input_claim": "Test partition claim",
+        "predicted_category": "SUPPORTED",
+        "expected_category": "SUPPORTED",
+        "extracted_claims": [],
+        "execution_status": "SUCCESS",
+        "claim_mapping_status": "EXACT_SINGLE_CLAIM",
+    }
+    with open(out_file, "w", encoding="utf-8") as f:
+        f.write(json.dumps(test_record_dict) + "\n")
+
+    config = EvaluationRunConfig(
+        output_path=out_file,
+        split=SplitType.DEV,
+        resume=True,
+    )
+    runner = EvaluationRunner(config=config)
+
+    with pytest.raises(ValueError, match="Split mismatch on resume"):
+        runner.run_evaluation(records=[sample_records[0]])
+
+
+def test_resume_retries_timeout_and_corrupted_lines(
+    sample_records: list[BenchmarkRecord],
+    tmp_path: Path,
+) -> None:
+    """
+    Verify that TIMEOUT cases and corrupted JSON lines are retried / ignored safely on resume.
+    """
+    out_file = tmp_path / "resume_timeout.jsonl"
+    timeout_record_dict = {
+        "case_id": "BENCH-PMK-001",
+        "split": "DEV",
+        "scheme": "PM-KISAN",
+        "input_claim": "PM-KISAN provides Rs 6000 per year.",
+        "predicted_category": None,
+        "expected_category": "SUPPORTED",
+        "extracted_claims": [],
+        "execution_status": "TIMEOUT",
+        "claim_mapping_status": "NO_MAPPING",
+    }
+    with open(out_file, "w", encoding="utf-8") as f:
+        f.write("{invalid json line\n")
+        f.write(json.dumps(timeout_record_dict) + "\n")
+
+    mock_service = MagicMock(spec=VerificationService)
+    mock_service.verify_answer.return_value = make_mock_verify_response()
+
+    config = EvaluationRunConfig(
+        output_path=out_file,
+        split=SplitType.DEV,
+        resume=True,
+        limit=1,
+    )
+    runner = EvaluationRunner(service=mock_service, config=config)
+    manifest = runner.run_evaluation(records=[sample_records[0]])
+
+    assert manifest.skipped_cases == 0
+    assert manifest.total_cases_executed == 1
+    assert manifest.successful_cases == 1
+
+
+def test_llm_timeout_exception_categorized_as_timeout(
+    sample_records: list[BenchmarkRecord],
+) -> None:
+    """
+    Verify that an LLMTimeoutError during pipeline execution is classified as TIMEOUT.
+    """
+    from verity.llm import LLMTimeoutError
+
+    mock_service = MagicMock(spec=VerificationService)
+    mock_service.verify_answer.side_effect = LLMTimeoutError("Ollama HTTP generation timed out after 240s")
+
+    runner = EvaluationRunner(service=mock_service)
+    result = runner.evaluate_case(sample_records[0])
+
+    assert result.execution_status == ExecutionStatus.TIMEOUT
+    assert result.predicted_category is None
+    assert "LLMTimeoutError" in (result.error_type or "")
+

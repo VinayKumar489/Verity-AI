@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-18T16:22:35.534808+00:00",
+  "flag": "enable_deterministic_numeric_fast_path",
+  "default_value": false,
+  "total_gates": 11,
+  "gates": [
+    {
+      "id": 1,
+      "name": "scheme_unambiguous",
+      "purpose": "Requires explicit non-empty scheme identifier."
+    },
+    {
+      "id": 2,
+      "name": "no_conditional_clauses",
+      "purpose": "Abstains on conditional/exception/eligibility markers (if, unless, provided that, subject to, maximum, upto, etc.)."
+    },
+    {
+      "id": 3,
+      "name": "explicit_currency_in_claim",
+      "purpose": "Requires at least one parsedCURRENCY fact via FactExtractor."
+    },
+    {
+      "id": 4,
+      "name": "single_unambiguous_numeric_intent",
+      "purpose": "Requires exactly one currency fact in the claim (multi-monetary claims abstain to C4)."
+    },
+    {
+      "id": 5,
+      "name": "period_aligned",
+      "purpose": "Abstains if any D2 currency comparison returns AMBIGUOUS (e.g. annual vs per-instalment)."
+    },
+    {
+      "id": 6,
+      "name": "subject_aligned",
+      "purpose": "Requires at least one valid comparable official passage."
+    },
+    {
+      "id": 7,
+      "name": "comparable_fact_established",
+      "purpose": "Requires at least one MATCH or MISMATCH currency comparison."
+    },
+    {
+      "id": 8,
+      "name": "temporal_applicable",
+      "purpose": "Requires D3 TemporalValidator status == VALID_AT_REFERENCE_DATE."
+    },
+    {
+      "id": 9,
+      "name": "authority_and_provenance_verified",
+      "purpose": "Requires D5 AuthorityTier <= 2 and D6 SourceIdentityStatus == VERIFIED."
+    },
+    {
+      "id": 10,
+      "name": "no_unresolved_conflict",
+      "purpose": "Abstains if distinct official sources yield both MATCH and MISMATCH."
+    },
+    {
+      "id": 11,
+      "name": "scheme_isolation_ok",
+      "purpose": "Requires all comparable passages to match the target scheme."
+    }
+  ]
+}

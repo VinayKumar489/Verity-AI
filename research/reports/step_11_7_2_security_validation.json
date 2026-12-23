@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-22T10:27:00+00:00",
+  "api_key_handling": {
+    "env_var": "GEMINI_API_KEY",
+    "backend_only": true,
+    "exposed_in_frontend": false,
+    "logged_or_printed": false,
+    "missing_key_behavior": "Raises EnvironmentError -> AssistantAuthError -> HTTP 401"
+  },
+  "pii_protection": {
+    "function": "verity.services.assistant_service.contains_sensitive_pii",
+    "patterns_blocked_before_cloud_call": [
+      "12-digit Aadhaar-like numbers",
+      "10-character PAN identifiers",
+      "11-character IFSC codes",
+      "9-to-18-digit account/numeric identifiers"
+    ],
+    "http_status_on_block": 400,
+    "verified_by_test": "test_contains_sensitive_pii_detection & test_assistant_service_rejects_invalid_provider_and_model_and_pii"
+  },
+  "external_web_search_enabled": false
+}

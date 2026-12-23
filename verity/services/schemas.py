@@ -47,9 +47,36 @@ class VerifyRequest(BaseModel):
         default=None,
         description="Whether to permit external Tavily search discovery if local evidence is insufficient or absent.",
     )
+    external_search_consent: Optional[bool] = Field(
+        default=False,
+        description="Explicit user consent required before querying external Tavily web search.",
+    )
+    retrieval_mode: Optional[str] = Field(
+        default="LOCAL_C4",
+        description="Operating retrieval mode: 'LOCAL_C4' (default) or 'EXTERNAL_OFFICIAL'.",
+    )
+    custom_scheme_name: Optional[str] = Field(
+        default=None,
+        max_length=150,
+        description="Custom government scheme name when scheme='OTHER' and retrieval_mode='EXTERNAL_OFFICIAL'.",
+    )
+    government_level: Optional[str] = Field(
+        default=None,
+        description="Government level for custom schemes: 'CENTRAL' or 'STATE'.",
+    )
+    state: Optional[str] = Field(
+        default=None,
+        max_length=100,
+        description="Official Indian State/UT name when government_level='STATE'.",
+    )
     persist: Optional[bool] = Field(
         default=None,
         description="Whether to persist the verification run and associated records in the PostgreSQL database.",
+    )
+    client_request_id: Optional[str] = Field(
+        default=None,
+        max_length=100,
+        description="Optional client-generated request ID used to poll live stage progress.",
     )
 
     @field_validator("answer")
@@ -102,6 +129,7 @@ class RankedEvidenceSummary(BaseModel):
     end_page: Optional[int] = None
     evidence_text: str = ""
     is_external: bool = False
+    content_sha256: Optional[str] = None
     ranking_reasons: list[str] = Field(default_factory=list)
 
 
@@ -212,6 +240,7 @@ class ExternalSearchSummaryModel(BaseModel):
     validated_count: int = 0
     acquired_count: int = 0
     rejected_count: int = 0
+    failure_category: Optional[str] = None
     candidates: list[DiscoveredCandidateSummary] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
 
@@ -276,6 +305,12 @@ class VerifyResponse(BaseModel):
     status: str
     processing_time_ms: float
     external_search_attempted: bool = False
+    retrieval_mode: str = Field(default="LOCAL_C4")
+    runtime_profile: Optional[str] = Field(default=None)
+    custom_scheme_name: Optional[str] = Field(default=None)
+    government_level: Optional[str] = Field(default=None)
+    state: Optional[str] = Field(default=None)
+    external_search_metadata: Optional[dict[str, Any]] = Field(default=None)
     limitations: list[str] = Field(default_factory=list)
     created_at: str
     overall_decision: Optional[OverallDecisionSummary] = None

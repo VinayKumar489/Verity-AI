@@ -1,0 +1,8 @@
+Run Name,Evaluated Cases (N),Total Run Records,Execution Completion Rate,Accuracy,Balanced Accuracy,Macro Precision,Macro Recall,Macro F1,Weighted Precision,Weighted Recall,Weighted F1
+Groq Canonical Pilot,8,9,0.8889,0.625,0.625,0.2917,0.2083,0.2361,0.875,0.625,0.7083
+Ollama Baseline Pilot (Top-5 Full),4,5,0.8,0.75,0.75,0.3333,0.25,0.2778,1.0,0.75,0.8333
+Ollama Top-3 Compact Pilot,5,5,1.0,0.8,0.8333,0.3333,0.2778,0.3,1.0,0.8,0.88
+Ollama Post-Fix 5-Case Pilot,5,5,1.0,1.0,1.0,0.3333,0.3333,0.3333,1.0,1.0,1.0
+Ollama 20-Case Baseline (Top-5),12,20,0.6,0.6667,0.6571,0.3056,0.219,0.2532,0.9028,0.6667,0.7612
+Ollama 20-Case Optimized (Top-3),20,20,1.0,0.6,0.6,0.3095,0.2,0.2426,0.9286,0.6,0.7279
+Full DEV Benchmark Pilot (100 Cases),29,100,0.29,0.4483,0.4985,0.3519,0.3324,0.2819,0.8659,0.4483,0.5378

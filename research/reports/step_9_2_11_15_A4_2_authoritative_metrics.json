@@ -1,0 +1,522 @@
+{
+  "step": "Step 9.2.11.15",
+  "title": "A4.2 Authoritative Experimental Metrics Summary",
+  "timestamp": "2026-11-25T08:59:49.651657+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "model_provenance": {
+    "provider": "ollama",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "installed_digest": "0edcdef34593",
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "timeout_seconds": 240.0,
+    "max_retries": 0
+  },
+  "arms": {
+    "Arm 1": {
+      "name": "Canonical Enabled (Control / A0)",
+      "simulate_temporal_metadata_loss": false,
+      "enable_runtime_canonical_metadata_fallback": true,
+      "fingerprint_hash": "ecc66bcea2705ef7",
+      "raw_output_file": "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_canonical_enabled.jsonl",
+      "raw_output_sha256": "2c1d03ae47b54bdffc88540bb844f5b67072184125d2bb9e4b825e4e66a69a0c",
+      "summary": {
+        "accuracy": 0.61,
+        "balanced_accuracy": 0.6448626045400239,
+        "macro_f1_active": 0.5370566027970832,
+        "macro_f1_all": 0.3580377351980555,
+        "weighted_f1": 0.6227712311375817,
+        "correct": 61,
+        "total": 100
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 25,
+          "predicted_total": 27,
+          "gold_total": 54,
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.617283950617284
+        },
+        "CONTRADICTED": {
+          "true_positives": 26,
+          "predicted_total": 40,
+          "gold_total": 31,
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 13,
+          "gold_total": 6,
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 20,
+          "gold_total": 9,
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.48275862068965514
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "safety_metrics": {
+        "false_supported_rate": 0.03225806451612903,
+        "gold_contra_as_supp": 1,
+        "gold_supp_as_contra": 11,
+        "supported_precision": 0.9259259259259259,
+        "contradicted_recall": 0.8387096774193549,
+        "false_conflicts": 0,
+        "false_insufficient_evidence": 13
+      },
+      "scheme_accuracy": {
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        }
+      },
+      "telemetry": {
+        "total_tokens": 413618,
+        "input_tokens": 334120,
+        "output_tokens": 79498,
+        "mean_processing_time_ms": 1076.2276,
+        "median_processing_time_ms": 727.615
+      }
+    },
+    "Arm 2": {
+      "name": "Canonical Disabled (Natural Fallback Ablation)",
+      "simulate_temporal_metadata_loss": false,
+      "enable_runtime_canonical_metadata_fallback": false,
+      "fingerprint_hash": "18d89cb083a7deb5",
+      "raw_output_file": "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_canonical_disabled.jsonl",
+      "raw_output_sha256": "fabb5ad0cab704726206681f2ac4b76b3ae586c8d5b58a9288fb3662918b5e77",
+      "summary": {
+        "accuracy": 0.61,
+        "balanced_accuracy": 0.6448626045400239,
+        "macro_f1_active": 0.5370566027970832,
+        "macro_f1_all": 0.3580377351980555,
+        "weighted_f1": 0.6227712311375817,
+        "correct": 61,
+        "total": 100
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 25,
+          "predicted_total": 27,
+          "gold_total": 54,
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.617283950617284
+        },
+        "CONTRADICTED": {
+          "true_positives": 26,
+          "predicted_total": 40,
+          "gold_total": 31,
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 13,
+          "gold_total": 6,
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 20,
+          "gold_total": 9,
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.48275862068965514
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "safety_metrics": {
+        "false_supported_rate": 0.03225806451612903,
+        "gold_contra_as_supp": 1,
+        "gold_supp_as_contra": 11,
+        "supported_precision": 0.9259259259259259,
+        "contradicted_recall": 0.8387096774193549,
+        "false_conflicts": 0,
+        "false_insufficient_evidence": 13
+      },
+      "scheme_accuracy": {
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        }
+      },
+      "telemetry": {
+        "total_tokens": 413618,
+        "input_tokens": 334120,
+        "output_tokens": 79498,
+        "mean_processing_time_ms": 1008.1090999999998,
+        "median_processing_time_ms": 873.28
+      }
+    },
+    "Arm 3": {
+      "name": "Metadata Loss Enabled (Stress Mitigation)",
+      "simulate_temporal_metadata_loss": true,
+      "enable_runtime_canonical_metadata_fallback": true,
+      "fingerprint_hash": "dbdd0a9b98569693",
+      "raw_output_file": "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_metadata_loss_enabled.jsonl",
+      "raw_output_sha256": "1cbfb5248552578a2e9e8e4a3ace7419c1eac7b845660e22dd2fde3a29bb6abd",
+      "summary": {
+        "accuracy": 0.61,
+        "balanced_accuracy": 0.6448626045400239,
+        "macro_f1_active": 0.5370566027970832,
+        "macro_f1_all": 0.3580377351980555,
+        "weighted_f1": 0.6227712311375817,
+        "correct": 61,
+        "total": 100
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 25,
+          "predicted_total": 27,
+          "gold_total": 54,
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.617283950617284
+        },
+        "CONTRADICTED": {
+          "true_positives": 26,
+          "predicted_total": 40,
+          "gold_total": 31,
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 13,
+          "gold_total": 6,
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 20,
+          "gold_total": 9,
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.48275862068965514
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "safety_metrics": {
+        "false_supported_rate": 0.03225806451612903,
+        "gold_contra_as_supp": 1,
+        "gold_supp_as_contra": 11,
+        "supported_precision": 0.9259259259259259,
+        "contradicted_recall": 0.8387096774193549,
+        "false_conflicts": 0,
+        "false_insufficient_evidence": 13
+      },
+      "scheme_accuracy": {
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        }
+      },
+      "telemetry": {
+        "total_tokens": 413618,
+        "input_tokens": 334120,
+        "output_tokens": 79498,
+        "mean_processing_time_ms": 1018.4781000000002,
+        "median_processing_time_ms": 848.615
+      }
+    },
+    "Arm 4": {
+      "name": "Metadata Loss Disabled (Stress Failure)",
+      "simulate_temporal_metadata_loss": true,
+      "enable_runtime_canonical_metadata_fallback": false,
+      "fingerprint_hash": "52110a5c18ce976f",
+      "raw_output_file": "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_metadata_loss_disabled.jsonl",
+      "raw_output_sha256": "6daf2a43d7770608890a43ce084df35aec522f3dcae81e2dc6485344752639f7",
+      "summary": {
+        "accuracy": 0.61,
+        "balanced_accuracy": 0.6448626045400239,
+        "macro_f1_active": 0.5370566027970832,
+        "macro_f1_all": 0.3580377351980555,
+        "weighted_f1": 0.6227712311375817,
+        "correct": 61,
+        "total": 100
+      },
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 25,
+          "predicted_total": 27,
+          "gold_total": 54,
+          "precision": 0.9259259259259259,
+          "recall": 0.46296296296296297,
+          "f1": 0.617283950617284
+        },
+        "CONTRADICTED": {
+          "true_positives": 26,
+          "predicted_total": 40,
+          "gold_total": 31,
+          "precision": 0.65,
+          "recall": 0.8387096774193549,
+          "f1": 0.7323943661971831
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 13,
+          "gold_total": 6,
+          "precision": 0.23076923076923078,
+          "recall": 0.5,
+          "f1": 0.3157894736842105
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 20,
+          "gold_total": 9,
+          "precision": 0.35,
+          "recall": 0.7777777777777778,
+          "f1": 0.48275862068965514
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "safety_metrics": {
+        "false_supported_rate": 0.03225806451612903,
+        "gold_contra_as_supp": 1,
+        "gold_supp_as_contra": 11,
+        "supported_precision": 0.9259259259259259,
+        "contradicted_recall": 0.8387096774193549,
+        "false_conflicts": 0,
+        "false_insufficient_evidence": 13
+      },
+      "scheme_accuracy": {
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        }
+      },
+      "telemetry": {
+        "total_tokens": 413618,
+        "input_tokens": 334120,
+        "output_tokens": 79498,
+        "mean_processing_time_ms": 1178.5511,
+        "median_processing_time_ms": 1004.95
+      }
+    }
+  },
+  "primary_comparison_arm3_vs_arm4": {
+    "description": "A4.2 Fallback Contribution under Simulated Metadata Loss",
+    "arm3_accuracy": 0.61,
+    "arm4_accuracy": 0.61,
+    "delta_accuracy_pp": 0.0,
+    "mcnemar_exact_p": 1.0,
+    "paired_ci_95_pp": [
+      -0.8138569605536774,
+      0.8138569605536774
+    ],
+    "both_correct": 61,
+    "arm3_correct_arm4_wrong": 0,
+    "arm3_wrong_arm4_correct": 0,
+    "both_wrong": 39,
+    "n_discordant": 0
+  },
+  "negative_control_arm1_vs_arm2": {
+    "description": "Natural Metadata Redundancy (Canonical Enabled vs Disabled)",
+    "arm1_accuracy": 0.61,
+    "arm2_accuracy": 0.61,
+    "delta_accuracy_pp": 0.0,
+    "mcnemar_exact_p": 1.0,
+    "both_correct": 61,
+    "n_discordant": 0
+  },
+  "recovery_comparison_arm1_vs_arm3": {
+    "description": "Stress Mitigation Recovery (Canonical Enabled vs Loss Enabled)",
+    "arm1_accuracy": 0.61,
+    "arm3_accuracy": 0.61,
+    "delta_accuracy_pp": 0.0,
+    "mcnemar_exact_p": 1.0,
+    "n_discordant": 0
+  },
+  "stress_degradation_arm2_vs_arm4": {
+    "description": "Unmitigated Metadata Loss Degradation (Natural Disabled vs Loss Disabled)",
+    "arm2_accuracy": 0.61,
+    "arm4_accuracy": 0.61,
+    "delta_accuracy_pp": 0.0,
+    "mcnemar_exact_p": 1.0,
+    "n_discordant": 0
+  },
+  "exploratory_interaction": {
+    "fallback_benefit_natural_pp": 0.0,
+    "fallback_benefit_stress_pp": 0.0,
+    "interaction_pp": 0.0,
+    "bootstrap_95_ci_lower_pp": 0.0,
+    "bootstrap_95_ci_upper_pp": 0.0,
+    "bootstrap_replications": 10000,
+    "bootstrap_seed": 42
+  },
+  "historical_control_comparison": {
+    "historical_a0_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+    "current_arm1_accuracy": 0.61,
+    "historical_a0_accuracy": 0.61,
+    "delta_pp": 0.0,
+    "prediction_agreement": 100,
+    "prediction_agreement_rate": 1.0,
+    "mcnemar_exact_p": 1.0
+  },
+  "temporal_activation_coverage": {
+    "total_evaluated_passages": 516,
+    "affected_dated_passages": 415,
+    "undated_passages": 101,
+    "dated_passage_ratio": 0.8042635658914729
+  }
+}

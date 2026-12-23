@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-18T16:06:32.344398+00:00",
+  "cpu": "Intel Core i5-1235U",
+  "ram_total_gb": 16.84,
+  "ram_available_gb": 2.2,
+  "swap_total_gb": 16.77,
+  "swap_used_gb": 0.27,
+  "c_free_gb": 18.74,
+  "d_free_gb": 74.1,
+  "ollama_models_dir": "D:\\AI_Models\\Ollama",
+  "ollama_model": "qwen3:4b-instruct-2507-q4_K_M",
+  "ollama_digest_prefix": "0edcdef34593eac1",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "nli_model": "cross-encoder/nli-deberta-v3-small",
+  "corpus_chunks": 1114
+}

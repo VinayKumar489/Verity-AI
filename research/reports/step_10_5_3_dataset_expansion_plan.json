@@ -1,0 +1,53 @@
+{
+  "plan_version": "1.0",
+  "phase": "10.5.3",
+  "title": "Dataset Expansion Architectural & Methodological Plan",
+  "timestamp": "2026-11-27T10:24:03.337834+00:00",
+  "recommendation": "Both expansion types justified",
+  "recommendation_justification": "1. Targeted official document expansion directly resolves the acute corpus deficit in AB PM-JAY (currently only 9 chunks). 2. Independent labeled TRAIN partition (500 claims) resolves severe data starvation for traditional classifiers (B1-B4), enabling genuine supervised training without cross-validation fold distortion.",
+  "track_1_official_document_expansion": {
+    "scope": "Corpus Re-indexing and Balance Correction",
+    "target_schemes": [
+      "Ayushman Bharat PM-JAY",
+      "PM Ujjwala Yojana"
+    ],
+    "target_chunk_count": "~300 additional chunks",
+    "actions": [
+      "Index existing PMJAY_OPERATION_MANUAL_2022.pdf (already registered in sources.csv)",
+      "Add MoHFW / NHA 2024 Gazette Notifications on PM-JAY 70+ top-up cover",
+      "Rebuild FAISS index and chunk metadata in an isolated experimental branch (preserving frozen reference on main)"
+    ],
+    "risk_mitigation": "Preserve all existing chunk IDs and freeze original 1,114-chunk index as immutable baseline."
+  },
+  "track_2_labeled_train_dataset": {
+    "scope": "500-Claim Independent Labeled TRAIN Partition",
+    "purpose": "Provide dedicated training instances for traditional supervised machine learning baselines (B1-B4). Pretrained LLMs (Qwen3-4B, Qwen2.5-7B) do not directly benefit from TRAIN claims without fine-tuning, which is currently outside the zero-shot/in-context verification architecture.",
+    "specifications": {
+      "claim_count": 500,
+      "scheme_allocation": "100 claims per scheme across all 5 schemes",
+      "class_balance_target": {
+        "SUPPORTED": 175,
+        "CONTRADICTED": 125,
+        "PARTIALLY_SUPPORTED": 100,
+        "INSUFFICIENT_EVIDENCE": 60,
+        "CONFLICTING_EVIDENCE": 20,
+        "TEMPORALLY_UNDETERMINED": 20
+      },
+      "annotation_protocol": "Dual-annotator verification following existing annotation_guidelines.md",
+      "provenance_requirements": "Each claim must cite source_id, document title, and page number boundary."
+    },
+    "leakage_prevention_protocol": [
+      "Strict string normalization and exact SHA-256 collision check against all 100 DEV and 100 TEST claims.",
+      "Jaccard 3-gram and 5-gram token overlap filtering (reject any candidate claim with Jaccard > 0.60 against DEV or TEST).",
+      "Cross-partition temporal and numerical validation.",
+      "Prospective leakage validation script to be executed before any supervised training."
+    ]
+  },
+  "resource_and_effort_estimate": {
+    "document_acquisition_hours": 4,
+    "claim_authoring_and_labeling_hours": 35,
+    "adjudication_and_quality_audit_hours": 12,
+    "leakage_verification_script_hours": 3,
+    "total_estimated_effort_hours": 54
+  }
+}

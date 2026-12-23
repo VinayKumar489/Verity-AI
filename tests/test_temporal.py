@@ -597,3 +597,34 @@ class TestStep931TemporalLineageAndEligibilityAudits:
         )
         assert res_2026.temporal_status == TemporalStatus.NOT_YET_EFFECTIVE
 
+    def test_structural_scheme_architecture_unaffected_by_operational_amendments(self):
+        """Core structural scheme architecture (verticals/pillars) remains valid despite operational amendments."""
+        validator = TemporalValidator()  # Uses data/sources.csv
+        # PMAY-U 2021 Guidelines has PMAYU_AMENDMENT_2023 amendment
+        # For a structural claim about the four verticals:
+        res = validator.validate(
+            evidence={
+                "id": "ev-pmayu-vert",
+                "source_id": "PMAYU_2021_GUIDELINES",
+                "text": "The Housing for All (Urban) Mission consists of four distinct verticals: In-situ Slum Redevelopment, CLSS, AHP, and BLC.",
+            },
+            claim="The Housing for All (Urban) Mission under PMAY-U consists of four distinct verticals.",
+            reference_date="2024-01-01",
+        )
+        # Should NOT be TEMPORAL_UNDETERMINED
+        assert res.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE
+
+    def test_structural_architecture_reaffirmed_by_subsequent_phase(self):
+        """Subsequent phase guidelines (PMAY-U 2.0) reaffirming foundational verticals are valid at earlier reference dates."""
+        validator = TemporalValidator()
+        res = validator.validate(
+            evidence={
+                "id": "ev-pmayu2-vert",
+                "source_id": "PMAYU_2024_GUIDELINES",
+                "text": "PMAY-U 2.0 continues the structural verticals including Affordable Housing in Partnership and Beneficiary-led construction.",
+            },
+            claim="The four distinct verticals of the Housing for All (Urban) Mission under PMAY-U are: Affordable Housing in Partnership",
+            reference_date="2022-01-01",
+        )
+        assert res.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE
+

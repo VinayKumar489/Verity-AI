@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-29T13:36:31.687540+00:00",
+  "dataset_path": "data\\evaluation\\benchmark_dataset.jsonl",
+  "dataset_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+  "total_dataset_records": 200,
+  "dev_count": 100,
+  "test_count": 100,
+  "unique_test_case_ids": true,
+  "dev_test_id_disjoint": true,
+  "missing_required_fields_count": 0,
+  "invalid_taxonomy_labels_count": 0,
+  "test_class_distribution": {
+    "SUPPORTED": 47,
+    "CONTRADICTED": 27,
+    "TEMPORALLY_UNDETERMINED": 4,
+    "CONFLICTING_EVIDENCE": 5,
+    "INSUFFICIENT_EVIDENCE": 11,
+    "PARTIALLY_SUPPORTED": 6
+  },
+  "test_scheme_distribution": {
+    "PM-KISAN": 20,
+    "Ayushman Bharat PM-JAY": 20,
+    "PM Awas Yojana Urban": 20,
+    "PM Ujjwala Yojana": 20,
+    "National Scholarship Portal - CSSS": 20
+  },
+  "dev_class_distribution": {
+    "SUPPORTED": 54,
+    "CONTRADICTED": 31,
+    "PARTIALLY_SUPPORTED": 6,
+    "INSUFFICIENT_EVIDENCE": 9
+  }
+}

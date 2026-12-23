@@ -17,7 +17,10 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 import pymupdf
-from bs4 import BeautifulSoup
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    BeautifulSoup = None  # type: ignore
 
 from verity.ingestion.cleaner import normalize_whitespace
 from verity.ingestion.loader import PageContent
@@ -27,8 +30,9 @@ from verity.search.source_validator import check_dns_resolution_safety, is_priva
 logger = logging.getLogger(__name__)
 
 DEFAULT_TIMEOUT: float = 10.0
-DEFAULT_MAX_BYTES: int = 15 * 1024 * 1024  # 15 MB max document size
+DEFAULT_MAX_BYTES: int = 25 * 1024 * 1024  # 25 MiB max external document size (26,214,400 bytes)
 MAX_REDIRECTS: int = 3
+MAX_PDF_PAGES: int = 250
 
 _ALLOWED_CONTENT_TYPES: frozenset[str] = frozenset({
     "application/pdf",
@@ -61,12 +65,19 @@ class DocumentAcquirer:
     def __init__(
         self,
         timeout: float = DEFAULT_TIMEOUT,
-        max_size_bytes: int = DEFAULT_MAX_BYTES,
+        max_size_bytes: Optional[int] = None,
         http_client: Optional[httpx.Client] = None,
         allowed_domains: Optional[list[str]] = None,
     ) -> None:
         self.timeout = timeout
-        self.max_size_bytes = max_size_bytes
+        if max_size_bytes is not None:
+            self.max_size_bytes = int(max_size_bytes)
+        else:
+            try:
+                from verity.config import get_settings
+                self.max_size_bytes = int(get_settings().search.max_document_bytes)
+            except Exception:
+                self.max_size_bytes = DEFAULT_MAX_BYTES
         self._client = http_client
         self.allowed_domains = [
             d.lower().strip().strip(".") for d in (allowed_domains or ["gov.in", "nic.in"])
@@ -280,22 +291,27 @@ class DocumentAcquirer:
                             retrieved_at=now_iso,
                         )
 
-                    # Check Content-Length header if present
+                    # Check Content-Length header if present (safely ignore malformed headers)
                     content_length = resp.headers.get("content-length")
-                    if content_length and int(content_length) > self.max_size_bytes:
-                        return AcquiredDocument(
-                            url=url,
-                            source_id=source_id,
-                            scheme=scheme,
-                            title=candidate.title,
-                            domain=candidate.domain,
-                            file_type="pdf" if is_pdf else "html",
-                            status=AcquisitionStatus.SIZE_LIMIT_EXCEEDED,
-                            error_message=f"Document size ({content_length} bytes) exceeds limit ({self.max_size_bytes} bytes).",
-                            retrieved_at=now_iso,
-                        )
+                    if content_length:
+                        try:
+                            declared_len = int(content_length)
+                        except (ValueError, TypeError):
+                            declared_len = None
+                        if declared_len is not None and declared_len > self.max_size_bytes:
+                            return AcquiredDocument(
+                                url=url,
+                                source_id=source_id,
+                                scheme=scheme,
+                                title=candidate.title,
+                                domain=candidate.domain,
+                                file_type="pdf" if is_pdf else "html",
+                                status=AcquisitionStatus.SIZE_LIMIT_EXCEEDED,
+                                error_message=f"Document size ({content_length} bytes) exceeds limit ({self.max_size_bytes} bytes).",
+                                retrieved_at=now_iso,
+                            )
 
-                    # Download bytes safely up to size limit
+                    # Download bytes safely up to strict streaming size limit
                     chunks: list[bytes] = []
                     total_downloaded = 0
                     for chunk in resp.iter_bytes(chunk_size=65536):
@@ -315,13 +331,27 @@ class DocumentAcquirer:
                         chunks.append(chunk)
 
                     content_bytes = b"".join(chunks)
+                    chunks.clear()
                     break
 
             # Compute content SHA-256 fingerprint
             content_hash = hashlib.sha256(content_bytes).hexdigest()
 
-            # Parse content into PageContent
+            # Validate PDF magic signature before parsing
             if is_pdf:
+                if not content_bytes.lstrip().startswith(b"%PDF-"):
+                    return AcquiredDocument(
+                        url=url,
+                        source_id=source_id,
+                        scheme=scheme,
+                        title=candidate.title,
+                        domain=candidate.domain,
+                        file_type="pdf",
+                        status=AcquisitionStatus.PARSE_ERROR,
+                        content_sha256=content_hash,
+                        error_message="Downloaded payload lacks valid PDF signature (%PDF-).",
+                        retrieved_at=now_iso,
+                    )
                 pages = self._parse_pdf(content_bytes, current_url)
                 file_type = "pdf"
             else:
@@ -376,6 +406,14 @@ class DocumentAcquirer:
             )
         except Exception as exc:
             logger.error("Unexpected error acquiring document from %s: %s", url, exc, exc_info=True)
+            err_str = str(exc)
+            if "CERTIFICATE_VERIFY_FAILED" in err_str or "SSLError" in type(exc).__name__:
+                user_msg = (
+                    f"TLS certificate verification failed for '{candidate.domain}' "
+                    f"(missing local issuer CA); strict HTTPS verification was preserved and this source was skipped."
+                )
+            else:
+                user_msg = f"Download failed: {exc}"
             return AcquiredDocument(
                 url=url,
                 source_id=source_id,
@@ -384,7 +422,7 @@ class DocumentAcquirer:
                 domain=candidate.domain,
                 file_type="unknown",
                 status=AcquisitionStatus.DOWNLOAD_FAILED,
-                error_message=f"Download failed: {exc}",
+                error_message=user_msg,
                 retrieved_at=now_iso,
             )
 
@@ -394,6 +432,9 @@ class DocumentAcquirer:
         try:
             with pymupdf.open(stream=content_bytes, filetype="pdf") as doc:
                 for page_idx, page in enumerate(doc, start=1):
+                    if page_idx > MAX_PDF_PAGES:
+                        logger.warning("Truncating PDF extraction at %d pages for %s", MAX_PDF_PAGES, url)
+                        break
                     raw_text = page.get_text()
                     cleaned_text = normalize_whitespace(raw_text)
                     if cleaned_text:
@@ -409,6 +450,9 @@ class DocumentAcquirer:
 
     def _parse_html(self, content_bytes: bytes, url: str) -> list[PageContent]:
         """Extract main text from raw HTML bytes using BeautifulSoup4."""
+        if BeautifulSoup is None:
+            logger.warning("BeautifulSoup4 is not installed; cannot parse HTML from %s", url)
+            return []
         try:
             soup = BeautifulSoup(content_bytes, "html.parser")
             for tag in soup(_HTML_NOISE_TAGS):

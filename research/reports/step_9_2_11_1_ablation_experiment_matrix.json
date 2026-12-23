@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0.0",
+  "step": "9.2.11.1",
+  "audit_title": "Verity AI Ablation Architecture Audit and Experiment Design",
+  "generated_at": "2026-11-14T18:17:30Z",
+  "control_baseline": {
+    "run_id": "A0",
+    "step_reference": "Step 9.2.10.6",
+    "benchmark_split": "DEV",
+    "benchmark_size": 100,
+    "benchmark_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "reference_result_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+    "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+    "configuration_fingerprint": "ecc66bcea2705ef7",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "temperature": 0.0,
+    "retrieval_top_n": 3,
+    "compact_schema": true,
+    "metrics": {
+      "accuracy": 0.6100,
+      "balanced_accuracy": 0.6449,
+      "macro_f1_active": 0.5338,
+      "macro_f1_all": 0.3559,
+      "weighted_f1": 0.6274,
+      "weighted_precision": 0.7684,
+      "weighted_recall": 0.6100,
+      "supported_precision": 0.9615,
+      "contradicted_recall": 0.8387,
+      "false_conflicts": 0,
+      "false_positive_supported_for_gold_contradicted": 0,
+      "execution_completion_rate": 1.0000
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "A0",
+      "name": "Complete Reference Pipeline (Frozen Step 9.2.10.6)",
+      "type": "CONTROL",
+      "component_under_test": "None (Full Pipeline Control)",
+      "ablation_description": "Frozen reference pipeline incorporating reference-date-aware retrieval, scheme isolation, D4 phase awareness, source metadata normalization, D2 numerical scope filtering, condition-specific exclusion precedence, and multi-passage aggregation.",
+      "code_injection_points": [],
+      "config_overrides": {},
+      "configuration_fingerprint": "ecc66bcea2705ef7",
+      "affected_modules": [],
+      "primary_impact_schemes": ["All Schemes"],
+      "hypothesized_accuracy_delta": 0.00,
+      "primary_failure_mechanisms": "None (Control)",
+      "technical_risk": "LOW",
+      "execution_order": 1,
+      "estimated_duration_minutes": 0,
+      "reusable_historical_run": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_10_6_remediated.jsonl"
+    },
+    {
+      "experiment_id": "A1",
+      "name": "Ablation of Reference-Date-Aware Retrieval",
+      "type": "COMPONENT_ABLATION",
+      "component_under_test": "Component A: Reference-Date-Aware Retrieval",
+      "ablation_description": "Disable temporal partitioning (_partition_temporal) and temporal candidate prioritization in EvidenceRetriever._select_reference_date_aware by passing reference_date=None or setting enable_reference_date_aware=False. Candidates are selected purely by vector similarity and scheme without temporal applicability screening.",
+      "code_injection_points": [
+        "verity/retrieval/retriever.py:EvidenceRetriever.retrieve_evidence",
+        "verity/retrieval/retriever.py:EvidenceRetriever._select_reference_date_aware"
+      ],
+      "config_overrides": {
+        "retrieval.enable_reference_date_aware": false
+      },
+      "configuration_fingerprint": "a1_temp_retrieval_off",
+      "affected_modules": ["C3", "C4", "C5", "D1", "D2", "D3", "D4", "D8"],
+      "primary_impact_schemes": ["PM-KISAN", "PM Awas Yojana Urban", "Ayushman Bharat PM-JAY"],
+      "hypothesized_accuracy_delta": -0.06,
+      "primary_failure_mechanisms": "Future or superseded policy documents (e.g. 2024 PMAY-U 2.0 guidelines, PM-JAY 2024 70+ expansion) rank ahead of applicable rules for pre-expansion reference dates, causing false temporal contradictions or invalid policy applications.",
+      "technical_risk": "LOW",
+      "execution_order": 2,
+      "estimated_duration_minutes": 25,
+      "reusable_historical_run": null
+    },
+    {
+      "experiment_id": "A2",
+      "name": "Ablation of Scheme Isolation",
+      "type": "COMPONENT_ABLATION",
+      "component_under_test": "Component B: Scheme Isolation",
+      "ablation_description": "Disable scheme-based candidate partitioning (primary_pool vs secondary_pool) in EvidenceRetriever._select_reference_date_aware and omit scheme prefix contextualization in RetrievalQueryBuilder.build. All corpus passages compete purely on raw vector similarity across scheme boundaries.",
+      "code_injection_points": [
+        "verity/retrieval/retriever.py:EvidenceRetriever._select_reference_date_aware",
+        "verity/retrieval/retriever.py:RetrievalQueryBuilder.build"
+      ],
+      "config_overrides": {
+        "retrieval.enable_scheme_isolation": false
+      },
+      "configuration_fingerprint": "a2_scheme_iso_off",
+      "affected_modules": ["C3", "C4", "C5", "D1", "D2", "D4", "D8"],
+      "primary_impact_schemes": ["National Scholarship Portal - CSSS", "PM Ujjwala Yojana", "PM Awas Yojana Urban"],
+      "hypothesized_accuracy_delta": -0.08,
+      "primary_failure_mechanisms": "General welfare portal pages and cross-scheme documents with high lexical overlap displace scheme-specific operational guidelines, causing cross-scheme contamination and conservative INSUFFICIENT_EVIDENCE or CONFLICTING_EVIDENCE errors.",
+      "technical_risk": "LOW",
+      "execution_order": 3,
+      "estimated_duration_minutes": 25,
+      "reusable_historical_run": null
+    },
+    {
+      "experiment_id": "A3",
+      "name": "Ablation of D4 Phase-Aware Policy Contradiction Analysis",
+      "type": "COMPONENT_ABLATION",
+      "component_under_test": "Component C: D4 Phase-Aware Contradiction Analysis",
+      "ablation_description": "Disable is_different_phase and is_superseded_pair severity downscaling in ContradictionAnalyzer._compare_evidence_pair. Multi-year policy differences (e.g., PMUY 2016 vs 2021, PMAY-U 2021 vs 2024) are treated as contemporaneous HIGH-severity contradictions.",
+      "code_injection_points": [
+        "verity/verification/contradiction.py:ContradictionAnalyzer._compare_evidence_pair",
+        "verity/verification/final_decision.py:EvidenceAwareDecisionEngine.decide_claim"
+      ],
+      "config_overrides": {
+        "contradiction.enable_phase_awareness": false
+      },
+      "configuration_fingerprint": "a3_d4_phase_off",
+      "affected_modules": ["D4", "D8"],
+      "primary_impact_schemes": ["PM Ujjwala Yojana", "PM Awas Yojana Urban", "Ayushman Bharat PM-JAY", "National Scholarship Portal - CSSS"],
+      "hypothesized_accuracy_delta": -0.08,
+      "primary_failure_mechanisms": "Re-emergence of 8 to 11 false CONFLICTING_EVIDENCE decisions due to historical policy evolution across distinct phases being treated as conflicting official statements.",
+      "technical_risk": "LOW",
+      "execution_order": 4,
+      "estimated_duration_minutes": 25,
+      "reusable_historical_run": null
+    },
+    {
+      "experiment_id": "A4",
+      "name": "Ablation of Source Metadata Normalization",
+      "type": "COMPONENT_ABLATION",
+      "component_under_test": "Component D: Source Metadata Normalization",
+      "ablation_description": "Revert data/sources.csv to data/sources.csv.bak (non-ISO academic year '2025-26' on CSSS_FAQ_2025_26, missing publication/effective dates on PMUY_2_GUIDANCE) and disable academic_year extraction in verity/ingestion/metadata.py.",
+      "code_injection_points": [
+        "data/sources.csv",
+        "verity/ingestion/metadata.py:load_sources_csv"
+      ],
+      "config_overrides": {
+        "sources_csv_path": "data/sources.csv.bak"
+      },
+      "configuration_fingerprint": "a4_meta_norm_off",
+      "affected_modules": ["B4", "D3", "D4", "D8"],
+      "primary_impact_schemes": ["National Scholarship Portal - CSSS", "PM Ujjwala Yojana"],
+      "hypothesized_accuracy_delta": -0.04,
+      "primary_failure_mechanisms": "CSSS 2025-26 FAQ fails ISO date parsing and defaults to undated, PMUY 2.0 guidance lacks temporal bounds, causing D4 to mark temporal applicability as undetermined and triggering unresolved discrepancies.",
+      "technical_risk": "MEDIUM",
+      "execution_order": 5,
+      "estimated_duration_minutes": 25,
+      "reusable_historical_run": null
+    },
+    {
+      "experiment_id": "A5",
+      "name": "Ablation of D2 Numerical Scope-Aware Consistency",
+      "type": "COMPONENT_ABLATION",
+      "component_under_test": "Component E: D2 Numerical Scope-Aware Consistency",
+      "ablation_description": "Disable scope qualifier filtering in ConsistencyChecker._find_candidates (state top-up markers, macro budget vs beneficiary assistance, itemized subcomponent vs package, cylinder size). Revert to unconstrained fact pairing with similarity guard disabled.",
+      "code_injection_points": [
+        "verity/verification/consistency.py:ConsistencyChecker._find_candidates",
+        "verity/verification/consistency.py:ConsistencyChecker.check"
+      ],
+      "config_overrides": {
+        "consistency.enable_scope_aware_pairing": false
+      },
+      "configuration_fingerprint": "a5_d2_scope_off",
+      "affected_modules": ["D2", "D4", "D8"],
+      "primary_impact_schemes": ["PM Ujjwala Yojana", "PM-KISAN", "PM Awas Yojana Urban"],
+      "hypothesized_accuracy_delta": -0.04,
+      "primary_failure_mechanisms": "Per-beneficiary grant amounts (Rs. 1,600, Rs. 6,000) spuriously pair with subcomponent line items (Rs. 1,250 cylinder deposit) or macro scheme allocations, generating false MISMATCH verdicts and false CONTRADICTED predictions.",
+      "technical_risk": "LOW",
+      "execution_order": 6,
+      "estimated_duration_minutes": 25,
+      "reusable_historical_run": null
+    },
+    {
+      "experiment_id": "A6",
+      "name": "Ablation of Condition-Specific Exclusion Precedence",
+      "type": "COMPONENT_ABLATION",
+      "component_under_test": "Component F: Condition-Specific Exclusion Precedence",
+      "ablation_description": "Disable Step D.0 in EvidenceAwareDecisionEngine.decide_claim and disable exclusion priority boosting in ConsistencyChecker.check. Specific disqualification rules (distance_mode, duplicate_scholarship, non-shareable top-up) no longer dominate over affirmative general entitlements.",
+      "code_injection_points": [
+        "verity/verification/final_decision.py:EvidenceAwareDecisionEngine.decide_claim",
+        "verity/verification/consistency.py:ConsistencyChecker.check"
+      ],
+      "config_overrides": {
+        "decision.enable_exclusion_precedence": false
+      },
+      "configuration_fingerprint": "a6_exclusion_precedence_off",
+      "affected_modules": ["D2", "D8"],
+      "primary_impact_schemes": ["National Scholarship Portal - CSSS", "Ayushman Bharat PM-JAY"],
+      "hypothesized_accuracy_delta": -0.05,
+      "primary_failure_mechanisms": "Claims asserting eligibility under statutory disqualifications (e.g. distance education, concurrent scholarships) receive false SUPPORTED decisions because general affirmative scheme text entailing basic eligibility is not overridden by the specific exclusion.",
+      "technical_risk": "LOW",
+      "execution_order": 7,
+      "estimated_duration_minutes": 25,
+      "reusable_historical_run": null
+    },
+    {
+      "experiment_id": "A7",
+      "name": "Ablation of Multi-Passage Complementary Aggregation (Top-1 Isolation)",
+      "type": "COMPONENT_ABLATION",
+      "component_under_test": "Component G: Multi-Passage Complementary Aggregation",
+      "ablation_description": "Constrain retrieval and verification to exactly Top-1 passage (top_n_evidence=1). Eliminates multi-passage joint matching in C4 and cross-passage complementary synthesis in D8. Each claim must be decided solely from a single isolated passage.",
+      "code_injection_points": [
+        "verity/evaluation/eval_runner.py:EvaluationRunner.service",
+        "verity/retrieval/retriever.py:EvidenceRetriever.retrieve_evidence"
+      ],
+      "config_overrides": {
+        "top_n_evidence": 1,
+        "evidence.top_n_after_rerank": 1
+      },
+      "configuration_fingerprint": "a7_top1_isolation",
+      "affected_modules": ["C3", "C4", "C5", "D1", "D2", "D4", "D7", "D8"],
+      "primary_impact_schemes": ["PM-KISAN", "PM Awas Yojana Urban", "Ayushman Bharat PM-JAY", "National Scholarship Portal - CSSS"],
+      "hypothesized_accuracy_delta": -0.07,
+      "primary_failure_mechanisms": "Compound claims requiring complementary facts split across separate chunks (e.g. PM-KISAN Rs. 6,000 + 3 installments; PMAY-U 4 verticals) fail with conservative PARTIALLY_SUPPORTED or INSUFFICIENT_EVIDENCE because no single chunk contains the complete fact set.",
+      "technical_risk": "LOW",
+      "execution_order": 8,
+      "estimated_duration_minutes": 15,
+      "reusable_historical_run": null
+    }
+  ],
+  "resource_estimates": {
+    "total_ablation_runs": 7,
+    "cases_per_run": 100,
+    "total_case_executions": 700,
+    "estimated_wall_clock_minutes": 165,
+    "estimated_total_tokens": 2890000,
+    "local_ollama_daemon": "task-10866 (Active localhost:11434)"
+  },
+  "recommended_first_ablation": {
+    "experiment_id": "A6",
+    "rationale": "Experiment A6 (Condition-Specific Exclusion Precedence) is the cleanest, highest-precision, lowest-risk ablation. It operates entirely within deterministic rule boundaries in D2/D8 without modifying retrieval or filesystem assets, and directly tests the latest remediation from Step 9.2.10.6 that eliminated catastrophic false-positive supported predictions."
+  }
+}
+

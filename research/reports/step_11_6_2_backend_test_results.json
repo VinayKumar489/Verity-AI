@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-21T15:08:51.045744+00:00",
+  "command": "python -m pytest tests/test_step_11_6_2_ai_assistant.py tests/test_step_11_5_6_runtime_and_progress.py tests/test_api_health.py tests/test_api_history.py tests/test_api_verification.py tests/test_api_functional_step_11_3.py tests/test_api_integration_step_11_2.py tests/test_temporal.py tests/test_retriever.py tests/test_verification_service.py -q",
+  "total_passed": 167,
+  "failed": 0,
+  "skipped": 0,
+  "assistant_tests_passed": 14,
+  "legacy_unrelated_note": "tests/test_evaluation_metrics.py::TestD2NumericalNormalization::test_consistency_checker_numerical_mismatch (pre-existing scope similarity=0.07 -> INCOMPLETE)"
+}

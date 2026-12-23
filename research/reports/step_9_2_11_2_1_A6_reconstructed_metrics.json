@@ -1,0 +1,1472 @@
+{
+  "audit_step": "9.2.11.2.1",
+  "title": "Independent A6 Exclusion Precedence Ablation Integrity and Metrics Audit",
+  "audit_verdict": "VERIFIED WITH LIMITATIONS",
+  "immutable_input_integrity": {
+    "canonical_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "expected_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "computed_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "verified": true
+    },
+    "a0_reference": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_10_6_remediated.jsonl",
+      "expected_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+      "computed_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+      "verified": true
+    },
+    "a6_ablation": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_2_A6_exclusion_precedence.jsonl",
+      "expected_sha256": "037e4819dfdccbf469d7f7c0004c53b74654d95afe77f87741b8fdabf54987e4",
+      "computed_sha256": "037e4819dfdccbf469d7f7c0004c53b74654d95afe77f87741b8fdabf54987e4",
+      "verified": true
+    }
+  },
+  "execution_statistics": {
+    "a0": {
+      "total_cases": 100,
+      "completed_cases": 100,
+      "timeout_cases": 0,
+      "failed_cases": 0,
+      "completion_rate": 1.0
+    },
+    "a6": {
+      "total_cases": 100,
+      "completed_cases": 99,
+      "timeout_cases": 1,
+      "timeout_case_ids": [
+        "BENCH-CSS-002"
+      ],
+      "failed_cases": 0,
+      "completion_rate": 0.99
+    }
+  },
+  "metrics_reconstruction": {
+    "a0_baseline": {
+      "metrics": {
+        "total_cases": 100,
+        "correct_predictions": 61,
+        "accuracy": 0.61,
+        "balanced_accuracy": 0.6449,
+        "macro_precision_active": 0.5443,
+        "macro_recall_active": 0.6449,
+        "macro_f1_active": 0.5338,
+        "macro_f1_all": 0.3559,
+        "weighted_precision": 0.7684,
+        "weighted_recall": 0.61,
+        "weighted_f1": 0.6274,
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 25,
+            "CONTRADICTED": 10,
+            "PARTIALLY_SUPPORTED": 7,
+            "INSUFFICIENT_EVIDENCE": 12,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 26,
+            "PARTIALLY_SUPPORTED": 3,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "PARTIALLY_SUPPORTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 1,
+            "PARTIALLY_SUPPORTED": 3,
+            "INSUFFICIENT_EVIDENCE": 1,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 2,
+            "PARTIALLY_SUPPORTED": 0,
+            "INSUFFICIENT_EVIDENCE": 7,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "CONFLICTING_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "PARTIALLY_SUPPORTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "TEMPORALLY_UNDETERMINED": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "PARTIALLY_SUPPORTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          }
+        },
+        "per_class": {
+          "SUPPORTED": {
+            "tp": 25,
+            "pred_total": 26,
+            "gold_total": 54,
+            "precision": 0.9615,
+            "recall": 0.463,
+            "f1": 0.625
+          },
+          "CONTRADICTED": {
+            "tp": 26,
+            "pred_total": 39,
+            "gold_total": 31,
+            "precision": 0.6667,
+            "recall": 0.8387,
+            "f1": 0.7429
+          },
+          "PARTIALLY_SUPPORTED": {
+            "tp": 3,
+            "pred_total": 13,
+            "gold_total": 6,
+            "precision": 0.2308,
+            "recall": 0.5,
+            "f1": 0.3158
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "tp": 7,
+            "pred_total": 22,
+            "gold_total": 9,
+            "precision": 0.3182,
+            "recall": 0.7778,
+            "f1": 0.4516
+          },
+          "CONFLICTING_EVIDENCE": {
+            "tp": 0,
+            "pred_total": 0,
+            "gold_total": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "TEMPORALLY_UNDETERMINED": {
+            "tp": 0,
+            "pred_total": 0,
+            "gold_total": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "scheme_breakdown": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        }
+      }
+    },
+    "a6_completed_cases_n99": {
+      "metrics": {
+        "total_cases": 99,
+        "correct_predictions": 60,
+        "accuracy": 0.6061,
+        "balanced_accuracy": 0.6435,
+        "macro_precision_active": 0.5369,
+        "macro_recall_active": 0.6435,
+        "macro_f1_active": 0.5351,
+        "macro_f1_all": 0.3567,
+        "weighted_precision": 0.7451,
+        "weighted_recall": 0.6061,
+        "weighted_f1": 0.6193,
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 25,
+            "CONTRADICTED": 11,
+            "PARTIALLY_SUPPORTED": 8,
+            "INSUFFICIENT_EVIDENCE": 10,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 25,
+            "PARTIALLY_SUPPORTED": 2,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "PARTIALLY_SUPPORTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 1,
+            "PARTIALLY_SUPPORTED": 3,
+            "INSUFFICIENT_EVIDENCE": 1,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 2,
+            "PARTIALLY_SUPPORTED": 0,
+            "INSUFFICIENT_EVIDENCE": 7,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "CONFLICTING_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "PARTIALLY_SUPPORTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "TEMPORALLY_UNDETERMINED": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "PARTIALLY_SUPPORTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          }
+        },
+        "per_class": {
+          "SUPPORTED": {
+            "tp": 25,
+            "pred_total": 27,
+            "gold_total": 54,
+            "precision": 0.9259,
+            "recall": 0.463,
+            "f1": 0.6173
+          },
+          "CONTRADICTED": {
+            "tp": 25,
+            "pred_total": 39,
+            "gold_total": 30,
+            "precision": 0.641,
+            "recall": 0.8333,
+            "f1": 0.7246
+          },
+          "PARTIALLY_SUPPORTED": {
+            "tp": 3,
+            "pred_total": 13,
+            "gold_total": 6,
+            "precision": 0.2308,
+            "recall": 0.5,
+            "f1": 0.3158
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "tp": 7,
+            "pred_total": 20,
+            "gold_total": 9,
+            "precision": 0.35,
+            "recall": 0.7778,
+            "f1": 0.4828
+          },
+          "CONFLICTING_EVIDENCE": {
+            "tp": 0,
+            "pred_total": 0,
+            "gold_total": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "TEMPORALLY_UNDETERMINED": {
+            "tp": 0,
+            "pred_total": 0,
+            "gold_total": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "scheme_breakdown": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 19,
+          "correct": 12,
+          "accuracy": 0.6316
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        }
+      }
+    },
+    "a6_total_cases_n100_coverage_adjusted": {
+      "metrics": {
+        "total_cases": 100,
+        "correct_predictions": 60,
+        "accuracy": 0.6,
+        "balanced_accuracy": 0.6435,
+        "macro_precision_active": 0.5369,
+        "macro_recall_active": 0.6435,
+        "macro_f1_active": 0.5351,
+        "macro_f1_all": 0.3567,
+        "weighted_precision": 0.7376,
+        "weighted_recall": 0.6,
+        "weighted_f1": 0.6131,
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 25,
+            "CONTRADICTED": 11,
+            "PARTIALLY_SUPPORTED": 8,
+            "INSUFFICIENT_EVIDENCE": 10,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 25,
+            "PARTIALLY_SUPPORTED": 2,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "PARTIALLY_SUPPORTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 1,
+            "PARTIALLY_SUPPORTED": 3,
+            "INSUFFICIENT_EVIDENCE": 1,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 2,
+            "PARTIALLY_SUPPORTED": 0,
+            "INSUFFICIENT_EVIDENCE": 7,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "CONFLICTING_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "PARTIALLY_SUPPORTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          },
+          "TEMPORALLY_UNDETERMINED": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "PARTIALLY_SUPPORTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0,
+            "CONFLICTING_EVIDENCE": 0,
+            "TEMPORALLY_UNDETERMINED": 0
+          }
+        },
+        "per_class": {
+          "SUPPORTED": {
+            "tp": 25,
+            "pred_total": 27,
+            "gold_total": 54,
+            "precision": 0.9259,
+            "recall": 0.463,
+            "f1": 0.6173
+          },
+          "CONTRADICTED": {
+            "tp": 25,
+            "pred_total": 39,
+            "gold_total": 30,
+            "precision": 0.641,
+            "recall": 0.8333,
+            "f1": 0.7246
+          },
+          "PARTIALLY_SUPPORTED": {
+            "tp": 3,
+            "pred_total": 13,
+            "gold_total": 6,
+            "precision": 0.2308,
+            "recall": 0.5,
+            "f1": 0.3158
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "tp": 7,
+            "pred_total": 20,
+            "gold_total": 9,
+            "precision": 0.35,
+            "recall": 0.7778,
+            "f1": 0.4828
+          },
+          "CONFLICTING_EVIDENCE": {
+            "tp": 0,
+            "pred_total": 0,
+            "gold_total": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "TEMPORALLY_UNDETERMINED": {
+            "tp": 0,
+            "pred_total": 0,
+            "gold_total": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "scheme_breakdown": {
+        "Ayushman Bharat PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "National Scholarship Portal - CSSS": {
+          "total": 20,
+          "correct": 12,
+          "accuracy": 0.6
+        },
+        "PM Awas Yojana Urban": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PM Ujjwala Yojana": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        }
+      }
+    }
+  },
+  "supported_precision_investigation": {
+    "a0_supported_precision": {
+      "tp": 25,
+      "pred_total": 26,
+      "precision": 0.9615,
+      "false_positives": [
+        {
+          "case_id": "BENCH-PMU-015",
+          "gold": "PARTIALLY_SUPPORTED",
+          "predicted": "SUPPORTED",
+          "mechanism": "BEST_TEXT_MATCH subclaim mapping selected subclaim 0 (SUPPORTED) over compound answer (PARTIALLY_SUPPORTED)"
+        }
+      ]
+    },
+    "a6_supported_precision": {
+      "tp": 25,
+      "pred_total": 27,
+      "precision": 0.9259,
+      "false_positives": [
+        {
+          "case_id": "BENCH-PMU-015",
+          "gold": "PARTIALLY_SUPPORTED",
+          "predicted": "SUPPORTED",
+          "mechanism": "Pre-existing false positive from A0 (subclaim mapping artifact)"
+        },
+        {
+          "case_id": "BENCH-CSS-013",
+          "gold": "CONTRADICTED",
+          "predicted": "SUPPORTED",
+          "mechanism": "Ablation-induced safety failure: D.0 exclusion override disabled, allowing line 718 to discount undated portal refutation relative to dated guidelines"
+        }
+      ]
+    }
+  },
+  "transition_summary": {
+    "UNCHANGED_CORRECT": 58,
+    "REGRESSION": 3,
+    "UNCHANGED_INCORRECT": 36,
+    "RESCUE": 2,
+    "CHANGED_INCORRECT": 1
+  },
+  "notable_transitions": {
+    "regressions": [
+      {
+        "case_id": "BENCH-CSS-002",
+        "gold": "CONTRADICTED",
+        "a0": "CONTRADICTED",
+        "a6": "TIMEOUT (None)",
+        "root_cause": "Operational timeout (242.7s) on Ollama backend during subclaim verification"
+      },
+      {
+        "case_id": "BENCH-CSS-010",
+        "gold": "SUPPORTED",
+        "a0": "SUPPORTED",
+        "a6": "PARTIALLY_SUPPORTED",
+        "root_cause": "Chunk retrieval variation (different chunk ordering/set) led to partial match"
+      },
+      {
+        "case_id": "BENCH-CSS-013",
+        "gold": "CONTRADICTED",
+        "a0": "CONTRADICTED",
+        "a6": "SUPPORTED",
+        "root_cause": "Direct D.0 ablation impact: postcard exclusion refutation lost precedence to general application portal text"
+      }
+    ],
+    "rescues": [
+      {
+        "case_id": "BENCH-CSS-017",
+        "gold": "SUPPORTED",
+        "a0": "INSUFFICIENT_EVIDENCE",
+        "a6": "SUPPORTED",
+        "root_cause": "Chunk retrieval variation brought fresher portal chunk into top-3, satisfying verification"
+      },
+      {
+        "case_id": "BENCH-PMK-013",
+        "gold": "CONTRADICTED",
+        "a0": "PARTIALLY_SUPPORTED",
+        "a6": "CONTRADICTED",
+        "root_cause": "Subclaim aggregation shift away from spurious partial support"
+      }
+    ],
+    "changed_incorrect": [
+      {
+        "case_id": "BENCH-PMA-017",
+        "gold": "SUPPORTED",
+        "a0": "INSUFFICIENT_EVIDENCE",
+        "a6": "CONTRADICTED",
+        "root_cause": "Chunk retrieval variation introduced conflict signal without D.0 stabilization"
+      }
+    ]
+  },
+  "signal_equality_audit": {
+    "upstream_signal_matching_cases": 69,
+    "retrieval_chunk_variation_cases": 31,
+    "subclaim_extraction_parity": "100% (99/99 completed cases identical)",
+    "d1_d2_d3_signal_parity": "100% on identical chunk pairs",
+    "root_cause_of_retrieval_variation": "Step 9.2.10.6 acronym normalization was selectively evaluated on 14 cases in A0, whereas A6 ran all 100 cases through the live updated query builder"
+  },
+  "case_transitions": {
+    "BENCH-PMK-001": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-002": {
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-003": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-004": {
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-005": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMK-006": {
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-007": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMK-008": {
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-009": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMK-010": {
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-011": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-012": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMK-013": {
+      "scheme": "PM-KISAN",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "RESCUE"
+    },
+    "BENCH-PMK-014": {
+      "scheme": "PM-KISAN",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-015": {
+      "scheme": "PM-KISAN",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-016": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-017": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMK-018": {
+      "scheme": "PM-KISAN",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMK-019": {
+      "scheme": "PM-KISAN",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMK-020": {
+      "scheme": "PM-KISAN",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-001": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-002": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-003": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-004": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-005": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-006": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-007": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-008": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-009": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-JAY-010": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-011": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-012": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-013": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-JAY-014": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-015": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-JAY-016": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-JAY-017": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-JAY-018": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-019": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-JAY-020": {
+      "scheme": "Ayushman Bharat PM-JAY",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMA-001": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-002": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-003": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-004": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-005": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMA-006": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-007": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-008": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMA-009": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMA-010": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMA-011": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMA-012": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMA-013": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-014": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMA-015": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-016": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-017": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "CHANGED_INCORRECT"
+    },
+    "BENCH-PMA-018": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMA-019": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMA-020": {
+      "scheme": "PM Awas Yojana Urban",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-001": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-002": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-003": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-004": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-005": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-006": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-007": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-008": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-009": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-010": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-011": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-012": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-013": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-014": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-015": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-016": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-017": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-018": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-PMU-019": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-PMU-020": {
+      "scheme": "PM Ujjwala Yojana",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-CSS-001": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-002": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": null,
+      "a6_status": "TIMEOUT",
+      "transition_type": "REGRESSION"
+    },
+    "BENCH-CSS-003": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-004": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-005": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-006": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-007": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-CSS-008": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-009": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-010": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "REGRESSION"
+    },
+    "BENCH-CSS-011": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-012": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "PARTIALLY_SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "PARTIALLY_SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-CSS-013": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "REGRESSION"
+    },
+    "BENCH-CSS-014": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "PARTIALLY_SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-CSS-015": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-CSS-016": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_INCORRECT"
+    },
+    "BENCH-CSS-017": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "RESCUE"
+    },
+    "BENCH-CSS-018": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "a0_prediction": "INSUFFICIENT_EVIDENCE",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "INSUFFICIENT_EVIDENCE",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-019": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "CONTRADICTED",
+      "a0_prediction": "CONTRADICTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "CONTRADICTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    },
+    "BENCH-CSS-020": {
+      "scheme": "National Scholarship Portal - CSSS",
+      "gold": "SUPPORTED",
+      "a0_prediction": "SUPPORTED",
+      "a0_status": "SUCCESS",
+      "a6_prediction": "SUPPORTED",
+      "a6_status": "SUCCESS",
+      "transition_type": "UNCHANGED_CORRECT"
+    }
+  }
+}

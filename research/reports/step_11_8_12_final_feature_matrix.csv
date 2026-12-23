@@ -1,0 +1,21 @@
+feature_id,feature,status,evidence_basis
+1,Local C4 verification,VALIDATED,Phase 10.5-11.5.6 + 356-test regression (O0 ecc66bcea2705ef7)
+2,External official verification,VALIDATED,Live job-57d51ac71bf8 (SUPPORTED 0.85) + 356-test regression
+3,Local Qwen AI Assistant,VALIDATED,Live Phase 11.8.5 TEST_D (NTR Bharosa Andhra Pradesh)
+4,Gemini Cloud AI Assistant,VALIDATED,Live Phase 11.8.5 TEST_B & TEST_C (PM Vishwakarma & PMMY)
+5,Custom Central Government schemes,VALIDATED,Live PM Vishwakarma & PMMY (Assistant + Verification)
+6,Custom State Government schemes,PARTIALLY_VALIDATED,Live Assistant TEST_D (NTR Bharosa); live State Verification not separately run
+7,Tavily discovery,VALIDATED,Live Phase 11.8.5 & job-57d51ac71bf8 (1 logical search / 5 candidates)
+8,Official HTML/PDF acquisition,PARTIALLY_VALIDATED,25 MiB PDF & HTML validated; financialservices.gov.in SSL CA chain documented limitation
+9,Scheme relevance filtering,VALIDATED,Live TEST_E fictional scheme 5/5 rejected + 356-test regression
+10,Cross-scheme contamination prevention,VALIDATED,Zero PMAY-U/PM-JAY/PMUY in job-57d51ac71bf8 + deterministic tests
+11,Numerical consistency,VALIDATED,Tarun >5L to <=10L verified; EXT-OFFICIAL-V1 D8 numeric guard tested
+12,Temporal validation,DOCUMENTED_LIMITATION,No dates fabricated; D8 unconditionally emits temporally_current on SUPPORTED even when TEMPORAL_UNDETERMINED
+13,Source independence,DOCUMENTED_LIMITATION,Distinct URLs on same authority (MSME Maharashtra + S3WaaS mirror) triggered multi_source_corroboration (+0.15)
+14,Background verification jobs,VALIDATED,Live HTTP 202 polling & completion in job-57d51ac71bf8
+15,Job recovery,VALIDATED,Durable cache/verify_jobs + refresh recovery + interrupted-on-restart handling
+16,PostgreSQL persistence,PARTIALLY_VALIDATED,verification_runs/claims/evidence_records persisted; content_sha256 & external_search_logs summary cols null
+17,Verification History,IMPLEMENTED_NOT_LIVE_VALIDATED,API & UI implemented and tested in suite; live browser tab check not recorded for job-57d51ac71bf8
+18,Evidence Explorer,IMPLEMENTED_NOT_LIVE_VALIDATED,API & UI implemented and tested in suite; live browser tab check not recorded for job-57d51ac71bf8
+19,Privacy and consent,VALIDATED,403 missing consent + 400 PII blocking + minimized queries
+20,Technical failure handling,VALIDATED,STAGE_FAILED / DECISION_FAILED / PARTIAL_FAILURE lifecycle + Decision Unavailable UI

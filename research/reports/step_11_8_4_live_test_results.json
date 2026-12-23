@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-22T13:44:09Z",
+  "reference_date": "2026-12-22",
+  "verdict": "PARTIAL VALIDATION — TARGETED CORRECTIONS REQUIRED",
+  "negative_tests": {
+    "A_missing_consent": 403,
+    "B_missing_scheme_name": 400,
+    "C_missing_state": 400,
+    "D_synthetic_pii_blocked": 400
+  },
+  "test_a_local_isolation": {
+    "status": "PASSED",
+    "wall_seconds": 16.312,
+    "hits_count": 3,
+    "source_ids": [
+      "PMK_CABINET_2026",
+      "PMK_CABINET_2019",
+      "PMK_HOME"
+    ],
+    "any_external": false
+  },
+  "live_assistant_tests": [
+    {
+      "test_id": "TEST_B",
+      "status": "PASSED",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "scheme": "PM Vishwakarma",
+      "government_level": null,
+      "state": null,
+      "retrieval_mode": "LOCAL_C4",
+      "runtime_profile": "O0",
+      "generation_status": "INSUFFICIENT_EVIDENCE",
+      "verification_status": "NOT_YET_VERIFIED",
+      "wall_seconds": 24.159,
+      "token_usage": null,
+      "external_search_metadata": null,
+      "citations_count": 0,
+      "citations": [],
+      "generated_answer": "Insufficient eligible official evidence was found for 'PM Vishwakarma' at reference date 2026-12-22 to answer this question.",
+      "warnings": [
+        "Could not acquire document from https://pmvishwakarma.gov.in/FileHandling/ViewFile/MiscFiles%5CPM%20Vishwakarma-Guidelines.pdf: Document size (21449357 bytes) exceeds limit (15728640 bytes).",
+        "Could not acquire document from https://www.pib.gov.in/PressReleasePage.aspx?PRID=2215839: Download failed: [WinError 10051] A socket operation was attempted to an unreachable network",
+        "Validated candidates were found, but downloading/parsing original documents failed."
+      ],
+      "ram_before": {
+        "total_phys_gb": 15.679,
+        "avail_phys_gb": 2.512,
+        "memory_load_pct": 83
+      },
+      "ram_after": {
+        "total_phys_gb": 15.679,
+        "avail_phys_gb": 2.564,
+        "memory_load_pct": 83
+      }
+    },
+    {
+      "test_id": "TEST_C",
+      "status": "PASSED",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "scheme": "Pradhan Mantri MUDRA Yojana",
+      "government_level": null,
+      "state": null,
+      "retrieval_mode": "LOCAL_C4",
+      "runtime_profile": "O0",
+      "generation_status": "INSUFFICIENT_EVIDENCE",
+      "verification_status": "NOT_YET_VERIFIED",
+      "wall_seconds": 45.285,
+      "token_usage": null,
+      "external_search_metadata": null,
+      "citations_count": 0,
+      "citations": [],
+      "generated_answer": "Insufficient eligible official evidence was found for 'Pradhan Mantri MUDRA Yojana' at reference date 2026-12-22 to answer this question.",
+      "warnings": [
+        "Could not acquire document from https://www.pmindia.gov.in/en/news_updates/cabinet-approves-continuation-of-credit-guarantee-fund-for-micro-units: Download failed: [WinError 10051] A socket operation was attempted to an unreachable network",
+        "Could not acquire document from https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf: Download failed: [WinError 10051] A socket operation was attempted to an unreachable network",
+        "Validated candidates were found, but downloading/parsing original documents failed."
+      ],
+      "ram_before": {
+        "total_phys_gb": 15.679,
+        "avail_phys_gb": 2.564,
+        "memory_load_pct": 83
+      },
+      "ram_after": {
+        "total_phys_gb": 15.679,
+        "avail_phys_gb": 2.554,
+        "memory_load_pct": 83
+      }
+    },
+    {
+      "test_id": "TEST_D",
+      "status": "FAILED",
+      "provider": "ollama",
+      "scheme": "NTR Bharosa Pension Scheme",
+      "government_level": "STATE",
+      "state": "Andhra Pradesh",
+      "wall_seconds": 6.636,
+      "error_type": "FrozenInstanceError",
+      "error": "cannot assign to field 'is_external'",
+      "ram_before": {
+        "total_phys_gb": 15.679,
+        "avail_phys_gb": 2.554,
+        "memory_load_pct": 83
+      },
+      "ram_after": {
+        "total_phys_gb": 15.679,
+        "avail_phys_gb": 2.614,
+        "memory_load_pct": 83
+      }
+    },
+    {
+      "test_id": "TEST_E",
+      "status": "FAILED",
+      "provider": "gemini",
+      "scheme": "National Blue Mango Student Welfare Scheme XZQ847",
+      "government_level": "CENTRAL",
+      "state": null,
+      "wall_seconds": 34.895,
+      "error_type": "FrozenInstanceError",
+      "error": "cannot assign to field 'is_external'",
+      "ram_before": {
+        "total_phys_gb": 15.679,
+        "avail_phys_gb": 2.614,
+        "memory_load_pct": 83
+      },
+      "ram_after": {
+        "total_phys_gb": 15.679,
+        "avail_phys_gb": 2.624,
+        "memory_load_pct": 83
+      }
+    }
+  ],
+  "test_f_external_verification": {
+    "status": "SKIPPED",
+    "reason": "No grounded short atomic claim produced by Tests B/C."
+  },
+  "all_frozen_ok": true
+}

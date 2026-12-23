@@ -1,0 +1,16 @@
+id,path,split,configuration,description,recommended_usage
+FIG-01,research/Verity_AI_Research_Evaluation/01_Dataset_Analysis/fig01_dataset_class_distribution.png,DEV & TEST,Benchmark,6-class verdict distribution,Paper & Report
+FIG-02,research/Verity_AI_Research_Evaluation/01_Dataset_Analysis/fig02_test_scheme_by_verdict_heatmap.png,TEST,Benchmark,Scheme-by-verdict cross-tabulation,Paper & Report
+FIG-03,research/Verity_AI_Research_Evaluation/01_Dataset_Analysis/fig03_claim_length_distribution.png,DEV & TEST,Benchmark,Word count per claim,Supplementary
+FIG-04,research/Verity_AI_Research_Evaluation/05_Model_Comparison/fig04_test_seven_system_comparison.png,TEST,B1-B7,Held-out TEST seven-system comparison,Main Paper & Slides
+FIG-05,research/Verity_AI_Research_Evaluation/02_Performance_Metrics/fig05_test_model_metric_heatmap.png,TEST,B1-B7,8-metric heatmap on TEST,Paper & Report
+FIG-06,research/Verity_AI_Research_Evaluation/03_Confusion_Matrices/fig06_test_combined_confusion_matrices.png,TEST,B1-B7,Combined 6-class confusion matrices,Paper & Report
+FIG-07,research/Verity_AI_Research_Evaluation/08_Verification_Reliability/fig07_test_false_supported_errors.png,TEST,B1-B7,False SUPPORTED error comparison,Main Paper & Slides
+FIG-08,research/Verity_AI_Research_Evaluation/09_Statistical_Analysis/fig08_test_statistical_forest_plot.png,TEST,B1-B7,Newcombe 95% CI forest plot & McNemar p,Main Paper & Slides
+FIG-09,research/Verity_AI_Research_Evaluation/11_DEV_TEST_Comparison/fig09_dev_vs_test_accuracy.png,DEV & TEST,B1-B7,DEV vs TEST accuracy shift,Paper & Slides
+FIG-10,research/Verity_AI_Research_Evaluation/12_ROC_PR_Curves/fig10_roc_pr_4class_b1_b3.png,TEST (N=91),B1-B3,Micro ROC/PR curves (4 DEV-trained classes),Supplementary
+FIG-11,research/Verity_AI_Research_Evaluation/17_Optimization_and_Corpus_Expansion/fig11_optimization_and_c5_comparison.png,DEV,O0-O3 & K1,Optimization & C5 expansion comparison,Report & Appendix
+FIG-12,research/Verity_AI_Research_Evaluation/19_Architecture_and_Methodology/fig12_three_phase_decoupled_architecture.png,Architecture,C1-D8,Three-phase memory-efficient decoupled pipeline,Report & Slides
+FIG-13,research/Verity_AI_Research_Evaluation/13_B4_Linear_SVM_Supplement/fig13_b4_linear_svm_roc_pr.png,TEST (N=91),B4,Linear SVM decision_function ROC/PR curves,Supplementary
+TBL-01,research/Verity_AI_Research_Evaluation/14_Research_Paper_Tables/table1_test_comparison.tex,TEST,B1-B7,LaTeX Table 1 held-out TEST comparison,Main Paper
+TBL-02,research/Verity_AI_Research_Evaluation/14_Research_Paper_Tables/table2_dev_comparison.tex,DEV,B1-B7,LaTeX Table 2 DEV comparison,Appendix

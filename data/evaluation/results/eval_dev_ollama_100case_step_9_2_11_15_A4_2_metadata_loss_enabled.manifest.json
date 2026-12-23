@@ -1,0 +1,21 @@
+{
+  "run_id": "eval-arm-3",
+  "start_time": "2026-11-25T08:59:49.713889+00:00",
+  "end_time": "2026-11-25T08:59:49.713889+00:00",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "split": "DEV",
+  "scheme_filter": null,
+  "total_cases_selected": 100,
+  "total_cases_executed": 100,
+  "successful_cases": 100,
+  "failed_cases": 0,
+  "skipped_cases": 0,
+  "output_file": "D:\\Verity AI\\data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_metadata_loss_enabled.jsonl",
+  "output_file_sha256": "1cbfb5248552578a2e9e8e4a3ace7419c1eac7b845660e22dd2fde3a29bb6abd",
+  "duration_seconds": 102.16729780001333,
+  "configuration": {
+    "fingerprint_hash": "dbdd0a9b98569693",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "provider": "ollama"
+  }
+}

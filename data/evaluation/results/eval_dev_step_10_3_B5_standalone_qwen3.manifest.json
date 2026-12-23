@@ -1,0 +1,23 @@
+{
+  "baseline_id": "B5",
+  "baseline_name": "Standalone Qwen3-4B",
+  "execution_phase": "10.3",
+  "split": "DEV",
+  "evaluation_mode": "Zero-shot parametric LLM (no external retrieval)",
+  "total_cases_evaluated": 100,
+  "successful_cases": 100,
+  "failed_cases": 0,
+  "output_file": "data\\evaluation\\results\\eval_dev_step_10_3_B5_standalone_qwen3.jsonl",
+  "output_file_sha256": "fe229a7f9e2965e514a08c66ac6d0fde46e4830a36cf5bfbb429e2ab4732910d",
+  "model_configuration": {
+    "provider": "ollama",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593",
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "timeout": 240.0,
+    "max_retries": 0,
+    "cache_dir": "cache/comparative_b5"
+  },
+  "prompt_fingerprint": "9ccb4b8b88fb759f600f8c4e5f855e04b0bad3dda5ab488129686692d932e895"
+}

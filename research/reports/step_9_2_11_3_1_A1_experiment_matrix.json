@@ -1,0 +1,108 @@
+{
+  "ablation_step": "9.2.11.3.1",
+  "title": "A1 Reference-Date Temporal Retrieval Ablation Experiment Matrix",
+  "component_under_test": "Component A: Reference-Date-Aware Candidate Retrieval Filtering",
+  "experiment_id": "A1_temporal_retrieval_ablation",
+  "reference_control_id": "A0_frozen_reference",
+  "evaluator_role": "Senior ML Research Engineer & Experimental Methodology Auditor",
+  "created_at": "2026-11-15T11:28:00+05:30",
+  "benchmark": {
+    "dataset_path": "data/evaluation/benchmark_dataset.jsonl",
+    "partition": "DEV",
+    "total_cases": 100,
+    "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+    "reference_date_distribution": {
+      "2022-01-01": 20,
+      "2024-01-01": 40,
+      "2024-10-01": 20,
+      "2025-06-01": 20
+    },
+    "scheme_distribution": {
+      "PM Awas Yojana Urban": 20,
+      "PM Ujjwala Yojana": 20,
+      "PM-KISAN": 20,
+      "Ayushman Bharat PM-JAY": 20,
+      "National Scholarship Portal - CSSS": 20
+    }
+  },
+  "configurations": {
+    "A0": {
+      "name": "Reference Control Pipeline",
+      "result_path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_10_6_remediated.jsonl",
+      "result_sha256": "84d3564e27ac990ef57198c690a8eb54bc82afec4f06f96df2b44541d55649e3",
+      "configuration_fingerprint": "ecc66bcea2705ef7",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "temperature": 0.0,
+      "top_n_evidence": 3,
+      "compact_schema": true,
+      "enable_temporal_retrieval_filtering": true,
+      "enable_exclusion_precedence": true,
+      "temporal_partitioning_active": true
+    },
+    "A1": {
+      "name": "Temporal Retrieval Ablated Pipeline",
+      "target_result_path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_2_A1_temporal_retrieval.jsonl",
+      "configuration_fingerprint": "TO_BE_GENERATED_UPON_CONFIG_PARAM",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "temperature": 0.0,
+      "top_n_evidence": 3,
+      "compact_schema": true,
+      "enable_temporal_retrieval_filtering": false,
+      "enable_exclusion_precedence": true,
+      "temporal_partitioning_active": false
+    }
+  },
+  "invariant_subsystems": {
+    "scheme_isolation": "PRESERVED (primary_pool vs secondary_pool prioritization unchanged)",
+    "query_normalization": "PRESERVED (RetrievalQueryBuilder acronym and synonym expansion unchanged)",
+    "candidate_pool_expansion": "PRESERVED (fetch_k = min(size, max(k*6, 25)) unchanged)",
+    "top_n_configuration": "PRESERVED (top_n_evidence = 3)",
+    "embedding_model": "PRESERVED (intfloat/multilingual-e5-small, 384-dim)",
+    "vector_store_index": "PRESERVED (FAISS FlatIP index at data/vector_store)",
+    "source_diversity_rules": "PRESERVED (limit_per_source = max(1, top_k // 2) unchanged)",
+    "c4_matching_engine": "PRESERVED (ClaimEvidenceMatcher prompt, schema, and LLM unchanged)",
+    "d3_temporal_validation": "PRESERVED (TemporalValidator downstream validation unchanged)",
+    "d4_contradiction_analysis": "PRESERVED (ContradictionAnalyzer phase & temporal supersession unchanged)",
+    "d8_decision_rules": "PRESERVED (EvidenceAwareDecisionEngine unchanged, including D.0 enabled)"
+  },
+  "target_intervention_mechanism": {
+    "location": "verity/retrieval/retriever.py: EvidenceRetriever._select_reference_date_aware",
+    "mechanism": "When enable_temporal_retrieval_filtering=False, bypass _partition_temporal() splitting into (applicable, future). Treat all candidates in pool as contemporaneous/applicable without partitioning by reference_date.",
+    "isolation_boundary": "Only affects candidate ordering in Stage C3. D3 and D4 retain full access to claim reference_date for downstream validity adjudication."
+  },
+  "evaluation_metrics": [
+    "overall_accuracy",
+    "balanced_accuracy",
+    "active_class_macro_f1",
+    "six_class_macro_f1",
+    "weighted_precision",
+    "weighted_recall",
+    "weighted_f1",
+    "per_class_precision_recall_f1",
+    "per_scheme_accuracy",
+    "supported_precision",
+    "supported_recall",
+    "contradicted_precision",
+    "contradicted_recall",
+    "source_recall_at_k",
+    "future_document_retrieval_frequency",
+    "execution_completion_rate",
+    "token_telemetry_and_latency"
+  ],
+  "operational_risks_and_controls": {
+    "llm_cache_inconsistency_risk": {
+      "description": "Cache entries in cache/ollama key on prompt text and schema, but do not record git commit or retrieval provenance. If A1 retrieves different candidate chunks, new prompts will correctly trigger live LLM inference. If identical chunk sets are retrieved, cache hits are deterministic.",
+      "control": "Enforce deterministic prompt logging and verify cache hits/misses."
+    },
+    "timeout_risk": {
+      "description": "BENCH-CSS-002 timed out in Step 9.2.11.2 after 242.7s.",
+      "control": "Enforce dual-denominator reporting (completed cases N vs total benchmark N=100)."
+    },
+    "leakage_risk": {
+      "description": "Accidental evaluation against TEST partition.",
+      "control": "Strict assertion dev_records count == 100 and split == DEV."
+    }
+  },
+  "technical_isolation_verdict": "TECHNICALLY ISOLATABLE AND SAFE TO EXECUTE VIA DEDICATED FLAG"
+}
+

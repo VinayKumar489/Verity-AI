@@ -1,0 +1,75 @@
+{
+  "job_id": "job-57d51ac71bf8",
+  "before_overall": {
+    "category": "SUPPORTED",
+    "decision_strength": 0.85
+  },
+  "after_overall": {
+    "category": "SUPPORTED",
+    "decision_strength": 0.7,
+    "claims_breakdown": {
+      "SUPPORTED": 2,
+      "CONTRADICTED": 0,
+      "PARTIALLY_SUPPORTED": 0,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "CONFLICTING_EVIDENCE": 0,
+      "TEMPORALLY_UNDETERMINED": 0
+    }
+  },
+  "claims": [
+    {
+      "claim_index": 0,
+      "claim_text": "The Tarun category covers loans above ₹5 lakh under Pradhan Mantri MUDRA Yojana.",
+      "before": {
+        "verdict": "SUPPORTED",
+        "decision_strength": 0.85,
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current",
+          "multi_source_corroboration"
+        ]
+      },
+      "after": {
+        "verdict": "SUPPORTED",
+        "decision_strength": 0.7,
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent"
+        ],
+        "limitations": [
+          "Temporal applicability is undetermined (no verified publication or effective date in acquired official evidence); factual support is based on retrieved content only.",
+          "Supporting passages originate from a single publishing authority or mirror; multi-source corroboration bonus was not awarded."
+        ],
+        "explanation": "Verification Assessment: SUPPORTED (Decision Strength: 0.70). The claim 'The Tarun category covers loans above ₹5 lakh under Pradhan Mantri MUDRA Yojana.' is corroborated by official government evidence. Supporting sources: 'Pradhan Mantri Mudra Yojana | Commissionerate of MSME, Maharashtra | India' (p. 1), 'Pradhan Mantri Mudra Yojana | Commissionerate of MSME, Maharashtra | India' (p. 1), 'Pradhan Mantri Mudra Yojana | Commissionerate of MSME, Maharashtra | India' (p. 1). Official excerpt: \"UDRA Yojana (PMMY)?\n Pradhan Mantri MUDRA Yojana (PMMY) is a support initiative designed for eligible beneficiaries and enterprises. Collateral-free business credit: Shishu up to Rs.50,000; Kishore above Rs.50,000 to Rs.5 lakh; Tarun above Rs.5 lakh to Rs.10 lakh; Tarun Plus a...\" (from Pradhan Mantri Mudra Yojana | Commissionerate of MSME, Maharashtra | India)"
+      }
+    },
+    {
+      "claim_index": 1,
+      "claim_text": "The Tarun category covers loans up to ₹10 lakh under Pradhan Mantri MUD-RA Yojana.",
+      "before": {
+        "verdict": "SUPPORTED",
+        "decision_strength": 0.85,
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current",
+          "multi_source_corroboration"
+        ]
+      },
+      "after": {
+        "verdict": "SUPPORTED",
+        "decision_strength": 0.7,
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent"
+        ],
+        "limitations": [
+          "Temporal applicability is undetermined (no verified publication or effective date in acquired official evidence); factual support is based on retrieved content only.",
+          "Supporting passages originate from a single publishing authority or mirror; multi-source corroboration bonus was not awarded."
+        ],
+        "explanation": "Verification Assessment: SUPPORTED (Decision Strength: 0.70). The claim 'The Tarun category covers loans up to ₹10 lakh under Pradhan Mantri MUD-RA Yojana.' is corroborated by official government evidence. Supporting sources: 'Pradhan Mantri MUDRA Yojana, PMMY | Commissionerate of MSME, Maharashtra | India' (p. 1), 'Pradhan Mantri Mudra Yojana | Commissionerate of MSME, Maharashtra | India' (p. 1), 'Pradhan Mantri Mudra Yojana | Commissionerate of MSME, Maharashtra | India' (p. 1). Official excerpt: \"ned above\n\nBenefits:\n\nLoans are available under four categories: Shishu, up to ₹50,000; Kishore, above ₹50,000 and up to ₹5 lakh; Tarun, above ₹5 lakh and up to ₹10 lakh; and Tarun Plus, above ₹10 lakh and up to ₹20 lakh for entrepreneurs who have successfully repaid an earlie...\" (from Pradhan Mantri MUDRA Yojana, PMMY | Commissionerate of MSME, Maharashtra | India)"
+      }
+    }
+  ]
+}

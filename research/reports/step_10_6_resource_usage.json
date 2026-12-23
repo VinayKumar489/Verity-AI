@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-11-30T10:27:44.605439+00:00",
+  "systems": {
+    "B1": {
+      "mean_latency_s": 0.0,
+      "median_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "total_duration_s": 0.01,
+      "execution_failures": 0
+    },
+    "B2": {
+      "mean_latency_s": 0.0,
+      "median_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "total_duration_s": 0.01,
+      "execution_failures": 0
+    },
+    "B3": {
+      "mean_latency_s": 0.0,
+      "median_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "total_duration_s": 0.01,
+      "execution_failures": 0
+    },
+    "B4": {
+      "mean_latency_s": 0.0,
+      "median_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "total_duration_s": 0.01,
+      "execution_failures": 0
+    },
+    "B5": {
+      "mean_latency_s": 45.531,
+      "median_latency_s": 43.054,
+      "p95_latency_s": 60.425,
+      "total_duration_s": 4553.09,
+      "execution_failures": 0
+    },
+    "B6": {
+      "mean_latency_s": 52.693,
+      "median_latency_s": 52.353,
+      "p95_latency_s": 73.146,
+      "total_duration_s": 5269.3,
+      "execution_failures": 0
+    },
+    "B7": {
+      "mean_latency_s": 187.793,
+      "median_latency_s": 154.251,
+      "p95_latency_s": 363.23,
+      "total_duration_s": 18779.28,
+      "execution_failures": 0
+    }
+  }
+}

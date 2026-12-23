@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{DEV Seven-System Performance (N=100)}
+\label{tab:dev_perf}
+\begin{tabular}{lrrrrrrrr}
+\hline
+system & name & accuracy & error\_rate & balanced\_accuracy & active\_macro\_precision & active\_macro\_recall & active\_macro\_f1 & fixed6\_macro\_f1 \\
+\hline
+B1 & Logistic Regression & 0.58 & 0.42 & 0.4508 & 0.5255 & 0.4508 & 0.4568 & 0.3045 \\
+B2 & Decision Tree & 0.42 & 0.58 & 0.3905 & 0.3563 & 0.3905 & 0.3505 & 0.2337 \\
+B3 & Random Forest & 0.61 & 0.39 & 0.4138 & 0.6464 & 0.4138 & 0.446 & 0.2973 \\
+B4 & Linear SVM & 0.62 & 0.38 & 0.4694 & 0.5469 & 0.4694 & 0.4756 & 0.317 \\
+B5 & Standalone Qwen3-4B & 0.37 & 0.63 & 0.3484 & 0.3803 & 0.3484 & 0.2261 & 0.1508 \\
+B6 & Standard Dense RAG (C4) & 0.57 & 0.43 & 0.4897 & 0.5924 & 0.4897 & 0.5064 & 0.3376 \\
+B7 & Verity AI C4 (O0) & 0.61 & 0.39 & 0.6449 & 0.5392 & 0.6449 & 0.5371 & 0.358 \\
+\hline
+\end{tabular}
+\end{table}

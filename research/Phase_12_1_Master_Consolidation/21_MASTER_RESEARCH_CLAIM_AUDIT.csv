@@ -1,0 +1,11 @@
+statement,classification,justification
+Verity AI integrates temporal filtering scheme isolation and authority provenance,SUPPORTED BY EXISTING EVIDENCE,Verified in verity/retrieval/retriever.py and verity/verification/temporal.py & source_reliability.py
+B7 produced 2 false SUPPORTED errors on TEST vs 21-30 for B1-B4,SUPPORTED BY EXISTING EVIDENCE,AUTHORITATIVE_TEST_METRICS.csv
+B7 significantly outperforms B5 or B6 on TEST accuracy,UNSUPPORTED / DO NOT CLAIM,Exact McNemar p=0.3915 (P1) and p=0.3368 (P2) are not significant
+B7 achieves higher overall TEST accuracy than TF-IDF ML baselines,UNSUPPORTED / DO NOT CLAIM,B1-B4 achieved 51%-56% vs B7 33% (BH-adjusted p<=0.0222)
+Verity AI eliminates hallucinations,UNSUPPORTED / DO NOT CLAIM,No claim-level zero-hallucination guarantee exists
+Gemini improvements raised historical C4 TEST accuracy,UNSUPPORTED / DO NOT CLAIM,Gemini is a post-benchmark assistant feature not part of O0
+Decision strength is a calibrated probability of correctness,UNSUPPORTED / DO NOT CLAIM,It is an internal aggregation score not calibrated probability
+RAG FAISS embeddings and NLI were invented by this project,UNSUPPORTED / DO NOT CLAIM,Established techniques integrated into Verity AI
+System is production-ready for autonomous benefit adjudication,UNSUPPORTED / DO NOT CLAIM,Academic prototype only; official portals required
+Hybrid assistant reduces manual research overhead via citations & NOT_YET_VERIFIED workflow,SUPPORTED WITH QUALIFICATIONS,Demonstrated in Phases 11.7.2-11.7.6; subject to Gemini 503 availability

@@ -1,0 +1,2416 @@
+[
+  {
+    "case_id": "BENCH-CSS-005",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "To be eligible for CSSS, a student must be above the 80th percentile of successful candidates in their relevant stream in Class XII examination.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "To be eligible for CSSS, a student must be above the 80th percentile of successful candidates in their relevant stream in Class XII examination.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "National Scholarship Portal - schemes listing"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "CSSS_FAQ_2025_26 explicitly requires students to be above the 80th percentile in the 10+2 pattern from the concerned board.",
+    "processing_time_s": 161.98,
+    "tokens": {
+      "input": 1996,
+      "output": 584,
+      "total": 2580
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-007",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under CSSS, eligible applicants must be pursuing regular full-time degree courses in recognized colleges or universities.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Under CSSS, eligible applicants must be pursuing regular full-time degree courses",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "Under CSSS, eligible applicants must be pursuing degree courses in recognized colleges or universities",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+      "National Scholarship Portal - schemes listing"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "CSSS_FAQ_2025_26 stipulates that students must be pursuing regular course in colleges/universities recognized by AICTE, UGC, or respective regulatory bodies.",
+    "processing_time_s": 263.78,
+    "tokens": {
+      "input": 3890,
+      "output": 958,
+      "total": 4848
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-008",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "CONTRADICTED",
+    "predicted_category": "SUPPORTED",
+    "claim_text": "Students pursuing correspondence courses or distance-education degrees are eligible for the CSSS scholarship.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Students pursuing correspondence courses are eligible for the CSSS scholarship.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current",
+          "multi_source_corroboration"
+        ]
+      },
+      {
+        "text": "Students pursuing distance-education degrees are eligible for the CSSS scholarship.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current",
+          "multi_source_corroboration"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "National Scholarship Portal - schemes listing"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "NLI failure",
+    "diagnostic_notes": "Model failed to detect contradiction and incorrectly affirmed support.",
+    "gold_rationale": "Guidelines explicitly specify '(not correspondence or distance mode)', barring distance education candidates.",
+    "processing_time_s": 254.81,
+    "tokens": {
+      "input": 3860,
+      "output": 840,
+      "total": 4700
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-010",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "Within each State Education Board, the CSSS scholarship quota is distributed between Science, Commerce, and Humanities streams in the ratio of 3:2:1.",
+    "subclaim_count": 3,
+    "subclaims": [
+      {
+        "text": "The CSSS scholarship quota is distributed within each State Education Board.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "temporally_current",
+          "multi_source_corroboration"
+        ]
+      },
+      {
+        "text": "The distribution of the CSSS scholarship quota is between Science, Commerce, and Humanities streams.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      },
+      {
+        "text": "The ratio of distribution of the CSSS scholarship quota among Science, Commerce, and Humanities streams is 3:2:1.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "National Scholarship Portal - schemes listing"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Multi-claim decomposition produced subclaims with differing polarities; D8 aggregated the cross-subclaim variance into answer-level CONFLICTING_EVIDENCE instead of weighting the primary fact.",
+    "gold_rationale": "CSSS_FAQ_2025_26 states that scholarships allocated to a State Board are distributed in the ratio of 3:2:1 for Science, Commerce, and Humanities.",
+    "processing_time_s": 399.1,
+    "tokens": {
+      "input": 5380,
+      "output": 1334,
+      "total": 6714
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-012",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "CSSS applications and renewals are processed online through the National Scholarship Portal (NSP).",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "CSSS applications are processed online through the National Scholarship Portal (NSP).",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "CSSS renewals are processed online through the National Scholarship Portal (NSP).",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+      "National Scholarship Portal - schemes listing"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "CSSS_FAQ_2025_26 confirms that students must apply online on the National Scholarship Portal (scholarships.gov.in).",
+    "processing_time_s": 239.99,
+    "tokens": {
+      "input": 3779,
+      "output": 820,
+      "total": 4599
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-014",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "PARTIALLY_SUPPORTED",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "CSSS awards 82,000 fresh scholarships annually, and provides free commercial pilot flight training in the United States.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "CSSS awards 82,000 fresh scholarships annually.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "CSSS provides free commercial pilot flight training in the United States.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction",
+          "multi_source_corroboration"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "National Scholarship Portal - schemes listing"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "NLI failure",
+    "diagnostic_notes": "Partially supported claim had one contradicted subclause which dominated aggregation.",
+    "gold_rationale": "The 82,000 quota is supported, but flight pilot training in the US is completely fabricated.",
+    "processing_time_s": 283.69,
+    "tokens": {
+      "input": 3886,
+      "output": 877,
+      "total": 4763
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-015",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "CSSS is administered by the Department of Higher Education under the Ministry of Education.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "CSSS is administered by the Department of Higher Education",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction",
+          "multi_source_corroboration"
+        ]
+      },
+      {
+        "text": "The Department of Higher Education is under the Ministry of Education",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "National Scholarship Portal - schemes listing",
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "NLI failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "Model over-applied an exclusion clause or negative phrasing in retrieved text to refute a legitimate general entitlement.",
+    "gold_rationale": "CSSS_FAQ_2025_26 confirms Ministry of Education, Department of Higher Education (Scholarship Division).",
+    "processing_time_s": 237.41,
+    "tokens": {
+      "input": 3917,
+      "output": 803,
+      "total": 4720
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-016",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "CONTRADICTED",
+    "predicted_category": "SUPPORTED",
+    "claim_text": "Under CSSS, students are eligible to apply if they are already receiving a full state government merit scholarship covering their full tuition.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under CSSS, students are eligible to apply if they are already receiving a full state government merit scholarship covering their full tuition.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current",
+          "multi_source_corroboration"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "National Scholarship Portal - schemes listing",
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "NLI failure",
+    "diagnostic_notes": "Model failed to detect contradiction and incorrectly affirmed support.",
+    "gold_rationale": "Guidelines explicitly prohibit holding concurrent scholarships; students availing other state or central scholarships are not eligible.",
+    "processing_time_s": 132.84,
+    "tokens": {
+      "input": 2459,
+      "output": 458,
+      "total": 2917
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-017",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under CSSS, students must have an active bank account linked with Aadhaar to receive scholarship disbursement via DBT mode.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Under CSSS, students must have an active bank account linked with Aadhaar",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "Scholarship disbursement via DBT mode is received by students",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+      "National Scholarship Portal - schemes listing"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "CSSS_FAQ_2025_26 notes scholarship is paid directly into the bank accounts of students through Direct Benefit Transfer.",
+    "processing_time_s": 213.25,
+    "tokens": {
+      "input": 3847,
+      "output": 728,
+      "total": 4575
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-019",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "CONTRADICTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "Under CSSS, diploma students who completed a 3-year polytechnic course without Class XII are eligible for fresh scholarship entry.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under CSSS, diploma students who completed a 3-year polytechnic course without Class XII are eligible for fresh scholarship entry.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+      "National Scholarship Portal - schemes listing"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "One subclaim refuted but another received partial support; D8 synthesized as CONFLICTING_EVIDENCE instead of allowing contradiction dominance.",
+    "gold_rationale": "CSSS FAQ specifies that diploma courses are not covered; applicant must have passed Class XII.",
+    "processing_time_s": 178.89,
+    "tokens": {
+      "input": 2464,
+      "output": 525,
+      "total": 2989
+    }
+  },
+  {
+    "case_id": "BENCH-CSS-020",
+    "scheme": "National Scholarship Portal - CSSS",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under CSSS, reservations for SC, ST, OBC, and PwD categories are applicable as per Central Government reservation norms.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Under CSSS, reservations for SC, ST, OBC, and PwD categories are applicable",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "Reservations are applicable as per Central Government reservation norms",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "CSSS_FAQ_2025_26"
+    ],
+    "gold_titles": [
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)"
+    ],
+    "retrieved_sources": [
+      "Guidelines for Central Sector Scheme of Scholarship for College and University Students (July 2019)",
+      "PM-USP CSSS Frequently Asked Questions (Academic Year 2025-26)",
+      "National Scholarship Portal - schemes listing"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "CSSS_FAQ_2025_26 states that reservations for SCs, STs, OBCs and PwD are provided as per Government of India norms.",
+    "processing_time_s": 286.65,
+    "tokens": {
+      "input": 3931,
+      "output": 919,
+      "total": 4850
+    }
+  },
+  {
+    "case_id": "BENCH-JAY-004",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "expected_category": "CONTRADICTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "Senior citizens aged 70 and above must share their Rs. 5 lakh additional top-up cover with all family members under 70 years of age.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Senior citizens aged 70 and above must share their Rs. 5 lakh additional top-up cover with all family members under 70 years of age.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMJAY_CABINET_2024"
+    ],
+    "gold_titles": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "retrieved_sources": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "One subclaim refuted but another received partial support; D8 synthesized as CONFLICTING_EVIDENCE instead of allowing contradiction dominance.",
+    "gold_rationale": "The Cabinet release explicitly clarifies: 'which they do not have to share with the other members of the family who are below the age of 70 years'.",
+    "processing_time_s": 12.71,
+    "tokens": {
+      "input": 553,
+      "output": 52,
+      "total": 605
+    }
+  },
+  {
+    "case_id": "BENCH-JAY-009",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "PARTIALLY_SUPPORTED",
+    "claim_text": "Ayushman Bharat PM-JAY provides health coverage of Rs. 5 lakh per family per year for secondary and tertiary care hospitalization.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Ayushman Bharat PM-JAY provides health coverage of Rs. 5 lakh per family per year",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "Ayushman Bharat PM-JAY provides health coverage for secondary and tertiary care hospitalization",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMJAY_CABINET_2024"
+    ],
+    "gold_titles": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "retrieved_sources": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Claim extraction/decomposition failure",
+    "secondary_factor": "D8 aggregation failure",
+    "diagnostic_notes": "Claim over-decomposed into 2 atomic subclaims. While main proposition was supported, peripheral subclaim had missing evidence, demoting whole claim under conjunction rule.",
+    "gold_rationale": "PMJAY_CABINET_2024 confirms AB PM-JAY provides health cover of Rs. 5 lakh per family per year for secondary and tertiary care hospitalization.",
+    "processing_time_s": 264.05,
+    "tokens": {
+      "input": 3842,
+      "output": 1022,
+      "total": 4864
+    }
+  },
+  {
+    "case_id": "BENCH-JAY-011",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "PARTIALLY_SUPPORTED",
+    "claim_text": "The senior citizen 70+ expansion under AB PM-JAY aims to benefit approximately 6 crore senior citizens from 4.5 crore families.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "The senior citizen 70+ expansion under AB PM-JAY aims to benefit approximately 6 crore senior citizens.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "The senior citizen 70+ expansion under AB PM-JAY aims to benefit senior citizens from 4.5 crore families.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMJAY_CABINET_2024"
+    ],
+    "gold_titles": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "retrieved_sources": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Claim extraction/decomposition failure",
+    "secondary_factor": "D8 aggregation failure",
+    "diagnostic_notes": "Claim over-decomposed into 2 atomic subclaims. While main proposition was supported, peripheral subclaim had missing evidence, demoting whole claim under conjunction rule.",
+    "gold_rationale": "PMJAY_CABINET_2024 notes that the expansion aims to benefit approximately 6 crore senior citizens from 4.5 crore families.",
+    "processing_time_s": 339.92,
+    "tokens": {
+      "input": 3878,
+      "output": 1079,
+      "total": 4957
+    }
+  },
+  {
+    "case_id": "BENCH-JAY-013",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "expected_category": "CONTRADICTED",
+    "predicted_category": "PARTIALLY_SUPPORTED",
+    "claim_text": "Senior citizens aged 70 and above receive health cover under AB PM-JAY, but only if their annual household income is below Rs. 1 lakh.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Senior citizens aged 70 and above receive health cover under AB PM-JAY",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "The annual household income of senior citizens aged 70 and above must be below Rs. 1 lakh to receive health cover under AB PM-JAY",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "numerical_or_factual_mismatch"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMJAY_CABINET_2024"
+    ],
+    "gold_titles": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "retrieved_sources": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Claim decomposed into true and false elements; D8 aggregated to PARTIALLY_SUPPORTED instead of flagging core contradiction.",
+    "gold_rationale": "The Cabinet release emphatically states that the benefit is 'irrespective of income' and 'irrespective of their socio-economic status'.",
+    "processing_time_s": 269.81,
+    "tokens": {
+      "input": 3883,
+      "output": 927,
+      "total": 4810
+    }
+  },
+  {
+    "case_id": "BENCH-JAY-015",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "expected_category": "CONTRADICTED",
+    "predicted_category": "PARTIALLY_SUPPORTED",
+    "claim_text": "AB PM-JAY covers secondary and tertiary hospitalization up to Rs. 5 lakh, but excludes senior citizens who have reached 85 years of age.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "AB PM-JAY covers secondary and tertiary hospitalization up to Rs. 5 lakh",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "AB PM-JAY excludes senior citizens who have reached 85 years of age",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction",
+          "numerical_or_factual_mismatch"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMJAY_CABINET_2024"
+    ],
+    "gold_titles": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "retrieved_sources": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Claim decomposed into true and false elements; D8 aggregated to PARTIALLY_SUPPORTED instead of flagging core contradiction.",
+    "gold_rationale": "Coverage is extended to all senior citizens aged 70 years and above without any upper age cutoff.",
+    "processing_time_s": 409.59,
+    "tokens": {
+      "input": 3837,
+      "output": 1070,
+      "total": 4907
+    }
+  },
+  {
+    "case_id": "BENCH-JAY-016",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under AB PM-JAY, the Ministry of Health and Family Welfare is the administrative ministry overseeing scheme implementation.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under AB PM-JAY, the Ministry of Health and Family Welfare is the administrative ministry overseeing scheme implementation.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMJAY_CABINET_2024"
+    ],
+    "gold_titles": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "retrieved_sources": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMJAY_CABINET_2024 is issued by the Ministry of Health and Family Welfare.",
+    "processing_time_s": 182.25,
+    "tokens": {
+      "input": 2415,
+      "output": 411,
+      "total": 2826
+    }
+  },
+  {
+    "case_id": "BENCH-JAY-017",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "expected_category": "INSUFFICIENT_EVIDENCE",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "AB PM-JAY provides 100 percent reimbursement for cosmetic orthodontic surgery undertaken at overseas clinics.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "AB PM-JAY provides 100 percent reimbursement for cosmetic orthodontic surgery undertaken at overseas clinics.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction",
+          "numerical_or_factual_mismatch"
+        ]
+      }
+    ],
+    "gold_sources": [],
+    "gold_titles": [],
+    "retrieved_sources": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "gold_source_retrieved": false,
+    "primary_root_cause": "Contradiction analysis failure",
+    "secondary_factor": "NLI failure",
+    "diagnostic_notes": "Model hallucinated contradiction on out-of-scope or unsupported claim rather than correctly abstaining.",
+    "gold_rationale": "AB PM-JAY does not cover overseas treatment or cosmetic orthodontic surgery; no evidence in corpus.",
+    "processing_time_s": 125.32,
+    "tokens": {
+      "input": 2418,
+      "output": 444,
+      "total": 2862
+    }
+  },
+  {
+    "case_id": "BENCH-JAY-018",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "expected_category": "INSUFFICIENT_EVIDENCE",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "AB PM-JAY provides direct cash grants of Rs. 50,000 to families upon the birth of a third child.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "AB PM-JAY provides direct cash grants of Rs. 50,000 to families upon the birth of a third child.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "numerical_or_factual_mismatch"
+        ]
+      }
+    ],
+    "gold_sources": [],
+    "gold_titles": [],
+    "retrieved_sources": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "gold_source_retrieved": false,
+    "primary_root_cause": "Contradiction analysis failure",
+    "secondary_factor": "NLI failure",
+    "diagnostic_notes": "Model hallucinated contradiction on out-of-scope or unsupported claim rather than correctly abstaining.",
+    "gold_rationale": "PM-JAY is a hospitalization assurance scheme, not a third-child cash incentive program; no evidence in corpus.",
+    "processing_time_s": 157.92,
+    "tokens": {
+      "input": 2436,
+      "output": 506,
+      "total": 2942
+    }
+  },
+  {
+    "case_id": "BENCH-JAY-020",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "Ayushman Bharat PM-JAY initially covered 10.74 crore poor and vulnerable families, and the Government expanded the beneficiary base to 12.34 crore families.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Ayushman Bharat PM-JAY initially covered 10.74 crore poor and vulnerable families",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "The Government expanded the beneficiary base to 12.34 crore families",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMJAY_CABINET_2024"
+    ],
+    "gold_titles": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "retrieved_sources": [
+      "Cabinet approves health coverage for all senior citizens aged 70+ under AB PM-JAY"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Multi-claim decomposition produced subclaims with differing polarities; D8 aggregated the cross-subclaim variance into answer-level CONFLICTING_EVIDENCE instead of weighting the primary fact.",
+    "gold_rationale": "PMJAY_CABINET_2024 details that the scheme initially covered 10.74 crore families and was expanded to 12.34 crore families.",
+    "processing_time_s": 339.27,
+    "tokens": {
+      "input": 3869,
+      "output": 998,
+      "total": 4867
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-001",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "PARTIALLY_SUPPORTED",
+    "claim_text": "The Housing for All (Urban) Mission under PMAY-U consists of four distinct verticals: In-situ Slum Redevelopment, Credit Linked Subsidy Scheme, Affordable Housing in Partnership, and Beneficiary-led individual house construction or enhancement.",
+    "subclaim_count": 5,
+    "subclaims": [
+      {
+        "text": "The Housing for All (Urban) Mission under PMAY-U consists of four distinct verticals",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "The four distinct verticals of the Housing for All (Urban) Mission under PMAY-U are In-situ Slum Redevelopment",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "The four distinct verticals of the Housing for All (Urban) Mission under PM-AY-U are Credit Linked Subsidy Scheme",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "The four distinct verticals of the Housing for All (Urban) Mission under PMAY-U are Affordable Housing in Partnership",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "The four distinct verticals of the Housing for All (Urban) Mission under PMAY-U are Beneficiary-led individual house construction or enhancement",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "temporally_current"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Claim extraction/decomposition failure",
+    "secondary_factor": "D8 aggregation failure",
+    "diagnostic_notes": "Claim over-decomposed into 5 atomic subclaims. While main proposition was supported, peripheral subclaim had missing evidence, demoting whole claim under conjunction rule.",
+    "gold_rationale": "PMAYU_2021_GUIDELINES paragraph 1.3 explicitly details the four mission verticals: ISSR, CLSS, AHP, and BLC.",
+    "processing_time_s": 3.54,
+    "tokens": {
+      "input": 8123,
+      "output": 2228,
+      "total": 10351
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-005",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "Under PMAY-U guidelines, houses constructed must be owned solely by the female head of the household or in the joint name of the male head and his wife.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Under PMAY-U guidelines, houses constructed must be owned solely by the female head of the household.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      },
+      {
+        "text": "Under PMAY-U guidelines, houses constructed must be owned in the joint name of the male head and his wife.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "NLI failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "Model over-applied an exclusion clause or negative phrasing in retrieved text to refute a legitimate general entitlement.",
+    "gold_rationale": "PMAYU_2021_GUIDELINES explicitly provides that houses should be registered in the name of the female head or in joint names.",
+    "processing_time_s": 309.34,
+    "tokens": {
+      "input": 3919,
+      "output": 1090,
+      "total": 5009
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-007",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Houses constructed under PMAY-U must have basic civic infrastructure facilities like water supply, sanitation, sewerage, road, and electricity.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Houses constructed under PMAY-U must have basic civic infrastructure facilities like water supply, sanitation, sewerage, road, and electricity.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMAYU_2021_GUIDELINES states that all houses constructed under the Mission should have basic physical and social infrastructure like water, sanitation, and electricity.",
+    "processing_time_s": 124.16,
+    "tokens": {
+      "input": 2359,
+      "output": 430,
+      "total": 2789
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-008",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under the In-situ Slum Redevelopment vertical of PMAY-U, Central Assistance of Rs. 1 lakh per house on average is admissible for all eligible slum dwellers.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under the In-situ Slum Redevelopment vertical of PMAY-U, Central Assistance of Rs. 1 lakh per house on average is admissible for all eligible slum dwellers.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMAYU_2021_GUIDELINES Chapter 3 specifies Central Assistance of Rs. 1 lakh per house on average for all eligible slum dwellers in ISSR projects.",
+    "processing_time_s": 218.72,
+    "tokens": {
+      "input": 2441,
+      "output": 633,
+      "total": 3074
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-009",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "Under the Affordable Housing in Partnership (AHP) vertical of PMAY-U 2021, Central Assistance of Rs. 1.5 lakh per EWS house is provided.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under the Affordable Housing in Partnership (AHP) vertical of PMAY-U 2021, Central Assistance of Rs. 1.5 lakh per EWS house is provided.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Multi-claim decomposition produced subclaims with differing polarities; D8 aggregated the cross-subclaim variance into answer-level CONFLICTING_EVIDENCE instead of weighting the primary fact.",
+    "gold_rationale": "PMAYU_2021_GUIDELINES Chapter 5 provides Central Assistance of Rs. 1.5 lakh per EWS house under AHP projects.",
+    "processing_time_s": 177.01,
+    "tokens": {
+      "input": 2530,
+      "output": 560,
+      "total": 3090
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-010",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "Under the Beneficiary-led individual house construction (BLC) vertical of PMAY-U 2021, Central Assistance is Rs. 1.5 lakh per eligible beneficiary.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under the Beneficiary-led individual house construction (BLC) vertical of PMAY-U 2021, Central Assistance is Rs. 1.5 lakh per eligible beneficiary.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction",
+          "numerical_or_factual_mismatch"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "NLI failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "Model over-applied an exclusion clause or negative phrasing in retrieved text to refute a legitimate general entitlement.",
+    "gold_rationale": "PMAYU_2021_GUIDELINES Chapter 6 provides Central Assistance of Rs. 1.5 lakh per eligible EWS beneficiary under BLC.",
+    "processing_time_s": 159.82,
+    "tokens": {
+      "input": 2580,
+      "output": 522,
+      "total": 3102
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-011",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "Under PMAY-U 2021 guidelines, an Economically Weaker Section (EWS) household is defined as having an annual income up to Rs. 3,00,000.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under PMAY-U 2021 guidelines, an Economically Weaker Section (EWS) household is defined as having an annual income up to Rs. 3,00,000.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction",
+          "numerical_or_factual_mismatch"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "NLI failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "Model over-applied an exclusion clause or negative phrasing in retrieved text to refute a legitimate general entitlement.",
+    "gold_rationale": "PMAYU_2021_GUIDELINES paragraph 2.1 defines EWS households as those having an annual income up to Rs. 3,00,000.",
+    "processing_time_s": 152.63,
+    "tokens": {
+      "input": 2525,
+      "output": 498,
+      "total": 3023
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-012",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under PMAY-U 2021 guidelines, Low Income Group (LIG) households are defined as having an annual income between Rs. 3,00,001 and Rs. 6,00,000.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under PMAY-U 2021 guidelines, Low Income Group (LIG) households are defined as having an annual income between Rs. 3,00,001 and Rs. 6,00,000.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMAYU_2021_GUIDELINES paragraph 2.1 defines LIG households as having an annual income between Rs. 3,00,001 and Rs. 6,00,000.",
+    "processing_time_s": 149.9,
+    "tokens": {
+      "input": 2710,
+      "output": 441,
+      "total": 3151
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-014",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "PARTIALLY_SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "PMAY-U provides Central Assistance of Rs. 1.5 lakh for BLC, and also pays for free gold ornaments during the griha pravesh ceremony.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "PMAY-U provides Central Assistance of Rs. 1.5 lakh for BLC",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "PMAY-U pays for free gold ornaments during the griha pravesh ceremony",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U 2.0 Scheme Guidelines (September 2024)",
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Supporting subclause evidence not matched or retrieved.",
+    "gold_rationale": "The Rs. 1.5 lakh Central Assistance for BLC is supported, but free gold ornaments for housewarming are entirely absent from guidelines.",
+    "processing_time_s": 281.48,
+    "tokens": {
+      "input": 4104,
+      "output": 915,
+      "total": 5019
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-017",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under PMAY-U BLC vertical, beneficiaries must submit land ownership documents and building plans to the Urban Local Body for approval.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Under PMAY-U BLC vertical, beneficiaries must submit land ownership documents to the Urban Local Body for approval.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "Under PMAY-U BLC vertical, beneficiaries must submit building plans to the Urban Local Body for approval.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)",
+      "PMAY-U 2.0 Scheme Guidelines (September 2024)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMAYU_2021_GUIDELINES Chapter 6 requires beneficiaries to have land patta/ownership and submit building plans to ULB.",
+    "processing_time_s": 315.12,
+    "tokens": {
+      "input": 3951,
+      "output": 990,
+      "total": 4941
+    }
+  },
+  {
+    "case_id": "BENCH-PMA-018",
+    "scheme": "PM Awas Yojana Urban",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under PMAY-U, houses constructed must incorporate disaster-resistant structural designs meeting National Building Code standards.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Under PMAY-U, houses constructed must incorporate disaster-resistant structural designs",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "disaster-resistant structural designs must meet National Building Code standards",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMAYU_2021_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "retrieved_sources": [
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "Guidelines require all houses to adhere to National Building Code (NBC) standards and disaster resistant design norms.",
+    "processing_time_s": 288.48,
+    "tokens": {
+      "input": 3842,
+      "output": 800,
+      "total": 4642
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-001",
+    "scheme": "PM-KISAN",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "PARTIALLY_SUPPORTED",
+    "claim_text": "Under PM-KISAN, eligible landholder farmer families receive a financial benefit of Rs. 6,000 per year payable in three equal installments of Rs. 2,000 every four months.",
+    "subclaim_count": 4,
+    "subclaims": [
+      {
+        "text": "The PM-KISAN scheme provides a financial benefit of Rs. 6,000 per year.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current",
+          "multi_source_corroboration"
+        ]
+      },
+      {
+        "text": "The PM-KISAN scheme pays the financial benefit in three equal installments.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "Each installment of the PM-KISAN scheme is Rs. 2,000.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      },
+      {
+        "text": "The installments of the PM-KISAN scheme are paid every four months.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMK_2020_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+    ],
+    "retrieved_sources": [
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+      "PM-KISAN official scheme portal"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Claim extraction/decomposition failure",
+    "secondary_factor": "D8 aggregation failure",
+    "diagnostic_notes": "Claim over-decomposed into 4 atomic subclaims. While main proposition was supported, peripheral subclaim had missing evidence, demoting whole claim under conjunction rule.",
+    "gold_rationale": "Verbatim match with PMK_2020_GUIDELINES paragraph 2: Rs. 6000 per year in three equal installments of Rs. 2000 each.",
+    "processing_time_s": 13.45,
+    "tokens": {
+      "input": 6813,
+      "output": 1824,
+      "total": 8637
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-005",
+    "scheme": "PM-KISAN",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "Under PM-KISAN, the financial assistance is transferred directly into the bank accounts of the beneficiaries via Direct Benefit Transfer.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under PM-KISAN, the financial assistance is transferred directly into the bank accounts of the beneficiaries via Direct Benefit Transfer.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMK_2020_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+    ],
+    "retrieved_sources": [
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "NLI failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "Model over-applied an exclusion clause or negative phrasing in retrieved text to refute a legitimate general entitlement.",
+    "gold_rationale": "Guidelines state that the financial benefit will be directly transferred to the bank account of the beneficiary through DBT mode.",
+    "processing_time_s": 136.98,
+    "tokens": {
+      "input": 2358,
+      "output": 471,
+      "total": 2829
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-007",
+    "scheme": "PM-KISAN",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "The Union Cabinet in May 2019 extended the PM-KISAN scheme to all landholding eligible farmer families irrespective of the size of their landholdings.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "The Union Cabinet in May 2019 extended the PM-KISAN scheme to all landholding eligible farmer families",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "The PM-KISAN scheme was extended to farmer families irrespective of the size of their landholdings",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMK_CABINET_2019"
+    ],
+    "gold_titles": [
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+    ],
+    "retrieved_sources": [
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+      "PM-KISAN official scheme portal"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMK_CABINET_2019 details Cabinet approval on 31 May 2019 extending coverage to all farmer families irrespective of landholding size.",
+    "processing_time_s": 451.04,
+    "tokens": {
+      "input": 3806,
+      "output": 1250,
+      "total": 5056
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-009",
+    "scheme": "PM-KISAN",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "The three four-monthly payment periods of PM-KISAN are April-July, August-November, and December-March.",
+    "subclaim_count": 4,
+    "subclaims": [
+      {
+        "text": "The PM-KISAN scheme has three four-monthly payment periods.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "The first payment period of PM-KISAN is April-July.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction",
+          "multi_source_corroboration"
+        ]
+      },
+      {
+        "text": "The second payment period of PM-KISAN is August-November.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      },
+      {
+        "text": "The third payment period of PM-KISAN is December-March.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMK_2020_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+    ],
+    "retrieved_sources": [
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+      "PM-KISAN official scheme portal",
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "NLI failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "Model over-applied an exclusion clause or negative phrasing in retrieved text to refute a legitimate general entitlement.",
+    "gold_rationale": "PMK_2020_GUIDELINES explicitly states the three four-monthly installment periods as April to July, August to November, and December to March.",
+    "processing_time_s": 701.96,
+    "tokens": {
+      "input": 6812,
+      "output": 1938,
+      "total": 8750
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-012",
+    "scheme": "PM-KISAN",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "Under PM-KISAN, e-KYC can be completed using OTP on the official portal or biometric authentication at Common Service Centres.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Under PM-KISAN, e-KYC can be completed using OTP on the official portal",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "Under PM-KISAN, e-KYC can be completed using biometric authentication at Common Service Centres",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMK_HOME"
+    ],
+    "gold_titles": [
+      "PM-KISAN official scheme portal"
+    ],
+    "retrieved_sources": [
+      "PM-KISAN official scheme portal",
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "NLI failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "Model over-applied an exclusion clause or negative phrasing in retrieved text to refute a legitimate general entitlement.",
+    "gold_rationale": "Corroborated by PMK_HOME: OTP based on portal or Biometric based at CSC centers.",
+    "processing_time_s": 342.4,
+    "tokens": {
+      "input": 3798,
+      "output": 989,
+      "total": 4787
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-013",
+    "scheme": "PM-KISAN",
+    "expected_category": "CONTRADICTED",
+    "predicted_category": "PARTIALLY_SUPPORTED",
+    "claim_text": "PM-KISAN allows farmers to complete mandatory e-KYC exclusively by physically submitting notarized paper affidavits to the district collector.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "PM-KISAN allows farmers to complete mandatory e-KYC",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "exclusively by physically submitting notarized paper affidavits to the district collector",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction",
+          "multi_source_corroboration"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMK_HOME"
+    ],
+    "gold_titles": [
+      "PM-KISAN official scheme portal"
+    ],
+    "retrieved_sources": [
+      "PM-KISAN official scheme portal",
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Claim decomposed into true and false elements; D8 aggregated to PARTIALLY_SUPPORTED instead of flagging core contradiction.",
+    "gold_rationale": "Portal states e-KYC is digital: OTP-based online or Biometric-based at CSC centers, not physical notarized affidavits.",
+    "processing_time_s": 351.46,
+    "tokens": {
+      "input": 3751,
+      "output": 897,
+      "total": 4648
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-015",
+    "scheme": "PM-KISAN",
+    "expected_category": "PARTIALLY_SUPPORTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "PM-KISAN pays Rs. 6,000 per year directly to bank accounts, but requires state governments to fund 50 percent of each installment.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "PM-KISAN pays Rs. 6,000 per year directly to bank accounts",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      },
+      {
+        "text": "PM-KISAN requires state governments to fund 50 percent of each installment",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction",
+          "numerical_or_factual_mismatch"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMK_2020_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+    ],
+    "retrieved_sources": [
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+      "PM-KISAN official scheme portal"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Partially supported gold claim synthesized as CONFLICTING_EVIDENCE due to inter-subclaim polarity variance.",
+    "gold_rationale": "The benefit amount is Rs. 6,000, but PM-KISAN is a 100% Central Sector Scheme fully funded by the Central Government, not 50% state funded.",
+    "processing_time_s": 400.89,
+    "tokens": {
+      "input": 3890,
+      "output": 989,
+      "total": 4879
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-016",
+    "scheme": "PM-KISAN",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "Under PM-KISAN, the cutoff date for determination of ownership of landholding for scheme eligibility was initially fixed as 01.02.2019.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "The cutoff date for determination of ownership of landholding for scheme eligibility under PM-KISAN was initially fixed as 01.02.2019.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMK_2020_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+    ],
+    "retrieved_sources": [
+      "PM-KISAN official scheme portal",
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Multi-claim decomposition produced subclaims with differing polarities; D8 aggregated the cross-subclaim variance into answer-level CONFLICTING_EVIDENCE instead of weighting the primary fact.",
+    "gold_rationale": "Guidelines explicitly set the cutoff date for land ownership as 01.02.2019 for eligibility over the 5-year period.",
+    "processing_time_s": 180.56,
+    "tokens": {
+      "input": 2426,
+      "output": 490,
+      "total": 2916
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-017",
+    "scheme": "PM-KISAN",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "The operational guidelines of PM-KISAN were issued by the Ministry of Agriculture & Farmers Welfare.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "The operational guidelines of PM-KISAN were issued by the Ministry of Agriculture & Farmers Welfare.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMK_2020_GUIDELINES"
+    ],
+    "gold_titles": [
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+    ],
+    "retrieved_sources": [
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)",
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+      "PM-KISAN official scheme portal"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "Operational guidelines document title page clearly states Ministry of Agriculture & Farmers' Welfare, Department of Agriculture, Cooperation & Farmers Welfare.",
+    "processing_time_s": 162.47,
+    "tokens": {
+      "input": 2374,
+      "output": 444,
+      "total": 2818
+    }
+  },
+  {
+    "case_id": "BENCH-PMK-019",
+    "scheme": "PM-KISAN",
+    "expected_category": "INSUFFICIENT_EVIDENCE",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "PM-KISAN reimburses solar pump installation costs up to 90 percent for all enrolled farmer families.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "PM-KISAN reimburses solar pump installation costs up to 90 percent",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "numerical_or_factual_mismatch"
+        ]
+      },
+      {
+        "text": "PM-KISAN reimburses solar pump installation costs for all enrolled farmer families",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [],
+    "gold_titles": [],
+    "retrieved_sources": [
+      "PM-KISAN official scheme portal",
+      "Cabinet decision: PM-KISAN extended to all eligible farmer families irrespective of landholding size",
+      "PM-KISAN Revised Operational Guidelines (revised 29 March 2020)"
+    ],
+    "gold_source_retrieved": false,
+    "primary_root_cause": "Contradiction analysis failure",
+    "secondary_factor": "NLI failure",
+    "diagnostic_notes": "Model hallucinated contradiction on out-of-scope or unsupported claim rather than correctly abstaining.",
+    "gold_rationale": "Solar pump subsidies are under PM-KUSUM, not PM-KISAN. The PM-KISAN corpus contains no evidence for solar pump subsidies.",
+    "processing_time_s": 287.81,
+    "tokens": {
+      "input": 3825,
+      "output": 765,
+      "total": 4590
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-003",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "Under PM Ujjwala Yojana, the Central Government provides financial assistance of Rs. 1,600 per connection for a 14.2 kg cylinder.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under PM Ujjwala Yojana, the Central Government provides financial assistance of Rs. 1,600 per connection for a 14.2 kg cylinder.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved",
+          "high_severity_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_FAQ"
+    ],
+    "gold_titles": [
+      "PMUY official Frequently Asked Questions"
+    ],
+    "retrieved_sources": [
+      "PMUY official Frequently Asked Questions",
+      "PMUY 2.0 new connection eligibility and required documents",
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Multi-claim decomposition produced subclaims with differing polarities; D8 aggregated the cross-subclaim variance into answer-level CONFLICTING_EVIDENCE instead of weighting the primary fact.",
+    "gold_rationale": "PMUY_FAQ Q2 states that financial assistance of Rs. 1600 per connection is provided by Government of India.",
+    "processing_time_s": 151.26,
+    "tokens": {
+      "input": 2503,
+      "output": 542,
+      "total": 3045
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-005",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "The Rs. 1,600 financial assistance under PMUY covers cylinder security deposit, pressure regulator, LPG hose, Domestic Gas Consumer Card, and installation charges.",
+    "subclaim_count": 5,
+    "subclaims": [
+      {
+        "text": "The Rs. 1,600 financial assistance under PMUY covers cylinder security deposit",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved",
+          "high_severity_contradiction"
+        ]
+      },
+      {
+        "text": "The Rs. 1,600 financial assistance under PMUY covers pressure regulator",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      },
+      {
+        "text": "The Rs. 1,600 financial assistance under PMUY covers LPG hose",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      },
+      {
+        "text": "The Rs. 1,600 financial assistance under PMUY covers Domestic Gas Consumer Card",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      },
+      {
+        "text": "The Rs. 1,600 financial assistance under PMUY covers installation charges",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_FAQ"
+    ],
+    "gold_titles": [
+      "PMUY official Frequently Asked Questions"
+    ],
+    "retrieved_sources": [
+      "PMUY 2.0 new connection eligibility and required documents",
+      "PMUY official Frequently Asked Questions",
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Multi-claim decomposition produced subclaims with differing polarities; D8 aggregated the cross-subclaim variance into answer-level CONFLICTING_EVIDENCE instead of weighting the primary fact.",
+    "gold_rationale": "PMUY_FAQ Q2 explicitly itemizes the components covered by the Rs. 1600 assistance.",
+    "processing_time_s": 831.24,
+    "tokens": {
+      "input": 8315,
+      "output": 2709,
+      "total": 11024
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-006",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "PARTIALLY_SUPPORTED",
+    "claim_text": "Under Ujjwala 2.0, beneficiaries are provided the first LPG refill and a hotplate (stove) free of cost along with their deposit-free connection.",
+    "subclaim_count": 3,
+    "subclaims": [
+      {
+        "text": "Under Ujjwala 2.0, beneficiaries are provided the first LPG refill free of cost.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved",
+          "high_severity_contradiction"
+        ]
+      },
+      {
+        "text": "Under Ujjwala 2.0, beneficiaries are provided a hotplate (stove) free of cost.",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      },
+      {
+        "text": "Under Ujjwala 2.0, beneficiaries are provided a deposit-free connection.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "temporally_current"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_2_GUIDANCE"
+    ],
+    "gold_titles": [
+      "PMUY 2.0 new connection eligibility and required documents"
+    ],
+    "retrieved_sources": [
+      "PMUY official Frequently Asked Questions",
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+      "PMUY 2.0 new connection eligibility and required documents",
+      "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Claim extraction/decomposition failure",
+    "secondary_factor": "D8 aggregation failure",
+    "diagnostic_notes": "Claim over-decomposed into 3 atomic subclaims. While main proposition was supported, peripheral subclaim had missing evidence, demoting whole claim under conjunction rule.",
+    "gold_rationale": "PMUY_2_GUIDANCE explicitly states that under Ujjwala 2.0, first refill and hotplate are provided free of cost.",
+    "processing_time_s": 614.49,
+    "tokens": {
+      "input": 5468,
+      "output": 1684,
+      "total": 7152
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-008",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under PMUY, an existing LPG connection in the same household disqualifies the applicant from receiving a new Ujjwala connection.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under PMUY, an existing LPG connection in the same household disqualifies the applicant from receiving a new Ujjwala connection.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_FAQ"
+    ],
+    "gold_titles": [
+      "PMUY official Frequently Asked Questions"
+    ],
+    "retrieved_sources": [
+      "PMUY official Frequently Asked Questions",
+      "PMUY 2.0 new connection eligibility and required documents",
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMUY_FAQ Q1 requires that there should not be any existing LPG connection in the same household.",
+    "processing_time_s": 212.25,
+    "tokens": {
+      "input": 2454,
+      "output": 531,
+      "total": 2985
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-009",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "CONTRADICTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "A single household can hold up to five separate PMUY LPG connections registered across multiple family members.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "A single household can hold up to five separate PMUY LPG connections",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "PMUY LPG connections are registered across multiple family members",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_FAQ"
+    ],
+    "gold_titles": [
+      "PMUY official Frequently Asked Questions"
+    ],
+    "retrieved_sources": [
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+      "PMUY 2.0 new connection eligibility and required documents",
+      "PMUY official Frequently Asked Questions"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "NLI failure",
+    "diagnostic_notes": "Refuting evidence retrieved, but model failed to assert refutation.",
+    "gold_rationale": "The one-connection-per-household rule strictly prohibits multiple connections in the same family.",
+    "processing_time_s": 285.71,
+    "tokens": {
+      "input": 3824,
+      "output": 939,
+      "total": 4763
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-010",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under Ujjwala 2.0, migrant workers can submit a self-declaration as proof of address and family composition if they do not possess a local ration card.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "Under Ujjwala 2.0, migrant workers can submit a self-declaration as proof of address and family composition",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "migrant workers do not possess a local ration card",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_2_GUIDANCE"
+    ],
+    "gold_titles": [
+      "PMUY 2.0 new connection eligibility and required documents"
+    ],
+    "retrieved_sources": [
+      "PMUY 2.0 new connection eligibility and required documents",
+      "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+      "PMUY official Frequently Asked Questions"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMUY_2_GUIDANCE explicitly allows migrants to submit a self-declaration for both family composition and proof of address.",
+    "processing_time_s": 334.49,
+    "tokens": {
+      "input": 3881,
+      "output": 911,
+      "total": 4792
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-011",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONTRADICTED",
+    "claim_text": "Under PMUY, the 7 identified deprivation categories include SC/ST households, PMAY (Gramin), Antyodaya Anna Yojana, Forest Dwellers, Most Backward Classes, Tea and Ex-Tea Garden Tribes, and People residing in River Islands.",
+    "subclaim_count": 7,
+    "subclaims": [
+      {
+        "text": "Under PMUY, the 7 identified deprivation categories include SC/ST households",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "Under PMUY, the 7 identified deprivation categories include PMAY (Gramin)",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      },
+      {
+        "text": "Under PMUY, the 7 identified deprivation categories include Antyodaya Anna Yojana",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      },
+      {
+        "text": "Under PMUY, the 7 identified deprivation categories include Forest Dwellers",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "Under PMUY, the 7 identified deprivation categories include Most Backward Classes",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      },
+      {
+        "text": "Under PMUY, the 7 identified deprivation categories include Tea and Ex-Tea Garden Tribes",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      },
+      {
+        "text": "Under PMUY, the 7 identified deprivation categories include People residing in River Islands",
+        "predicted": "CONTRADICTED",
+        "reasons": [
+          "direct_nli_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_FAQ"
+    ],
+    "gold_titles": [
+      "PMUY official Frequently Asked Questions"
+    ],
+    "retrieved_sources": [
+      "PMUY 2.0 new connection eligibility and required documents",
+      "PMUY official Frequently Asked Questions",
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+      "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+      "PMAY-U Scheme Guidelines (January 2021)"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "NLI failure",
+    "secondary_factor": "Evidence matching failure",
+    "diagnostic_notes": "Model over-applied an exclusion clause or negative phrasing in retrieved text to refute a legitimate general entitlement.",
+    "gold_rationale": "PMUY_FAQ Q1 lists the 7 priority categories eligible for PMUY expansion.",
+    "processing_time_s": 1280.51,
+    "tokens": {
+      "input": 11282,
+      "output": 3206,
+      "total": 14488
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-012",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "PARTIALLY_SUPPORTED",
+    "claim_text": "The initial PMUY scheme was approved by the Cabinet in March 2016 with a budgetary outlay of Rs. 8,000 crore to provide 5 crore LPG connections.",
+    "subclaim_count": 3,
+    "subclaims": [
+      {
+        "text": "The initial PMUY scheme was approved by the Cabinet in March 2016.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      },
+      {
+        "text": "The initial PMUY scheme had a budgetary outlay of Rs. 8,000 crore.",
+        "predicted": "SUPPORTED",
+        "reasons": [
+          "corroborated_by_official_source",
+          "numerical_and_rule_consistent",
+          "temporally_current"
+        ]
+      },
+      {
+        "text": "The initial PMUY scheme was designed to provide 5 crore LPG connections.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_CABINET_2016"
+    ],
+    "gold_titles": [
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+    ],
+    "retrieved_sources": [
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana",
+      "PMUY 2.0 new connection eligibility and required documents",
+      "PMUY official Frequently Asked Questions"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Claim extraction/decomposition failure",
+    "secondary_factor": "D8 aggregation failure",
+    "diagnostic_notes": "Claim over-decomposed into 3 atomic subclaims. While main proposition was supported, peripheral subclaim had missing evidence, demoting whole claim under conjunction rule.",
+    "gold_rationale": "PMUY_CABINET_2016 confirms Cabinet approval in March 2016 with Rs. 8,000 crore outlay to provide 5 crore LPG connections.",
+    "processing_time_s": 229.78,
+    "tokens": {
+      "input": 5375,
+      "output": 1562,
+      "total": 6937
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-013",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "PMUY was formulated and launched by the Ministry of Petroleum and Natural Gas.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "PMUY was formulated and launched by the Ministry of Petroleum and Natural Gas.",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved",
+          "high_severity_contradiction"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_2_GUIDANCE"
+    ],
+    "gold_titles": [
+      "PMUY 2.0 new connection eligibility and required documents"
+    ],
+    "retrieved_sources": [
+      "PMUY 2.0 new connection eligibility and required documents",
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Multi-claim decomposition produced subclaims with differing polarities; D8 aggregated the cross-subclaim variance into answer-level CONFLICTING_EVIDENCE instead of weighting the primary fact.",
+    "gold_rationale": "PMUY_2_GUIDANCE states that the Ministry of Petroleum and Natural Gas (MOPNG) introduced the scheme.",
+    "processing_time_s": 174.42,
+    "tokens": {
+      "input": 2425,
+      "output": 509,
+      "total": 2934
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-015",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "PARTIALLY_SUPPORTED",
+    "predicted_category": "CONFLICTING_EVIDENCE",
+    "claim_text": "PMUY provides Rs. 1,600 assistance for a deposit-free LPG connection, and also provides a lifetime supply of 500 free refills.",
+    "subclaim_count": 2,
+    "subclaims": [
+      {
+        "text": "PMUY provides Rs. 1,600 assistance for a deposit-free LPG connection",
+        "predicted": "CONFLICTING_EVIDENCE",
+        "reasons": [
+          "source_conflict_unresolved"
+        ]
+      },
+      {
+        "text": "PMUY provides a lifetime supply of 50-0 free refills",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_FAQ"
+    ],
+    "gold_titles": [
+      "PMUY official Frequently Asked Questions"
+    ],
+    "retrieved_sources": [
+      "PMUY 2.0 new connection eligibility and required documents",
+      "PMUY official Frequently Asked Questions",
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "D8 aggregation failure",
+    "secondary_factor": "Claim extraction/decomposition failure",
+    "diagnostic_notes": "Partially supported gold claim synthesized as CONFLICTING_EVIDENCE due to inter-subclaim polarity variance.",
+    "gold_rationale": "The Rs. 1600 connection assistance is supported, but PMUY does not provide 500 lifetime free refills (subsequent refills are purchased with targeted subsidy).",
+    "processing_time_s": 310.04,
+    "tokens": {
+      "input": 3897,
+      "output": 1033,
+      "total": 4930
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-018",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "To apply for PMUY, the applicant must have an active bank account linked with their Aadhaar number to facilitate DBT transfers.",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "To apply for PMUY, the applicant must have an active bank account linked with their Aadhaar number to facilitate DBT transfers.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_2_GUIDANCE"
+    ],
+    "gold_titles": [
+      "PMUY 2.0 new connection eligibility and required documents"
+    ],
+    "retrieved_sources": [
+      "PMUY 2.0 new connection eligibility and required documents",
+      "PMUY official Frequently Asked Questions"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMUY_2_GUIDANCE lists Bank Account Number and IFSC code as mandatory documents to receive subsidy.",
+    "processing_time_s": 183.82,
+    "tokens": {
+      "input": 2423,
+      "output": 482,
+      "total": 2905
+    }
+  },
+  {
+    "case_id": "BENCH-PMU-020",
+    "scheme": "PM Ujjwala Yojana",
+    "expected_category": "SUPPORTED",
+    "predicted_category": "INSUFFICIENT_EVIDENCE",
+    "claim_text": "Under PMUY, the motto of the scheme is 'Swachh Indhan, Behtar Jeevan' (Clean Fuel, Better Life).",
+    "subclaim_count": 1,
+    "subclaims": [
+      {
+        "text": "Under PMUY, the motto of the scheme is 'Swachh Indhan, Behtar Jeevan'.",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          "no_relevant_evidence"
+        ]
+      }
+    ],
+    "gold_sources": [
+      "PMUY_2_GUIDANCE"
+    ],
+    "gold_titles": [
+      "PMUY 2.0 new connection eligibility and required documents"
+    ],
+    "retrieved_sources": [
+      "PMUY 2.0 new connection eligibility and required documents",
+      "Cabinet approves continuation of targeted subsidy for PMUY consumers for 2025-26",
+      "Cabinet approves Pradhan Mantri Ujjwala Yojana"
+    ],
+    "gold_source_retrieved": true,
+    "primary_root_cause": "Evidence matching failure",
+    "secondary_factor": "Retrieval failure",
+    "diagnostic_notes": "Gold source was retrieved, but specific paragraph/chunk was either ranked outside top-3 or C4 matcher conservative threshold failed to find explicit entailment.",
+    "gold_rationale": "PMUY_2_GUIDANCE clearly includes the scheme motto: 'Swachh Indhan Behtar Jeevan'.",
+    "processing_time_s": 148.06,
+    "tokens": {
+      "input": 2486,
+      "output": 391,
+      "total": 2877
+    }
+  }
+]

@@ -1,0 +1,37 @@
+arm,gold_category,SUPPORTED,CONTRADICTED,PARTIALLY_SUPPORTED,INSUFFICIENT_EVIDENCE,CONFLICTING_EVIDENCE,TEMPORALLY_UNDETERMINED,gold_support
+Arm 1 (Canonical Enabled),SUPPORTED,25,11,8,10,0,0,54
+Arm 1 (Canonical Enabled),CONTRADICTED,1,26,2,2,0,0,31
+Arm 1 (Canonical Enabled),PARTIALLY_SUPPORTED,1,1,3,1,0,0,6
+Arm 1 (Canonical Enabled),INSUFFICIENT_EVIDENCE,0,2,0,7,0,0,9
+Arm 1 (Canonical Enabled),CONFLICTING_EVIDENCE,0,0,0,0,0,0,0
+Arm 1 (Canonical Enabled),TEMPORALLY_UNDETERMINED,0,0,0,0,0,0,0
+Arm 2 (Canonical Disabled),SUPPORTED,25,11,8,10,0,0,54
+Arm 2 (Canonical Disabled),CONTRADICTED,1,26,2,2,0,0,31
+Arm 2 (Canonical Disabled),PARTIALLY_SUPPORTED,1,1,3,1,0,0,6
+Arm 2 (Canonical Disabled),INSUFFICIENT_EVIDENCE,0,2,0,7,0,0,9
+Arm 2 (Canonical Disabled),CONFLICTING_EVIDENCE,0,0,0,0,0,0,0
+Arm 2 (Canonical Disabled),TEMPORALLY_UNDETERMINED,0,0,0,0,0,0,0
+Arm 3 (Acronym Enabled),SUPPORTED,25,11,8,10,0,0,54
+Arm 3 (Acronym Enabled),CONTRADICTED,1,26,2,2,0,0,31
+Arm 3 (Acronym Enabled),PARTIALLY_SUPPORTED,1,1,3,1,0,0,6
+Arm 3 (Acronym Enabled),INSUFFICIENT_EVIDENCE,0,2,0,7,0,0,9
+Arm 3 (Acronym Enabled),CONFLICTING_EVIDENCE,0,0,0,0,0,0,0
+Arm 3 (Acronym Enabled),TEMPORALLY_UNDETERMINED,0,0,0,0,0,0,0
+Arm 4 (Acronym Disabled),SUPPORTED,18,14,5,12,5,0,54
+Arm 4 (Acronym Disabled),CONTRADICTED,1,28,0,1,1,0,31
+Arm 4 (Acronym Disabled),PARTIALLY_SUPPORTED,2,2,2,0,0,0,6
+Arm 4 (Acronym Disabled),INSUFFICIENT_EVIDENCE,0,2,0,7,0,0,9
+Arm 4 (Acronym Disabled),CONFLICTING_EVIDENCE,0,0,0,0,0,0,0
+Arm 4 (Acronym Disabled),TEMPORALLY_UNDETERMINED,0,0,0,0,0,0,0
+Historical Canonical A0,SUPPORTED,25,11,8,10,0,0,54
+Historical Canonical A0,CONTRADICTED,1,26,2,2,0,0,31
+Historical Canonical A0,PARTIALLY_SUPPORTED,1,1,3,1,0,0,6
+Historical Canonical A0,INSUFFICIENT_EVIDENCE,0,2,0,7,0,0,9
+Historical Canonical A0,CONFLICTING_EVIDENCE,0,0,0,0,0,0,0
+Historical Canonical A0,TEMPORALLY_UNDETERMINED,0,0,0,0,0,0,0
+Historical A2 Disabled,SUPPORTED,18,14,5,12,5,0,54
+Historical A2 Disabled,CONTRADICTED,1,28,0,1,1,0,31
+Historical A2 Disabled,PARTIALLY_SUPPORTED,2,2,2,0,0,0,6
+Historical A2 Disabled,INSUFFICIENT_EVIDENCE,0,2,0,7,0,0,9
+Historical A2 Disabled,CONFLICTING_EVIDENCE,0,0,0,0,0,0,0
+Historical A2 Disabled,TEMPORALLY_UNDETERMINED,0,0,0,0,0,0,0

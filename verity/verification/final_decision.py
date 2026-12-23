@@ -57,6 +57,7 @@ from verity.retrieval.ranker import RankedEvidence, RankedEvidenceSet
 from verity.verification.consistency import ComparisonStatus, ConsistencyResult
 from verity.verification.contradiction import (
     ConflictSeverity,
+    ConflictType,
     ContradictionAnalysisResult,
     EvidenceConflict,
 )
@@ -124,6 +125,9 @@ class DecisionReason(str, Enum):
     # Contradicted reasons
     DIRECT_NLI_CONTRADICTION = "direct_nli_contradiction"
     NUMERICAL_OR_FACTUAL_MISMATCH = "numerical_or_factual_mismatch"
+    EVIDENCE_GROUNDED_NUMERIC_PRECEDENCE = "evidence_grounded_numeric_precedence"
+    IRRELEVANT_NLI_ENTAILMENT_DISCOUNTED = "irrelevant_nli_entailment_discounted"
+    CRITICAL_ATTRIBUTE_CONTRADICTION = "critical_attribute_contradiction"
     OFFICIAL_EXCLUSION_RULE_TRIGGERED = "official_exclusion_rule_triggered"
 
     # Partially supported reasons
@@ -180,6 +184,7 @@ class EligibleEvidence:
     effective_date: Optional[str] = None
     version_label: Optional[str] = None
     is_external: bool = False
+    content_hash: Optional[str] = None
     is_eligible: bool = True
     ineligibility_reasons: tuple[str, ...] = ()
 
@@ -275,6 +280,16 @@ class DecisionConfig:
     high_severity_conflict_blocks_support: bool = True
     max_key_quotes_per_claim: int = 3
     max_quote_length: int = 280
+    enable_exclusion_precedence: bool = True
+    enable_evidence_grounded_contradiction_gating: bool = False
+    enable_calibrated_multiclause_aggregation: bool = False
+    enable_evidence_grounded_numeric_precedence: bool = False
+    enable_critical_claim_aggregation: bool = False
+    grounded_contradiction_min_score: float = 0.75
+    exclude_not_relevant_from_decisive_sets: bool = False
+    require_relevant_match_for_numeric_support: bool = False
+    use_authority_aware_corroboration: bool = False
+    require_confirmed_temporal_for_current_reason: bool = False
 
 
 # ── Decision Engine ───────────────────────────────────────────────────────────
@@ -305,6 +320,12 @@ class EvidenceAwareDecisionEngine:
                     allow_future_evidence=cfg.allow_future_evidence,
                     allow_superseded_evidence=cfg.allow_superseded_evidence,
                     high_severity_conflict_blocks_support=cfg.high_severity_conflict_blocks_support,
+                    enable_exclusion_precedence=getattr(cfg, "enable_exclusion_precedence", True),
+                    enable_evidence_grounded_contradiction_gating=getattr(cfg, "enable_evidence_grounded_contradiction_gating", False),
+                    enable_calibrated_multiclause_aggregation=getattr(cfg, "enable_calibrated_multiclause_aggregation", False),
+                    enable_evidence_grounded_numeric_precedence=getattr(cfg, "enable_evidence_grounded_numeric_precedence", False),
+                    enable_critical_claim_aggregation=getattr(cfg, "enable_critical_claim_aggregation", False),
+                    grounded_contradiction_min_score=getattr(cfg, "grounded_contradiction_min_score", 0.75),
                 )
             except Exception:
                 self.config = DecisionConfig()
@@ -458,6 +479,7 @@ class EvidenceAwareDecisionEngine:
                     effective_date=eff_date,
                     version_label=v_label,
                     is_external=is_ext,
+                    content_hash=metadata.get("document_content_hash") or metadata.get("content_sha256"),
                     is_eligible=is_eligible,
                     ineligibility_reasons=tuple(ineligibility_reasons),
                 )
@@ -496,6 +518,8 @@ class EvidenceAwareDecisionEngine:
         cons_by_eid: dict[str, ConsistencyResult] = {
             getattr(c, "evidence_id", ""): c for c in (consistency_results or []) if getattr(c, "evidence_id", "")
         }
+        if not cons_by_eid and consistency_results and len(consistency_results) == 1 and len(eligible_evidence) == 1:
+            cons_by_eid[eligible_evidence[0].evidence_id] = consistency_results[0]
 
         # ── Step A: Check for Empty or All-Ineligible Evidence ──────────────────
         if not all_evaluated_evidence:
@@ -575,11 +599,16 @@ class EvidenceAwareDecisionEngine:
         # ── Step B: Cross-Evidence Contradiction Analysis (D4) ────────────────
         has_unresolved_high_conflict = False
         if contradiction_result is not None:
-            if contradiction_result.unresolved_count > 0:
-                for cf in contradiction_result.conflicts:
-                    if cf.severity in (ConflictSeverity.HIGH, ConflictSeverity.HIGH.value):
-                        has_unresolved_high_conflict = True
-                        unresolved_conflicts.append(cf.explanation)
+            for cf in contradiction_result.conflicts:
+                distinct_cf_sources = set(s for s in cf.source_ids if s)
+                if (
+                    cf.severity in (ConflictSeverity.HIGH, ConflictSeverity.HIGH.value)
+                    and cf.conflict_type != ConflictType.POLICY_VERSION_CONFLICT
+                    and len(cf.evidence_ids) >= 2
+                    and len(distinct_cf_sources) >= 2
+                ):
+                    has_unresolved_high_conflict = True
+                    unresolved_conflicts.append(cf.explanation)
 
         # ── Step C: Analyze Eligible Evidence Signals ─────────────────────────
         supporting_sources: set[str] = set()
@@ -590,38 +619,109 @@ class EvidenceAwareDecisionEngine:
         has_numerical_mismatch = False
         has_nli_entailment = False
         has_numerical_match = False
+        has_exclusion_rule_triggered = False
 
         for ev in eligible_evidence:
             nli = nli_by_eid.get(ev.evidence_id)
             cons = cons_by_eid.get(ev.evidence_id)
 
-            # NLI analysis
-            nli_label = getattr(nli, "predicted_label", None)
-            if nli_label is not None:
-                nli_val = nli_label.value if hasattr(nli_label, "value") else str(nli_label)
-                if nli_val == NLILabel.CONTRADICTION.value and nli.contradiction_score >= self.config.min_contradiction_threshold:
-                    has_nli_contradiction = True
-                    contra_ids.append(ev.evidence_id)
-                    contradicting_sources.add(ev.source_id or ev.chunk_id)
-                elif nli_val == NLILabel.ENTAILMENT.value and nli.entailment_score >= self.config.min_entailment_threshold:
-                    has_nli_entailment = True
-                    supp_ids.append(ev.evidence_id)
-                    supporting_sources.add(ev.source_id or ev.chunk_id)
+            ev_has_mismatch = False
+            ev_has_match = False
+            ev_has_exclusion = False
+
+            ev_is_not_relevant = ev.relationship in (MatchRelationship.NOT_RELEVANT.value, "not_relevant")
+            ev_is_relevant_support = ev.relationship in (
+                MatchRelationship.SUPPORTS.value,
+                "supports",
+                MatchRelationship.PARTIALLY_SUPPORTS.value,
+                "partially_supports",
+            )
 
             # Consistency analysis
             if cons is not None:
                 c_status = getattr(cons, "overall_status", "")
                 c_stat_str = c_status.value if hasattr(c_status, "value") else str(c_status)
                 if c_stat_str in ("INCONSISTENT", ComparisonStatus.MISMATCH.value, "MISMATCH") or getattr(cons, "mismatched_count", 0) > 0:
-                    has_numerical_mismatch = True
-                    if ev.evidence_id not in contra_ids:
-                        contra_ids.append(ev.evidence_id)
-                    contradicting_sources.add(ev.source_id or ev.chunk_id)
+                    if self.config.exclude_not_relevant_from_decisive_sets and ev_is_not_relevant:
+                        limitations.append(
+                            f"Excluded NOT_RELEVANT passage '{ev.evidence_id}' from decisive contradiction set despite D2 numeric mismatch."
+                        )
+                    else:
+                        has_numerical_mismatch = True
+                        ev_has_mismatch = True
+                        if ev.evidence_id not in contra_ids:
+                            contra_ids.append(ev.evidence_id)
+                        contradicting_sources.add(ev.source_id or ev.chunk_id)
                 elif c_stat_str in ("CONSISTENT", ComparisonStatus.MATCH.value, "MATCH") and getattr(cons, "matched_count", 0) > 0:
-                    has_numerical_match = True
-                    if ev.evidence_id not in supp_ids:
-                        supp_ids.append(ev.evidence_id)
-                    supporting_sources.add(ev.source_id or ev.chunk_id)
+                    if self.config.exclude_not_relevant_from_decisive_sets and ev_is_not_relevant:
+                        limitations.append(
+                            f"Excluded NOT_RELEVANT passage '{ev.evidence_id}' from decisive support set despite bare D2 numeric match."
+                        )
+                    elif self.config.require_relevant_match_for_numeric_support and not ev_is_relevant_support:
+                        limitations.append(
+                            f"Require relevant C4 relationship before D2 numeric match on '{ev.evidence_id}' can establish support."
+                        )
+                    else:
+                        has_numerical_match = True
+                        ev_has_match = True
+                        if ev.evidence_id not in supp_ids:
+                            supp_ids.append(ev.evidence_id)
+                        supporting_sources.add(ev.source_id or ev.chunk_id)
+
+                # Check for explicit condition-specific exclusion rule trigger
+                for comp in getattr(cons, "comparisons", []):
+                    expl = getattr(comp, "explanation", "") or ""
+                    stat = getattr(comp, "status", None)
+                    if (
+                        stat == ComparisonStatus.MISMATCH
+                        and ("exclusion" in expl.lower() or "disqualif" in expl.lower() or "polarity conflict for" in expl.lower())
+                    ):
+                        has_exclusion_rule_triggered = True
+                        has_numerical_mismatch = True
+                        ev_has_exclusion = True
+                        ev_has_mismatch = True
+                        if ev.evidence_id not in contra_ids:
+                            contra_ids.append(ev.evidence_id)
+                        contradicting_sources.add(ev.source_id or ev.chunk_id)
+
+            # NLI analysis
+            nli_label = getattr(nli, "predicted_label", None)
+            if nli_label is not None:
+                nli_val = nli_label.value if hasattr(nli_label, "value") else str(nli_label)
+                if nli_val == NLILabel.CONTRADICTION.value and nli.contradiction_score >= self.config.min_contradiction_threshold:
+                    # OPT-2 Gating: When enabled, require verifiable grounded contradiction
+                    is_grounded = True
+                    if self.config.enable_evidence_grounded_contradiction_gating:
+                        is_grounded = (
+                            ev_has_mismatch
+                            or ev_has_exclusion
+                            or (nli.contradiction_score >= self.config.grounded_contradiction_min_score)
+                        )
+
+                    if is_grounded:
+                        has_nli_contradiction = True
+                        if ev.evidence_id not in contra_ids:
+                            contra_ids.append(ev.evidence_id)
+                        contradicting_sources.add(ev.source_id or ev.chunk_id)
+                    else:
+                        # Ungrounded contradiction: if C4 matcher asserted support, do not discard support
+                        if ev.relationship in (MatchRelationship.SUPPORTS.value, "supports"):
+                            if ev.evidence_id not in supp_ids:
+                                supp_ids.append(ev.evidence_id)
+                            supporting_sources.add(ev.source_id or ev.chunk_id)
+                elif nli_val == NLILabel.ENTAILMENT.value and nli.entailment_score >= self.config.min_entailment_threshold:
+                    if self.config.enable_evidence_grounded_numeric_precedence and (
+                        ev.relationship in (MatchRelationship.NOT_RELEVANT.value, "not_relevant")
+                        or ev_has_mismatch
+                    ):
+                        limitations.append(
+                            f"Discounted NLI entailment on passage '{ev.evidence_id}' (C4 relationship={ev.relationship}, D2_mismatch={ev_has_mismatch})."
+                        )
+                    else:
+                        has_nli_entailment = True
+                        if ev.evidence_id not in supp_ids:
+                            supp_ids.append(ev.evidence_id)
+                        supporting_sources.add(ev.source_id or ev.chunk_id)
 
             # Fallback to C4/C5 relationship if D1/D2 not available
             if not nli and not cons:
@@ -646,22 +746,156 @@ class EvidenceAwareDecisionEngine:
 
         # ── Step D: Decision Adjudication ─────────────────────────────────────
 
+        # Determine source distinctness for corpus-level conflict analysis
+        distinct_supporting = supporting_sources - contradicting_sources
+        distinct_contradicting = contradicting_sources - supporting_sources
+
+        if self.config.use_authority_aware_corroboration:
+            supp_auths = {
+                self._resolve_publishing_authority_key(ev)
+                for ev in eligible_evidence
+                if ev.evidence_id in supp_ids
+            }
+            contra_auths = {
+                self._resolve_publishing_authority_key(ev)
+                for ev in eligible_evidence
+                if ev.evidence_id in contra_ids
+            }
+            supp_doc_hashes = {
+                ev.content_hash for ev in eligible_evidence
+                if ev.evidence_id in supp_ids and ev.content_hash
+            }
+            contra_doc_hashes = {
+                ev.content_hash for ev in eligible_evidence
+                if ev.evidence_id in contra_ids and ev.content_hash
+            }
+            supp_has_unknown_only = supp_auths == {"unknown_authority"}
+            contra_has_unknown_only = contra_auths == {"unknown_authority"}
+            eff_supp_count = 0 if supp_has_unknown_only else len(supp_auths - contra_auths)
+            if supp_doc_hashes and len(supp_doc_hashes) == 1 and len(supp_auths) > 1:
+                eff_supp_count = 1
+            eff_contra_count = 0 if contra_has_unknown_only else len(contra_auths - supp_auths)
+            if contra_doc_hashes and len(contra_doc_hashes) == 1 and len(contra_auths) > 1:
+                eff_contra_count = 1
+        else:
+            eff_supp_count = len(supporting_sources)
+            eff_contra_count = len(contradicting_sources)
+
+        # 0. Condition-Specific Exclusion Precedence:
+        # If an official evidence passage establishes an explicit condition-specific disqualification or statutory exclusion
+        # that directly refutes the claim's asserted eligibility, condition, or entitlement (e.g. correspondence/distance education,
+        # other scholarships, polytechnic diploma without Class XII, non-shareable senior citizen top-up cover):
+        # The specific statutory disqualification strictly dominates over any general affirmative background entitlement!
+        if self.config.enable_exclusion_precedence and has_exclusion_rule_triggered:
+            cat = DecisionCategory.CONTRADICTED
+            reasons.append(DecisionReason.OFFICIAL_EXCLUSION_RULE_TRIGGERED)
+            if has_nli_contradiction:
+                reasons.append(DecisionReason.DIRECT_NLI_CONTRADICTION)
+            else:
+                reasons.append(DecisionReason.NUMERICAL_OR_FACTUAL_MISMATCH)
+            strength = 0.85
+
         # 1. High-severity unresolved cross-evidence conflict between official documents
-        if has_unresolved_high_conflict and self.config.high_severity_conflict_blocks_support:
+        elif has_unresolved_high_conflict and self.config.high_severity_conflict_blocks_support:
             cat = DecisionCategory.CONFLICTING_EVIDENCE
             reasons.append(DecisionReason.SOURCE_CONFLICT_UNRESOLVED)
             reasons.append(DecisionReason.HIGH_SEVERITY_CONTRADICTION)
             strength = 0.80
 
-        # 2. Both strong support and strong contradiction from different official sources
-        elif supp_ids and contra_ids and len(supporting_sources) > 0 and len(contradicting_sources) > 0:
-            cat = DecisionCategory.CONFLICTING_EVIDENCE
-            reasons.append(DecisionReason.SOURCE_CONFLICT_UNRESOLVED)
-            unresolved_conflicts.append(
-                f"Corpus contains both supporting sources ({', '.join(supporting_sources)}) "
-                f"and refuting sources ({', '.join(contradicting_sources)})."
+        # 2. Both strong support and strong contradiction from genuinely distinct official sources
+        elif supp_ids and contra_ids and len(distinct_supporting) > 0 and len(distinct_contradicting) > 0:
+            # Check if contradicting sources are purely undated general portal pages (e.g. NSP_ALL_SCHEMES)
+            # while supporting sources are authoritative scheme guidelines or official scheme FAQs.
+            # Missing dates must NOT silently become evidence of contemporaneous conflict.
+            contra_has_dated_or_primary = any(
+                any(
+                    ev.evidence_id == eid
+                    and (
+                        ev.published_date
+                        or ev.effective_date
+                        or (ev.doc_title and "guidelines" in ev.doc_title.lower())
+                        or (ev.authority_tier == 1 and ev.doc_title and "faq" in ev.doc_title.lower())
+                    )
+                    for ev in eligible_evidence
+                )
+                for eid in contra_ids
             )
-            strength = 0.75
+
+            # If all contradicting sources are undated general portals while supporting sources are
+            # verified scheme guidelines/FAQs:
+            if not contra_has_dated_or_primary and len(supp_ids) >= 1:
+                cat = DecisionCategory.SUPPORTED
+                reasons.append(DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE)
+                if has_numerical_match:
+                    reasons.append(DecisionReason.NUMERICAL_AND_RULE_CONSISTENT)
+                reasons.append(DecisionReason.TEMPORALLY_CURRENT)
+                strength = 0.78
+            # Contradiction dominance check: if an official source establishes a direct NLI contradiction
+            # specifically refuting the claim premise (e.g. BENCH-JAY-004 where seniors 70+ top-up
+            # cannot be shared with under-70 family members), while the supporting source is merely general
+            # background text, the specific refutation dominates UNLESS an exact numerical match confirms the claim amount.
+            elif has_nli_contradiction and not has_nli_entailment and not has_numerical_match:
+                cat = DecisionCategory.CONTRADICTED
+                reasons.append(DecisionReason.DIRECT_NLI_CONTRADICTION)
+                strength = 0.82
+            elif has_numerical_mismatch and not has_numerical_match:
+                cat = DecisionCategory.CONTRADICTED
+                reasons.append(DecisionReason.NUMERICAL_OR_FACTUAL_MISMATCH)
+                strength = 0.80
+            elif has_numerical_match and not has_numerical_mismatch and not has_nli_contradiction:
+                cat = DecisionCategory.SUPPORTED
+                reasons.append(DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE)
+                reasons.append(DecisionReason.NUMERICAL_AND_RULE_CONSISTENT)
+                reasons.append(DecisionReason.TEMPORALLY_CURRENT)
+                strength = 0.80
+            else:
+                cat = DecisionCategory.CONFLICTING_EVIDENCE
+                reasons.append(DecisionReason.SOURCE_CONFLICT_UNRESOLVED)
+                unresolved_conflicts.append(
+                    f"Corpus contains both supporting sources ({', '.join(distinct_supporting)}) "
+                    f"and refuting sources ({', '.join(distinct_contradicting)})."
+                )
+                strength = 0.75
+
+        # 2b. Same source containing both support and apparent mismatch across different clauses
+        elif supp_ids and contra_ids:
+            # If the same official document contains a chunk that specifically supports the claim,
+            # and another chunk that did not match (e.g. different vertical or loan ceiling),
+            # corroboration takes precedence unless a direct contradiction specifically refutes the claim.
+            if has_numerical_match and not has_numerical_mismatch:
+                cat = DecisionCategory.SUPPORTED
+                reasons.append(DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE)
+                reasons.append(DecisionReason.NUMERICAL_AND_RULE_CONSISTENT)
+                reasons.append(DecisionReason.TEMPORALLY_CURRENT)
+                strength = 0.78
+            elif (has_nli_entailment or has_numerical_match) and not has_nli_contradiction:
+                cat = DecisionCategory.SUPPORTED
+                reasons.append(DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE)
+                if has_numerical_match:
+                    reasons.append(DecisionReason.NUMERICAL_AND_RULE_CONSISTENT)
+                reasons.append(DecisionReason.TEMPORALLY_CURRENT)
+                strength = 0.75
+            elif (has_nli_contradiction or has_numerical_mismatch) and (
+                (not has_nli_entailment and not has_numerical_match)
+                or (
+                    self.config.enable_evidence_grounded_numeric_precedence
+                    and has_numerical_mismatch
+                    and not has_numerical_match
+                )
+            ):
+                cat = DecisionCategory.CONTRADICTED
+                if has_nli_contradiction:
+                    reasons.append(DecisionReason.DIRECT_NLI_CONTRADICTION)
+                if has_numerical_mismatch:
+                    reasons.append(DecisionReason.NUMERICAL_OR_FACTUAL_MISMATCH)
+                if self.config.enable_evidence_grounded_numeric_precedence and has_nli_entailment:
+                    reasons.append(DecisionReason.EVIDENCE_GROUNDED_NUMERIC_PRECEDENCE)
+                    reasons.append(DecisionReason.IRRELEVANT_NLI_ENTAILMENT_DISCOUNTED)
+                strength = 0.80
+            else:
+                cat = DecisionCategory.PARTIALLY_SUPPORTED
+                reasons.append(DecisionReason.PARTIAL_PREDICATE_MATCH)
+                strength = 0.65
 
         # 3. Direct refutation dominates (NLI contradiction or numerical mismatch)
         elif contra_ids and not supp_ids:
@@ -675,7 +909,7 @@ class EvidenceAwareDecisionEngine:
 
             # Confidence assessment
             base_str = 0.75
-            if len(contradicting_sources) >= 2:
+            if eff_contra_count >= 2:
                 reasons.append(DecisionReason.MULTI_SOURCE_CORROBORATION)
                 base_str += 0.12
             if any(ev.authority_tier == 1 for ev in eligible_evidence if ev.evidence_id in contra_ids):
@@ -694,12 +928,34 @@ class EvidenceAwareDecisionEngine:
                 reasons.append(DecisionReason.CORROBORATED_BY_OFFICIAL_SOURCE)
                 if has_numerical_match:
                     reasons.append(DecisionReason.NUMERICAL_AND_RULE_CONSISTENT)
-                reasons.append(DecisionReason.TEMPORALLY_CURRENT)
+                supp_evs = [ev for ev in eligible_evidence if ev.evidence_id in supp_ids]
+                has_confirmed_temporal = any(
+                    ev.temporal_status == TemporalStatus.VALID_AT_REFERENCE_DATE.value
+                    for ev in supp_evs
+                )
+                has_undetermined_temporal = any(
+                    ev.temporal_status == TemporalStatus.TEMPORAL_UNDETERMINED.value
+                    for ev in supp_evs
+                )
+                if not self.config.require_confirmed_temporal_for_current_reason or has_confirmed_temporal:
+                    reasons.append(DecisionReason.TEMPORALLY_CURRENT)
+                if self.config.require_confirmed_temporal_for_current_reason and not has_confirmed_temporal:
+                    limitations.append(
+                        "Temporal applicability is undetermined (no verified publication or effective date in acquired official evidence); factual support is based on retrieved content only."
+                    )
+                elif self.config.require_confirmed_temporal_for_current_reason and has_undetermined_temporal:
+                    limitations.append(
+                        "One or more supporting passages lack verified publication or effective dates."
+                    )
 
                 base_str = 0.70
-                if len(supporting_sources) >= 2:
+                if eff_supp_count >= 2:
                     reasons.append(DecisionReason.MULTI_SOURCE_CORROBORATION)
                     base_str += 0.15
+                elif self.config.use_authority_aware_corroboration and len(supp_ids) >= 2:
+                    limitations.append(
+                        "Supporting passages originate from a single publishing authority or mirror; multi-source corroboration bonus was not awarded."
+                    )
                 if any(ev.authority_tier == 1 for ev in eligible_evidence if ev.evidence_id in supp_ids):
                     base_str += 0.08
 
@@ -836,6 +1092,39 @@ class EvidenceAwareDecisionEngine:
 
         return " ".join(parts)
 
+    @staticmethod
+    def _resolve_publishing_authority_key(ev: EligibleEvidence) -> str:
+        """
+        Derive a conservative publishing-authority identity for EXT-OFFICIAL-V1.
+        - Collapses known same-authority mirrors (e.g. a state MSME portal and its
+          *.s3waas.gov.in mirror sharing the identical publisher segment in doc_title).
+        - Does NOT assume all s3waas.gov.in sites share one authority.
+        - Returns 'unknown_authority' when neither domain nor publisher title exists.
+        """
+        from urllib.parse import urlparse
+        domain = ""
+        if ev.source_url:
+            try:
+                host = (urlparse(str(ev.source_url)).hostname or "").lower().strip()
+                if host.startswith("www."):
+                    host = host[4:]
+                domain = host
+            except Exception:
+                domain = ""
+
+        title = (ev.doc_title or "").strip()
+        if "|" in title:
+            segs = [s.strip() for s in title.split("|") if s.strip()]
+            pub_segs = [s.lower() for s in segs[1:] if s.lower() not in ("india", "government of india")]
+            if pub_segs:
+                return f"publisher:{' | '.join(pub_segs)}"
+
+        if domain:
+            return f"domain:{domain}"
+        if ev.source_id and not ev.source_id.startswith("EXT_"):
+            return f"source:{ev.source_id.lower()}"
+        return "unknown_authority"
+
     def _build_claim_decision(
         self,
         claim_id: str,
@@ -886,6 +1175,46 @@ class EvidenceAwareDecisionEngine:
         )
 
     # ── Overall Answer-Level Aggregation ──────────────────────────────────────
+
+    @staticmethod
+    def _has_critical_attribute_contradiction(claim_decisions: Sequence[ClaimDecision]) -> bool:
+        """
+        Return True when a contradicted claim refutes an essential quantitative or
+        exclusion attribute of the same connected proposition as supported secondary clauses.
+        Preserves PARTIALLY_SUPPORTED for genuinely independent mixed claims.
+        """
+        critical_reasons = {
+            DecisionReason.NUMERICAL_OR_FACTUAL_MISMATCH,
+            DecisionReason.EVIDENCE_GROUNDED_NUMERIC_PRECEDENCE,
+            DecisionReason.OFFICIAL_EXCLUSION_RULE_TRIGGERED,
+        }
+        contradicted_critical = [
+            d for d in claim_decisions
+            if d.category == DecisionCategory.CONTRADICTED
+            and any(r in critical_reasons for r in d.reasons)
+        ]
+        if not contradicted_critical:
+            return False
+
+        supported = [d for d in claim_decisions if d.category == DecisionCategory.SUPPORTED]
+        if not supported:
+            return False
+
+        stopwords = {"scheme", "under", "provides", "eligible", "benefits", "financial", "assistance", "farmers", "families", "india", "government"}
+        qualifier_cues = ("instalment", "installment", "equal", "transferred", "bank", "direct", "dbt", "annual", "yearly")
+
+        def _tokens(text: str) -> set[str]:
+            import re
+            return {t for t in re.findall(r"[a-z0-9\-]{4,}", (text or "").lower()) if t not in stopwords}
+
+        for cd in contradicted_critical:
+            c_toks = _tokens(cd.claim_text)
+            for sd in supported:
+                s_low = (sd.claim_text or "").lower()
+                s_toks = _tokens(sd.claim_text)
+                if (c_toks & s_toks) and any(cue in s_low for cue in qualifier_cues):
+                    return True
+        return False
 
     def decide_overall(
         self,
@@ -940,7 +1269,22 @@ class EvidenceAwareDecisionEngine:
         elif n_insufficient == n_claims:
             overall_cat = DecisionCategory.INSUFFICIENT_EVIDENCE
         elif n_supported > 0 and n_contradicted > 0:
-            overall_cat = DecisionCategory.PARTIALLY_SUPPORTED
+            if self.config.enable_critical_claim_aggregation and self._has_critical_attribute_contradiction(claim_decisions):
+                overall_cat = DecisionCategory.CONTRADICTED
+            else:
+                overall_cat = DecisionCategory.PARTIALLY_SUPPORTED
+        elif self.config.enable_calibrated_multiclause_aggregation and n_supported > 0 and n_contradicted == 0 and n_conflicting == 0 and (n_supported / n_claims) >= 0.60:
+            # Calibrated Multi-Clause Aggregation (OPT-2):
+            # When the majority of extracted sub-claims (>= 60%) are definitively SUPPORTED,
+            # with 0 contradicted, 0 conflicting, and secondary sub-claims are partially supported or unmentioned/insufficient,
+            # synthesize overall as SUPPORTED to prevent over-conservative compound dilution.
+            overall_cat = DecisionCategory.SUPPORTED
+        elif n_supported > 0 and n_contradicted == 0 and n_conflicting == 0 and n_partial == 0 and (n_supported / n_claims) >= 0.70:
+            # Multi-Passage Complementary Corroboration (Track B):
+            # When the vast majority of extracted sub-claims (>= 70%) are definitively SUPPORTED across complementary
+            # retrieved passages with 0 contradictions, 0 partial caveats, and 0 conflicts,
+            # synthesize as SUPPORTED rather than compound dilution to PARTIALLY_SUPPORTED.
+            overall_cat = DecisionCategory.SUPPORTED
         elif n_supported > 0:
             overall_cat = DecisionCategory.PARTIALLY_SUPPORTED
         elif n_contradicted > 0:

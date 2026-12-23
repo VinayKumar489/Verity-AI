@@ -1,0 +1,7 @@
+Stage,Component,Observed_or_Estimated,Duration_s,Notes
+Total End-to-End,VerificationService.verify_answer,OBSERVED (DB processing_time_ms),626.05,626049.95 ms recorded for run 27d76238-b112-4226-94cc-000a7f68027a
+C4 Claim Matching (Claim 1),ClaimEvidenceMatcher.match (cache f929ff65af29),OBSERVED (Ollama cache usage),254.15,"1703 prompt tokens (49.30s), 640 output tokens (204.70s), ~3.13 tok/s CPU"
+C1 + C2 (x2) + C4 (Claim 0) + C3 + D1-D7 + DB,Remaining pipeline stages,RESIDUAL (Total - C4_Claim1),371.90,Uninstrumented per-stage split; dominated by sequential Ollama calls on CPU
+C3 Retrieval + Embedding,EmbeddingModel + FAISS IndexFlatIP,UNINSTRUMENTED_IN_RUN,N/A,"multilingual-e5-small + 1,114-chunk FAISS; CPU sub-second to few seconds after load"
+D1 NLI Verification,cross-encoder/nli-deberta-v3-small,UNINSTRUMENTED_IN_RUN,N/A,10 claim-evidence pairs (2 claims x 5 passages) on CPU
+D2-D8 Deterministic Stages & DB Persist,Python rule engines + PostgreSQL,UNINSTRUMENTED_IN_RUN,N/A,Pure Python + SQLAlchemy transaction; sub-second

@@ -86,3 +86,24 @@ class BaseLLMClient(ABC):
         Parsed JSON (dict) when json_mode=True, otherwise raw text string.
         """
 
+    def reset_token_usage(self) -> None:
+        """Reset session or case-level accumulated token telemetry counters."""
+        pass
+
+    def get_token_usage(self) -> dict[str, int | None]:
+        """
+        Return token usage statistics if supported, otherwise null values.
+
+        Returns
+        -------
+        dict with keys 'input_tokens', 'output_tokens', 'total_tokens'.
+        """
+        return {
+            "input_tokens": None,
+            "output_tokens": None,
+            "total_tokens": None,
+            "prompt_tokens": None,
+            "completion_tokens": None,
+        }
+
+

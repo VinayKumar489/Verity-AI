@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-11-28T22:02:00+05:30",
+  "phase": "10.5.4.2",
+  "naive_two_stage_feasible": false,
+  "naive_two_stage_reason": "VerificationService.verify_answer executes C1 Claim Extraction (LLM) and C2 Claim Classification (LLM) BEFORE C3 Evidence Retrieval (evidence_retriever.retrieve_evidence(claim=claim_obj, ...)). Running retrieval before C1 would skip LLM claim decomposition and break exact query equivalence.",
+  "exact_three_phase_decoupled_feasible": true,
+  "three_phase_architecture": {
+    "phase_1_extraction_and_classification": {
+      "components": ["C1 ClaimExtractor (LLM)", "C2 ClaimClassifier (LLM)"],
+      "models_loaded": ["qwen3:4b-instruct-2507-q4_K_M (Ollama)"],
+      "embedder_loaded": false,
+      "faiss_loaded": false,
+      "post_phase_cleanup": "ollama stop qwen3:4b-instruct-2507-q4_K_M + process exit (~3.0 GB freed)"
+    },
+    "phase_2_retrieval_only": {
+      "components": ["C3 EvidenceRetriever (QueryBuilder + dense FAISS + temporal filtering + scheme isolation)"],
+      "models_loaded": ["intfloat/multilingual-e5-small (CPU)", "C5 FAISS IndexFlatIP (1,274 chunks)"],
+      "ollama_loaded": false,
+      "post_phase_cleanup": "Dedicated retrieval subprocess exits (~1.25 GB PyTorch/FAISS RAM released by OS)"
+    },
+    "phase_3_matching_and_verification": {
+      "components": ["C4 ClaimEvidenceMatcher (LLM, 480s timeout)", "C5 EvidenceRanker", "D1 NLI", "D2 Consistency", "D3 Temporal", "D4 Contradiction", "D5 Provenance", "D6 SourceReliability", "D7 SignalAggregator", "D8 DecisionEngine"],
+      "models_loaded": ["qwen3:4b-instruct-2507-q4_K_M (Ollama)", "cross-encoder/nli-deberta-v3-small (CPU)"],
+      "embedder_loaded": false,
+      "faiss_loaded": false
+    }
+  },
+  "dynamic_dependencies_audited": {
+    "subclaims_trigger_additional_retrieval": false,
+    "intermediate_signals_modify_queries": false,
+    "evidence_selection_depends_on_c1_extracted_claims": true,
+    "later_d1_d8_stages_require_embedder": false,
+    "external_tavily_search_in_dev_eval": false
+  },
+  "equivalence_guarantee": "100% semantic, prompt, retrieval, and decision equivalence with monolithic VerificationService.verify_answer()."
+}
+

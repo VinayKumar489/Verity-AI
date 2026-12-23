@@ -1,0 +1,106 @@
+{
+  "step": "9.2.11.16",
+  "audit_name": "A4.2 Independent Result Audit, Deterministic Metric Reconciliation, and Architectural Synthesis",
+  "timestamp_iso": "2026-11-25T14:45:00+05:30",
+  "audit_verdict": "VERIFIED WITH CORRECTED METRICS",
+  "architecture_recommendation": "KEEP ENABLED \u2014 VERIFIED DEFENSIVE RECOVERY MECHANISM",
+  "frozen_artifacts_verification": {
+    "canonical_dev_benchmark": {
+      "path": "data\\evaluation\\benchmark_dataset.jsonl",
+      "sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "expected_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "PASS"
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data\\evaluation\\benchmark_dataset_cohort_b_acronym.jsonl",
+      "sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "expected_sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "status": "PASS"
+    },
+    "historical_canonical_a0": {
+      "path": "data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "expected_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "PASS"
+    },
+    "source_registry": {
+      "path": "data\\sources.csv",
+      "sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "expected_sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "status": "PASS"
+    },
+    "faiss_index": {
+      "path": "data\\vector_store\\faiss.index",
+      "sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "expected_sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "status": "PASS"
+    },
+    "chunk_metadata": {
+      "path": "data\\vector_store\\chunks.json",
+      "sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "expected_sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "status": "PASS"
+    }
+  },
+  "evaluation_artifacts_verification": {
+    "arm1": {
+      "path": "data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_canonical_enabled.jsonl",
+      "sha256": "2c1d03ae47b54bdffc88540bb844f5b67072184125d2bb9e4b825e4e66a69a0c",
+      "record_count": 100,
+      "manifest_fingerprint": "ecc66bcea2705ef7",
+      "manifest_sha256": "fc15c2516b36dbabdf5e6b10030456ce4f19c5c24b3aedb87938d8ab50db32b7"
+    },
+    "arm2": {
+      "path": "data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_canonical_disabled.jsonl",
+      "sha256": "fabb5ad0cab704726206681f2ac4b76b3ae586c8d5b58a9288fb3662918b5e77",
+      "record_count": 100,
+      "manifest_fingerprint": "18d89cb083a7deb5",
+      "manifest_sha256": "1af378cf4002ee0faec61840ab6eeb2c4beb76242c86bcdd3cacc636afd20b01"
+    },
+    "arm3": {
+      "path": "data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_metadata_loss_enabled.jsonl",
+      "sha256": "1cbfb5248552578a2e9e8e4a3ace7419c1eac7b845660e22dd2fde3a29bb6abd",
+      "record_count": 100,
+      "manifest_fingerprint": "dbdd0a9b98569693",
+      "manifest_sha256": "a5e742b559481717ee0f2589860793235cb2907c9619895ae6a3ccea3802c841"
+    },
+    "arm4": {
+      "path": "data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_15_A4_2_metadata_loss_disabled.jsonl",
+      "sha256": "6daf2a43d7770608890a43ce084df35aec522f3dcae81e2dc6485344752639f7",
+      "record_count": 100,
+      "manifest_fingerprint": "52110a5c18ce976f",
+      "manifest_sha256": "334a7e3b4b7bb4e74ac986cc7dd796504a781b09e87c36d21e8954f60bc4361d"
+    }
+  },
+  "authoritative_metrics_summary": {
+    "canonical_arms_1_and_2": {
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "active_macro_f1": 0.5371,
+      "fixed_6class_macro_f1": 0.358,
+      "weighted_f1": 0.6228
+    },
+    "stress_arms_3_and_4": {
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6449,
+      "active_macro_f1": 0.5371,
+      "fixed_6class_macro_f1": 0.358,
+      "weighted_f1": 0.6228
+    },
+    "mcnemar_exact_p_arm3_vs_arm4": 1.0,
+    "newcombe_95_ci_diff": [
+      -0.0081,
+      0.0081
+    ]
+  },
+  "deliverables_generated": [
+    "research\\reports\\step_9_2_11_16_A4_2_authoritative_metrics.json",
+    "research\\reports\\step_9_2_11_16_A4_2_confusion_matrices.csv",
+    "research\\reports\\step_9_2_11_16_A4_2_discrepancy_ledger.csv",
+    "research\\reports\\step_9_2_11_16_A4_2_temporal_safety_analysis.csv",
+    "research\\reports\\step_9_2_11_16_A4_2_fingerprint_reconciliation.json",
+    "research\\reports\\step_9_2_11_16_consolidated_ablation_ledger.json",
+    "research\\reports\\step_9_2_11_16_A4_2_audit_manifest.json",
+    "docs/research/step_9_2_11_16_A4_2_independent_result_audit.md"
+  ]
+}

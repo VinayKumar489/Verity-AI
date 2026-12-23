@@ -1,0 +1,13 @@
+{
+  "phase": "11.8.4",
+  "test_id": "TEST_F",
+  "status": "SKIPPED",
+  "reason": "No grounded short atomic claim produced by Tests B/C.",
+  "job_submissions": 0,
+  "http_202_verified": false,
+  "notes": [
+    "Tests B and C returned INSUFFICIENT_EVIDENCE with 0 citations due to acquisition size/network failures.",
+    "Tests D and E raised FrozenInstanceError in verity/search/external_policy_service.py before reaching generation or verification.",
+    "HTTP 202 background verification job submission for EXTERNAL_OFFICIAL should be re-run after resolving FrozenInstanceError and acquisition blockers."
+  ]
+}

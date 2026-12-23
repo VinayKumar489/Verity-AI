@@ -1,0 +1,15 @@
+{
+  "baseline_id": "B6",
+  "baseline_name": "Standard RAG",
+  "timestamp": "2026-11-26T06:00:54Z",
+  "total_cases": 100,
+  "output_file": "data/evaluation/results/eval_dev_step_10_4_1_B6_standard_rag_corrected.jsonl",
+  "output_sha256": "f587df9162b0fed089f32f8ebd40e6b7281e325d9dc7be554fb74232a99ce8da",
+  "model_name": "qwen3:4b-instruct-2507-q4_K_M",
+  "top_k_evidence": 3,
+  "cache_dir": "cache/comparative_b6_corrected",
+  "vector_store_dir": "data/vector_store",
+  "vector_store_chunks": 1114,
+  "vector_store_dim": 384,
+  "prompt_template_sha256": "ca11bd886ccd68b97c88ccd2bb3e902edae8b3048416c8b0fd21fb38f9af7e81"
+}

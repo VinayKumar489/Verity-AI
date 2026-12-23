@@ -1,0 +1,10 @@
+feature,status,notes
+Gemini Cloud vs Qwen Local Selector,IMPLEMENTED,Persists non-sensitive preference in localStorage; displays configured model
+Structured Answer Rendering,IMPLEMENTED,Renders direct_answer key_facts sections bullets and inline citation badges
+Markdown Fallback Rendering,IMPLEMENTED,Preserves backward compatibility for local Ollama responses
+Expandable Citation Cards,IMPLEMENTED,Displays authority tier dates temporal status similarity and safe http/https URL
+Real Generation Progress & Cancel,IMPLEMENTED,Polls backend stage and clarifies browser-wait-only cancellation
+Error Handling & Manual Switch,IMPLEMENTED,User-friendly 401/403/429/503/504 messages with explicit Retry and Switch
+Verification Handoff,IMPLEMENTED,structuredToPlainVerificationText preserves facts without auto-submitting
+Overview & Settings Separation,IMPLEMENTED,Separates O0 Verification from Hybrid Assistant Providers
+Live Browser E2E Validation,PENDING_PHASE_11_7_5,Manual checklist provided; TypeScript and Next.js production build passed

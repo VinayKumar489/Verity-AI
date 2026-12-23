@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-22T12:41:00+00:00",
+  "verdict": "ALREADY IMPLEMENTED BUT DISABLED",
+  "tavily_api_key_configured": true,
+  "tavily_sdk_installed": false,
+  "http_transport": "httpx",
+  "config_search_enabled": false,
+  "search_modules": [
+    { "path": "verity/search/tavily_client.py", "size_bytes": 9734, "role": "HTTP client, auth, bounded retries, key masking" },
+    { "path": "verity/search/query_builder.py", "size_bytes": 4077, "role": "Query formulation & gov.in/nic.in domain allowlist" },
+    { "path": "verity/search/source_validator.py", "size_bytes": 15525, "role": "Domain allowlist, SSRF/private-IP & DNS safety, authority tiering" },
+    { "path": "verity/search/document_acquirer.py", "size_bytes": 18291, "role": "Safe PDF/HTML download & structural checks" },
+    { "path": "verity/search/external_retriever.py", "size_bytes": 14163, "role": "Orchestrates Tavily search, validation, ingestion & E5 embedding" },
+    { "path": "verity/search/schemas.py", "size_bytes": 4110, "role": "TavilySearchResult, SourceCandidate, ExternalSearchSummary" }
+  ],
+  "integrations": {
+    "verification_service": true,
+    "persistence_coordinator": true,
+    "assistant_service": false,
+    "frontend_toggle_ui": false,
+    "evaluation_runner_flag": "enable_external_search (default false)"
+  }
+}

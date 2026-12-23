@@ -1,0 +1,30 @@
+{
+  "phase": "11.8.5",
+  "verdict": "PARTIAL RECOVERY — DOCUMENTED LIMITATIONS REMAIN",
+  "reference_fingerprint": "ecc66bcea2705ef7",
+  "default_yaml_search_enabled": false,
+  "default_yaml_assistant_enabled": false,
+  "default_yaml_verification_enabled": false,
+  "env_modified": false,
+  "frozen_corpus_modified": false,
+  "test_records_accessed": false,
+  "raw_live_output": "C:\\Users\\chiti\\.gemini\\antigravity\\brain\\1f88a9cb-f344-4340-9dec-9cd4017f02d6\\scratch\\live_11_8_5_output.json",
+  "deliverables": [
+    "step_11_8_5_corrective_implementation.md",
+    "step_11_8_5_immutable_evidence_fix.md",
+    "step_11_8_5_document_acquisition_fix.md",
+    "step_11_8_5_network_diagnostics.json",
+    "step_11_8_5_failure_semantics.md",
+    "step_11_8_5_external_metadata_validation.json",
+    "step_11_8_5_scheme_relevance_validation.json",
+    "step_11_8_5_regression_test_results.json",
+    "step_11_8_5_live_revalidation_results.json",
+    "step_11_8_5_citation_grounding_audit.json",
+    "step_11_8_5_external_verification_results.json",
+    "step_11_8_5_api_call_accounting.json",
+    "step_11_8_5_runtime_resource_usage.json",
+    "step_11_8_5_change_manifest.json",
+    "step_11_8_5_integrity_manifest.json",
+    "step_11_8_5_final_readiness_report.md"
+  ]
+}

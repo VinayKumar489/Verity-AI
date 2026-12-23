@@ -1,0 +1,13 @@
+ref_id,category,title_or_source,url_or_locator,verification_status
+GOV-01,Official Government Source,PM-KISAN Revised Operational Guidelines (29 March 2020),https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf,VERIFIED_IN_SOURCES_CSV
+GOV-02,Official Government Source,PM-KISAN Cabinet Extension (31 May 2019),https://www.pib.gov.in/PressReleasePage.aspx?PRID=1573024&lang=2&reg=48,VERIFIED_IN_SOURCES_CSV
+GOV-03,Official Government Source,PM-KISAN Continuation 2026-27 to 2030-31 (31 July 2026),https://www.pib.gov.in/PressReleasePage.aspx?PRID=2292437&lang=1&reg=48,VERIFIED_IN_SOURCES_CSV
+GOV-04,Official Government Source,AB PM-JAY Senior Citizens 70+ Expansion (11 Sept 2024),https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2053883&lang=2&reg=48,VERIFIED_IN_SOURCES_CSV
+GOV-05,Official Government Source,PMAY-U Operational Guidelines (Jan 2021 & 2.0 Sept 2024),https://pmay-urban.gov.in/uploads/guidelines/Operational-Guidelines-of-PMAY-U.pdf,VERIFIED_IN_SOURCES_CSV
+GOV-06,Official Government Source,PMUY Cabinet Approval (2016) & Subsidy (2025-26),https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2154132&lang=2&reg=48,VERIFIED_IN_SOURCES_CSV
+GOV-07,Official Government Source,PM-USP CSSS Guidelines (2019) & AY 2025-26 FAQ,https://www.education.gov.in/sites/upload_files/mhrd/files/PN_CSSS.pdf,VERIFIED_IN_SOURCES_CSV
+TECH-01,Model/Framework,Qwen3-4B (qwen3:4b-instruct-2507-q4_K_M via Ollama),Ollama digest 0edcdef34593,REQUIRES_EXTERNAL_BIB_VERIFICATION
+TECH-02,Model/Framework,intfloat/multilingual-e5-small (384-dim embeddings),Hugging Face model card,REQUIRES_EXTERNAL_BIB_VERIFICATION
+TECH-03,Model/Framework,cross-encoder/nli-deberta-v3-small,Hugging Face model card,REQUIRES_EXTERNAL_BIB_VERIFICATION
+TECH-04,Model/Framework,FAISS IndexFlatIP,Meta AI Research,REQUIRES_EXTERNAL_BIB_VERIFICATION
+TECH-05,Model/Framework,Google Gemini API (gemini-2.5-flash via google-genai 2.33.0),Google AI documentation,REQUIRES_EXTERNAL_BIB_VERIFICATION

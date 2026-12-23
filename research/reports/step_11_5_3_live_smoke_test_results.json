@@ -1,0 +1,355 @@
+{
+  "generated_at": "2026-12-18T16:06:32.344398+00:00",
+  "l2_results": [
+    {
+      "profile": "L2",
+      "case_id": "SMOKE-11-5-3-CASE1",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected_verdict": "CONTRADICTED",
+      "actual_verdict": "CONTRADICTED",
+      "verdict_match": true,
+      "claim_count": 2,
+      "claims": [
+        {
+          "claim_text": "The PM-KISAN scheme provides financial assistance of Rs. 12,000 per year.",
+          "verdict": "CONTRADICTED",
+          "decision_strength": 0.95,
+          "reasons": [
+            "numerical_or_factual_mismatch",
+            "multi_source_corroboration"
+          ],
+          "evidence_count": 3
+        },
+        {
+          "claim_text": "The financial assistance under the PM-KISAN scheme is provided in three equal instalments.",
+          "verdict": "SUPPORTED",
+          "decision_strength": 0.78,
+          "reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ],
+          "evidence_count": 3
+        }
+      ],
+      "wall_clock_s": 388.52,
+      "stage_times_s": {
+        "C1_extract": 43.581,
+        "C2_classify": 37.827,
+        "C4_match": 288.124,
+        "D1_nli": 3.642,
+        "D2_consistency": 0.029,
+        "D3_temporal": 0.001,
+        "D4_contradiction": 0.003,
+        "D6_provenance": 0.048,
+        "D7_aggregate": 0.001,
+        "D8_decide_claim": 0.001,
+        "D8_decide_overall": 0.001
+      },
+      "llm_call_count": 4,
+      "llm_calls": [
+        {
+          "stage": "C1_extract",
+          "wall_s": 43.577,
+          "cache_hit": false,
+          "prompt_eval_count": 553,
+          "eval_count": 70,
+          "load_duration_s": 4.797,
+          "prompt_eval_duration_s": 25.823,
+          "eval_duration_s": 10.8,
+          "total_duration_s": 41.446,
+          "ram_avail_gb": 1.96,
+          "cpu_pct": 61.8
+        },
+        {
+          "stage": "C2_classify",
+          "wall_s": 37.825,
+          "cache_hit": false,
+          "prompt_eval_count": 490,
+          "eval_count": 101,
+          "load_duration_s": 0.012,
+          "prompt_eval_duration_s": 19.697,
+          "eval_duration_s": 16.006,
+          "total_duration_s": 35.754,
+          "ram_avail_gb": 1.9,
+          "cpu_pct": 61.6
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 163.838,
+          "cache_hit": false,
+          "prompt_eval_count": 1438,
+          "eval_count": 442,
+          "load_duration_s": 0.011,
+          "prompt_eval_duration_s": 65.492,
+          "eval_duration_s": 96.211,
+          "total_duration_s": 161.76,
+          "ram_avail_gb": 2.21,
+          "cpu_pct": 60.8
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 124.242,
+          "cache_hit": false,
+          "prompt_eval_count": 1422,
+          "eval_count": 430,
+          "load_duration_s": 0.011,
+          "prompt_eval_duration_s": 28.214,
+          "eval_duration_s": 93.83,
+          "total_duration_s": 122.173,
+          "ram_avail_gb": 1.66,
+          "cpu_pct": 68.0
+        }
+      ],
+      "ram_before_gb": 4.61,
+      "ram_after_gb": 1.68,
+      "ram_used_pct_after": 90.0
+    },
+    {
+      "profile": "L2",
+      "case_id": "SMOKE-11-5-3-CASE2",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected_verdict": "SUPPORTED",
+      "actual_verdict": "SUPPORTED",
+      "verdict_match": true,
+      "claim_count": 1,
+      "claims": [
+        {
+          "claim_text": "Under the PM-KISAN scheme, eligible farmer families receive financial assistance of Rs. 6,000 per year in three equal instalments.",
+          "verdict": "SUPPORTED",
+          "decision_strength": 0.78,
+          "reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ],
+          "evidence_count": 3
+        }
+      ],
+      "wall_clock_s": 176.45,
+      "stage_times_s": {
+        "C1_extract": 13.674,
+        "C2_classify": 15.764,
+        "C4_match": 146.292,
+        "D1_nli": 0.582,
+        "D2_consistency": 0.013,
+        "D3_temporal": 0.0,
+        "D4_contradiction": 0.001,
+        "D6_provenance": 0.015,
+        "D7_aggregate": 0.007,
+        "D8_decide_claim": 0.0,
+        "D8_decide_overall": 0.0
+      },
+      "llm_call_count": 3,
+      "llm_calls": [
+        {
+          "stage": "C1_extract",
+          "wall_s": 13.671,
+          "cache_hit": false,
+          "prompt_eval_count": 552,
+          "eval_count": 51,
+          "load_duration_s": 0.011,
+          "prompt_eval_duration_s": 1.389,
+          "eval_duration_s": 9.958,
+          "total_duration_s": 11.586,
+          "ram_avail_gb": 1.46,
+          "cpu_pct": 85.7
+        },
+        {
+          "stage": "C2_classify",
+          "wall_s": 15.761,
+          "cache_hit": false,
+          "prompt_eval_count": 478,
+          "eval_count": 58,
+          "load_duration_s": 0.021,
+          "prompt_eval_duration_s": 2.59,
+          "eval_duration_s": 10.884,
+          "total_duration_s": 13.648,
+          "ram_avail_gb": 1.46,
+          "cpu_pct": 88.0
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 146.276,
+          "cache_hit": false,
+          "prompt_eval_count": 1393,
+          "eval_count": 462,
+          "load_duration_s": 0.019,
+          "prompt_eval_duration_s": 27.087,
+          "eval_duration_s": 116.896,
+          "total_duration_s": 144.171,
+          "ram_avail_gb": 2.17,
+          "cpu_pct": 81.6
+        }
+      ],
+      "ram_before_gb": 1.68,
+      "ram_after_gb": 2.16,
+      "ram_used_pct_after": 87.1
+    }
+  ],
+  "l1_results": [
+    {
+      "profile": "L1",
+      "case_id": "SMOKE-11-5-3-CASE1",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected_verdict": "CONTRADICTED",
+      "actual_verdict": "CONTRADICTED",
+      "verdict_match": true,
+      "claim_count": 1,
+      "claims": [
+        {
+          "claim_text": "Under the PM-KISAN scheme, eligible farmer families receive financial assistance of Rs. 12,000 per year in three equal instalments.",
+          "verdict": "CONTRADICTED",
+          "decision_strength": 0.95,
+          "reasons": [
+            "direct_nli_contradiction",
+            "numerical_or_factual_mismatch",
+            "multi_source_corroboration"
+          ],
+          "evidence_count": 3
+        }
+      ],
+      "wall_clock_s": 182.731,
+      "stage_times_s": {
+        "C1_extract": 13.361,
+        "C2_classify": 14.285,
+        "C4_match": 134.86,
+        "D1_nli": 2.786,
+        "D2_consistency": 0.012,
+        "D3_temporal": 0.0,
+        "D4_contradiction": 0.002,
+        "D6_provenance": 0.027,
+        "D7_aggregate": 0.001,
+        "D8_decide_claim": 0.0,
+        "D8_decide_overall": 0.0
+      },
+      "llm_call_count": 3,
+      "llm_calls": [
+        {
+          "stage": "C1_extract",
+          "wall_s": 13.357,
+          "cache_hit": false,
+          "prompt_eval_count": 553,
+          "eval_count": 52,
+          "load_duration_s": 0.009,
+          "prompt_eval_duration_s": 1.266,
+          "eval_duration_s": 9.782,
+          "total_duration_s": 11.147,
+          "ram_avail_gb": 2.17,
+          "cpu_pct": 75.1
+        },
+        {
+          "stage": "C2_classify",
+          "wall_s": 14.283,
+          "cache_hit": false,
+          "prompt_eval_count": 479,
+          "eval_count": 58,
+          "load_duration_s": 0.009,
+          "prompt_eval_duration_s": 1.298,
+          "eval_duration_s": 10.779,
+          "total_duration_s": 12.171,
+          "ram_avail_gb": 1.95,
+          "cpu_pct": 78.6
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 134.835,
+          "cache_hit": false,
+          "prompt_eval_count": 1406,
+          "eval_count": 448,
+          "load_duration_s": 0.016,
+          "prompt_eval_duration_s": 26.872,
+          "eval_duration_s": 105.77,
+          "total_duration_s": 132.753,
+          "ram_avail_gb": 1.53,
+          "cpu_pct": 73.4
+        }
+      ],
+      "ram_before_gb": 2.47,
+      "ram_after_gb": 0.82,
+      "ram_used_pct_after": 95.1
+    },
+    {
+      "profile": "L1",
+      "case_id": "SMOKE-11-5-3-CASE2",
+      "scheme": "PM-KISAN",
+      "reference_date": "2024-06-01",
+      "expected_verdict": "SUPPORTED",
+      "actual_verdict": "SUPPORTED",
+      "verdict_match": true,
+      "claim_count": 1,
+      "claims": [
+        {
+          "claim_text": "Under the PM-KISAN scheme, eligible farmer families receive financial assistance of Rs. 6,000 per year in three equal instalments.",
+          "verdict": "SUPPORTED",
+          "decision_strength": 0.78,
+          "reasons": [
+            "corroborated_by_official_source",
+            "temporally_current"
+          ],
+          "evidence_count": 3
+        }
+      ],
+      "wall_clock_s": 154.729,
+      "stage_times_s": {
+        "C1_extract": 11.72,
+        "C2_classify": 13.364,
+        "C4_match": 129.001,
+        "D1_nli": 0.552,
+        "D2_consistency": 0.009,
+        "D3_temporal": 0.0,
+        "D4_contradiction": 0.0,
+        "D6_provenance": 0.01,
+        "D7_aggregate": 0.0,
+        "D8_decide_claim": 0.0,
+        "D8_decide_overall": 0.0
+      },
+      "llm_call_count": 3,
+      "llm_calls": [
+        {
+          "stage": "C1_extract",
+          "wall_s": 11.717,
+          "cache_hit": false,
+          "prompt_eval_count": 552,
+          "eval_count": 51,
+          "load_duration_s": 0.012,
+          "prompt_eval_duration_s": 0.948,
+          "eval_duration_s": 8.536,
+          "total_duration_s": 9.604,
+          "ram_avail_gb": 0.63,
+          "cpu_pct": 64.4
+        },
+        {
+          "stage": "C2_classify",
+          "wall_s": 13.363,
+          "cache_hit": false,
+          "prompt_eval_count": 478,
+          "eval_count": 58,
+          "load_duration_s": 0.008,
+          "prompt_eval_duration_s": 1.029,
+          "eval_duration_s": 10.161,
+          "total_duration_s": 11.255,
+          "ram_avail_gb": 0.69,
+          "cpu_pct": 71.1
+        },
+        {
+          "stage": "C4_match",
+          "wall_s": 128.985,
+          "cache_hit": false,
+          "prompt_eval_count": 1393,
+          "eval_count": 445,
+          "load_duration_s": 0.012,
+          "prompt_eval_duration_s": 25.689,
+          "eval_duration_s": 101.123,
+          "total_duration_s": 126.907,
+          "ram_avail_gb": 0.94,
+          "cpu_pct": 72.3
+        }
+      ],
+      "ram_before_gb": 0.82,
+      "ram_after_gb": 0.91,
+      "ram_used_pct_after": 94.6
+    }
+  ]
+}

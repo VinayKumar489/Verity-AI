@@ -1,0 +1,8 @@
+system,name,accuracy,error_rate,balanced_accuracy,active_macro_precision,active_macro_recall,active_macro_f1,fixed6_macro_f1,weighted_f1,mcc,cohens_kappa,false_sup_total,false_sup_on_con,exec_failures
+B1,Logistic Regression,0.58,0.42,0.4508,0.5255,0.4508,0.4568,0.3045,0.5643,0.2701,0.2679,19,15,0
+B2,Decision Tree,0.42,0.58,0.3905,0.3563,0.3905,0.3505,0.2337,0.4295,0.1473,0.1374,10,7,0
+B3,Random Forest,0.61,0.39,0.4138,0.6464,0.4138,0.446,0.2973,0.5846,0.2965,0.2872,24,16,0
+B4,Linear SVM,0.62,0.38,0.4694,0.5469,0.4694,0.4756,0.317,0.5962,0.3299,0.3241,20,15,0
+B5,Standalone Qwen3-4B,0.37,0.63,0.3484,0.3803,0.3484,0.2261,0.1508,0.2872,0.2201,0.1569,0,0,0
+B6,Standard Dense RAG (C4),0.57,0.43,0.4897,0.5924,0.4897,0.5064,0.3376,0.6525,0.4715,0.4275,0,0,1
+B7,Verity AI C4 (O0),0.61,0.39,0.6449,0.5392,0.6449,0.5371,0.358,0.6228,0.4814,0.4463,2,1,0

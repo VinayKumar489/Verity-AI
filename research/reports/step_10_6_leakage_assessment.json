@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-11-29T13:36:31.687540+00:00",
+  "exact_duplicate_claims_count": 0,
+  "normalized_duplicate_claims_count": 0,
+  "near_duplicate_claims_ge_085_count": 0,
+  "near_duplicate_pairs": [],
+  "max_dev_test_tfidf_cosine": 0.7358,
+  "shared_official_source_documents_count": 5,
+  "shared_official_source_documents": [
+    "CSSS_FAQ_2025_26",
+    "PMJAY_CABINET_2024",
+    "PMK_2020_GUIDELINES",
+    "PMUY_2_GUIDANCE",
+    "PMUY_FAQ"
+  ],
+  "distinction_note": "Shared official government source documents reflect evaluating the same 5 Indian welfare schemes against the same statutory corpus, not claim-level leakage.",
+  "material_contamination_detected": false
+}

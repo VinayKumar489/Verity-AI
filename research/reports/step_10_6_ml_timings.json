@@ -1,0 +1,22 @@
+{
+  "B1": {
+    "fit_ms": 11.99,
+    "predict_ms": 5.91,
+    "test_accuracy": 0.55
+  },
+  "B2": {
+    "fit_ms": 6.34,
+    "predict_ms": 9.96,
+    "test_accuracy": 0.51
+  },
+  "B3": {
+    "fit_ms": 85.61,
+    "predict_ms": 11.03,
+    "test_accuracy": 0.56
+  },
+  "B4": {
+    "fit_ms": 5.38,
+    "predict_ms": 6.53,
+    "test_accuracy": 0.54
+  }
+}

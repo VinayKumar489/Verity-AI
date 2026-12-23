@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-18T16:22:35.534808+00:00",
+  "finding": "Ollama CPU sampling/floating-point nondeterminism across separate cache namespaces at temperature=0.0",
+  "evidence": {
+    "L1_cache_dir": "cache/step_11_5_3_L1",
+    "L2_cache_dir": "cache/step_11_5_3_L2",
+    "identical_c1_cache_key": "9336b767f521",
+    "identical_prompt_tokens": 553,
+    "L1_output_tokens": 52,
+    "L1_claim_count": 1,
+    "L2_output_tokens": 70,
+    "L2_claim_count": 2,
+    "prompt_or_schema_drift": false
+  },
+  "recommendation": "Accepted as bounded CPU inference variance; no prompt change required."
+}

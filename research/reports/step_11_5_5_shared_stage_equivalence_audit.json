@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-20T06:29:00.812082+00:00",
+  "shared_stages": [
+    "C1_extract",
+    "C2_classify",
+    "C3_retrieve",
+    "C4_match_when_L5_abstains"
+  ],
+  "equivalence_proven": true,
+  "basis": "L4 and L5 differ solely in enable_deterministic_numeric_fast_path. C1, C2, C3, and abstained C4 calls receive identical prompts, schemas, temperature=0.0, and retrieved evidence.",
+  "independent_stages_in_L5": [
+    "fast_path_10_gate_check",
+    "D0_to_D8_verification_and_aggregation"
+  ],
+  "observed_l5_fast_path_claims": 25,
+  "observed_l5_total_claims": 174
+}

@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-22T11:46:00+00:00",
+  "deterministic_tests": {
+    "restart_marks_interrupted": "PASSED",
+    "duplicate_submission_prevented": "PASSED",
+    "queued_cancel_vs_running_browser_wait_only": "PASSED",
+    "http_202_submit_poll_result_recovery": "PASSED"
+  },
+  "live_background_job": {
+    "job_id": "job-7e9664ed4f22",
+    "submit_status_code": 202,
+    "status": "COMPLETED",
+    "elapsed_s": 202.5,
+    "wall_seconds": 203.207,
+    "verification_id": "68ac05fa-d117-42bd-973c-d33999986b8d",
+    "persistence_status": "PERSISTED",
+    "worker_busy_after": false
+  }
+}

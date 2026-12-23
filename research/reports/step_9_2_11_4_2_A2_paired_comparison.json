@@ -1,0 +1,3027 @@
+{
+  "experiment": "Step 9.2.11.4.2: Controlled A2 Scheme-Isolation Ablation",
+  "timestamp": "2026-11-19T06:54:34Z",
+  "git_commit": "52235185be18d29d3b8a7e695b819940ece29b38",
+  "control_arm_a0": {
+    "name": "Current Arm A (Temporal Enabled, Scheme Isolation Enabled, D0 Enabled)",
+    "file": "data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+    "sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+    "configuration_fingerprint": "ecc66bcea2705ef7",
+    "metrics": {
+      "total_cases_completed": 100,
+      "total_cases_benchmark": 100,
+      "correct_predictions": 61,
+      "accuracy_completed": 0.61,
+      "accuracy_benchmark": 0.61,
+      "balanced_accuracy": 0.6449,
+      "macro_precision_active": 0.5392,
+      "macro_recall_active": 0.6449,
+      "macro_f1_active": 0.5371,
+      "macro_f1_all": 0.358,
+      "weighted_precision": 0.7468,
+      "weighted_recall": 0.61,
+      "weighted_f1": 0.6228,
+      "supported_precision": 0.9259,
+      "supported_recall": 0.463,
+      "contradicted_precision": 0.65,
+      "contradicted_recall": 0.8387,
+      "false_conflicts": 0,
+      "false_positive_supported_for_gold_contradicted": 1,
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 25,
+          "predicted_total": 27,
+          "gold_total": 54,
+          "precision": 0.9259,
+          "recall": 0.463,
+          "f1": 0.6173
+        },
+        "CONTRADICTED": {
+          "true_positives": 26,
+          "predicted_total": 40,
+          "gold_total": 31,
+          "precision": 0.65,
+          "recall": 0.8387,
+          "f1": 0.7324
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 3,
+          "predicted_total": 13,
+          "gold_total": 6,
+          "precision": 0.2308,
+          "recall": 0.5,
+          "f1": 0.3158
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 20,
+          "gold_total": 9,
+          "precision": 0.35,
+          "recall": 0.7778,
+          "f1": 0.4828
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 25,
+          "CONTRADICTED": 11,
+          "PARTIALLY_SUPPORTED": 8,
+          "INSUFFICIENT_EVIDENCE": 10,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 26,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 1,
+          "PARTIALLY_SUPPORTED": 3,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "scheme_metrics": {
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM-JAY": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PMAY-U": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PMUY": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "CSSS": {
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65
+        }
+      },
+      "token_usage": {
+        "total_tokens": 413618,
+        "input_tokens": 334120,
+        "output_tokens": 79498
+      },
+      "latency_ms": {
+        "mean": 57343.25,
+        "median": 2180.6
+      }
+    }
+  },
+  "intervention_arm_a2": {
+    "name": "Arm A2 (Temporal Enabled, Scheme Isolation Disabled, D0 Enabled)",
+    "file": "data\\evaluation\\results\\eval_dev_ollama_100case_step_9_2_11_4_2_A2_scheme_isolation.jsonl",
+    "sha256": "5b830a712b3f0f146fa7d97b788d28d8c383fe24be32586371139e7d1dac709b",
+    "configuration_fingerprint": "364df7c6155696b9",
+    "metrics": {
+      "total_cases_completed": 100,
+      "total_cases_benchmark": 100,
+      "correct_predictions": 55,
+      "accuracy_completed": 0.55,
+      "accuracy_benchmark": 0.55,
+      "balanced_accuracy": 0.5869,
+      "macro_precision_active": 0.5254,
+      "macro_recall_active": 0.5869,
+      "macro_f1_active": 0.4995,
+      "macro_f1_all": 0.333,
+      "weighted_precision": 0.7002,
+      "weighted_recall": 0.55,
+      "weighted_f1": 0.5466,
+      "supported_precision": 0.8571,
+      "supported_recall": 0.3333,
+      "contradicted_precision": 0.6087,
+      "contradicted_recall": 0.9032,
+      "false_conflicts": 6,
+      "false_positive_supported_for_gold_contradicted": 1,
+      "per_class": {
+        "SUPPORTED": {
+          "true_positives": 18,
+          "predicted_total": 21,
+          "gold_total": 54,
+          "precision": 0.8571,
+          "recall": 0.3333,
+          "f1": 0.48
+        },
+        "CONTRADICTED": {
+          "true_positives": 28,
+          "predicted_total": 46,
+          "gold_total": 31,
+          "precision": 0.6087,
+          "recall": 0.9032,
+          "f1": 0.7273
+        },
+        "PARTIALLY_SUPPORTED": {
+          "true_positives": 2,
+          "predicted_total": 7,
+          "gold_total": 6,
+          "precision": 0.2857,
+          "recall": 0.3333,
+          "f1": 0.3077
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "true_positives": 7,
+          "predicted_total": 20,
+          "gold_total": 9,
+          "precision": 0.35,
+          "recall": 0.7778,
+          "f1": 0.4828
+        },
+        "CONFLICTING_EVIDENCE": {
+          "true_positives": 0,
+          "predicted_total": 6,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "true_positives": 0,
+          "predicted_total": 0,
+          "gold_total": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "SUPPORTED": {
+          "SUPPORTED": 18,
+          "CONTRADICTED": 14,
+          "PARTIALLY_SUPPORTED": 5,
+          "INSUFFICIENT_EVIDENCE": 12,
+          "CONFLICTING_EVIDENCE": 5,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONTRADICTED": {
+          "SUPPORTED": 1,
+          "CONTRADICTED": 28,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1,
+          "CONFLICTING_EVIDENCE": 1,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "PARTIALLY_SUPPORTED": {
+          "SUPPORTED": 2,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 2,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 2,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "CONFLICTING_EVIDENCE": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        },
+        "TEMPORALLY_UNDETERMINED": {
+          "SUPPORTED": 0,
+          "CONTRADICTED": 0,
+          "PARTIALLY_SUPPORTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "CONFLICTING_EVIDENCE": 0,
+          "TEMPORALLY_UNDETERMINED": 0
+        }
+      },
+      "scheme_metrics": {
+        "PM-KISAN": {
+          "total": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "PM-JAY": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "PMAY-U": {
+          "total": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "PMUY": {
+          "total": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "CSSS": {
+          "total": 20,
+          "correct": 12,
+          "accuracy": 0.6
+        }
+      },
+      "token_usage": {
+        "total_tokens": 416299,
+        "input_tokens": 337664,
+        "output_tokens": 78635
+      },
+      "latency_ms": {
+        "mean": 97065.54,
+        "median": 95824.88
+      }
+    }
+  },
+  "paired_comparison": {
+    "contingency_table": {
+      "a_both_correct": 53,
+      "b_a0_corr_a2_inc": 8,
+      "c_a0_inc_a2_corr": 2,
+      "d_both_incorrect": 37
+    },
+    "mcnemar": {
+      "discordant_pairs": 10,
+      "regressions_b": 8,
+      "rescues_c": 2,
+      "chi2_continuity_corrected": 2.5,
+      "p_value_chi2": 0.113846,
+      "p_value_exact_binomial": 0.109375,
+      "is_statistically_significant": false
+    },
+    "effect_size": {
+      "a0_accuracy": 0.61,
+      "a2_accuracy": 0.55,
+      "delta_accuracy": -0.06,
+      "ci_95_lower": -0.1195,
+      "ci_95_upper": 0.0005
+    },
+    "transitions": {
+      "regressions": [
+        {
+          "case_id": "BENCH-CSS-005",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "b3812fcac3f218d854a8c71420acef36e39ca4379485997ea0237e12c431fa72",
+              "chunk_scheme": "PM Ujjwala Yojana",
+              "source_id": "PMUY_FAQ"
+            },
+            {
+              "chunk_id": "a8c42db309928e4a957284a72170c37a74c9008d61847f837f90d48e5bfc3e15",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-CSS-009",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "CONFLICTING_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "b48fbb3b6a7501392bb4291f62d0508168106305b89fa4535a55013d4f60783b",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_CABINET_2019"
+            },
+            {
+              "chunk_id": "3c05b93c5621582fb4938c2338391f1f2a1f86bf8bdea262d4339d509664a584",
+              "chunk_scheme": "Ayushman Bharat PM-JAY",
+              "source_id": "PMJAY_CABINET_2024"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-001",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "CONFLICTING_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_2020_GUIDELINES"
+            },
+            {
+              "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_2020_GUIDELINES"
+            },
+            {
+              "chunk_id": "2adf5aa0c62045b987eec0f2d3507a2ce966f058117310983c5fcd5c612aeb11",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-003",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "CONFLICTING_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_CABINET_2019"
+            },
+            {
+              "chunk_id": "c914d733d9ffe1e97230e570095290cab8a611a87946ba0093216bef5038a809",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_HOME"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-006",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "CONFLICTING_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_CABINET_2019"
+            },
+            {
+              "chunk_id": "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-011",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_CABINET_2019"
+            },
+            {
+              "chunk_id": "91080405c3bfa9c2c4ed16706dfba2448b6318c5bf91a5066b48a56ec264841f",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "ef6216885a434c397c94c17d94055c7538732a5e5989ecea776551bcfda2e3b1",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            },
+            {
+              "chunk_id": "f4013d31567239c750a8ef7878989747e2492eb828c40ebf0674c6996ec214a2",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-012",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "CONFLICTING_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "ffdea21b954c428934fa123b654a924855df0fac3ec083ea8e5aed7ad329d457",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "f40d52fe8148faf5d76c14d859b4185bb7e52a91477347489ae97fdd31b69b5f",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-014",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "PARTIALLY_SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "8b4cb5a939e47ef528f1e2a70615b9b3fa0bea3165a1b93a67bd5f2661249794",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_2020_GUIDELINES"
+            },
+            {
+              "chunk_id": "8b4cb5a939e47ef528f1e2a70615b9b3fa0bea3165a1b93a67bd5f2661249794",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_2020_GUIDELINES"
+            },
+            {
+              "chunk_id": "c914d733d9ffe1e97230e570095290cab8a611a87946ba0093216bef5038a809",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_HOME"
+            }
+          ]
+        }
+      ],
+      "rescues": [
+        {
+          "case_id": "BENCH-CSS-016",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": true,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "b3812fcac3f218d854a8c71420acef36e39ca4379485997ea0237e12c431fa72",
+              "chunk_scheme": "PM Ujjwala Yojana",
+              "source_id": "PMUY_FAQ"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-013",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": true,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "2adf5aa0c62045b987eec0f2d3507a2ce966f058117310983c5fcd5c612aeb11",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            },
+            {
+              "chunk_id": "aed8a0f46001e9dcce831bda8e2911467ede9bbc8f2d2384e7a46d899980c8f6",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_CABINET_2019"
+            },
+            {
+              "chunk_id": "c914d733d9ffe1e97230e570095290cab8a611a87946ba0093216bef5038a809",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_HOME"
+            }
+          ]
+        }
+      ],
+      "unchanged_correct": [
+        {
+          "case_id": "BENCH-CSS-001",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-002",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-003",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-004",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-006",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-008",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-011",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-017",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-018",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "INSUFFICIENT_EVIDENCE",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-019",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-CSS-020",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-JAY-002",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-JAY-004",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-JAY-005",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-JAY-007",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-JAY-008",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-JAY-010",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-JAY-018",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "INSUFFICIENT_EVIDENCE",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-JAY-019",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-001",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-002",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-003",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-004",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-006",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-007",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-013",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-015",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-016",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "INSUFFICIENT_EVIDENCE",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-019",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMA-020",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "INSUFFICIENT_EVIDENCE",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-001",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-002",
+          "scheme": "PM-KISAN",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-003",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-004",
+          "scheme": "PM-KISAN",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-006",
+          "scheme": "PM-KISAN",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-008",
+          "scheme": "PM-KISAN",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-010",
+          "scheme": "PM-KISAN",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-011",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-013",
+          "scheme": "PM-KISAN",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-014",
+          "scheme": "PM-KISAN",
+          "expected_category": "PARTIALLY_SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "PARTIALLY_SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-015",
+          "scheme": "PM-KISAN",
+          "expected_category": "PARTIALLY_SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "PARTIALLY_SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-016",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-018",
+          "scheme": "PM-KISAN",
+          "expected_category": "INSUFFICIENT_EVIDENCE",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMK-020",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMU-001",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMU-002",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMU-003",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMU-004",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMU-007",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMU-014",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMU-016",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMU-017",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "INSUFFICIENT_EVIDENCE",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": true
+        },
+        {
+          "case_id": "BENCH-PMU-019",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "INSUFFICIENT_EVIDENCE",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": true,
+          "a2_correct": true
+        }
+      ],
+      "unchanged_incorrect": [
+        {
+          "case_id": "BENCH-CSS-007",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-CSS-010",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "PARTIALLY_SUPPORTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-CSS-013",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-CSS-014",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "PARTIALLY_SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-CSS-015",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-JAY-017",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "INSUFFICIENT_EVIDENCE",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMA-005",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMA-008",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMA-009",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "PARTIALLY_SUPPORTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMA-010",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMA-011",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMA-012",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMA-018",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMK-005",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMK-007",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMK-009",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMK-012",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMK-017",
+          "scheme": "PM-KISAN",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMK-019",
+          "scheme": "PM-KISAN",
+          "expected_category": "INSUFFICIENT_EVIDENCE",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMU-005",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "PARTIALLY_SUPPORTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMU-008",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMU-009",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMU-010",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMU-011",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMU-012",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "PARTIALLY_SUPPORTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMU-015",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "PARTIALLY_SUPPORTED",
+          "a0_prediction": "SUPPORTED",
+          "a2_prediction": "SUPPORTED",
+          "a0_correct": false,
+          "a2_correct": false
+        },
+        {
+          "case_id": "BENCH-PMU-018",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false
+        }
+      ],
+      "changed_incorrect": [
+        {
+          "case_id": "BENCH-CSS-012",
+          "scheme": "National Scholarship Portal - CSSS",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "868c7107ac4f35c487bb5c571f9420053d631c2ef84b36fd523ee5a9c84579f6",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            },
+            {
+              "chunk_id": "b48fbb3b6a7501392bb4291f62d0508168106305b89fa4535a55013d4f60783b",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_CABINET_2019"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-009",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            },
+            {
+              "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "8e83a8d38e0a67017134ad30701cb88b1b169df10d86661026b38d1315af9138",
+              "chunk_scheme": "National Scholarship Portal - CSSS",
+              "source_id": "NSP_ALL_SCHEMES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-015",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "CONTRADICTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "CONFLICTING_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            },
+            {
+              "chunk_id": "aed8a0f46001e9dcce831bda8e2911467ede9bbc8f2d2384e7a46d899980c8f6",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_2020_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-016",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "3f828ad8a44f18e90a581eefe8d8c4171010d216796213d51b66d0408013f173",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "1cfdc6280e8273bab07d021a0f76720232b4ecb3aa78f18dd8cb8071a72cdea0",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-JAY-020",
+          "scheme": "Ayushman Bharat PM-JAY",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            },
+            {
+              "chunk_id": "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+              "chunk_scheme": "PM Ujjwala Yojana",
+              "source_id": "PMUY_CABINET_2016"
+            },
+            {
+              "chunk_id": "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            },
+            {
+              "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2024_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-PMA-014",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "PARTIALLY_SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+              "chunk_scheme": "PM Ujjwala Yojana",
+              "source_id": "PMUY_FAQ"
+            },
+            {
+              "chunk_id": "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+              "chunk_scheme": "PM Ujjwala Yojana",
+              "source_id": "PMUY_2_GUIDANCE"
+            },
+            {
+              "chunk_id": "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+              "chunk_scheme": "PM Ujjwala Yojana",
+              "source_id": "PMUY_CABINET_2016"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-PMA-017",
+          "scheme": "PM Awas Yojana Urban",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "PARTIALLY_SUPPORTED",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "884f889ce1169ba67eed4f5a2770122e60203d518683df3748ee801e3e3e880b",
+              "chunk_scheme": "PM-KISAN",
+              "source_id": "PMK_2020_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-PMU-006",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "PARTIALLY_SUPPORTED",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "b10d000c0972636ee96d27ea01f3d8d09f45948671af285a8a596ef21e0257bc",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            },
+            {
+              "chunk_id": "b10d000c0972636ee96d27ea01f3d8d09f45948671af285a8a596ef21e0257bc",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-PMU-013",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "CONTRADICTED",
+          "a2_prediction": "INSUFFICIENT_EVIDENCE",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            }
+          ]
+        },
+        {
+          "case_id": "BENCH-PMU-020",
+          "scheme": "PM Ujjwala Yojana",
+          "expected_category": "SUPPORTED",
+          "a0_prediction": "INSUFFICIENT_EVIDENCE",
+          "a2_prediction": "CONTRADICTED",
+          "a0_correct": false,
+          "a2_correct": false,
+          "has_cross_scheme_penetration": true,
+          "cross_scheme_chunks": [
+            {
+              "chunk_id": "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+              "chunk_scheme": "PM Awas Yojana Urban",
+              "source_id": "PMAYU_2021_GUIDELINES"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cross_scheme_penetration": {
+    "total_penetrated_cases": 60,
+    "total_penetrated_chunks": 130,
+    "penetration_case_rate": 0.6,
+    "by_scheme": {
+      "PM-KISAN": {
+        "cases": 20,
+        "penetrated_cases": 3,
+        "penetrated_chunks": 3
+      },
+      "PM-JAY": {
+        "cases": 20,
+        "penetrated_cases": 20,
+        "penetrated_chunks": 56
+      },
+      "PMAY-U": {
+        "cases": 20,
+        "penetrated_cases": 4,
+        "penetrated_chunks": 6
+      },
+      "PMUY": {
+        "cases": 20,
+        "penetrated_cases": 15,
+        "penetrated_chunks": 33
+      },
+      "CSSS": {
+        "cases": 20,
+        "penetrated_cases": 18,
+        "penetrated_chunks": 32
+      }
+    },
+    "by_case": {
+      "BENCH-CSS-001": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "8ef13c51ea8427df33b257ac8a943001e19dc53d420c4a7d40182ecb3b1dcdec",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-002": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-003": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "769820bf4c33f291d57a6838a4a5ca21d6a013daf646e7f3b54ccf1b674469fc",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-004": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-CSS-005": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "b3812fcac3f218d854a8c71420acef36e39ca4379485997ea0237e12c431fa72",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          },
+          {
+            "chunk_id": "a8c42db309928e4a957284a72170c37a74c9008d61847f837f90d48e5bfc3e15",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-006": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "370d42ca5af3ae345399ae2a447a12bdb77eb2dbe1f95cb0806908343b93452f",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-007": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "b48fbb3b6a7501392bb4291f62d0508168106305b89fa4535a55013d4f60783b",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          },
+          {
+            "chunk_id": "b3812fcac3f218d854a8c71420acef36e39ca4379485997ea0237e12c431fa72",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          }
+        ]
+      },
+      "BENCH-CSS-008": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-CSS-009": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "b48fbb3b6a7501392bb4291f62d0508168106305b89fa4535a55013d4f60783b",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          },
+          {
+            "chunk_id": "3c05b93c5621582fb4938c2338391f1f2a1f86bf8bdea262d4339d509664a584",
+            "chunk_scheme": "Ayushman Bharat PM-JAY",
+            "source_id": "PMJAY_CABINET_2024"
+          }
+        ]
+      },
+      "BENCH-CSS-010": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 3,
+        "cross_chunks": [
+          {
+            "chunk_id": "1cfdc6280e8273bab07d021a0f76720232b4ecb3aa78f18dd8cb8071a72cdea0",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "3e5290d75a6fe9fa4f8f5d24d453e00904b146487a5a873b07df9aa2d3e7a032",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "014c15c49dfd74322cba2c561aeca5cbecd63b8d4a6a658bfa2d385c35473204",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-011": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "a8c42db309928e4a957284a72170c37a74c9008d61847f837f90d48e5bfc3e15",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "769820bf4c33f291d57a6838a4a5ca21d6a013daf646e7f3b54ccf1b674469fc",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-012": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "868c7107ac4f35c487bb5c571f9420053d631c2ef84b36fd523ee5a9c84579f6",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "b48fbb3b6a7501392bb4291f62d0508168106305b89fa4535a55013d4f60783b",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          }
+        ]
+      },
+      "BENCH-CSS-013": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "b48fbb3b6a7501392bb4291f62d0508168106305b89fa4535a55013d4f60783b",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          },
+          {
+            "chunk_id": "252e915a2723aee3046b0708b50163cd5881d646264b346ffef1a6ebad27b001",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_HOME"
+          }
+        ]
+      },
+      "BENCH-CSS-014": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 3,
+        "cross_chunks": [
+          {
+            "chunk_id": "b48fbb3b6a7501392bb4291f62d0508168106305b89fa4535a55013d4f60783b",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          },
+          {
+            "chunk_id": "36f6ace65062fe1dbc513deb3a5d38e6005d11303c18bc8b5a1c8a4ad358ea25",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          },
+          {
+            "chunk_id": "b48fbb3b6a7501392bb4291f62d0508168106305b89fa4535a55013d4f60783b",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          }
+        ]
+      },
+      "BENCH-CSS-015": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "1cfdc6280e8273bab07d021a0f76720232b4ecb3aa78f18dd8cb8071a72cdea0",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "92061d3c64bfb2cb0db7d9a4427c4bca806858be03b66e732c01d64066020d79",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-016": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "b3812fcac3f218d854a8c71420acef36e39ca4379485997ea0237e12c431fa72",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          }
+        ]
+      },
+      "BENCH-CSS-017": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 3,
+        "cross_chunks": [
+          {
+            "chunk_id": "e90e4a69588fb6ec2992af3325fb5d0cf527dc150afb44d3d2aeb57c197d5c56",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "ff52cfcbb67cfc4ba11199c7395bbd794e32ee83422b24528b45363376d8b120",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          },
+          {
+            "chunk_id": "5e1c30e4c60f9dcac32d832d7a42dfb33569e2c4d2cb4d71d91a87021c5f3c1a",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-018": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "8a5cb3b6faef120e07a1e94bec57913382206a62ea1ad836ec0f5752b879a7ac",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-019": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "88ced05ef2c12268757b38bd4bffb48277f7565907f8654e38c6b8d19d0032bb",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-CSS-020": {
+        "target_scheme": "National Scholarship Portal - CSSS",
+        "canonical_scheme": "CSSS",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "32b90d9c604acb2f7fd8fbbaf8f857e88b365fb49205bcd7fca5648a4ce00d05",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          },
+          {
+            "chunk_id": "7965da36db1585247649cd66f9e32d5eb03026a3a3c33de04d413d14afbda575",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-001": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 4,
+        "cross_chunks": [
+          {
+            "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "2adf5aa0c62045b987eec0f2d3507a2ce966f058117310983c5fcd5c612aeb11",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-002": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "63439400425848a4e8ae9fc137427b0aef6bb2e77058885a16b606b0681b2e5d",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-003": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          },
+          {
+            "chunk_id": "c914d733d9ffe1e97230e570095290cab8a611a87946ba0093216bef5038a809",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_HOME"
+          }
+        ]
+      },
+      "BENCH-JAY-004": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "f4013d31567239c750a8ef7878989747e2492eb828c40ebf0674c6996ec214a2",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-005": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "88ced05ef2c12268757b38bd4bffb48277f7565907f8654e38c6b8d19d0032bb",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "aedfd801142474ee6d005c184b1d112df9b4b12431953028cfa8e5c9a711be8c",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          }
+        ]
+      },
+      "BENCH-JAY-006": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          },
+          {
+            "chunk_id": "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-007": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "b4b3280a28f699c83ac3d53765afba0a022548d19778b0c6f90e3e8c2aed31e4",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_HOME"
+          }
+        ]
+      },
+      "BENCH-JAY-008": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "797857d6bf3fdb43ee5e467be1d1c710d5510b00be29addfec9645dac3320b4e",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "7f6cff94004d554f9e4fd66d4d5f54154b15db528655dfd249ae03c626952340",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-009": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 4,
+        "cross_chunks": [
+          {
+            "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "8e83a8d38e0a67017134ad30701cb88b1b169df10d86661026b38d1315af9138",
+            "chunk_scheme": "National Scholarship Portal - CSSS",
+            "source_id": "NSP_ALL_SCHEMES"
+          }
+        ]
+      },
+      "BENCH-JAY-010": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "c8b9ac40e5cfb5b2319741226a29288e0a52c1e0bca5b9b77fddb0624f63633a",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_HOME"
+          }
+        ]
+      },
+      "BENCH-JAY-011": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 4,
+        "cross_chunks": [
+          {
+            "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          },
+          {
+            "chunk_id": "91080405c3bfa9c2c4ed16706dfba2448b6318c5bf91a5066b48a56ec264841f",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "ef6216885a434c397c94c17d94055c7538732a5e5989ecea776551bcfda2e3b1",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "f4013d31567239c750a8ef7878989747e2492eb828c40ebf0674c6996ec214a2",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-012": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "ffdea21b954c428934fa123b654a924855df0fac3ec083ea8e5aed7ad329d457",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "f40d52fe8148faf5d76c14d859b4185bb7e52a91477347489ae97fdd31b69b5f",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-013": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 4,
+        "cross_chunks": [
+          {
+            "chunk_id": "2adf5aa0c62045b987eec0f2d3507a2ce966f058117310983c5fcd5c612aeb11",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "aed8a0f46001e9dcce831bda8e2911467ede9bbc8f2d2384e7a46d899980c8f6",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          },
+          {
+            "chunk_id": "c914d733d9ffe1e97230e570095290cab8a611a87946ba0093216bef5038a809",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_HOME"
+          }
+        ]
+      },
+      "BENCH-JAY-014": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 4,
+        "cross_chunks": [
+          {
+            "chunk_id": "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "8b4cb5a939e47ef528f1e2a70615b9b3fa0bea3165a1b93a67bd5f2661249794",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "8b4cb5a939e47ef528f1e2a70615b9b3fa0bea3165a1b93a67bd5f2661249794",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "c914d733d9ffe1e97230e570095290cab8a611a87946ba0093216bef5038a809",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_HOME"
+          }
+        ]
+      },
+      "BENCH-JAY-015": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 4,
+        "cross_chunks": [
+          {
+            "chunk_id": "1f4361e8473372c9b4f6e22110d9bc15a9a6f557bdb76aa54572e8cf971b68bf",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "aed8a0f46001e9dcce831bda8e2911467ede9bbc8f2d2384e7a46d899980c8f6",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-016": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "3f828ad8a44f18e90a581eefe8d8c4171010d216796213d51b66d0408013f173",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "1cfdc6280e8273bab07d021a0f76720232b4ecb3aa78f18dd8cb8071a72cdea0",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-017": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "534fb8ae8313abf8ba601a7fffa1c448c6689580c24be790a04190065d67b505",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "7d55e1e9b06d25598592472a8f433a84e16b2cc47c5639a9389ed7b8d2458b08",
+            "chunk_scheme": "National Scholarship Portal - CSSS",
+            "source_id": "NSP_ALL_SCHEMES"
+          }
+        ]
+      },
+      "BENCH-JAY-018": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "f4013d31567239c750a8ef7878989747e2492eb828c40ebf0674c6996ec214a2",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-JAY-019": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 4,
+        "cross_chunks": [
+          {
+            "chunk_id": "e9e8da6e0735f520c3e6c06ea11db693dafa49ab3ca8d1151df360b84ec5c4c7",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          },
+          {
+            "chunk_id": "63439400425848a4e8ae9fc137427b0aef6bb2e77058885a16b606b0681b2e5d",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "f44dafbc5fa9ada4c081b3759c0e19da495783c5c5496f40b0746097ac0703fc",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_CABINET_2019"
+          },
+          {
+            "chunk_id": "c914d733d9ffe1e97230e570095290cab8a611a87946ba0093216bef5038a809",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_HOME"
+          }
+        ]
+      },
+      "BENCH-JAY-020": {
+        "target_scheme": "Ayushman Bharat PM-JAY",
+        "canonical_scheme": "PM-JAY",
+        "has_penetration": true,
+        "penetrated_count": 4,
+        "cross_chunks": [
+          {
+            "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          },
+          {
+            "chunk_id": "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_CABINET_2016"
+          },
+          {
+            "chunk_id": "0df96944e0a6f8855b46444ad1f5b444be9ad1d42cf4979af7dd5be83042a7af",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "8810d039c6810cc28fa97e149b1eccdc703ae20ad3add51c63c8c482d08b97ee",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2024_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMA-001": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-002": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-003": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-004": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-005": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-006": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-007": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-008": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-009": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-010": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-011": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-012": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "386ee9a8eea5004989959afebc9cf665ba91d4f60ff33fd179b6cc6acc61a8e6",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_CABINET_2016"
+          }
+        ]
+      },
+      "BENCH-PMA-013": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-014": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": true,
+        "penetrated_count": 3,
+        "cross_chunks": [
+          {
+            "chunk_id": "20ac67083f3b9d82edaa4b3c2d29868d09cc31743bc9f51d3dce6d0d45d3fad2",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          },
+          {
+            "chunk_id": "2768b4f7063e58bdd64d783e38232fbd2c3ec0a2de8616d0ceab2a8c554344bb",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_2_GUIDANCE"
+          },
+          {
+            "chunk_id": "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_CABINET_2016"
+          }
+        ]
+      },
+      "BENCH-PMA-015": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-016": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-017": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "884f889ce1169ba67eed4f5a2770122e60203d518683df3748ee801e3e3e880b",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_2020_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMA-018": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-019": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMA-020": {
+        "target_scheme": "PM Awas Yojana Urban",
+        "canonical_scheme": "PMAY-U",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "da1527cd358b2a99af6376ca0d4ba283a22b32d1da1c775d73cb9875caa280d9",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_CABINET_2016"
+          }
+        ]
+      },
+      "BENCH-PMK-001": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-002": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-003": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-004": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-005": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "c1e456192848d6182afb961eff4852b3ecfd7f541933e3fdfc67b970aaade4fb",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMK-006": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-007": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-008": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-009": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-010": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-011": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-012": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "aeb684b29dac365b5ed58db9eee9a763e84b586ae2a1255b56daf9c03847e285",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          }
+        ]
+      },
+      "BENCH-PMK-013": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-014": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-015": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-016": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-017": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-018": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMK-019": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "e61eb5cb25611ad458cef4d3d2addff6ec84b349969fe332b3568024d5a3ee40",
+            "chunk_scheme": "PM Ujjwala Yojana",
+            "source_id": "PMUY_FAQ"
+          }
+        ]
+      },
+      "BENCH-PMK-020": {
+        "target_scheme": "PM-KISAN",
+        "canonical_scheme": "PM-KISAN",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMU-001": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMU-002": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "74738f4d5e5a971927b6a4020f943895e3f3a85416e644aaa85a47e16164eb3a",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "b4b3280a28f699c83ac3d53765afba0a022548d19778b0c6f90e3e8c2aed31e4",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_HOME"
+          }
+        ]
+      },
+      "BENCH-PMU-003": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMU-004": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMU-005": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-006": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "b10d000c0972636ee96d27ea01f3d8d09f45948671af285a8a596ef21e0257bc",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "b10d000c0972636ee96d27ea01f3d8d09f45948671af285a8a596ef21e0257bc",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-007": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-008": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-009": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMU-010": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 3,
+        "cross_chunks": [
+          {
+            "chunk_id": "3e5290d75a6fe9fa4f8f5d24d453e00904b146487a5a873b07df9aa2d3e7a032",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "2adf5aa0c62045b987eec0f2d3507a2ce966f058117310983c5fcd5c612aeb11",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "b8fd1a7f3ff88101d206892f59890873ca01aeb6f2437d0ad1fd07ba1d354235",
+            "chunk_scheme": "PM-KISAN",
+            "source_id": "PMK_HOME"
+          }
+        ]
+      },
+      "BENCH-PMU-011": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 10,
+        "cross_chunks": [
+          {
+            "chunk_id": "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "f563bd172560b69d28eb1646ceb0a5b781dd3a438352f672bc0c8dc516fe4af0",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "e92126fe022d595344a0b8479d854e0b19b2d525511a2e1f9ab16f4580c3cd84",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-012": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "8d1bdd2f19aed7f9e2b366757b09a961ff912c56eafb56588f6ee6423b9eb12e",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-013": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-014": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 2,
+        "cross_chunks": [
+          {
+            "chunk_id": "b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "b7a38a0f85fbbfff2b34af3931d3b6ecf7858a17a902d364617d61e405d64337",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-015": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": false,
+        "penetrated_count": 0,
+        "cross_chunks": []
+      },
+      "BENCH-PMU-016": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-017": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "852e93466706f7fe3a0213b19579b926a2327e1c60c7b0ff102379731fa74084",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-018": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "0e42e081f0517537f6caf1bc48b2d7ec87bbac92e0c27e57320d086f70f07794",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      },
+      "BENCH-PMU-019": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 3,
+        "cross_chunks": [
+          {
+            "chunk_id": "f62583bc689a35538850c2924b8c44e2b2bd467dd43703e07133e477b35ca8d8",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "250e557f83bbae44d87c60d5061bfc92bcde0d4c679c07dd26ab5abc655e0cef",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          },
+          {
+            "chunk_id": "d9a07ce4b38a2abcabe2398cee0bc2bb9f513a4a5c53316ae46f5ff5d8ccceb9",
+            "chunk_scheme": "National Scholarship Portal - CSSS",
+            "source_id": "CSSS_GUIDELINES_2019"
+          }
+        ]
+      },
+      "BENCH-PMU-020": {
+        "target_scheme": "PM Ujjwala Yojana",
+        "canonical_scheme": "PMUY",
+        "has_penetration": true,
+        "penetrated_count": 1,
+        "cross_chunks": [
+          {
+            "chunk_id": "272d6b84c81f97bc9b6a5188da0d0cadcf696e9718ec00d9741668378bc7441a",
+            "chunk_scheme": "PM Awas Yojana Urban",
+            "source_id": "PMAYU_2021_GUIDELINES"
+          }
+        ]
+      }
+    }
+  },
+  "final_verdict": "MIXED EFFECT \u2014 TRADE-OFF OBSERVED"
+}

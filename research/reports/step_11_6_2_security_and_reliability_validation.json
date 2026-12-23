@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-21T15:08:51.045744+00:00",
+  "prompt_injection_delimiters": true,
+  "out_of_range_citation_rejected": true,
+  "boolean_citation_rejected": true,
+  "missing_citation_rejected": true,
+  "cross_scheme_excluded": true,
+  "future_effective_excluded": true,
+  "superseded_excluded": true,
+  "shared_lock_429_enforced": true,
+  "cancellation_retains_lock_until_thread_done": true,
+  "not_yet_verified_invariant": true,
+  "zero_auto_verification": true
+}

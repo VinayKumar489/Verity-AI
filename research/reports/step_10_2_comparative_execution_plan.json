@@ -1,0 +1,64 @@
+{
+  "phase": "10.2",
+  "plan_name": "Phase 10.3 Comparative Baseline Execution and Statistical Comparison Protocol",
+  "generated_at": "2026-11-25T15:37:00+05:30",
+  "execution_sequence": [
+    {
+      "step_order": 1,
+      "target": "Group A Traditional Classifiers (B1, B2, B3, B4)",
+      "command": "python scripts/run_traditional_baselines.py --execute",
+      "input_benchmark": "data/evaluation/benchmark_dataset.jsonl",
+      "fold_manifest": "research/reports/step_10_1_dev_fold_manifest.json",
+      "output_artifacts": [
+        "data/evaluation/results/eval_dev_step_10_3_B1_tfidf_logistic_regression.jsonl",
+        "data/evaluation/results/eval_dev_step_10_3_B2_tfidf_decision_tree.jsonl",
+        "data/evaluation/results/eval_dev_step_10_3_B3_tfidf_random_forest.jsonl",
+        "data/evaluation/results/eval_dev_step_10_3_B4_tfidf_linear_svm.jsonl"
+      ],
+      "expected_records_per_model": 100
+    },
+    {
+      "step_order": 2,
+      "target": "B5 Standalone Qwen3-4B",
+      "command": "python scripts/run_standalone_llm_baseline.py --execute",
+      "input_benchmark": "data/evaluation/benchmark_dataset.jsonl",
+      "output_artifact": "research/reports/eval_dev_step_10_3_B5_standalone_qwen3.jsonl",
+      "expected_records": 100
+    },
+    {
+      "step_order": 3,
+      "target": "B6 Standard RAG",
+      "command": "python scripts/run_standard_rag_baseline.py --execute",
+      "input_benchmark": "data/evaluation/benchmark_dataset.jsonl",
+      "vector_store": "data/vector_store",
+      "output_artifact": "research/reports/eval_dev_step_10_3_B6_standard_rag.jsonl",
+      "expected_records": 100
+    },
+    {
+      "step_order": 4,
+      "target": "B7 Proposed Verity AI C4 Profile",
+      "command": "python -m verity.evaluation.eval_runner --config C4 --benchmark data/evaluation/benchmark_dataset.jsonl --output research/reports/eval_dev_step_10_3_B7_verity_c4.jsonl",
+      "output_artifact": "research/reports/eval_dev_step_10_3_B7_verity_c4.jsonl",
+      "expected_records": 100
+    },
+    {
+      "step_order": 5,
+      "target": "Statistical Hypotheses and Comparison Report",
+      "script": "scripts/evaluate_comparative_baselines.py",
+      "statistical_tests": [
+        "Primary H1: B7 vs B6 McNemar exact paired test + Newcombe 95% CI",
+        "Primary H2: B7 vs B5 McNemar exact paired test + Newcombe 95% CI",
+        "Secondary H3: B6 vs B5 McNemar exact paired test",
+        "Secondary H4: B7 vs Best Group A Classifier",
+        "Multiplicity adjustment: Benjamini-Hochberg FDR control at q=0.05"
+      ]
+    }
+  ],
+  "safety_and_integrity_rules": [
+    "Zero TEST split records permitted across all execution steps",
+    "Preserve all 6 frozen reference artifacts with bitwise SHA-256 validation",
+    "Strict cache directory separation between B5, B6, and B7",
+    "Dual reporting of Active 4-Class Macro F1 and Fixed 6-Class Macro F1"
+  ]
+}
+

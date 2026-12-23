@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-18T15:46:59.339996+00:00",
+  "historical_c4_research_profile": {
+    "top_n_evidence": 3,
+    "compact_schema": true,
+    "enable_period_aware_numerical_consistency": false,
+    "enable_evidence_grounded_numeric_precedence": false,
+    "enable_critical_claim_aggregation": false,
+    "fingerprint_hash": "ffc12d38dd85e341"
+  },
+  "c4_revised_experimental_profile": {
+    "top_n_evidence": 3,
+    "compact_schema": true,
+    "enable_period_aware_numerical_consistency": true,
+    "enable_evidence_grounded_numeric_precedence": true,
+    "enable_critical_claim_aggregation": true,
+    "fingerprint_hash": "a5ce9d586f866fff"
+  },
+  "default_production_settings_preserved": true,
+  "notes": "All three corrective switches default to False so historical C4 behavior and fingerprint_hash remain unchanged."
+}

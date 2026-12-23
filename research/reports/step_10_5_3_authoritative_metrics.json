@@ -1,0 +1,317 @@
+{
+  "benchmark_partition": "DEV",
+  "n_cases": 100,
+  "models": {
+    "M0_O0_Qwen3_4B_C4_Reference": {
+      "accuracy": 0.61,
+      "balanced_accuracy": 0.6448626045400239,
+      "active_macro_precision": 0.5391737891737892,
+      "active_macro_recall": 0.6448626045400239,
+      "active_macro_f1": 0.5370566027970832,
+      "fixed_six_class_macro_precision": 0.35944919278252613,
+      "fixed_six_class_macro_recall": 0.4299084030266826,
+      "fixed_six_class_macro_f1": 0.3580377351980555,
+      "weighted_f1": 0.6227712311375816,
+      "matthews_corrcoef": 0.48139274350768646,
+      "cohen_kappa": 0.4463373083475298,
+      "total_false_supported": 2,
+      "false_supported_on_contradicted": 1,
+      "total_false_conflicting": 0,
+      "confusion_matrix": [
+        [
+          25,
+          11,
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          26,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ]
+    },
+    "O1_Qwen3_4B_C4_OPT2": {
+      "accuracy": 0.64,
+      "balanced_accuracy": 0.6553166069295102,
+      "active_macro_precision": 0.5612234398312497,
+      "active_macro_recall": 0.6553166069295101,
+      "active_macro_f1": 0.5646508813904243,
+      "fixed_six_class_macro_precision": 0.3741489598874998,
+      "fixed_six_class_macro_recall": 0.4368777379530067,
+      "fixed_six_class_macro_f1": 0.37643392092694955,
+      "weighted_f1": 0.657753430685037,
+      "matthews_corrcoef": 0.507243950892939,
+      "cohen_kappa": 0.4779582366589328,
+      "total_false_supported": 2,
+      "false_supported_on_contradicted": 1,
+      "total_false_conflicting": 0,
+      "confusion_matrix": [
+        [
+          29,
+          10,
+          4,
+          11,
+          0,
+          0
+        ],
+        [
+          1,
+          25,
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ]
+    },
+    "O2_Qwen3_4B_C4_OPT3": {
+      "accuracy": 0.49,
+      "balanced_accuracy": 0.5781063321385902,
+      "active_macro_precision": 0.5277369243496645,
+      "active_macro_recall": 0.5781063321385902,
+      "active_macro_f1": 0.456163662046015,
+      "fixed_six_class_macro_precision": 0.3518246162331096,
+      "fixed_six_class_macro_recall": 0.3854042214257268,
+      "fixed_six_class_macro_f1": 0.30410910803067664,
+      "weighted_f1": 0.5411439105556752,
+      "matthews_corrcoef": 0.3851028075729362,
+      "cohen_kappa": 0.32824025289778713,
+      "total_false_supported": 1,
+      "false_supported_on_contradicted": 0,
+      "total_false_conflicting": 0,
+      "confusion_matrix": [
+        [
+          22,
+          6,
+          6,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          2,
+          13,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ]
+    },
+    "O3_Qwen3_4B_C4_Combined": {
+      "accuracy": 0.52,
+      "balanced_accuracy": 0.591995221027479,
+      "active_macro_precision": 0.5614073426573426,
+      "active_macro_recall": 0.591995221027479,
+      "active_macro_f1": 0.48980795148247974,
+      "fixed_six_class_macro_precision": 0.37427156177156173,
+      "fixed_six_class_macro_recall": 0.394663480684986,
+      "fixed_six_class_macro_f1": 0.32653863432165314,
+      "weighted_f1": 0.5775539083557952,
+      "matthews_corrcoef": 0.4165724519734041,
+      "cohen_kappa": 0.357429718875502,
+      "total_false_supported": 1,
+      "false_supported_on_contradicted": 0,
+      "total_false_conflicting": 0,
+      "confusion_matrix": [
+        [
+          25,
+          5,
+          3,
+          21,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          2,
+          13,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "PARTIALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+        "TEMPORALLY_UNDETERMINED"
+      ]
+    },
+    "M1_Qwen2_5_7B_C4": {
+      "status": "NOT_EXECUTED_PREFLIGHT_BLOCKER",
+      "reason": "Disk space exhaustion on C: (0.16 GB free) and available RAM deficit (5.11 GB available vs 6.8 GB required)",
+      "accuracy": null,
+      "balanced_accuracy": null,
+      "active_macro_f1": null
+    }
+  },
+  "statistical_testing_m0_vs_o1": {
+    "accuracy_difference": 0.030000000000000027,
+    "rescued_cases": 4,
+    "regressed_cases": 1,
+    "mcnemar_exact_two_sided_p": 0.375,
+    "statistically_significant_at_05": false,
+    "interpretation": "Directional improvement (+3.00% accuracy, +1.04% balanced accuracy, +0.0276 active F1) with strict safety preservation, but not statistically significant at N=100."
+  }
+}

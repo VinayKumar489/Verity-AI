@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-22T10:43:00+00:00",
+  "citation_ui_checks": [
+    "Displayed citation index [i] matches backend AssistantCitation.index and inline section/bullet/key_fact cited_indices.",
+    "Expandable CitationCard displays title, source_id, authority_tier, temporal_status, similarity_score, published_date, effective_date, version_label, and excerpt.",
+    "isSafeHttpUrl enforces http:// or https:// protocol before rendering clickable external links.",
+    "UI explicitly labels citations as retrieved sources rather than proof of factual correctness, and preserves Not Yet Verified."
+  ],
+  "status": "VALIDATED_IN_CODE_AND_BUILD"
+}

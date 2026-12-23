@@ -1,0 +1,43 @@
+{
+  "manifest_version": "1.0",
+  "phase": "10.5.3",
+  "title": "Stronger Language Model Candidate Selection",
+  "selection_timestamp": "2026-11-27T10:24:03.337834+00:00",
+  "selected_model": {
+    "model_family": "Qwen",
+    "model_name": "Qwen 2.5 7B Instruct",
+    "exact_ollama_tag": "qwen2.5:7b",
+    "parameter_count": "7.6B",
+    "quantization": "Q4_K_M (4-bit medium)",
+    "license": "Apache 2.0",
+    "model_architecture": "Dense Transformer (28 layers, 28 heads, 3584 hidden size)",
+    "context_window_limit_tokens": 32768,
+    "uncompressed_download_size_gb": 4.7,
+    "expected_ram_working_set_gb": 6.8,
+    "provider": "Ollama Library (official tag)",
+    "reasoning_mode_status": "Non-reasoning standard instruction model (no hidden <think> tokens, direct JSON verdict compatibility)",
+    "architectural_parity": "Same Qwen architectural lineage as 4B reference, minimizing cross-family tokenizer/prompt confounding"
+  },
+  "rejected_alternatives": [
+    {
+      "model_tag": "qwen2.5:14b",
+      "reason": "Exceeds host RAM (requires ~12.2 GB active RAM, exceeding 11.2 GB typical available RAM and triggering thrashing on 15.68 GB host)"
+    },
+    {
+      "model_tag": "llama3.1:8b",
+      "reason": "Different tokenizer and prompt format, introducing cross-family prompt sensitivity confounding"
+    },
+    {
+      "model_tag": "mistral:7b",
+      "reason": "Weaker multilingual Indian scheme policy compliance compared to Qwen 2.5 series"
+    }
+  ],
+  "hardware_download_status": {
+    "attempted": true,
+    "outcome": "FAILED_DISK_SPACE_EXHAUSTION",
+    "target_path": "C:\\Users\\chiti\\.ollama\\models\\blobs\\sha256-2bada8a74506...",
+    "bytes_written_before_failure": 4683057152,
+    "error_message": "Error: max retries exceeded: write C:\\Users\\chiti\\.ollama\\models\\blobs\\sha256-2bada8a74506...: There is not enough space on the disk.",
+    "cleanup_action": "4,466.1 MB partial blob purged immediately to restore host C: drive stability"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-22T10:37:00+00:00",
+  "corpus": {
+    "name": "Frozen C4",
+    "chunks": 1114,
+    "modified": false
+  },
+  "retrieval_config": {
+    "candidate_pool_k": 12,
+    "ollama_top_k": 5,
+    "gemini_top_k": 7,
+    "concise_factual_top_k": 3,
+    "enable_neighbor_chunk_expansion": true
+  },
+  "live_coverage_observed": {
+    "CASE_A_PM_KISAN_ELIGIBILITY": {
+      "citations_count": 5,
+      "distinct_sources": [
+        "PMK_CABINET_2019",
+        "PMK_CABINET_2026",
+        "PMK_2020_GUIDELINES",
+        "PMK_HOME"
+      ],
+      "covered_aspects": [
+        "Direct eligibility (landholding farmer families)",
+        "Beneficiary family definition (husband, wife, minor children up to 18 years, up to 2 hectares)",
+        "Annual financial assistance context (Rs. 6,000 per year)",
+        "State beneficiary database & Aadhaar/Bank/Mobile capture",
+        "Exclusion conditions (post-01-02-2019 land ownership, duplicate family members)"
+      ],
+      "missing_aspects": [
+        "Detailed statutory exclusion categories (constitutional post holders, income tax payers, institutional landholders, Rs. 10,000+ pensioners) were not surfaced in the top-7 retrieved chunks"
+      ]
+    },
+    "CASE_B_PM_KISAN_BENEFITS": {
+      "citations_count": 2,
+      "distinct_sources": [
+        "PMK_CABINET_2019",
+        "PMK_2020_GUIDELINES"
+      ],
+      "covered_aspects": [
+        "Annual amount (Rs. 6,000 per year)",
+        "Installment schedule (three equal installments of Rs. 2,000 each)"
+      ],
+      "missing_aspects": []
+    },
+    "CASE_C_PM_JAY_BENEFITS": {
+      "citations_count": 0,
+      "note": "Upstream Gemini 503 UNAVAILABLE prevented generation after 1 bounded retry."
+    }
+  }
+}

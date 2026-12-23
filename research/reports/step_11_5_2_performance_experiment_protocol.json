@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-18T15:46:59.339996+00:00",
+  "profiles_to_compare": [
+    {
+      "id": "P0_live_default",
+      "top_n_evidence": 5,
+      "compact_schema": false,
+      "c4_revised_flags": false
+    },
+    {
+      "id": "P1_c4_research",
+      "top_n_evidence": 3,
+      "compact_schema": true,
+      "c4_revised_flags": false
+    },
+    {
+      "id": "P2_c4_revised",
+      "top_n_evidence": 3,
+      "compact_schema": true,
+      "c4_revised_flags": true
+    }
+  ],
+  "targets": {
+    "immediate_latency_s": 120,
+    "simple_claim_long_term_s": 30,
+    "false_supported_on_contradicted": 0
+  },
+  "test_split_policy": "Zero TEST access; evaluate on synthetic monetary/period cases and canonical DEV subset with isolated caches."
+}

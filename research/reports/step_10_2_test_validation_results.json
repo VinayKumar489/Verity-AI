@@ -1,0 +1,51 @@
+{
+  "phase": "10.2",
+  "validation_report": "Phase 10.2 Unit and Regression Test Results",
+  "generated_at": "2026-11-25T15:37:00+05:30",
+  "summary": {
+    "comparative_baseline_tests": {
+      "path": "tests/test_comparative_baselines.py",
+      "total_checks": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "status": "ALL_PASSED"
+    },
+    "ingestion_regression_tests": {
+      "total_checks": 150,
+      "passed": 150,
+      "failed": 0,
+      "skipped": 0,
+      "status": "ALL_PASSED"
+    },
+    "total_suite_passed": 174,
+    "total_suite_failed": 0
+  },
+  "checks": [
+    {"check_id": 1, "name": "Fold membership integrity", "status": "PASSED"},
+    {"check_id": 2, "name": "Train-validation disjointness", "status": "PASSED"},
+    {"check_id": 3, "name": "Single out-of-fold prediction per case", "status": "PASSED"},
+    {"check_id": 4, "name": "Identical folds across B1–B4", "status": "PASSED"},
+    {"check_id": 5, "name": "Training-only TF-IDF fitting", "status": "PASSED"},
+    {"check_id": 6, "name": "Gold-label feature leakage prevention", "status": "PASSED"},
+    {"check_id": 7, "name": "Exclusion of case IDs and annotation fields", "status": "PASSED"},
+    {"check_id": 8, "name": "Reproducible classifier configurations", "status": "PASSED"},
+    {"check_id": 9, "name": "Correct 6-class label mapping", "status": "PASSED"},
+    {"check_id": 10, "name": "Absent-class handling", "status": "PASSED"},
+    {"check_id": 11, "name": "B5 prompt contains no external evidence", "status": "PASSED"},
+    {"check_id": 12, "name": "B5 prompt contains no gold labels", "status": "PASSED"},
+    {"check_id": 13, "name": "B6 dense retrieval returns top-3 evidence", "status": "PASSED"},
+    {"check_id": 14, "name": "B6 does not invoke enhanced verification", "status": "PASSED"},
+    {"check_id": 15, "name": "B6 prompt contains only permitted evidence and metadata", "status": "PASSED"},
+    {"check_id": 16, "name": "Shared output parser behavior", "status": "PASSED"},
+    {"check_id": 17, "name": "Invalid response handling", "status": "PASSED"},
+    {"check_id": 18, "name": "B7 configuration preservation", "status": "PASSED"},
+    {"check_id": 19, "name": "Metric reconstruction correctness against known values", "status": "PASSED"},
+    {"check_id": 20, "name": "Confusion matrix consistency against scikit-learn", "status": "PASSED"},
+    {"check_id": 21, "name": "Statistical functions correctness", "status": "PASSED"},
+    {"check_id": 22, "name": "Cache isolation across prompts and models", "status": "PASSED"},
+    {"check_id": 23, "name": "TEST split access prevention", "status": "PASSED"},
+    {"check_id": 24, "name": "Frozen artifact protection", "status": "PASSED"}
+  ]
+}
+

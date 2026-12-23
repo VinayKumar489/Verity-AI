@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-11-30T10:27:44.605439+00:00",
+  "phase": "10.6",
+  "all_frozen_references_preserved": true,
+  "total_test_records": 700,
+  "frozen_reference_artifacts": {
+    "canonical_dev_benchmark": {
+      "path": "data/evaluation/benchmark_dataset.jsonl",
+      "expected_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "actual_sha256": "2721e4c1d37ed9def6fc2d07fbf9b8f645d5ee95a53d5d4955b67124465362d2",
+      "status": "VERIFIED_MATCH"
+    },
+    "derived_acronym_cohort_b": {
+      "path": "data/evaluation/benchmark_dataset_cohort_b_acronym.jsonl",
+      "expected_sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "actual_sha256": "a6f834bbafa53e0094912fc6ce22e5516e497316cac829903914167160bdaedb",
+      "status": "VERIFIED_MATCH"
+    },
+    "historical_canonical_a0": {
+      "path": "data/evaluation/results/eval_dev_ollama_100case_step_9_2_11_3_4_A0_current_temporal_enabled.jsonl",
+      "expected_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "actual_sha256": "d73427bdd31953d9121f3142aa3a16013c2f241bd6a15e3d457e8d1bd106d13b",
+      "status": "VERIFIED_MATCH"
+    },
+    "source_registry": {
+      "path": "data/sources.csv",
+      "expected_sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "actual_sha256": "355ae3ec369857bab0a37e813c05e49a6565ad0d9986cf7942a499812feffa34",
+      "status": "VERIFIED_MATCH"
+    },
+    "faiss_index": {
+      "path": "data/vector_store/faiss.index",
+      "expected_sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "actual_sha256": "d0e0fa595bb50a2540f706c0c3ab19dfd67bbce4acbc8f18c5e10a4fd75fb2f0",
+      "status": "VERIFIED_MATCH"
+    },
+    "chunk_metadata": {
+      "path": "data/vector_store/chunks.json",
+      "expected_sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "actual_sha256": "0015b12d7f1f5ffe6359607da4fff1feeab5ba6e5c62199541c457167d8324bd",
+      "status": "VERIFIED_MATCH"
+    }
+  },
+  "test_raw_files": {
+    "B1": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B1_logistic_regression.jsonl",
+      "sha256": "a54da0b839df6a3a13501da9844ae3cdbdd9f70f0b52b24c8b5a0ef30d4bf3d0",
+      "records": 100
+    },
+    "B2": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B2_decision_tree.jsonl",
+      "sha256": "c56174012aeca09e9803d52955901d3e19e4094c614b661f6a5ad265393520d4",
+      "records": 100
+    },
+    "B3": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B3_random_forest.jsonl",
+      "sha256": "65051ec7fdbfa1523855dc7a2747575dba9f8b6ccff03280f74ac2d7c13ac85c",
+      "records": 100
+    },
+    "B4": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B4_linear_svm.jsonl",
+      "sha256": "7da50007b8d14d27fec0b4e3e6ddb23130de9e2edc3e2aad5d923b01b0630aa4",
+      "records": 100
+    },
+    "B5": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B5_standalone_qwen3.jsonl",
+      "sha256": "e21a8e491c62a789480246b1368a2e014a98e7f60f53f3e4366d595c9dd187e0",
+      "records": 100
+    },
+    "B6": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B6_standard_rag.jsonl",
+      "sha256": "2eb0a768dfd96b15788d2b29a1607c242d0d5904a64e181de8a08bda4b888a7d",
+      "records": 100
+    },
+    "B7": {
+      "path": "data\\evaluation\\results\\eval_test_step_10_6_B7_verity_ai.jsonl",
+      "sha256": "efc3367e710dbf79818df8200225834f5fe77dd4b9a5c5d0769e25fd65f39765",
+      "records": 100
+    }
+  }
+}

@@ -1,0 +1,36 @@
+system,scheme,total,correct,accuracy,false_supported
+B1,Ayushman Bharat PM-JAY,20,9,0.45,3
+B1,National Scholarship Portal - CSSS,20,13,0.65,2
+B1,PM Awas Yojana Urban,20,13,0.65,7
+B1,PM Ujjwala Yojana,20,12,0.6,5
+B1,PM-KISAN,20,8,0.4,4
+B2,Ayushman Bharat PM-JAY,20,9,0.45,9
+B2,National Scholarship Portal - CSSS,20,12,0.6,6
+B2,PM Awas Yojana Urban,20,10,0.5,6
+B2,PM Ujjwala Yojana,20,10,0.5,4
+B2,PM-KISAN,20,10,0.5,5
+B3,Ayushman Bharat PM-JAY,20,6,0.3,4
+B3,National Scholarship Portal - CSSS,20,17,0.85,2
+B3,PM Awas Yojana Urban,20,11,0.55,8
+B3,PM Ujjwala Yojana,20,11,0.55,5
+B3,PM-KISAN,20,11,0.55,4
+B4,Ayushman Bharat PM-JAY,20,7,0.35,7
+B4,National Scholarship Portal - CSSS,20,14,0.7,3
+B4,PM Awas Yojana Urban,20,13,0.65,7
+B4,PM Ujjwala Yojana,20,12,0.6,5
+B4,PM-KISAN,20,8,0.4,5
+B5,Ayushman Bharat PM-JAY,20,6,0.3,0
+B5,National Scholarship Portal - CSSS,20,5,0.25,0
+B5,PM Awas Yojana Urban,20,5,0.25,0
+B5,PM Ujjwala Yojana,20,6,0.3,0
+B5,PM-KISAN,20,5,0.25,0
+B6,Ayushman Bharat PM-JAY,20,9,0.45,2
+B6,National Scholarship Portal - CSSS,20,11,0.55,0
+B6,PM Awas Yojana Urban,20,6,0.3,0
+B6,PM Ujjwala Yojana,20,7,0.35,1
+B6,PM-KISAN,20,7,0.35,1
+B7,Ayushman Bharat PM-JAY,20,9,0.45,0
+B7,National Scholarship Portal - CSSS,20,11,0.55,0
+B7,PM Awas Yojana Urban,20,5,0.25,1
+B7,PM Ujjwala Yojana,20,3,0.15,0
+B7,PM-KISAN,20,5,0.25,1

@@ -1,0 +1,236 @@
+{
+  "generated_at": "2026-12-20T06:56:10.998683+00:00",
+  "total_failed_cache_entries": 10,
+  "entries": [
+    {
+      "cache_file": "014c64e888879879f924c6a13d3067ef8248d68b7c82dac5e5929c6e5bc835a8.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "P"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "N"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    },
+    {
+      "cache_file": "26c5bf2e7e04f74324a75fa42742bc91db798a9216a6ebec863fea6a19cf7063.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "S"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "S"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    },
+    {
+      "cache_file": "2a39b7d01935892fc647f85e997ece552fc079308fa74fd4eba33e8a6315093f.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "N"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "N"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    },
+    {
+      "cache_file": "40618b23ffa3d08c296695e5ea8921fad63d2ea32ff827440ef1fd93d8480976.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "S"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "N"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    },
+    {
+      "cache_file": "68f6cf328bbc8ff91b4e3aa81dcd26f659fdac8a9fc62aa42dbb5d7127b82a80.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "N"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "C"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    },
+    {
+      "cache_file": "7933471316929e7d5d3cc501b0fa09f868c91adca1af8ef6e70fa9ae81d973fd.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "N"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "C"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    },
+    {
+      "cache_file": "84eba97e402ef7d312139ee3bc60ebfe04ac13a8e5a9d69a9ec09a62fc4e57b0.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "N"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "N"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    },
+    {
+      "cache_file": "8e8f7eef6a30597968bd515b21bf0442ba88ad269ca18da53e05b6eeae8f1b27.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "S"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "S"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    },
+    {
+      "cache_file": "90542036e67fc0533364cb65933b6db9c03237d31bb7da1196eef4467f178ca0.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "S"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "S"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    },
+    {
+      "cache_file": "d665ca06f884b7c7e19056bfeec28656217f9560cb5b6d89434be991d1281c1f.json",
+      "raw_response": {
+        "m": [
+          {
+            "c": 0,
+            "i": 0,
+            "r": "S"
+          },
+          {
+            "c": 1,
+            "i": 1,
+            "r": "N"
+          },
+          {
+            "c": 2,
+            "i": 2,
+            "r": "N"
+          }
+        ]
+      },
+      "root_cause": "Qwen3-4B echoed evidence index i into confidence field c (c == i: 0, 1, 2) under alphabetical short-key schema {c, i, r} without [0, 1] bounds."
+    }
+  ]
+}
